@@ -10,6 +10,7 @@
          { key: 'N',  label: 'lab02.colN', input: true },
          { key: 'uN', label: 'lab02.colUN', compute: function (r) { return Math.sqrt(r.N); } }
        ],
+       // { key: 'src', label: 'lab02.colSrc', text: true } is a column of words, not numbers
        rows: [],                         // starting rows (optional)
        minRows: 5,                       // empty rows shown so the student can type
        onChange: function (rows) { ... } // e.g. redraw the graph
@@ -42,7 +43,7 @@
     // One row with numbers only, computed columns filled in.
     function solve(raw) {
       var r = {};
-      cols.forEach(function (c) { if (!c.compute) r[c.key] = PL.parse(raw[c.key]); });
+      cols.forEach(function (c) { if (!c.compute) r[c.key] = c.text ? String(raw[c.key] === undefined ? '' : raw[c.key]) : PL.parse(raw[c.key]); });
       cols.forEach(function (c) {
         if (c.compute) { var v; try { v = c.compute(r); } catch (e) { v = NaN; } r[c.key] = PL.isNum(v) ? v : NaN; }
       });
@@ -59,6 +60,7 @@
     host.appendChild(wrap); wrap.appendChild(tbl); host.appendChild(foot);
 
     function show(c, v) {
+      if (c.text) return v === undefined || v === null ? '' : String(v);
       if (!PL.isNum(v)) return '';
       if (c.decimals !== undefined) return v.toFixed(c.decimals);
       return PL.fmt(v, c.sig || 4);
@@ -86,10 +88,11 @@
           var td = PL.el('td');
           if (c.compute || !c.input) {
             td.className = 'is-calc';
-            td.appendChild(PL.el('span', 'ltr', c.compute ? show(c, r[c.key]) : show(c, PL.parse(raw[c.key]))));
+            td.appendChild(PL.el('span', 'ltr', c.compute ? show(c, r[c.key]) : show(c, c.text ? raw[c.key] : PL.parse(raw[c.key]))));
           } else {
             var inp = PL.el('input');
-            inp.type = 'text'; inp.inputMode = 'decimal'; inp.dir = 'ltr'; inp.autocomplete = 'off';
+            inp.type = 'text'; inp.inputMode = c.text ? 'text' : 'decimal'; inp.dir = 'ltr'; inp.autocomplete = 'off';
+            if (c.text) inp.dataset.text = '1';
             inp.value = raw[c.key] === undefined ? '' : raw[c.key];
             inp.setAttribute('aria-label', PL.t(c.label) + ' ' + (ri + 1));
             mark(inp);
@@ -115,7 +118,7 @@
     }
 
     function mark(inp) {
-      var bad = inp.value.trim() !== '' && !PL.isNum(PL.parse(inp.value));
+      var bad = !inp.dataset.text && inp.value.trim() !== '' && !PL.isNum(PL.parse(inp.value));
       inp.classList.toggle('is-bad', bad);
       inp.setAttribute('aria-invalid', bad ? 'true' : 'false');
     }
@@ -152,7 +155,7 @@
 
     function toCSV() {
       var lines = [cols.map(function (c) { return '"' + PL.t(c.label).replace(/"/g, '""') + (c.unit ? ' (' + c.unit + ')' : '') + '"'; }).join(',')];
-      rows().forEach(function (r) { lines.push(cols.map(function (c) { return PL.isNum(r[c.key]) ? r[c.key] : ''; }).join(',')); });
+      rows().forEach(function (r) { lines.push(cols.map(function (c) { return c.text ? '"' + String(r[c.key]).replace(/"/g, '""') + '"' : PL.isNum(r[c.key]) ? r[c.key] : ''; }).join(',')); });
       return lines.join('\r\n');
     }
     function downloadCSV() {
