@@ -3,7 +3,7 @@
    IMPORTANT: when you change any file listed below, raise VERSION
    by one (v1 -> v2). That tells every device to fetch the new copy.
    ============================================================ */
-var VERSION = 'v4';
+var VERSION = 'v6';
 var CACHE = 'physics-lab-' + VERSION;
 
 var PRECACHE = [
