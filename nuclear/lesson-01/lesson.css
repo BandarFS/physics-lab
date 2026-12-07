@@ -127,3 +127,4 @@
 .l01-soon { cursor: default; }
 .l01-summary .l01-pitch { color: var(--c-muted); }
 .l01-note { text-align: center; max-width: 720px; margin: 0 auto; }
+.l01-crumb a { color: var(--c-accent); }
