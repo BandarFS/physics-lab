@@ -1,5 +1,5 @@
 /* ============================================================
-   Physics Lab: appear on scroll (D28), one file for the whole site.
+   Physics Lab: appear on scroll (D29), one file for the whole site.
    As a block scrolls into view it glides up and settles in place.
    Blocks side by side (cards) arrive one after another.
 

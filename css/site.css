@@ -50,7 +50,8 @@
   --c-line-strong: #D9DBE1; /* button borders */
   --c-accent: #2457D6;      /* the one accent blue */
   --c-on-accent: #FFFFFF;
-  --c-accent-fill: #2457D6;  /* filled buttons and badges (D28) */
+  --c-accent-fill: #2457D6;  /* filled badges (D29) */
+  --g-btn: #2457D6;          /* main button: solid in light, deep blue gradient in dark modes */
   --g-shine: linear-gradient(100deg, #16181D 0%, #2457D6 100%); /* «لمعة» on one headline phrase */
   --shadow-btn: none;        /* glow around the main button, dark modes only */
   --c-badge-2-bg: #E8ECF7;  --c-badge-2-fg: #2B3A67;
@@ -85,9 +86,10 @@
   --c-line-strong: #3A3F4A;
   --c-accent: #6B9BFF;      /* lighter blue, readable on dark */
   --c-on-accent: #FFFFFF;
-  --c-accent-fill: #2F63E6;  /* close to the brand blue, white text 5:1 */
+  --c-accent-fill: #1F4FD6;  /* deeper blue, our own (not Apple's), white text 6:1 */
+  --g-btn: linear-gradient(100deg, #1B47C9 0%, #2563EB 55%, #1E80BF 100%); /* same family as the «ثم تُقاس» shine */
   --g-shine: linear-gradient(100deg, #C9F4EA 0%, #58C4DD 45%, #6B9BFF 100%);
-  --shadow-btn: inset 0 1px 0 rgba(255, 255, 255, .22), 0 6px 22px rgba(47, 99, 230, .35);
+  --shadow-btn: inset 0 1px 0 rgba(255, 255, 255, .22), 0 6px 22px rgba(31, 79, 214, .4);
   --c-badge-2-bg: #1C2747;  --c-badge-2-fg: #C7D4FF;
   --c-badge-3-bg: #23262E;  --c-badge-3-fg: #A9AFBC;
   --c-good: #6FD39A;  --c-good-bg: #12271B;
@@ -108,9 +110,10 @@
   --c-line-strong: #33363E;
   --c-accent: #6B9BFF;
   --c-on-accent: #FFFFFF;
-  --c-accent-fill: #2F63E6;
+  --c-accent-fill: #1F4FD6;  /* deeper blue, our own (not Apple's), white text 6:1 */
+  --g-btn: linear-gradient(100deg, #1B47C9 0%, #2563EB 55%, #1E80BF 100%); /* same family as the «ثم تُقاس» shine */
   --g-shine: linear-gradient(100deg, #C9F4EA 0%, #58C4DD 45%, #6B9BFF 100%);
-  --shadow-btn: inset 0 1px 0 rgba(255, 255, 255, .22), 0 6px 22px rgba(47, 99, 230, .35);
+  --shadow-btn: inset 0 1px 0 rgba(255, 255, 255, .22), 0 6px 22px rgba(31, 79, 214, .4);
   --c-badge-2-bg: #121A33;  --c-badge-2-fg: #C7D4FF;
   --c-badge-3-bg: #141519;  --c-badge-3-fg: #A3A9B6;
   --c-good: #6FD39A;  --c-good-bg: #0B1C12;
@@ -231,7 +234,7 @@ p { margin: 0; }
   font: inherit; font-size: 16px; font-weight: 500; cursor: pointer;
   border: 1px solid transparent;
 }
-.btn-primary { background: var(--c-accent-fill); color: var(--c-on-accent); box-shadow: var(--shadow-btn); }
+.btn-primary { background: var(--g-btn); color: var(--c-on-accent); box-shadow: var(--shadow-btn); }
 .btn-ghost { color: var(--c-accent); border-color: var(--c-line-strong); background: transparent; }
 .btn-dark { background: var(--c-ink); color: var(--c-bg); }
 
@@ -302,13 +305,13 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
 .fx2 { animation: rise .9s .15s var(--ease) both; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
-/* «لمعة»: one headline phrase painted with a soft gradient (D28) */
+/* «لمعة»: one headline phrase painted with a soft gradient (D29) */
 .shine {
   background: var(--g-shine); -webkit-background-clip: text; background-clip: text;
   color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
 
-/* Appear on scroll (js/motion.js, D28): content glides up and settles as it comes into view.
+/* Appear on scroll (js/motion.js, D29): content glides up and settles as it comes into view.
    Only added by the script, so without JavaScript everything is simply visible. */
 .reveal { opacity: 0; transform: translateY(36px) scale(.97); }
 .reveal.is-in {
