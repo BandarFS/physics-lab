@@ -3,7 +3,7 @@
    IMPORTANT: when you change any file listed below, raise VERSION
    by one (v1 -> v2). That tells every device to fetch the new copy.
    ============================================================ */
-var VERSION = 'v3';
+var VERSION = 'v6';
 var CACHE = 'physics-lab-' + VERSION;
 
 var PRECACHE = [
@@ -16,6 +16,10 @@ var PRECACHE = [
   'js/i18n.js',
   'js/pwa.js',
   'js/demo-decay.js',
+  'nuclear/',
+  'nuclear/index.html',
+  'nuclear/nuclear.css',
+  'nuclear/strings.js',
   'nuclear/lesson-01/',
   'nuclear/lesson-01/index.html',
   'nuclear/lesson-01/lesson.css',

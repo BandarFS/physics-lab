@@ -17,7 +17,7 @@ window.STRINGS = {
     'common.toggleAria': 'Switch to English',
     'common.credit': 'صمّم هذا الموقع: <a href="https://www.linkedin.com/in/bandar-alsaleh-8a0957123" target="_blank" rel="noopener">بندر بن فهد الصالح</a>',
     'common.indep': 'هذا المشروع شخصي.',
-    'common.inspired': 'مستوحى من موقع الطالب عمر. بُني بمساعدة الذكاء الاصطناعي.',
+    'common.inspired': 'بُني بمساعدة الذكاء الاصطناعي.',
     'common.aboutLink': 'عن الموقع',
 
     /* home page */
@@ -31,7 +31,7 @@ window.STRINGS = {
     'home.coursesTitle': 'ثلاثة مقررات، خطوة بخطوة',
     'home.c1Title': 'الفيزياء النووية',
     'home.c1Sub': 'Nuclear Physics',
-    'home.c1Meta': '17 درسًا · 10 تجارب · قيد البناء',
+    'home.c1Meta': '17 درسًا · 10 تجارب · الدرس الأول متاح',
     'home.c1Badge': 'أولًا',
     'home.c2Title': 'مختبر فيزياء 101',
     'home.c2Sub': 'Physics 101 Lab',
@@ -98,7 +98,7 @@ window.STRINGS = {
     'common.toggleAria': 'التبديل إلى العربية',
     'common.credit': 'Site designed by <a href="https://www.linkedin.com/in/bandar-alsaleh-8a0957123" target="_blank" rel="noopener">Bandar Fahad Alsaleh</a>',
     'common.indep': 'This is a personal project.',
-    'common.inspired': 'Inspired by the site of a student, Omar. Built with AI assistance.',
+    'common.inspired': 'Built with AI assistance.',
     'common.aboutLink': 'About',
 
     'home.title': 'Physics Lab',
@@ -111,7 +111,7 @@ window.STRINGS = {
     'home.coursesTitle': 'Three courses, step by step',
     'home.c1Title': 'Nuclear Physics',
     'home.c1Sub': 'الفيزياء النووية',
-    'home.c1Meta': '17 lessons · 10 labs · being built',
+    'home.c1Meta': '17 lessons · 10 labs · lesson 01 is open',
     'home.c1Badge': 'First',
     'home.c2Title': 'Physics 101 Lab',
     'home.c2Sub': 'مختبر فيزياء 101',
