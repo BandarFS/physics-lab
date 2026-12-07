@@ -50,10 +50,10 @@
   --c-line-strong: #D9DBE1; /* button borders */
   --c-accent: #2457D6;      /* the one accent blue */
   --c-on-accent: #FFFFFF;
-  --c-accent-fill: #2457D6;  /* filled badges (D29) */
-  --g-btn: #2457D6;          /* main button: solid in light, deep blue gradient in dark modes */
+  --c-accent-fill: #1F4FD6;  /* filled badges (D29) */
+  --g-btn: linear-gradient(100deg, #1B47C9 0%, #2563EB 55%, #1E80BF 100%); /* main button, same in every mode (D29) */
   --g-shine: linear-gradient(100deg, #16181D 0%, #2457D6 100%); /* «لمعة» on one headline phrase */
-  --shadow-btn: none;        /* glow around the main button, dark modes only */
+  --shadow-btn: inset 0 1px 0 rgba(255, 255, 255, .22), 0 6px 18px rgba(31, 79, 214, .22); /* glossy edge + soft glow */
   --c-badge-2-bg: #E8ECF7;  --c-badge-2-fg: #2B3A67;
   --c-badge-3-bg: #EEEFF2;  --c-badge-3-fg: #5B6170;
   --c-good: #1D6B3A;  --c-good-bg: #E7F4EC;  /* lab tools: "inside the range" */
