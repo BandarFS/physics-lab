@@ -37,11 +37,13 @@
       opts = opts || {};
       // ---------- this student's tube (hidden from the student) ----------
       var tube = {
-        Vk: round(R.range(690, 790), 10),   // knee: middle of the steep rise (V)   ⚠️ VERIFY typical end-window tube
+        // A halogen-quenched end-window tube, like LND 712 (plateau 450–650 V, slope ≤ 6 %/100 V,
+        // dead time ≥ 90 µs) and the tube in the KSU nuclear lab manual (scan 200–900 V, D30).
+        Vk: round(R.range(380, 440), 10),   // knee: middle of the steep rise (V)   ⚠️ VERIFY
         w: R.range(9, 13),                  // width of the rise (V)
-        slope: R.range(3, 8),               // plateau slope, % per 100 V            ⚠️ VERIFY (good tubes < 10 %/100 V)
-        L: round(R.range(260, 340), 10),    // plateau length (V)
-        tau: Math.round(R.range(120, 220)) * 1e-6,  // dead time (s)                ⚠️ VERIFY (GM: 50–300 µs, Knoll ch. 7)
+        slope: R.range(2, 6),               // plateau slope, % per 100 V            ⚠️ VERIFY (good tubes < 10 %/100 V)
+        L: round(R.range(200, 260), 10),    // plateau length (V)
+        tau: Math.round(R.range(90, 200)) * 1e-6,   // dead time (s)                ⚠️ VERIFY (LND 712: ≥ 90 µs)
         bg: R.range(0.30, 0.55)             // background at the plateau (s⁻¹)      ⚠️ VERIFY (≈ 20–35 counts per minute)
       };
       tube.Vb = tube.Vk + 40 + tube.L;      // end of plateau: continuous discharge begins

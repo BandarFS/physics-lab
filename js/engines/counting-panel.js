@@ -110,7 +110,7 @@
       cv.setAttribute('aria-label', PL.t('cnt.aria'));
     }
     function setV(v) {
-      v = Math.max(o.Vmin, Math.min(o.Vmax, Math.round(v / o.Vstep) * o.Vstep));
+      v = Math.max(o.Vmin, Math.min(o.Vmax, Math.round(v)));   // buttons move by Vstep; a typed value is kept to 1 V
       st.V = v; if (vInput) vInput.value = v;
       discharge = false; draw();
     }

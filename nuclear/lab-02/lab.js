@@ -30,7 +30,7 @@
     labId: LAB,
     onStart: function (seed, restart) {
       gm = PL.Counting.GM(PL.Rand(LAB + '|' + seed), {
-        sources: { S: [150, 260], A: [2200, 3200], B: [2200, 3200] }   // true rates (s⁻¹) ⚠️ VERIFY
+        sources: { S: [150, 260], A: [2500, 3500], B: [2500, 3500] }   // true rates (s⁻¹) ⚠️ VERIFY
       });
       if (ready && restart) {
         startOver();
@@ -105,6 +105,7 @@
     }
     line('lab02.plSlope', PL.fmtU(S, uS) + ' % / 100 V');
     line('lab02.plLen', (v2 - v1) + ' V');
+    line('lab02.plRule', Math.round(v1 + (v2 - v1) / 3) + ' V');
     if (PL.isNum(op)) line('lab02.plOp', op + ' V');
     plOut.appendChild(PL.el('p', 'pl-verdict ' + (S < 10 ? 'is-in' : 'is-out'), PL.t(S < 10 ? 'lab02.plGood' : 'lab02.plBad')));
     if (PL.isNum(op) && (op < v1 || op > v2)) plOut.appendChild(PL.el('p', 'pl-hint pl-bad', PL.t('lab02.plOpFar')));
@@ -113,6 +114,7 @@
     if (!plRes) return [];
     var out = [[PL.t('lab02.plSlope'), PL.fmtU(plRes.S, plRes.uS) + ' % / 100 V'],
                [PL.t('lab02.plLen'), plRes.v1 + ' … ' + plRes.v2 + ' V']];
+    out.push([PL.t('lab02.plRule'), Math.round(plRes.v1 + (plRes.v2 - plRes.v1) / 3) + ' V']);
     if (PL.isNum(plRes.op)) out.push([PL.t('lab02.plOp'), plRes.op + ' V']);
     return out;
   }
@@ -168,7 +170,7 @@
       out.push([null, PL.t(k <= 1 ? 'lab.uIn1' : k <= 2 ? 'lab.uIn2' : 'lab.uOut', { k: PL.iso(PL.fmt(k, 2)) }) + ' ' +
         PL.t('lab.uDiff', { d: PL.iso(PL.fmt(Math.abs(r.v - acc) / acc * 100, 2)) })]);
     }
-    var rows3 = t3.rows(), s = latest(rows3, 'CS-137'), bg = latest(rows3, '—') || latest(rows3, '-');
+    var rows3 = t3.rows(), s = latest(rows3, 'SR-90'), bg = latest(rows3, '—') || latest(rows3, '-');
     if (bg) out.push([PL.t('lab02.resBg'), 'R_b = ' + PL.fmtU(bg.R, bg.uR) + ' s⁻¹']);
     if (s && bg) {
       var net = PL.propagate(NET, { Ns: { v: s.N, u: Math.sqrt(s.N) }, ts: { v: s.t, u: 0 }, Nb: { v: bg.N, u: Math.sqrt(bg.N) }, tb: { v: bg.t, u: 0 } });
@@ -191,8 +193,8 @@
   ];
   PL.CountingPanel($('panelA'), {
     engine: engine, kind: 'a',
-    V: 600, Vmin: 400, Vmax: 1300, Vstep: 20,
-    times: [10, 30, 60, 100, 300], t: 30,
+    V: 200, Vmin: 0, Vmax: 1000, Vstep: 50,
+    times: [10, 30, 60, 120, 300], t: 60,
     sources: SRC_A, source: 'S',
     onReading: function (r, key) {
       measured();
@@ -215,7 +217,7 @@
   });
   var calcB = PL.Uncertainty($('calcB'), { tabs: ['formula', 'count'], formula: NET });
   $('fillNet').addEventListener('click', function () {
-    var rows = t3.rows(), s = latest(rows, 'CS-137'), b = latest(rows, '—') || latest(rows, '-');
+    var rows = t3.rows(), s = latest(rows, 'SR-90'), b = latest(rows, '—') || latest(rows, '-');
     var msg = $('fillNetMsg');
     if (!s || !b) { msg.textContent = PL.t('lab02.fillNetNeed'); return; }
     msg.textContent = '';
@@ -230,13 +232,13 @@
   var opV = PL.parse(pv.op);
   var panelB = PL.CountingPanel($('panelB'), {
     engine: engine, kind: 'b',
-    V: PL.isNum(opV) ? opV : 900, Vmin: 400, Vmax: 1300, Vstep: 20,
+    V: PL.isNum(opV) ? opV : 500, Vmin: 0, Vmax: 1000, Vstep: 50,
     times: [1, 2, 5, 10, 30, 100, 300], t: 300,
     sources: [{ key: 'none', label: 'lab02.srcNone', src: [] }, { key: 'S', label: 'lab02.srcS', src: ['S'] }],
     source: 'none', repeats: [50, 100, 200],
     onReading: function (r, key) {
       measured();
-      t3.addRow({ src: key === 'S' ? 'Cs-137' : '—', V: r.V, t: r.t, N: r.N });
+      t3.addRow({ src: key === 'S' ? 'Sr-90' : '—', V: r.V, t: r.t, N: r.N });
     },
     onSeries: function (list, s) {
       measured();
@@ -245,7 +247,7 @@
   });
 
   /* ---------- 5. Written answers ---------- */
-  var askA = PL.Ask($('askA'), { id: LAB + '-a', items: [{ q: 'lab02.qa1' }, { q: 'lab02.qa2' }, { q: 'lab02.qa3' }, { q: 'lab02.qa4' }] });
+  var askA = PL.Ask($('askA'), { id: LAB + '-a', items: [{ q: 'lab02.qa1' }, { q: 'lab02.qa2' }, { q: 'lab02.qa3' }, { q: 'lab02.qa5' }, { q: 'lab02.qa4' }] });
   var askB = PL.Ask($('askB'), { id: LAB + '-b', items: [{ q: 'lab02.qb1' }, { q: 'lab02.qb2' }, { q: 'lab02.qb3' }] });
   var cer = PL.Ask($('cer'), { id: LAB + '-cer', items: [{ q: 'lab02.c1', rows: 2 }, { q: 'lab02.c2' }, { q: 'lab02.c3' }, { q: 'lab02.c4', rows: 2 }] });
   var imp = PL.Ask($('imp'), { id: LAB + '-imp', items: [{ q: 'lab02.i1' }, { q: 'lab02.i2' }] });
