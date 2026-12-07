@@ -534,3 +534,30 @@ body.pl-noscroll { overflow: hidden; }
 .pl-print .pr-hist { max-width: 140mm; }
 .pl-print .pr-sec { break-inside: auto; }
 .pl-print .pr-graph, .pl-print .pr-table { break-inside: avoid; }
+
+/* lab explanations: plain idea box, key terms, labelled figures, "why" under each step */
+.lab-idea { background: var(--c-badge-2-bg); color: var(--c-badge-2-fg); border-radius: 16px; padding: 16px 20px; margin: 6px 0 14px; line-height: 1.85; }
+.lab-idea-h { font-weight: 700; margin-bottom: 4px; }
+.lab-terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; margin: 0; }
+@media (max-width: 760px) { .lab-terms { grid-template-columns: minmax(0, 1fr); } }
+.lab-terms > div { border: 1px solid var(--c-line); border-radius: 14px; padding: 12px 14px; }
+.lab-terms dt { font-weight: 700; }
+.lab-terms dd { margin: 4px 0 0; color: var(--c-muted); line-height: 1.75; font-size: 15px; }
+.lab-terms em { font-style: normal; color: var(--c-ink); }
+.lab-fig { margin: 0; text-align: center; }
+.lab-fig svg { width: 100%; height: auto; max-width: 460px; }
+.lab-fig figcaption { font-size: var(--fs-small); color: var(--c-muted); margin-top: 4px; }
+.lab-fig text { fill: var(--c-muted); font-size: 12px; text-anchor: middle; font-family: var(--font-main); }
+.lab-fig .f-tw { fill: var(--c-warm); }
+.lab-fig .f-ink { stroke: var(--c-ink); stroke-width: 1.5; fill: none; }
+.lab-fig .f-acc { stroke: var(--c-accent); stroke-width: 2; }
+.lab-fig .f-warm { stroke: var(--c-warm); stroke-width: 2; }
+.lab-fig .f-thick { stroke-width: 4; stroke-linecap: round; }
+.lab-fig .f-none { fill: none; }
+.lab-fig .f-guide { stroke: var(--c-faint); stroke-width: 1; stroke-dasharray: 4 4; }
+.lab-fig .f-dots circle { fill: var(--c-warm); }
+.lab-fig .f-fill-acc { fill: var(--c-accent); }
+.lab-fig .f-fill-warm { fill: var(--c-warm); }
+.lab-steps li { margin-bottom: 8px; }
+.lab-why { display: block; font-size: var(--fs-small); color: var(--c-muted); line-height: 1.7; }
+.lab-why b { color: var(--c-accent); font-weight: 600; }
