@@ -50,6 +50,9 @@
   --c-line-strong: #D9DBE1; /* button borders */
   --c-accent: #2457D6;      /* the one accent blue */
   --c-on-accent: #FFFFFF;
+  --c-accent-fill: #2457D6;  /* filled buttons and badges (D28) */
+  --g-shine: linear-gradient(100deg, #16181D 0%, #2457D6 100%); /* «لمعة» on one headline phrase */
+  --shadow-btn: none;        /* glow around the main button, dark modes only */
   --c-badge-2-bg: #E8ECF7;  --c-badge-2-fg: #2B3A67;
   --c-badge-3-bg: #EEEFF2;  --c-badge-3-fg: #5B6170;
   --c-good: #1D6B3A;  --c-good-bg: #E7F4EC;  /* lab tools: "inside the range" */
@@ -81,7 +84,10 @@
   --c-line: #262A32;
   --c-line-strong: #3A3F4A;
   --c-accent: #6B9BFF;      /* lighter blue, readable on dark */
-  --c-on-accent: #0B1020;
+  --c-on-accent: #FFFFFF;
+  --c-accent-fill: #2F63E6;  /* close to the brand blue, white text 5:1 */
+  --g-shine: linear-gradient(100deg, #C9F4EA 0%, #58C4DD 45%, #6B9BFF 100%);
+  --shadow-btn: inset 0 1px 0 rgba(255, 255, 255, .22), 0 6px 22px rgba(47, 99, 230, .35);
   --c-badge-2-bg: #1C2747;  --c-badge-2-fg: #C7D4FF;
   --c-badge-3-bg: #23262E;  --c-badge-3-fg: #A9AFBC;
   --c-good: #6FD39A;  --c-good-bg: #12271B;
@@ -101,7 +107,10 @@
   --c-line: #1E2026;
   --c-line-strong: #33363E;
   --c-accent: #6B9BFF;
-  --c-on-accent: #000814;
+  --c-on-accent: #FFFFFF;
+  --c-accent-fill: #2F63E6;
+  --g-shine: linear-gradient(100deg, #C9F4EA 0%, #58C4DD 45%, #6B9BFF 100%);
+  --shadow-btn: inset 0 1px 0 rgba(255, 255, 255, .22), 0 6px 22px rgba(47, 99, 230, .35);
   --c-badge-2-bg: #121A33;  --c-badge-2-fg: #C7D4FF;
   --c-badge-3-bg: #141519;  --c-badge-3-fg: #A3A9B6;
   --c-good: #6FD39A;  --c-good-bg: #0B1C12;
@@ -222,7 +231,7 @@ p { margin: 0; }
   font: inherit; font-size: 16px; font-weight: 500; cursor: pointer;
   border: 1px solid transparent;
 }
-.btn-primary { background: var(--c-accent); color: var(--c-on-accent); }
+.btn-primary { background: var(--c-accent-fill); color: var(--c-on-accent); box-shadow: var(--shadow-btn); }
 .btn-ghost { color: var(--c-accent); border-color: var(--c-line-strong); background: transparent; }
 .btn-dark { background: var(--c-ink); color: var(--c-bg); }
 
@@ -246,7 +255,7 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
 .card-outline { border: 1px solid var(--c-line); }
 
 .badge { align-self: flex-start; font-size: var(--fs-tiny); font-weight: 600; padding: 4px 10px; border-radius: 10px; }
-.badge-1 { background: var(--c-accent); color: var(--c-on-accent); }
+.badge-1 { background: var(--c-accent-fill); color: var(--c-on-accent); }
 .badge-2 { background: var(--c-badge-2-bg); color: var(--c-badge-2-fg); }
 .badge-3 { background: var(--c-badge-3-bg); color: var(--c-badge-3-fg); }
 
@@ -292,9 +301,25 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
 .fx  { animation: rise .9s var(--ease) both; }
 .fx2 { animation: rise .9s .15s var(--ease) both; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* «لمعة»: one headline phrase painted with a soft gradient (D28) */
+.shine {
+  background: var(--g-shine); -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+
+/* Appear on scroll (js/motion.js, D28): content glides up and settles as it comes into view.
+   Only added by the script, so without JavaScript everything is simply visible. */
+.reveal { opacity: 0; transform: translateY(36px) scale(.97); }
+.reveal.is-in {
+  opacity: 1; transform: none;
+  transition: opacity .9s var(--ease), transform 1.1s var(--ease);
+  transition-delay: var(--reveal-delay, 0s);
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .fx, .fx2 { animation: none; }
+  .reveal { opacity: 1; transform: none; }
   .card { transition: none; }
 }
 
