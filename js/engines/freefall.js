@@ -6,7 +6,7 @@
 
    Physics (seeded per student, D15):
      t = sqrt(2y / g) + δ + noise
-     g      local gravity at Hail, 9.788 m/s² ⚠️ VERIFY (03.1.02, 08.2)
+     g      accepted g, 9.81 m/s² (D33: Bandar chose the textbook value)
      δ      release delay of the magnet: the ball stays held for a few ms
             after the current stops (left-over magnetism), 3–9 ms ⚠️ VERIFY
      noise  0.3 ms per drop (ball and pad contact) ⚠️ VERIFY
@@ -25,7 +25,7 @@
 (function () {
   'use strict';
   var PL = window.PL;
-  var G_HAIL = 9.788;   // m/s², normal gravity at 27.5° N with free-air correction for ≈ 990 m ⚠️ VERIFY
+  var G_HAIL = 9.81;    // m/s², accepted value (D33). Local Hail value ≈ 9.79, mentioned in the lab text only
 
   PL.FreeFall = function (R, opts) {
     opts = opts || {};

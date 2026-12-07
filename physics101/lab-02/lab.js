@@ -7,7 +7,7 @@
      4. PL.Table / PL.Graph / PL.Uncertainty   the shared tools
      5. PL.Ask / PL.Quiz / PL.Report           answers, test yourself, report (D25)
    This file only wires them together.
-   ⚠️ VERIFY: g at Hail (9.788 m/s²), the release delay range (3–9 ms) and the timer
+   ⚠️ VERIFY: the release delay range (3–9 ms) and the timer
    scatter (0.3 ms) are in js/engines/freefall.js and 03.1.02.
    ============================================================ */
 (function () {
@@ -140,7 +140,7 @@
   }
   function resultLines() {
     var out = [], f = g1.result(), b = partB();
-    out.push([PL.t('f02.resAcc'), G_HAIL.toFixed(3) + ' m/s²']);
+    out.push([PL.t('f02.resAcc'), G_HAIL.toFixed(2) + ' m/s²']);
     if (f && f.n >= 3) {
       out.push([PL.t('f02.resA'), 'g = 2m = ' + PL.fmtU(2 * f.m, 2 * f.um) + ' m/s²']);
       out.push([null, verdict(2 * f.m, 2 * f.um)]);

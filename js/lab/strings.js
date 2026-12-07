@@ -66,7 +66,7 @@
     'lab.uIn1': 'القيمة المقبولة داخل مدى قياسك (الفرق {k} من عدم اليقين).',
     'lab.uIn2': 'القيمة المقبولة خارج المدى بقليل، لكن ضمن ضعفي عدم اليقين (الفرق {k}). مقبول عادةً.',
     'lab.uOut': 'القيمة المقبولة خارج مدى قياسك (الفرق {k} من عدم اليقين). ابحث عن خطأ منهجي (systematic error).',
-    'lab.uDiff': 'الفرق النسبي عن القيمة المقبولة: {d}%',
+    'lab.uDiff': 'نسبة الخطأ (percent error) عن القيمة المقبولة: {d}%',
     'lab.uSentence': 'النتيجة {v}، والقيمة المقبولة {a}.',
 
     // Report
@@ -199,7 +199,7 @@
     'lab.uIn1': 'The accepted value is inside your range (difference {k} uncertainties).',
     'lab.uIn2': 'The accepted value is just outside, but within two uncertainties (difference {k}). Usually acceptable.',
     'lab.uOut': 'The accepted value is outside your range (difference {k} uncertainties). Look for a systematic error.',
-    'lab.uDiff': 'Relative difference from the accepted value: {d}%',
+    'lab.uDiff': 'Percent error from the accepted value: {d}%',
     'lab.uSentence': 'Result {v}; accepted value {a}.',
 
     'lab.rConclusion': 'Conclusion',

@@ -23,7 +23,7 @@
 
     'f02.predH': '2. توقّعك قبل القياس',
     'f02.p1': 'إذا رفعت الكرة من ⁦40 cm⁩ إلى ⁦80 cm⁩، كم يصير زمن السقوط تقريبًا: ضعفه؟ أقل من ضعفه؟ أكثر؟ ولماذا؟',
-    'f02.p2': 'هل تتوقع أن تخرج قيمة g التي تقيسها أكبر من ⁦9.79 m/s²⁩ أم أصغر أم مساوية؟ ولماذا؟',
+    'f02.p2': 'هل تتوقع أن تخرج قيمة g التي تقيسها أكبر من ⁦9.81 m/s²⁩ أم أصغر أم مساوية؟ ولماذا؟',
 
     'f02.thH': '3. النظرية باختصار',
     'f02.termsH': 'المصطلحات في سطر واحد',
@@ -38,7 +38,7 @@
     'f02.th1': '<h3>المسافة والزمن</h3><p>الكرة تبدأ من السكون، وتسارعها ثابت \\( g \\)، فالمسافة التي تقطعها في زمن \\( t \\):</p>\\[ y = \\tfrac{1}{2} g t^2 \\]<p>العلاقة ليست خطية في \\( t \\)، فرسم \\( y \\) مقابل \\( t \\) منحنى. لكن إذا جعلنا المحور الأفقي \\( t^2 \\) صار خطًا مستقيمًا يمر بالأصل:</p>\\[ y = m\\,t^2, \\qquad m = \\frac{g}{2} \\quad\\Rightarrow\\quad g = 2m, \\quad u(g) = 2\\,u(m) \\]',
     'f02.th2': '<h3>عدم اليقين في \\( t^2 \\)</h3><p>لكل ارتفاع ثلاث قراءات: متوسطها \\( \\bar{t} \\) وعدم يقينه \\( u(\\bar{t}) \\) (الأكبر من الخطأ المعياري و⁦0.1 ms⁩). وعند التربيع يتضاعف عدم اليقين النسبي:</p>\\[ u(t^2) = 2\\,\\bar{t}\\,u(\\bar{t}) \\]',
     'f02.th3': '<h3>الخطأ المخفي: تأخر الإفلات</h3><p>المؤقّت يبدأ لحظة قطع التيار، لكن الكرة تبقى ممسوكة زمنًا صغيرًا \\( \\delta \\). فالزمن المقيس:</p>\\[ t = \\delta + \\sqrt{\\frac{2y}{g}} \\]<p>هذا التأخير يجعل كل الأزمنة أطول قليلًا، فيصغر الميل وتخرج \\( g \\) أصغر من الحقيقية. ولكشفه نرسم \\( t \\) مقابل \\( \\sqrt{y} \\)، فنحصل على خط مستقيم:</p>\\[ t = b\\,\\sqrt{y} + \\delta, \\qquad b = \\sqrt{\\frac{2}{g}} \\quad\\Rightarrow\\quad g = \\frac{2}{b^2} \\]<p>المقطع هو التأخير \\( \\delta \\) نفسه، والميل لا يتأثر به.</p>',
-    'f02.th4': '<h3>كم تساوي \\( g \\) في حائل؟</h3><p>الأرض ليست كرة تامة وتدور، فـ \\( g \\) أكبر عند القطبين وأصغر عند خط الاستواء، وتقلّ كلما ارتفعت عن سطح البحر. حائل عند خط عرض نحو ⁦27.5°⁩ شمالًا وعلى ارتفاع نحو ⁦990 m⁩، ومن صيغة الجاذبية العادية للأرض مع تصحيح الارتفاع:</p>\\[ g_\\text{Hail} \\approx 9.788\\ \\text{m/s}^2 \\]<p>وهي أقل من القيمة القياسية ⁦9.80665 m/s²⁩ المستعملة في الكتب.</p>',
+    'f02.th4': '<h3>ما قيمة \\( g \\) التي نقارن بها؟</h3><p>نستعمل في هذا المختبر القيمة المقبولة (accepted value):</p>\\[ g = 9.81\\ \\text{m/s}^2 \\]<p>وهي القيمة المعروفة في الكتب. للاطلاع فقط: الأرض ليست كرة تامة وتدور، فـ \\( g \\) تختلف قليلًا من مكان لآخر، وفي حائل (خط عرض نحو ⁦27.5°⁩ وارتفاع نحو ⁦990 m⁩) هي نحو ⁦9.79 m/s²⁩، أي أقل بنحو ⁦0.2%⁩ فقط.</p>',
 
     'f02.procH': '4. الأدوات وخطوات العمل',
     'f02.equip': '<p><strong>الأدوات:</strong> حامل بمسطرة مترية، ومغناطيس كهربائي يمسك كرة فولاذية، وصحن حساس، ومؤقّت رقمي (يقرأ ⁦0.1 ms⁩)، ومصدر تيار.</p><p class="pl-hint">في المختبر الحقيقي: قِس الارتفاع من أسفل الكرة إلى سطح الصحن، وانظر إلى المسطرة بعين في مستوى العلامة لتتجنب خطأ اختلاف المنظر (parallax).</p>',
@@ -127,7 +127,7 @@
     'f02.reportTitle': 'تقرير التجربة 02: السقوط الحر',
     'f02.resA': 'g من الميل (y مقابل t̄²)',
     'f02.resB': 'g من رسم t̄ مقابل √y',
-    'f02.resAcc': 'g في حائل (محسوبة)',
+    'f02.resAcc': 'القيمة المقبولة لـ g',
     'f02.resDelay': 'تأخر الإفلات δ',
     'f02.resInt': 'مقطع رسم 1'
   });
@@ -150,7 +150,7 @@
 
     'f02.predH': '2. Your prediction before measuring',
     'f02.p1': 'If you raise the ball from 40 cm to 80 cm, roughly what happens to the fall time: twice as long? Less than twice? More? Why?',
-    'f02.p2': 'Do you expect your measured g to come out above 9.79 m/s², below it, or equal? Why?',
+    'f02.p2': 'Do you expect your measured g to come out above 9.81 m/s², below it, or equal? Why?',
 
     'f02.thH': '3. Theory in brief',
     'f02.termsH': 'Key terms in one line',
@@ -165,7 +165,7 @@
     'f02.th1': '<h3>Distance and time</h3><p>The ball starts from rest with constant acceleration \\( g \\), so the distance it falls in a time \\( t \\) is:</p>\\[ y = \\tfrac{1}{2} g t^2 \\]<p>This is not linear in \\( t \\), so \\( y \\) against \\( t \\) is a curve. But with \\( t^2 \\) on the horizontal axis it becomes a straight line through the origin:</p>\\[ y = m\\,t^2, \\qquad m = \\frac{g}{2} \\quad\\Rightarrow\\quad g = 2m, \\quad u(g) = 2\\,u(m) \\]',
     'f02.th2': '<h3>The uncertainty of \\( t^2 \\)</h3><p>Each height has three readings: their mean \\( \\bar{t} \\) and its uncertainty \\( u(\\bar{t}) \\) (the larger of the standard error and 0.1 ms). Squaring doubles the relative uncertainty:</p>\\[ u(t^2) = 2\\,\\bar{t}\\,u(\\bar{t}) \\]',
     'f02.th3': '<h3>The hidden error: release delay</h3><p>The timer starts when the current is cut, but the ball stays held for a short time \\( \\delta \\). So the measured time is:</p>\\[ t = \\delta + \\sqrt{\\frac{2y}{g}} \\]<p>The delay makes every time a little longer, so the slope shrinks and \\( g \\) comes out too small. To reveal it, plot \\( t \\) against \\( \\sqrt{y} \\), which gives a straight line:</p>\\[ t = b\\,\\sqrt{y} + \\delta, \\qquad b = \\sqrt{\\frac{2}{g}} \\quad\\Rightarrow\\quad g = \\frac{2}{b^2} \\]<p>The intercept is the delay \\( \\delta \\) itself, and the slope is not affected by it.</p>',
-    'f02.th4': '<h3>What is \\( g \\) in Hail?</h3><p>The Earth is not a perfect sphere and it spins, so \\( g \\) is larger at the poles, smaller at the equator, and smaller the higher you are above sea level. Hail is at about 27.5° N and about 990 m up; the Earth’s normal gravity formula with the height correction gives:</p>\\[ g_\\text{Hail} \\approx 9.788\\ \\text{m/s}^2 \\]<p>slightly less than the standard 9.80665 m/s² used in textbooks.</p>',
+    'f02.th4': '<h3>Which \\( g \\) do we compare with?</h3><p>In this lab we use the accepted value:</p>\\[ g = 9.81\\ \\text{m/s}^2 \\]<p>the familiar textbook value. Just for interest: the Earth is not a perfect sphere and it spins, so \\( g \\) changes slightly from place to place. In Hail (about 27.5° N, about 990 m up) it is about 9.79 m/s², only about 0.2% lower.</p>',
 
     'f02.procH': '4. Equipment and procedure',
     'f02.equip': '<p><strong>Equipment:</strong> a stand with a metre scale, an electromagnet holding a steel ball, an impact pad, a digital timer (reads 0.1 ms), a power supply.</p><p class="pl-hint">In a real lab: measure the height from the bottom of the ball to the pad’s surface, and keep your eye level with the mark to avoid parallax.</p>',
@@ -254,7 +254,7 @@
     'f02.reportTitle': 'Lab 02 report: Free fall',
     'f02.resA': 'g from the slope (y against t̄²)',
     'f02.resB': 'g from t̄ against √y',
-    'f02.resAcc': 'g in Hail (calculated)',
+    'f02.resAcc': 'Accepted g',
     'f02.resDelay': 'Release delay δ',
     'f02.resInt': 'Intercept of Graph 1'
   });
