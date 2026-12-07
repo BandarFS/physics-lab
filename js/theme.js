@@ -1,0 +1,129 @@
+/* ============================================================
+   Physics Lab: display modes (D27), one file for the whole site.
+   Four choices: auto (follows the device), light, dark, and
+   jet black (true #000: OLED pixels switch off).
+
+   How it works:
+   - The colours for each mode live in css/site.css (D20). This file
+     only puts data-theme="light|dark|black" on <html>.
+   - A one-line script in each page's <head> sets data-theme before the
+     page is drawn, so there is no white flash. This file adds the
+     picker to the top bar and remembers the choice on this device
+     (localStorage, key physicslab.theme). Nothing is sent anywhere.
+   - Printing always uses light colours. Canvas drawings listen for
+     document.addEventListener('themechange', fn) and read colours again.
+   Load it after i18n.js on every page.
+   ============================================================ */
+(function () {
+  'use strict';
+  var KEY = 'physicslab.theme';
+  var MODES = ['auto', 'light', 'dark', 'black'];
+  var root = document.documentElement;
+  var dark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  var ICONS = {
+    auto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>',
+    light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>',
+    dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
+    black: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor"/><path d="M16.5 13.6A5 5 0 0 1 10.4 7.5a5 5 0 1 0 6.1 6.1z" fill="var(--c-bg)"/></svg>'
+  };
+
+  function saved() {
+    try { var v = localStorage.getItem(KEY); return MODES.indexOf(v) >= 0 ? v : 'auto'; } catch (e) { return 'auto'; }
+  }
+  function remember(mode) {
+    try { if (mode === 'auto') localStorage.removeItem(KEY); else localStorage.setItem(KEY, mode); } catch (e) { /* private mode */ }
+  }
+  // "auto" becomes light or dark, following the device (never jet black)
+  function resolve(mode) {
+    if (mode !== 'auto') return mode;
+    return dark && dark.matches ? 'dark' : 'light';
+  }
+
+  var mode = saved();
+  var pickers = [];
+
+  function apply(fire) {
+    var shown = resolve(mode);
+    if (root.getAttribute('data-theme') !== shown) {
+      root.setAttribute('data-theme', shown);
+      fire = true;
+    }
+    // the phone's status bar takes the page colour
+    var bg = getComputedStyle(root).getPropertyValue('--c-bg').trim();
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { if (bg) m.setAttribute('content', bg); });
+    pickers.forEach(update);
+    if (fire) document.dispatchEvent(new CustomEvent('themechange', { detail: { mode: mode, theme: shown } }));
+  }
+
+  function t(key) { return window.PL_i18n ? window.PL_i18n.t(key) : key; }
+
+  function update(p) {
+    p.icon.innerHTML = ICONS[mode];
+    p.select.value = mode;
+    Array.prototype.forEach.call(p.select.options, function (o) { o.textContent = t('common.theme.' + o.value); });
+    var label = t('common.theme') + ': ' + t('common.theme.' + mode);
+    p.select.setAttribute('aria-label', label);
+    p.wrap.title = label;
+  }
+
+  function addPicker(langBtn) {
+    // group the picker with the ع / EN button at the end of the top bar
+    var tools = document.createElement('div');
+    tools.className = 'top-tools';
+    langBtn.parentNode.insertBefore(tools, langBtn);
+    tools.appendChild(langBtn);
+
+    var wrap = document.createElement('label');
+    wrap.className = 'theme-pick';
+    var icon = document.createElement('span');
+    var select = document.createElement('select');
+    MODES.forEach(function (m) {
+      var o = document.createElement('option');
+      o.value = m;
+      select.appendChild(o);
+    });
+    select.addEventListener('change', function () { set(select.value); });
+    wrap.appendChild(icon); wrap.appendChild(select);
+    tools.appendChild(wrap);
+    var p = { wrap: wrap, icon: icon, select: select };
+    pickers.push(p);
+    update(p);
+  }
+
+  function set(m) {
+    if (MODES.indexOf(m) < 0) return;
+    mode = m;
+    remember(m);
+    apply(false);
+  }
+
+  window.PL_theme = {
+    get mode() { return mode; },          // what the student chose: auto, light, dark or black
+    get theme() { return resolve(mode); }, // what is on screen now: light, dark or black
+    set: set
+  };
+
+  // follow the device while on "auto"
+  if (dark) {
+    var follow = function () { if (mode === 'auto') apply(false); };
+    if (dark.addEventListener) dark.addEventListener('change', follow); else if (dark.addListener) dark.addListener(follow);
+  }
+
+  // printing (and the PDF report) always uses light colours
+  var before = null;
+  window.addEventListener('beforeprint', function () {
+    before = root.getAttribute('data-theme');
+    if (before !== 'light') { root.setAttribute('data-theme', 'light'); document.dispatchEvent(new CustomEvent('themechange', { detail: { mode: mode, theme: 'light' } })); }
+  });
+  window.addEventListener('afterprint', function () { if (before && before !== 'light') apply(true); before = null; });
+
+  function start() {
+    document.querySelectorAll('[data-lang-toggle]').forEach(addPicker);
+    document.addEventListener('langchange', function () { pickers.forEach(update); });
+    apply(false);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();

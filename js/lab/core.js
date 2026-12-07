@@ -202,8 +202,9 @@
   };
 
   /* ---------- read a colour from css/site.css (D20) ---------- */
-  PL.cssVar = function (name, fallback) {
-    var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  // el (optional): read from this element instead of the page, e.g. a .theme-light element
+  PL.cssVar = function (name, fallback, el) {
+    var v = getComputedStyle(el || document.documentElement).getPropertyValue(name).trim();
     return v || fallback || '#000';
   };
 })();

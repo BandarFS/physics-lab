@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="css/site.css">
 <!-- set the saved language direction before the page draws, so it does not jump -->
 <script>try{if(localStorage.getItem('physicslab.lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script>
+<script>try{var m=localStorage.getItem('physicslab.theme');if(['light','dark','black'].indexOf(m)<0)m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',m);}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="common.skip">تخطَّ إلى المحتوى</a>
@@ -108,6 +109,7 @@
 
 <script src="js/strings.js"></script>
 <script src="js/i18n.js"></script>
+<script src="js/theme.js"></script>
 <script src="js/pwa.js"></script>
 </body>
 </html>

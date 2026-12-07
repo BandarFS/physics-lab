@@ -31,10 +31,17 @@
   src: url("../fonts/plex-arabic-latin-700.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD; }
 
-/* ---------- 2. Design variables (change the look HERE only) ---------- */
-:root {
+/* ---------- 2. Design variables (change the look HERE only) ----------
+   Display modes (D27): light (below) is the default look.
+   Dark and jet black (true #000 for OLED screens) only change colours, in
+   the two blocks after this one. js/theme.js puts data-theme="light|dark|black"
+   on <html>. The class .theme-light forces the light colours on one element
+   (the printed report and the report graph always stay white). */
+:root, .theme-light {
+  color-scheme: light;
   /* colours: page */
   --c-bg: #FFFFFF;
+  --c-topbar: rgba(255, 255, 255, .86); /* see-through top bar */
   --c-band: #F6F7F9;        /* light grey band (course cards) */
   --c-ink: #16181D;         /* main text */
   --c-muted: #5B6170;       /* secondary text */
@@ -59,7 +66,55 @@
   --c-sim-blue: #58C4DD;
   --c-sim-yellow: #FFD866;
   --c-sim-dead: #262D3B;
+  --shadow-hover: 0 14px 40px rgba(20, 24, 40, .08);
+}
 
+/* Dark mode: soft dark grey, easy on the eyes at night */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --c-bg: #15171C;
+  --c-topbar: rgba(21, 23, 28, .86);
+  --c-band: #0E1014;
+  --c-ink: #ECEEF2;
+  --c-muted: #A9AFBC;
+  --c-faint: #8D94A3;       /* passes 4.5:1 on #15171C */
+  --c-line: #262A32;
+  --c-line-strong: #3A3F4A;
+  --c-accent: #6B9BFF;      /* lighter blue, readable on dark */
+  --c-on-accent: #0B1020;
+  --c-badge-2-bg: #1C2747;  --c-badge-2-fg: #C7D4FF;
+  --c-badge-3-bg: #23262E;  --c-badge-3-fg: #A9AFBC;
+  --c-good: #6FD39A;  --c-good-bg: #12271B;
+  --c-bad: #FF8A7E;   --c-bad-bg: #3A1714;
+  --shadow-hover: 0 14px 40px rgba(0, 0, 0, .5);
+}
+
+/* Jet black mode: true black #000, so OLED pixels switch off (saves battery) */
+:root[data-theme="black"] {
+  color-scheme: dark;
+  --c-bg: #000000;
+  --c-topbar: rgba(0, 0, 0, .82);
+  --c-band: #0A0A0C;
+  --c-ink: #F2F3F5;
+  --c-muted: #A3A9B6;
+  --c-faint: #8A909C;
+  --c-line: #1E2026;
+  --c-line-strong: #33363E;
+  --c-accent: #6B9BFF;
+  --c-on-accent: #000814;
+  --c-badge-2-bg: #121A33;  --c-badge-2-fg: #C7D4FF;
+  --c-badge-3-bg: #141519;  --c-badge-3-fg: #A3A9B6;
+  --c-good: #6FD39A;  --c-good-bg: #0B1C12;
+  --c-bad: #FF8A7E;   --c-bad-bg: #2A0F0C;
+  --c-sim-bg: #000000;
+  --c-sim-panel: #000000;
+  --c-sim-line: #1A1D24;
+  --c-sim-grid: #262C38;
+  --c-sim-dead: #1C212B;
+  --shadow-hover: none;
+}
+
+:root {
   /* fonts */
   --font-main: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
   --font-math: "Times New Roman", "Cambria Math", serif;
@@ -82,7 +137,6 @@
   --radius-big: 26px;
   --radius-pill: 999px;
   --tap: 44px;              /* minimum touch target */
-  --shadow-hover: 0 14px 40px rgba(20, 24, 40, .08);
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
 
@@ -126,7 +180,7 @@ p { margin: 0; }
 /* ---------- 4. Top bar ---------- */
 .topbar {
   position: sticky; top: 0; z-index: 10;
-  background: rgba(255, 255, 255, .86);
+  background: var(--c-topbar);
   -webkit-backdrop-filter: saturate(180%) blur(14px);
   backdrop-filter: saturate(180%) blur(14px);
   border-bottom: 1px solid var(--c-line);
@@ -136,13 +190,22 @@ p { margin: 0; }
 .brand svg { width: 26px; height: 26px; color: var(--c-accent); }
 .navlinks { display: flex; gap: 24px; font-size: var(--fs-small); color: var(--c-muted); flex-grow: 1; }
 .navlinks a:hover, .navlinks a[aria-current="page"] { color: var(--c-ink); }
+.top-tools { margin-inline-start: auto; display: flex; align-items: center; gap: 8px; }
 .lang-btn {
-  margin-inline-start: auto;
   min-width: var(--tap); height: 36px; padding: 0 14px;
   border-radius: var(--radius-pill); border: 1px solid var(--c-line-strong);
   background: var(--c-bg); color: var(--c-ink);
   font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
 }
+/* display-mode picker (js/theme.js): an icon, with the phone's own menu on top */
+.theme-pick {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 36px; border-radius: var(--radius-pill); border: 1px solid var(--c-line-strong);
+  background: var(--c-bg); color: var(--c-ink); cursor: pointer;
+}
+.theme-pick svg { width: 18px; height: 18px; }
+.theme-pick select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+.theme-pick:focus-within { outline: 3px solid var(--c-accent); outline-offset: 3px; }
 @media (max-width: 760px) { .navlinks { display: none; } }
 
 /* ---------- 5. Hero ---------- */
@@ -355,7 +418,7 @@ body.pl-noscroll { overflow: hidden; }
   body.pl-printing .pl-print { display: block; }
   body.pl-printing { background: #fff; font-size: 11pt; line-height: 1.6; }
 }
-.pl-print { color: #000; }
+.pl-print { color: #000; background: #fff; }
 .pl-print .pr-head { border-bottom: 2px solid var(--c-accent); padding-bottom: 10px; margin-bottom: 14px; }
 .pl-print .pr-brand { color: var(--c-accent); font-weight: 600; font-size: 10pt; }
 .pl-print h1 { font-size: 18pt; margin: 2px 0 8px; }

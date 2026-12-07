@@ -520,6 +520,7 @@
   }
 
   document.addEventListener('langchange', function () { buildStops(); updateText(true); });
+  document.addEventListener('themechange', readColours);
 
   /* ---------- run only while the canvas is on screen (saves battery) ---------- */
   var visible = true, last = performance.now();
