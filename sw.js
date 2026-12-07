@@ -1,0 +1,70 @@
+/* ============================================================
+   Physics Lab: service worker (offline copy of the site).
+   IMPORTANT: when you change any file listed below, raise VERSION
+   by one (v1 -> v2). That tells every device to fetch the new copy.
+   ============================================================ */
+var VERSION = 'v1';
+var CACHE = 'physics-lab-' + VERSION;
+
+var PRECACHE = [
+  './',
+  'index.html',
+  'about.html',
+  'manifest.webmanifest',
+  'css/site.css',
+  'js/strings.js',
+  'js/i18n.js',
+  'js/pwa.js',
+  'js/demo-decay.js',
+  'fonts/plex-arabic-arabic-400.woff2',
+  'fonts/plex-arabic-arabic-500.woff2',
+  'fonts/plex-arabic-arabic-600.woff2',
+  'fonts/plex-arabic-arabic-700.woff2',
+  'fonts/plex-arabic-latin-400.woff2',
+  'fonts/plex-arabic-latin-500.woff2',
+  'fonts/plex-arabic-latin-600.woff2',
+  'fonts/plex-arabic-latin-700.woff2',
+  'icons/icon.svg',
+  'icons/icon-180.png',
+  'icons/icon-192.png',
+  'icons/icon-512.png'
+];
+
+// 1. Install: save the core files on the device.
+self.addEventListener('install', function (event) {
+  event.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(PRECACHE); }));
+  self.skipWaiting();
+});
+
+// 2. Activate: delete copies from older versions.
+self.addEventListener('activate', function (event) {
+  event.waitUntil(caches.keys().then(function (keys) {
+    return Promise.all(keys.filter(function (k) { return k.indexOf('physics-lab-') === 0 && k !== CACHE; })
+      .map(function (k) { return caches.delete(k); }));
+  }).then(function () { return self.clients.claim(); }));
+});
+
+// 3. Fetch: pages try the network first (fresh content), then the saved copy.
+//    Other files (CSS, JS, fonts, icons) use the saved copy first (fast), then the network.
+self.addEventListener('fetch', function (event) {
+  var req = event.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+
+  if (req.mode === 'navigate') {
+    event.respondWith(fetch(req).then(function (res) {
+      var copy = res.clone();
+      caches.open(CACHE).then(function (c) { c.put(req, copy); });
+      return res;
+    }).catch(function () {
+      return caches.match(req).then(function (hit) { return hit || caches.match('index.html'); });
+    }));
+    return;
+  }
+
+  event.respondWith(caches.match(req).then(function (hit) {
+    return hit || fetch(req).then(function (res) {
+      if (res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(req, copy); }); }
+      return res;
+    });
+  }));
+});
