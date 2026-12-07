@@ -250,7 +250,7 @@
       ctx.beginPath(); ctx.rect(bx, byy, bw, bh); ctx.fill(); ctx.stroke();
       ctx.fillStyle = mut; ctx.font = '11px ' + font; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
       ctx.fillText(PL.t('ff.timer'), bx + bw / 2, byy + 8);
-      ctx.fillStyle = yel; ctx.font = '600 ' + (narrow ? 28 : 34) + 'px ui-monospace, Menlo, Consolas, monospace'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = yel; ctx.font = '600 ' + (narrow ? Math.min(26, Math.floor(bw / 6.2)) : 34) + 'px ui-monospace, Menlo, Consolas, monospace'; ctx.textBaseline = 'middle';
       ctx.fillText(st.shown.toFixed(4) + ' s', bx + bw / 2, byy + bh / 2 + 6);
       if (hand) {
         ctx.fillStyle = mut; ctx.font = '11px ' + font; ctx.textBaseline = 'top';

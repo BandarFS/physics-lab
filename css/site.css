@@ -592,3 +592,5 @@ a.g01-next:hover { transform: translateY(-2px); }
 .lab-fig .f-ring { stroke: var(--c-line-strong); stroke-width: 1.2; fill: none; }
 .lab-fig .f-hit { fill: var(--c-warm); }
 .m01-res td, .m01-res th { white-space: nowrap; }
+.lab-fig .f-ball { fill: var(--c-muted); }
+.lab-fig .f-tick-s line { stroke: var(--c-ink); stroke-width: 1.2; }
