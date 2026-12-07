@@ -92,12 +92,14 @@
       return { x0: Math.min.apply(null, xs), x1: Math.max.apply(null, xs), y0: Math.min.apply(null, ys), y1: Math.max.apply(null, ys) };
     }
 
-    /* ---------- drawing (always on a light page, like graph paper) ---------- */
+    /* ---------- drawing: in the page's display mode; the report picture is always light ---------- */
+    var lightProbe = PL.el('div', 'theme-light'); lightProbe.hidden = true; host.appendChild(lightProbe);
     function draw(forPrint) {
       var ctx = cv.getContext('2d');
+      var from = forPrint ? lightProbe : null;
       var C = {
-        bg: PL.cssVar('--c-bg', '#fff'), ink: PL.cssVar('--c-ink'), muted: PL.cssVar('--c-muted'),
-        grid: PL.cssVar('--c-line'), axis: PL.cssVar('--c-line-strong'), accent: PL.cssVar('--c-accent'),
+        bg: PL.cssVar('--c-bg', '#fff', from), ink: PL.cssVar('--c-ink', 0, from), muted: PL.cssVar('--c-muted', 0, from),
+        grid: PL.cssVar('--c-line', 0, from), axis: PL.cssVar('--c-line-strong', 0, from), accent: PL.cssVar('--c-accent', 0, from),
         font: PL.cssVar('--font-main', 'sans-serif')
       };
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -252,6 +254,7 @@
     if (window.ResizeObserver) new ResizeObserver(size).observe(box);
     else window.addEventListener('resize', size);
     document.addEventListener('langchange', function () { build(); draw(); });
+    document.addEventListener('themechange', function () { draw(); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && host.classList.contains('is-big')) { host.classList.remove('is-big'); document.body.classList.remove('pl-noscroll'); build(); size(); }
     });

@@ -81,7 +81,7 @@
     function make() {
       var old = document.getElementById('pl-print');
       if (old) old.remove();
-      var P = PL.el('div', 'pl-print'); P.id = 'pl-print';
+      var P = PL.el('div', 'pl-print theme-light'); P.id = 'pl-print';
       P.dir = PL.lang() === 'ar' ? 'rtl' : 'ltr';
 
       var tableSnap = o.table ? o.table.snapshot() : null;

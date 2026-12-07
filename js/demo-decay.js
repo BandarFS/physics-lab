@@ -144,6 +144,7 @@
     reset(); state.running = false; state.done = false; updateButton();
   });
   document.addEventListener('langchange', updateButton);
+  document.addEventListener('themechange', function () { readColours(); draw(); });
 
   // animation loop: runs only while the simulation is on screen
   var visible = true, last = performance.now();
