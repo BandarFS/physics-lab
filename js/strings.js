@@ -22,7 +22,6 @@ window.STRINGS = {
     'common.theme.black': 'أسود حالك (لشاشات OLED)',
     'common.credit': 'صمّم هذا الموقع: <a href="https://www.linkedin.com/in/bandar-alsaleh-8a0957123" target="_blank" rel="noopener">بندر بن فهد الصالح</a>',
     'common.indep': 'هذا المشروع شخصي.',
-    'common.inspired': 'بُني بمساعدة الذكاء الاصطناعي.',
     'common.aboutLink': 'عن الموقع',
 
     /* home page */
@@ -108,7 +107,6 @@ window.STRINGS = {
     'common.theme.black': 'Jet black (for OLED screens)',
     'common.credit': 'Site designed by <a href="https://www.linkedin.com/in/bandar-alsaleh-8a0957123" target="_blank" rel="noopener">Bandar Fahad Alsaleh</a>',
     'common.indep': 'This is a personal project.',
-    'common.inspired': 'Built with AI assistance.',
     'common.aboutLink': 'About',
 
     'home.title': 'Physics Lab',
