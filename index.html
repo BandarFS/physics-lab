@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="home.title">مختبر الفيزياء</title>
+<meta name="description" content="مختبر فيزياء افتراضي مجاني بالعربية والإنجليزية لطلاب الجامعة." data-i18n-attr="content:home.desc">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preload" href="fonts/plex-arabic-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<!-- set the saved language direction before the page draws, so it does not jump -->
+<script>try{if(localStorage.getItem('physicslab.lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="common.skip">تخطَّ إلى المحتوى</a>
+
+<header class="topbar">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="1.8" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
+      <span data-i18n="common.brand">مختبر الفيزياء</span>
+    </a>
+    <div class="navlinks">
+      <a href="#courses" data-i18n="common.navCourses">المقررات</a>
+      <a href="#modes" data-i18n="common.navModes">أوضاع التعلّم</a>
+      <a href="#sim" data-i18n="common.navTry">جرّب</a>
+      <a href="about.html" data-i18n="common.navAbout">عن الموقع</a>
+    </div>
+    <button class="lang-btn" type="button" data-lang-toggle data-i18n="common.toggle" data-i18n-attr="aria-label:common.toggleAria" aria-label="Switch to English">EN</button>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- 1. Hero -->
+  <section class="hero wrap">
+    <p class="kicker fx" data-i18n="home.kicker">مختبر افتراضي مجاني</p>
+    <h1 class="fx" data-i18n="home.h1">الفيزياء تُرى، ثم تُقاس.</h1>
+    <p class="lead fx2" data-i18n="home.lead">تجارب تفاعلية بالعربية والإنجليزية لطلاب الجامعة: تشاهد الظاهرة، وتجمع بياناتك، وترسمها، ثم يُصنع تقريرك ملف PDF على جهازك.</p>
+    <div class="actions fx2">
+      <a class="btn btn-primary" href="#courses" data-i18n="home.cta1">تصفّح المقررات</a>
+      <a class="btn btn-ghost" href="#sim" data-i18n="home.cta2">جرّب محاكاة الآن</a>
+    </div>
+  </section>
+
+  <!-- 2. Courses (light grey band) -->
+  <section id="courses" class="sec band">
+    <div class="wrap">
+      <h2 class="sec-title" data-i18n="home.coursesTitle">ثلاثة مقررات، خطوة بخطوة</h2>
+      <div class="grid3">
+        <div class="card">
+          <span class="badge badge-1" data-i18n="home.c1Badge">أولًا</span>
+          <span class="card-title" data-i18n="home.c1Title">الفيزياء النووية</span>
+          <span class="card-sub" dir="auto" data-i18n="home.c1Sub">Nuclear Physics</span>
+          <span class="card-meta" data-i18n="home.c1Meta">17 درسًا · 10 تجارب · قيد البناء</span>
+        </div>
+        <div class="card">
+          <span class="badge badge-2" data-i18n="home.c2Badge">ثانيًا</span>
+          <span class="card-title" data-i18n="home.c2Title">مختبر فيزياء 101</span>
+          <span class="card-sub" dir="auto" data-i18n="home.c2Sub">Physics 101 Lab</span>
+          <span class="card-meta" data-i18n="home.c2Meta">10 تجارب · بعد النووية</span>
+        </div>
+        <div class="card">
+          <span class="badge badge-3" data-i18n="home.c3Badge">لاحقًا</span>
+          <span class="card-title" data-i18n="home.c3Title">مختبر فيزياء 102</span>
+          <span class="card-sub" dir="auto" data-i18n="home.c3Sub">Physics 102 Lab</span>
+          <span class="card-meta" data-i18n="home.c3Meta">قيد التخطيط</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. The three modes (D4) -->
+  <section id="modes" class="sec">
+    <div class="wrap">
+      <h2 class="sec-title" data-i18n="home.modesTitle">كل موضوع بثلاثة أوضاع</h2>
+      <p class="sec-lead" data-i18n="home.modesLead">تختار الوضع حسب حاجتك: تشرح، أو تجرّب تجربة كاملة، أو تستكشف بحرية.</p>
+      <div class="grid3">
+        <div class="card card-outline">
+          <svg class="mode-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          <span class="card-title" data-i18n="home.m1Title">محاضرة</span>
+          <span class="card-meta" data-i18n="home.m1Text">شاشة كبيرة يتحكم بها المحاضر خطوة بخطوة، بمحاكاة حيّة، وبلا تقرير.</span>
+        </div>
+        <div class="card card-outline">
+          <svg class="mode-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 14h9"/></svg>
+          <span class="card-title" data-i18n="home.m2Title">مختبر</span>
+          <span class="card-meta" data-i18n="home.m2Text">تجربة كاملة: بيانات خاصة بك، جدول ورسم بياني، حساب الخطأ، وتقرير PDF.</span>
+        </div>
+        <div class="card card-outline">
+          <svg class="mode-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>
+          <span class="card-title" data-i18n="home.m3Title">استكشاف</span>
+          <span class="card-meta" data-i18n="home.m3Text">ساحة حرّة لأي فضولي، بلا تسجيل وبلا تقرير.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Dark simulation band: radioactive decay demo -->
+  <section id="sim" class="sec sim-band">
+    <div class="wrap">
+      <p class="kicker" data-i18n="home.simKicker">جرّب بنفسك</p>
+      <h2 data-i18n="home.simTitle">كل نواة تتحلّل وحدها بلا موعد، لكن المجموع منتظم.</h2>
+      <p class="lead" data-i18n="home.simLead">لا أحد يعرف متى تتحلّل نواة بعينها، لكن عدد الأنوية الباقية يتبع قانونًا أسّيًا. غيّر عمر النصف وشاهد.</p>
+      <p class="sim-eq"><span class="ltr math">N(t) = N₀ e<sup>−λt</sup> ,&nbsp; λ = ln2 / T½</span></p>
+      <div class="sim-box">
+        <canvas id="decay-canvas" role="img" data-i18n-attr="aria-label:home.canvasAria" aria-label="محاكاة تحلّل 400 نواة مع منحنى عددها مع الزمن"></canvas>
+      </div>
+      <div class="sim-controls">
+        <button id="decay-play" class="btn btn-sim" type="button">ابدأ</button>
+        <button id="decay-reset" class="btn btn-sim-ghost" type="button" data-i18n="home.reset">من جديد</button>
+        <label class="sim-slider">
+          <span><span data-i18n="home.halfLabel">عمر النصف T½</span>: <span class="ltr sim-value"><span id="decay-half-out">3</span> s</span></span>
+          <input id="decay-half" type="range" min="1" max="8" step="0.5" value="3">
+        </label>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span class="credit" data-i18n="common.credit">تصميم وتدريس: بندر بن فهد بن صالح الصالح، عضو هيئة تدريس</span>
+    <span data-i18n="common.indep">مشروع شخصي مستقل، وليس موقعًا رسميًا لأي جامعة.</span>
+    <span data-i18n="common.inspired">مستوحى من موقع الطالب عمر. بُني بمساعدة الذكاء الاصطناعي.</span>
+    <a href="about.html" data-i18n="common.aboutLink">عن الموقع</a>
+  </div>
+</footer>
+
+<script src="js/strings.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/demo-decay.js"></script>
+<script src="js/pwa.js"></script>
+</body>
+</html>

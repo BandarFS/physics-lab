@@ -1,0 +1,234 @@
+/* ============================================================
+   Physics Lab: the ONE shared stylesheet (D20)
+   Every colour, font and size lives here once, as a variable.
+   Pages and experiments use these variables and never set
+   their own colours or fonts. To change the look, edit :root.
+   ============================================================ */
+
+/* ---------- 1. Font: IBM Plex Sans Arabic, stored in /fonts (works offline) ---------- */
+@font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/plex-arabic-arabic-400.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("../fonts/plex-arabic-arabic-500.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("../fonts/plex-arabic-arabic-600.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("../fonts/plex-arabic-arabic-700.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+2010-2011, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/plex-arabic-latin-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("../fonts/plex-arabic-latin-500.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("../fonts/plex-arabic-latin-600.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Sans Arabic"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("../fonts/plex-arabic-latin-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* ---------- 2. Design variables (change the look HERE only) ---------- */
+:root {
+  /* colours: page */
+  --c-bg: #FFFFFF;
+  --c-band: #F6F7F9;        /* light grey band (course cards) */
+  --c-ink: #16181D;         /* main text */
+  --c-muted: #5B6170;       /* secondary text */
+  --c-faint: #757B88;       /* small labels (passes 4.5:1 on white) */
+  --c-line: #ECEDF0;        /* thin borders */
+  --c-line-strong: #D9DBE1; /* button borders */
+  --c-accent: #2457D6;      /* the one accent blue */
+  --c-on-accent: #FFFFFF;
+  --c-badge-2-bg: #E8ECF7;  --c-badge-2-fg: #2B3A67;
+  --c-badge-3-bg: #EEEFF2;  --c-badge-3-fg: #5B6170;
+
+  /* colours: simulations (dark, 3Blue1Brown spirit) */
+  --c-sim-bg: #0E1117;
+  --c-sim-panel: #0B0E14;
+  --c-sim-line: #1E2430;
+  --c-sim-grid: #2E3646;
+  --c-sim-axis: #8A93A6;
+  --c-sim-text: #E8EAF0;
+  --c-sim-muted: #A9B0BF;
+  --c-sim-blue: #58C4DD;
+  --c-sim-yellow: #FFD866;
+  --c-sim-dead: #262D3B;
+
+  /* fonts */
+  --font-main: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  --font-math: "Times New Roman", "Cambria Math", serif;
+
+  /* font sizes */
+  --fs-hero: 72px;
+  --fs-h2: 38px;
+  --fs-h3: 30px;
+  --fs-lead: 20px;
+  --fs-body: 17px;
+  --fs-small: 14px;
+  --fs-tiny: 12px;
+
+  /* spacing, shapes, layout */
+  --max-w: 1080px;
+  --pad-x: 24px;
+  --sec-y: 100px;
+  --header-h: 60px;
+  --radius-card: 22px;
+  --radius-big: 26px;
+  --radius-pill: 999px;
+  --tap: 44px;              /* minimum touch target */
+  --shadow-hover: 0 14px 40px rgba(20, 24, 40, .08);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --fs-hero: 44px;
+    --fs-h2: 30px;
+    --fs-h3: 26px;
+    --fs-lead: 18px;
+    --sec-y: 72px;
+  }
+}
+
+/* ---------- 3. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--font-main);
+  font-size: var(--fs-body);
+  line-height: 1.75;
+}
+a { color: inherit; text-decoration: none; }
+img, svg, canvas { display: block; max-width: 100%; }
+h1, h2, h3 { line-height: 1.25; margin: 0; }
+p { margin: 0; }
+:focus-visible { outline: 3px solid var(--c-accent); outline-offset: 3px; border-radius: 6px; }
+
+/* Numbers, equations and units stay left-to-right, even in Arabic (D3) */
+.ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.math { font-family: var(--font-math); font-style: italic; }
+
+.wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--pad-x); }
+.sec { padding: var(--sec-y) 0; }
+.center { text-align: center; }
+.skip { position: absolute; inset-inline-start: -999px; top: 8px; }
+.skip:focus { inset-inline-start: 8px; background: var(--c-bg); padding: 8px 14px; z-index: 20; }
+
+/* ---------- 4. Top bar ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(255, 255, 255, .86);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--c-line);
+}
+.topbar nav { height: var(--header-h); display: flex; align-items: center; gap: 28px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; }
+.brand svg { width: 26px; height: 26px; color: var(--c-accent); }
+.navlinks { display: flex; gap: 24px; font-size: var(--fs-small); color: var(--c-muted); flex-grow: 1; }
+.navlinks a:hover, .navlinks a[aria-current="page"] { color: var(--c-ink); }
+.lang-btn {
+  margin-inline-start: auto;
+  min-width: var(--tap); height: 36px; padding: 0 14px;
+  border-radius: var(--radius-pill); border: 1px solid var(--c-line-strong);
+  background: var(--c-bg); color: var(--c-ink);
+  font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+}
+@media (max-width: 760px) { .navlinks { display: none; } }
+
+/* ---------- 5. Hero ---------- */
+.hero { padding: calc(var(--sec-y) + 20px) 0 var(--sec-y); text-align: center; }
+.kicker { font-size: 15px; font-weight: 500; color: var(--c-accent); margin-bottom: 18px; }
+.hero h1 { font-size: var(--fs-hero); line-height: 1.12; font-weight: 700; max-width: 820px; margin: 0 auto; }
+.lead { font-size: var(--fs-lead); line-height: 1.75; color: var(--c-muted); max-width: 640px; margin: 26px auto 0; }
+.actions { margin-top: 40px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+/* ---------- 6. Buttons (pill shape) ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 26px; border-radius: var(--radius-pill);
+  font: inherit; font-size: 16px; font-weight: 500; cursor: pointer;
+  border: 1px solid transparent;
+}
+.btn-primary { background: var(--c-accent); color: var(--c-on-accent); }
+.btn-ghost { color: var(--c-accent); border-color: var(--c-line-strong); background: transparent; }
+.btn-dark { background: var(--c-ink); color: var(--c-bg); }
+
+/* ---------- 7. Sections and cards ---------- */
+.band { background: var(--c-band); }
+.sec-title { font-size: var(--fs-h2); font-weight: 700; text-align: center; margin-bottom: 40px; }
+.sec-lead { color: var(--c-muted); text-align: center; max-width: 640px; margin: -24px auto 40px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 760px) { .grid3 { grid-template-columns: minmax(0, 1fr); } }
+
+.card {
+  display: flex; flex-direction: column; gap: 10px;
+  background: var(--c-bg); border-radius: var(--radius-card);
+  padding: 30px; min-height: 210px;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+.card-title { font-size: 24px; font-weight: 700; margin-top: 6px; }
+.card-sub { font-size: var(--fs-small); color: var(--c-faint); unicode-bidi: isolate; align-self: flex-start; }
+.card-meta { font-size: 15px; color: var(--c-muted); margin-top: auto; }
+.card-outline { border: 1px solid var(--c-line); }
+
+.badge { align-self: flex-start; font-size: var(--fs-tiny); font-weight: 600; padding: 4px 10px; border-radius: 10px; }
+.badge-1 { background: var(--c-accent); color: var(--c-on-accent); }
+.badge-2 { background: var(--c-badge-2-bg); color: var(--c-badge-2-fg); }
+.badge-3 { background: var(--c-badge-3-bg); color: var(--c-badge-3-fg); }
+
+.mode-icon { width: 36px; height: 36px; color: var(--c-accent); }
+
+/* ---------- 8. Dark simulation band ---------- */
+.sim-band { background: var(--c-sim-bg); color: var(--c-sim-text); }
+.sim-band .kicker { color: var(--c-sim-blue); text-align: center; }
+.sim-band h2 { font-size: calc(var(--fs-h2) + 6px); font-weight: 700; text-align: center; max-width: 760px; margin: 0 auto; }
+.sim-band .lead { color: var(--c-sim-muted); text-align: center; margin-top: 18px; }
+.sim-eq { margin-top: 16px; text-align: center; font-size: 22px; color: var(--c-sim-yellow); }
+.sim-box {
+  margin-top: 40px; height: 400px; border-radius: var(--radius-card); overflow: hidden;
+  background: var(--c-sim-panel); border: 1px solid var(--c-sim-line);
+}
+.sim-box canvas { width: 100%; height: 100%; }
+@media (max-width: 760px) { .sim-box { height: 640px; } }
+.sim-controls { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+.btn-sim { background: var(--c-sim-blue); color: var(--c-sim-bg); font-weight: 600; min-width: 120px; }
+.btn-sim-ghost { background: transparent; color: var(--c-sim-text); border-color: var(--c-sim-grid); }
+.sim-slider { flex: 1 1 260px; display: flex; flex-direction: column; gap: 6px; font-size: var(--fs-small); color: var(--c-sim-muted); }
+.sim-slider input[type=range] { accent-color: var(--c-sim-blue); width: 100%; min-height: var(--tap); }
+.sim-value { color: var(--c-sim-yellow); font-weight: 600; }
+
+/* ---------- 9. Text pages (About) ---------- */
+.page-head { padding: calc(var(--sec-y) - 20px) 0 40px; text-align: center; }
+.page-head h1 { font-size: calc(var(--fs-hero) - 16px); font-weight: 700; }
+.prose { max-width: 720px; margin: 0 auto; padding-bottom: var(--sec-y); }
+.prose h2 { font-size: var(--fs-h3); margin: 48px 0 14px; }
+.prose p, .prose li { color: var(--c-muted); }
+.prose p + p { margin-top: 12px; }
+.prose ul { padding-inline-start: 22px; margin: 12px 0 0; }
+.prose strong { color: var(--c-ink); font-weight: 600; }
+.prose .back { margin-top: 48px; }
+
+/* ---------- 10. Footer (credit on every page, D14) ---------- */
+.footer { border-top: 1px solid var(--c-line); padding: 48px 0 56px; }
+.footer .wrap { display: flex; flex-direction: column; gap: 6px; font-size: var(--fs-small); color: var(--c-muted); }
+.footer .credit { color: var(--c-ink); font-weight: 600; }
+.footer a { color: var(--c-accent); }
+
+/* ---------- 11. Gentle motion (off when the device asks for reduced motion) ---------- */
+.fx  { animation: rise .9s var(--ease) both; }
+.fx2 { animation: rise .9s .15s var(--ease) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fx, .fx2 { animation: none; }
+  .card { transition: none; }
+}
