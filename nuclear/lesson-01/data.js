@@ -6,7 +6,7 @@ window.L01_DATA = {
   bohrRadius: 5.29177210544e-11,   // CODATA 2022 (NIST). Bohr radius a0.
   protonRadius: 0.84075e-15,       // CODATA 2022 (NIST / PDG 2025). Proton rms charge radius.
   o16Radius: 2.6991e-15,           // Angeli & Marinova, ADNDT 99 (2013) 69, IAEA table. O-16 rms charge radius.
-  r0: 1.2e-15,                     // Krane, Introductory Nuclear Physics, ch. 3: R = r0 A^(1/3). VERIFY: r0 is 1.2 to 1.25 fm by method.
+  r0: 1.2e-15,                     // Krane, Introductory Nuclear Physics, ch. 3, eq. 3.8: R = R0 A^(1/3), R0 = 1.2 to 1.25 fm (electron scattering gives 1.23 fm). Checked 2026-12-07.
   quarkLimit: 4.3e-19,             // ZEUS Collaboration, Phys. Lett. B 757 (2016) 468: quark radius < 0.43e-16 cm (95% CL).
 
   // Water and the oxygen atom
@@ -27,8 +27,8 @@ window.L01_DATA = {
   virus: 1.0e-7,                   // an influenza virus, about 100 nm. VERIFY (typical 80 to 120 nm).
 
   // Isomer example (links to Lab 3)
-  ba137mHalfLifeMin: 2.552,        // NNDC (already in decision D13).
-  ba137mGammaKeV: 661.657          // NNDC/ENSDF, Cs-137 decay gamma. VERIFY against ENSDF.
+  ba137mHalfLifeMin: 2.552,        // ENSDF: 2.552(1) min. E. Browne, J.K. Tuli, Nucl. Data Sheets 108 (2007) 2173. Checked 2026-12-07.
+  ba137mGammaKeV: 661.657          // ENSDF (same evaluation): 661.657(3) keV. Checked 2026-12-07.
 };
 
 /* Elements Z = 1..20: symbol, Arabic name, English name. */
@@ -44,8 +44,9 @@ window.L01_ELEMENTS = [
 ];
 
 /* Stable nuclides for Z = 1..20, as mass numbers A.
-   Source: NNDC NuDat / Chart of Nuclides. VERIFY against NNDC before publishing.
-   K-40 and Ca-48 are natural but radioactive (very long-lived), so they are in "longLived". */
+   Source: NUBASE2020 (F.G. Kondev et al., Chinese Phys. C 45 (2021) 030001), the evaluation NNDC NuDat also uses. Checked 2026-12-07.
+   Ar-36, Ca-40 and Ca-46 are "observationally stable" (no decay seen yet).
+   K-40 (1.248e9 y) and Ca-48 (5.6e19 y) are natural but radioactive, so they are in "longLived". */
 window.L01_STABLE = {
   1: [1, 2], 2: [3, 4], 3: [6, 7], 4: [9], 5: [10, 11], 6: [12, 13], 7: [14, 15],
   8: [16, 17, 18], 9: [19], 10: [20, 21, 22], 11: [23], 12: [24, 25, 26], 13: [27],

@@ -48,18 +48,31 @@
 
   /* ---------- the oxygen-16 nucleus: 8 protons + 8 neutrons (pseudo-3D positions, fm) ---------- */
   var NUC = (function () {
-    var pts = [{ x: 0, y: 0, z: 2.0, p: true, centre: true }];
-    var inner = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
-    inner.forEach(function (q) { pts.push({ x: q[0] * 1.15, y: q[1] * 1.15, z: q[2] * 1.15 - 0.4 }); });
-    var nOuter = 9, ga = Math.PI * (3 - Math.sqrt(5));
-    for (var i = 0; i < nOuter; i++) {
-      var yy = 1 - (i + 0.5) / nOuter * 2, r = Math.sqrt(1 - yy * yy), th = ga * i + 0.6;
-      pts.push({ x: Math.cos(th) * r * 2.05, y: yy * 2.05, z: Math.sin(th) * r * 2.05 - 0.3 });
+    // 16 nucleons placed in 3D (fm) by a short relaxation: they push apart until about 1.85 fm
+    // from each other (nuclear density 0.14 nucleons/fm^3) inside a sphere of R = 1.2 fm x 16^(1/3) = 3.0 fm.
+    // The proton at the centre stays fixed, so the zoom can end inside it.
+    var pts = [{ x: 0, y: 0, z: 0, p: true, centre: true }], ga = Math.PI * (3 - Math.sqrt(5)), i, k, it;
+    for (i = 0; i < 15; i++) {
+      var yy = 1 - (i + 0.5) / 15 * 2, rr = Math.sqrt(1 - yy * yy), th = ga * i, rad = i % 3 === 0 ? 1.2 : 2.1;
+      pts.push({ x: Math.cos(th) * rr * rad, y: yy * rad, z: Math.sin(th) * rr * rad });
+    }
+    var D0 = 1.85, RMAX = 2.3;
+    for (it = 0; it < 300; it++) {
+      for (i = 1; i < pts.length; i++) {
+        var a = pts[i];
+        for (k = 0; k < pts.length; k++) {
+          if (k === i) continue;
+          var b = pts[k], dx = a.x - b.x, dy = a.y - b.y, dz = a.z - b.z, d = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1e-6;
+          if (d < D0) { var push = (D0 - d) * 0.25 / d; a.x += dx * push; a.y += dy * push; a.z += dz * push; }
+        }
+        var r = Math.sqrt(a.x * a.x + a.y * a.y + a.z * a.z);
+        if (r > RMAX) { a.x *= RMAX / r; a.y *= RMAX / r; a.z *= RMAX / r; }
+        a.x *= 0.995; a.y *= 0.995; a.z *= 0.995; // a gentle pull inwards keeps the cluster compact
+      }
     }
     // 7 more protons among the 15 others (8 protons in all), the rest neutrons
     var protonIdx = [2, 4, 6, 8, 10, 12, 14];
-    pts.forEach(function (p, k) { if (k > 0) p.p = protonIdx.indexOf(k) >= 0; p.ph = k * 1.7; });
-    pts.sort(function (a, b) { return a.z - b.z; }); // back to front
+    pts.forEach(function (q, n) { if (n > 0) q.p = protonIdx.indexOf(n) >= 0; q.ph = n * 1.7; });
     return pts;
   })();
   var FM = 1e-15;
@@ -270,25 +283,50 @@
     }
   }
 
+  function nucleon(x, y, r, hex, alpha, depth) { // a nucleon has no sharp edge: a dense core that fades out
+    if (r < 0.4 || alpha <= 0.01) return;
+    var base = mix(hex, 0.5 * depth);
+    var gr = g.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.05, x, y, r * 1.25);
+    gr.addColorStop(0, rgba(mix('#FFFFFF', 0.15 + 0.4 * depth), alpha));
+    gr.addColorStop(0.28, rgba(base, alpha));
+    gr.addColorStop(0.62, rgba(mix(base, 0.3), alpha * 0.95));
+    gr.addColorStop(0.8, rgba(mix(base, 0.45), alpha * 0.55));
+    gr.addColorStop(1, rgba(mix(base, 0.5), 0));
+    g.fillStyle = gr; circle(x, y, r * 1.25); g.fill();
+  }
+
   function nucleus(X, Y, s) {
     var rN = D.protonRadius * s;
     var others = 1 - smooth(v, 14.15, 14.45);
-    NUC.forEach(function (p) {
+    // slow 3D turn (stops when "reduce motion" is on): around the vertical axis, with a fixed tilt
+    var ang = reduce ? 0.6 : time * 0.35, ca = Math.cos(ang), sa = Math.sin(ang), ct = Math.cos(0.35), st = Math.sin(0.35);
+    var list = NUC.map(function (p) {
+      var j = (reduce || p.centre) ? 0 : 0.07; // nucleons are never at rest
+      var x = p.x + j * Math.sin(time * 3.1 + p.ph), y = p.y + j * Math.cos(time * 2.7 + p.ph), z = p.z + j * Math.sin(time * 2.3 + p.ph * 2);
+      var x1 = x * ca + z * sa, z1 = -x * sa + z * ca;
+      var y2 = y * ct - z1 * st, z2 = y * st + z1 * ct;
+      return { p: p, x: x1, y: y2, z: z2 };
+    });
+    list.sort(function (a, b) { return a.z - b.z; }); // far ones first
+    list.forEach(function (q) {
+      var p = q.p;
       if (!p.centre && others < 0.01) return;
-      var j = (reduce || p.centre) ? 0 : 0.08;
-      var px = (p.x + j * Math.sin(time * 3.1 + p.ph)) * FM, py = (p.y + j * Math.cos(time * 2.7 + p.ph)) * FM;
-      var depth = p.centre ? 0 : 1 - clamp((p.z + 2.4) / 4.4, 0, 1);
-      var al = p.centre ? 1 : others;
-      var r = rN;
+      var px = q.x * FM, py = q.y * FM;
+      var depth = 1 - clamp((q.z + 2.6) / 5.2, 0, 1);
+      var r = rN * (1 + q.z * 0.04); // a little perspective: nearer looks bigger
       if (p.centre && v > 14.3) { // the proton opens up to show what is inside
         var open = smooth(v, 14.3, 14.6);
-        if (r < W * 50) {
-          g.fillStyle = rgba(C['sim-yellow'], 0.08 + 0.7 * (1 - open)); circle(X(px), Y(py), r); g.fill();
-          g.setLineDash([6, 6]); g.strokeStyle = rgba(C['sim-yellow'], 0.7); g.lineWidth = 1.5; circle(X(px), Y(py), r); g.stroke(); g.setLineDash([]);
+        if (rN < W * 50) {
+          var gr = g.createRadialGradient(X(0), Y(0), 0, X(0), Y(0), rN * 1.25);
+          gr.addColorStop(0, rgba(C['sim-yellow'], 0.16 + 0.6 * (1 - open)));
+          gr.addColorStop(0.7, rgba(C['sim-yellow'], 0.10 + 0.5 * (1 - open)));
+          gr.addColorStop(1, rgba(C['sim-yellow'], 0));
+          g.fillStyle = gr; circle(X(0), Y(0), rN * 1.25); g.fill();
         }
         return;
       }
-      ball(X(px), Y(py), r, p.p ? C['sim-yellow'] : C['sim-blue'], al, depth);
+      if (p.centre) { r = rN; depth = v > 14.15 ? 0 : depth; }
+      nucleon(X(px), Y(py), r, p.p ? C['sim-yellow'] : C['sim-blue'], p.centre ? 1 : others, depth);
     });
     // legend
     var legA = smooth(v, 13.2, 13.6) * (1 - smooth(v, 14.15, 14.4));
