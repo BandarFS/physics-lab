@@ -3,7 +3,7 @@
    IMPORTANT: when you change any file listed below, raise VERSION
    by one (v1 -> v2). That tells every device to fetch the new copy.
    ============================================================ */
-var VERSION = 'v9';
+var VERSION = 'v10';
 var CACHE = 'physics-lab-' + VERSION;
 
 var PRECACHE = [
@@ -66,19 +66,21 @@ self.addEventListener('activate', function (event) {
   }).then(function () { return self.clients.claim(); }));
 });
 
-// 3. Fetch: pages try the network first (fresh content), then the saved copy.
-//    Other files (CSS, JS, fonts, icons) use the saved copy first (fast), then the network.
+// 3. Fetch: pages, CSS and JS try the network first (fresh content), then the saved copy.
+//    So a page and its stylesheet always come from the same version.
+//    Fonts and icons (they never change) use the saved copy first (fast), then the network.
 self.addEventListener('fetch', function (event) {
   var req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
 
-  if (req.mode === 'navigate') {
-    event.respondWith(fetch(req).then(function (res) {
+  if (req.mode === 'navigate' || req.destination === 'style' || req.destination === 'script') {
+    // no-cache: ask the server whether the file changed (cheap), never use a stale browser copy
+    event.respondWith(fetch(req, { cache: 'no-cache' }).then(function (res) {
       var copy = res.clone();
       caches.open(CACHE).then(function (c) { c.put(req, copy); });
       return res;
     }).catch(function () {
-      return caches.match(req).then(function (hit) { return hit || caches.match('index.html'); });
+      return caches.match(req).then(function (hit) { return hit || (req.mode === 'navigate' ? caches.match('index.html') : Response.error()); });
     }));
     return;
   }
