@@ -26,7 +26,6 @@
     <div class="navlinks">
       <a href="#courses" data-i18n="common.navCourses">المقررات</a>
       <a href="#modes" data-i18n="common.navModes">أوضاع التعلّم</a>
-      <a href="#sim" data-i18n="common.navTry">جرّب</a>
       <a href="about.html" data-i18n="common.navAbout">عن الموقع</a>
     </div>
     <button class="lang-btn" type="button" data-lang-toggle data-i18n="common.toggle" data-i18n-attr="aria-label:common.toggleAria" aria-label="Switch to English">EN</button>
@@ -41,7 +40,6 @@
     <p class="lead fx2" data-i18n="home.lead">تجارب تفاعلية بالعربية والإنجليزية لطلاب الجامعة: تشاهد الظاهرة، وتجمع بياناتك، وترسمها، ثم يُصنع تقريرك ملف PDF على جهازك.</p>
     <div class="actions fx2">
       <a class="btn btn-primary" href="#courses" data-i18n="home.cta1">تصفّح المقررات</a>
-      <a class="btn btn-ghost" href="#sim" data-i18n="home.cta2">جرّب محاكاة الآن</a>
     </div>
   </section>
 
@@ -97,26 +95,6 @@
     </div>
   </section>
 
-  <!-- 4. Dark simulation band: radioactive decay demo -->
-  <section id="sim" class="sec sim-band">
-    <div class="wrap">
-      <p class="kicker" data-i18n="home.simKicker">جرّب بنفسك</p>
-      <h2 data-i18n="home.simTitle">كل نواة تتحلّل وحدها بلا موعد، لكن المجموع منتظم.</h2>
-      <p class="lead" data-i18n="home.simLead">لا أحد يعرف متى تتحلّل نواة بعينها، لكن عدد الأنوية الباقية يتبع قانونًا أسّيًا. غيّر عمر النصف وشاهد.</p>
-      <p class="sim-eq"><span class="ltr math">N(t) = N₀ e<sup>−λt</sup> ,&nbsp; λ = ln2 / T½</span></p>
-      <div class="sim-box">
-        <canvas id="decay-canvas" role="img" data-i18n-attr="aria-label:home.canvasAria" aria-label="محاكاة تحلّل 400 نواة مع منحنى عددها مع الزمن"></canvas>
-      </div>
-      <div class="sim-controls">
-        <button id="decay-play" class="btn btn-sim" type="button">ابدأ</button>
-        <button id="decay-reset" class="btn btn-sim-ghost" type="button" data-i18n="home.reset">من جديد</button>
-        <label class="sim-slider">
-          <span><span data-i18n="home.halfLabel">عمر النصف T½</span>: <span class="ltr sim-value"><span id="decay-half-out">3</span> s</span></span>
-          <input id="decay-half" type="range" min="1" max="8" step="0.5" value="3">
-        </label>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer class="footer">
@@ -130,7 +108,6 @@
 
 <script src="js/strings.js"></script>
 <script src="js/i18n.js"></script>
-<script src="js/demo-decay.js"></script>
 <script src="js/pwa.js"></script>
 </body>
 </html>

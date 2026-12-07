@@ -39,6 +39,26 @@
     <p class="lead fx2" data-i18n="nuc.lead">17 درسًا و10 تجارب، من بنية النواة إلى الإشعاع في بيئتنا. نبدأ بمستوى Halliday وSerway، ثم نتبع ترتيب كتاب Krane.</p>
     <div class="actions fx2"><a class="btn btn-primary" href="lesson-01/" data-i18n="nuc.start">ابدأ الدرس الأول</a></div>
   </section>
+  <!-- Try it yourself: radioactive decay demo (moved here from the home page, D22) -->
+  <section id="sim" class="sec sim-band">
+    <div class="wrap">
+      <p class="kicker" data-i18n="home.simKicker">جرّب بنفسك</p>
+      <h2 data-i18n="home.simTitle">كل نواة تتحلّل وحدها بلا موعد، لكن المجموع منتظم.</h2>
+      <p class="lead" data-i18n="home.simLead">لا أحد يعرف متى تتحلّل نواة بعينها، لكن عدد الأنوية الباقية يتبع قانونًا أسّيًا. غيّر عمر النصف وشاهد.</p>
+      <p class="sim-eq"><span class="ltr math">N(t) = N₀ e<sup>−λt</sup> ,&nbsp; λ = ln2 / T½</span></p>
+      <div class="sim-box">
+        <canvas id="decay-canvas" role="img" data-i18n-attr="aria-label:home.canvasAria" aria-label="محاكاة تحلّل 400 نواة مع منحنى عددها مع الزمن"></canvas>
+      </div>
+      <div class="sim-controls">
+        <button id="decay-play" class="btn btn-sim" type="button">ابدأ</button>
+        <button id="decay-reset" class="btn btn-sim-ghost" type="button" data-i18n="home.reset">من جديد</button>
+        <label class="sim-slider">
+          <span><span data-i18n="home.halfLabel">عمر النصف T½</span>: <span class="ltr sim-value"><span id="decay-half-out">3</span> s</span></span>
+          <input id="decay-half" type="range" min="1" max="8" step="0.5" value="3">
+        </label>
+      </div>
+    </div>
+  </section>
   <section class="sec band">
     <div class="wrap nuc-wrap">
       <h2 class="nuc-group" data-i18n="nuc.g0">أ. بنية النواة</h2>
@@ -77,7 +97,7 @@
 <footer class="footer">
   <div class="wrap">
     <span class="credit" data-i18n-html="common.credit">صمّم هذا الموقع: <a href="https://www.linkedin.com/in/bandar-alsaleh-8a0957123" target="_blank" rel="noopener">بندر بن فهد الصالح</a></span>
-    <span data-i18n="common.indep">مشروع شخصي مستقل، وليس موقعًا رسميًا لأي جامعة.</span>
+    <span data-i18n="common.indep">هذا المشروع شخصي.</span>
     <span data-i18n="common.inspired">بُني بمساعدة الذكاء الاصطناعي.</span>
     <a href="../about.html" data-i18n="common.aboutLink">عن الموقع</a>
   </div>
@@ -86,6 +106,7 @@
 <script src="../js/strings.js"></script>
 <script src="strings.js"></script>
 <script src="../js/i18n.js"></script>
+<script src="../js/demo-decay.js"></script>
 <script src="../js/pwa.js"></script>
 </body>
 </html>
