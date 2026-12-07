@@ -583,3 +583,12 @@ a.g01-next { display: flex; flex-direction: column; gap: 4px; color: var(--c-ink
 a.g01-next:hover { transform: translateY(-2px); }
 .g01-next-t { font-size: 22px; font-weight: 700; }
 @media (prefers-reduced-motion: reduce) { a.g01-next { transition: none; } }
+.gg .cnt-stage canvas { touch-action: pan-y; }
+.gg-read { display: flex; align-items: center; gap: 8px; }
+.gg-input { width: 110px; }
+.cnt-status.is-ok { color: var(--c-sim-blue); font-weight: 600; }
+.ff-watch { min-width: 150px; }
+.m01-fig svg { max-width: 640px; }
+.lab-fig .f-ring { stroke: var(--c-line-strong); stroke-width: 1.2; fill: none; }
+.lab-fig .f-hit { fill: var(--c-warm); }
+.m01-res td, .m01-res th { white-space: nowrap; }
