@@ -3,7 +3,7 @@
    IMPORTANT: when you change any file listed below, raise VERSION
    by one (v1 -> v2). That tells every device to fetch the new copy.
    ============================================================ */
-var VERSION = 'v14';
+var VERSION = 'v18';
 var CACHE = 'physics-lab-' + VERSION;
 
 var PRECACHE = [
@@ -25,6 +25,37 @@ var PRECACHE = [
   'js/lab/uncertainty.js',
   'js/lab/quiz.js',
   'js/lab/report.js',
+  'js/lab/random.js',
+  'js/lab/identity.js',
+  'js/lab/histogram.js',
+  'js/lab/ask.js',
+  'js/math.js',
+  'js/engines/strings.js',
+  'js/engines/counting.js',
+  'js/engines/counting-panel.js',
+  'vendor/katex/katex.min.css',
+  'vendor/katex/katex.min.js',
+  'vendor/katex/auto-render.min.js',
+  'vendor/katex/fonts/KaTeX_AMS-Regular.woff2',
+  'vendor/katex/fonts/KaTeX_Caligraphic-Bold.woff2',
+  'vendor/katex/fonts/KaTeX_Caligraphic-Regular.woff2',
+  'vendor/katex/fonts/KaTeX_Fraktur-Bold.woff2',
+  'vendor/katex/fonts/KaTeX_Fraktur-Regular.woff2',
+  'vendor/katex/fonts/KaTeX_Main-Bold.woff2',
+  'vendor/katex/fonts/KaTeX_Main-BoldItalic.woff2',
+  'vendor/katex/fonts/KaTeX_Main-Italic.woff2',
+  'vendor/katex/fonts/KaTeX_Main-Regular.woff2',
+  'vendor/katex/fonts/KaTeX_Math-BoldItalic.woff2',
+  'vendor/katex/fonts/KaTeX_Math-Italic.woff2',
+  'vendor/katex/fonts/KaTeX_SansSerif-Bold.woff2',
+  'vendor/katex/fonts/KaTeX_SansSerif-Italic.woff2',
+  'vendor/katex/fonts/KaTeX_SansSerif-Regular.woff2',
+  'vendor/katex/fonts/KaTeX_Script-Regular.woff2',
+  'vendor/katex/fonts/KaTeX_Size1-Regular.woff2',
+  'vendor/katex/fonts/KaTeX_Size2-Regular.woff2',
+  'vendor/katex/fonts/KaTeX_Size3-Regular.woff2',
+  'vendor/katex/fonts/KaTeX_Size4-Regular.woff2',
+  'vendor/katex/fonts/KaTeX_Typewriter-Regular.woff2',
   'lab/tools/',
   'lab/tools/index.html',
   'lab/tools/strings.js',
@@ -40,6 +71,10 @@ var PRECACHE = [
   'nuclear/lesson-01/data.js',
   'nuclear/lesson-01/zoom.js',
   'nuclear/lesson-01/nuclides.js',
+  'nuclear/lab-02/',
+  'nuclear/lab-02/index.html',
+  'nuclear/lab-02/strings.js',
+  'nuclear/lab-02/lab.js',
   'fonts/plex-arabic-arabic-400.woff2',
   'fonts/plex-arabic-arabic-500.woff2',
   'fonts/plex-arabic-arabic-600.woff2',

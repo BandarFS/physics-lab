@@ -58,6 +58,7 @@
   --c-badge-3-bg: #EEEFF2;  --c-badge-3-fg: #5B6170;
   --c-good: #1D6B3A;  --c-good-bg: #E7F4EC;  /* lab tools: "inside the range" */
   --c-bad: #B42318;   --c-bad-bg: #FDECEA;   /* lab tools: wrong input, "outside the range" */
+  --c-warm: #B7791F;  /* second curve on lab graphs (histogram: Gauss) */
 
   /* colours: simulations (dark, 3Blue1Brown spirit) */
   --c-sim-bg: #0E1117;
@@ -94,6 +95,7 @@
   --c-badge-3-bg: #23262E;  --c-badge-3-fg: #A9AFBC;
   --c-good: #6FD39A;  --c-good-bg: #12271B;
   --c-bad: #FF8A7E;   --c-bad-bg: #3A1714;
+  --c-warm: #FFD866;
   --shadow-hover: 0 14px 40px rgba(0, 0, 0, .5);
 }
 
@@ -118,6 +120,7 @@
   --c-badge-3-bg: #141519;  --c-badge-3-fg: #A3A9B6;
   --c-good: #6FD39A;  --c-good-bg: #0B1C12;
   --c-bad: #FF8A7E;   --c-bad-bg: #2A0F0C;
+  --c-warm: #FFD866;
   --c-sim-bg: #000000;
   --c-sim-panel: #000000;
   --c-sim-line: #1A1D24;
@@ -466,3 +469,95 @@ body.pl-noscroll { overflow: hidden; }
 .pl-print .pr-q { font-weight: 600; margin-top: 8px; }
 .pl-print .pr-a { white-space: pre-wrap; margin: 2px 0 0; padding-inline-start: 14px; }
 .pl-print .pr-foot { margin-top: 18px; padding-top: 8px; border-top: 1px solid #ccc; font-size: 8.5pt; color: #555; }
+
+/* ---------- 14. Lab pages (nuclear/lab-NN/), counting panel, histogram, written answers ---------- */
+.lab-flow { display: flex; flex-direction: column; gap: 28px; padding-bottom: var(--sec-y); }
+.lab-part { text-align: center; margin-top: 36px; }
+.lab-part h2 { font-size: var(--fs-h2); font-weight: 700; }
+.lab-part p { color: var(--c-muted); margin-top: 8px; }
+.lab-text { line-height: 1.85; }
+.lab-text h3 { font-size: 18px; font-weight: 700; margin: 22px 0 6px; }
+.lab-text p { margin: 8px 0; }
+.lab-text ul, .lab-steps { margin: 8px 0; padding-inline-start: 22px; line-height: 1.85; }
+.lab-cap { font-size: 16px; font-weight: 600; margin: 26px 0 10px; }
+.lab-gap { margin-top: 16px; }
+.lab-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+@media (max-width: 900px) { .lab-two { grid-template-columns: minmax(0, 1fr); } }
+.kicker a { color: inherit; }
+
+/* counting panel (js/engines/counting-panel.js): the instrument sits in a dark box like the simulations */
+.cnt { border-radius: var(--radius-card); overflow: hidden; background: var(--c-sim-bg); color: var(--c-sim-text); }
+.cnt-stage { width: 100%; }
+.cnt-stage canvas { display: block; }
+.cnt-controls { display: flex; flex-wrap: wrap; gap: 14px 22px; padding: 16px 18px 6px; border-top: 1px solid var(--c-sim-line); }
+.cnt-group { display: flex; flex-direction: column; gap: 6px; }
+.cnt-label { font-size: var(--fs-small); color: var(--c-sim-muted); }
+.cnt-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.cnt .pl-chip { background: transparent; color: var(--c-sim-text); border-color: var(--c-sim-grid); }
+.cnt .pl-chip[aria-pressed="true"] { background: var(--c-sim-blue); color: var(--c-sim-bg); border-color: var(--c-sim-blue); }
+.cnt-step { width: var(--tap); height: var(--tap); border-radius: 50%; border: 1px solid var(--c-sim-grid); background: transparent; color: var(--c-sim-text); font-size: 22px; cursor: pointer; }
+.cnt-v { width: 84px; height: var(--tap); border-radius: 12px; border: 1px solid var(--c-sim-grid); background: var(--c-sim-panel); color: var(--c-sim-yellow); font: inherit; font-weight: 600; text-align: center; }
+.cnt-unit { color: var(--c-sim-muted); }
+.cnt-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex-basis: 100%; }
+.cnt .btn-ghost { color: var(--c-sim-blue); border-color: var(--c-sim-grid); }
+.cnt-sound { margin-inline-start: auto; }
+.cnt button:disabled { opacity: .45; cursor: default; }
+.cnt-status { padding: 6px 18px 16px; font-size: var(--fs-small); color: var(--c-sim-muted); min-height: 1.6em; }
+.cnt-status.pl-bad { color: var(--c-sim-yellow); font-weight: 600; }
+
+/* histogram (js/lab/histogram.js) */
+.pl-hist-box { height: 300px; margin-top: 0; }
+.pl-hist-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: var(--fs-small); color: var(--c-muted); }
+.pl-hist-key::before { content: ""; display: inline-block; width: 14px; height: 10px; margin-inline-end: 6px; vertical-align: middle; }
+.pl-hist-key.is-bar::before { background: var(--c-accent); opacity: .35; border: 1px solid var(--c-accent); }
+.pl-hist-key.is-poisson::before { width: 8px; height: 8px; border-radius: 50%; background: var(--c-ink); }
+.pl-hist-key.is-gauss::before { height: 0; border-top: 2px dashed var(--c-warm); }
+
+/* written answers (js/lab/ask.js) and the start box (js/lab/identity.js) */
+.pl-ask-q { color: var(--c-ink); font-size: 15px; line-height: 1.7; }
+.pl-ask textarea[readonly] { background: var(--c-band); color: var(--c-muted); }
+.pl-ask-locked { color: var(--c-good); }
+.pl-start-state { padding: 10px 14px; border-radius: 12px; font-weight: 600; font-size: 15px; }
+.pl-start-state.is-id { background: var(--c-good-bg); color: var(--c-good); }
+.pl-start-state.is-practice { background: var(--c-badge-3-bg); color: var(--c-badge-3-fg); }
+
+/* equations (KaTeX, D28): always left to right, also on Arabic pages (D3) */
+.katex { direction: ltr; unicode-bidi: isolate; font-size: 1.08em; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+
+/* report additions for the D25 parts */
+.pl-print .pr-cap { font-size: 11pt; margin: 10px 0 4px; break-after: avoid; page-break-after: avoid; }
+.pl-print .pr-text h3 { font-size: 11pt; margin: 8px 0 2px; }
+.pl-print .pr-text p, .pl-print .pr-list { margin: 3px 0; }
+.pl-print .pr-list { padding-inline-start: 18px; }
+.pl-print .pr-note { font-size: 9pt; color: #555; font-style: italic; }
+.pl-print .pr-hist { max-width: 140mm; }
+.pl-print .pr-sec { break-inside: auto; }
+.pl-print .pr-graph, .pl-print .pr-table { break-inside: avoid; }
+
+/* lab explanations: plain idea box, key terms, labelled figures, "why" under each step */
+.lab-idea { background: var(--c-badge-2-bg); color: var(--c-badge-2-fg); border-radius: 16px; padding: 16px 20px; margin: 6px 0 14px; line-height: 1.85; }
+.lab-idea-h { font-weight: 700; margin-bottom: 4px; }
+.lab-terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; margin: 0; }
+@media (max-width: 760px) { .lab-terms { grid-template-columns: minmax(0, 1fr); } }
+.lab-terms > div { border: 1px solid var(--c-line); border-radius: 14px; padding: 12px 14px; }
+.lab-terms dt { font-weight: 700; }
+.lab-terms dd { margin: 4px 0 0; color: var(--c-muted); line-height: 1.75; font-size: 15px; }
+.lab-terms em { font-style: normal; color: var(--c-ink); }
+.lab-fig { margin: 0; text-align: center; }
+.lab-fig svg { width: 100%; height: auto; max-width: 460px; }
+.lab-fig figcaption { font-size: var(--fs-small); color: var(--c-muted); margin-top: 4px; }
+.lab-fig text { fill: var(--c-muted); font-size: 12px; text-anchor: middle; font-family: var(--font-main); }
+.lab-fig .f-tw { fill: var(--c-warm); }
+.lab-fig .f-ink { stroke: var(--c-ink); stroke-width: 1.5; fill: none; }
+.lab-fig .f-acc { stroke: var(--c-accent); stroke-width: 2; }
+.lab-fig .f-warm { stroke: var(--c-warm); stroke-width: 2; }
+.lab-fig .f-thick { stroke-width: 4; stroke-linecap: round; }
+.lab-fig .f-none { fill: none; }
+.lab-fig .f-guide { stroke: var(--c-faint); stroke-width: 1; stroke-dasharray: 4 4; }
+.lab-fig .f-dots circle { fill: var(--c-warm); }
+.lab-fig .f-fill-acc { fill: var(--c-accent); }
+.lab-fig .f-fill-warm { fill: var(--c-warm); }
+.lab-steps li { margin-bottom: 8px; }
+.lab-why { display: block; font-size: var(--fs-small); color: var(--c-muted); line-height: 1.7; }
+.lab-why b { color: var(--c-accent); font-weight: 600; }
