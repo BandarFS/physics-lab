@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="f02.title">التجربة 02: السقوط الحر · مختبر الفيزياء</title>
+<meta name="description" content="تُسقط كرة فولاذية من ارتفاعات مختلفة، وتحوّل المنحنى إلى خط مستقيم، وتستخرج منه تسارع الجاذبية في حائل." data-i18n-attr="content:f02.lead">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../icons/icon-180.png">
+<link rel="preload" href="../../fonts/plex-arabic-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<script>try{if(localStorage.getItem('physicslab.lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script>
+<script>try{var m=localStorage.getItem('physicslab.theme');if(['light','dark','black'].indexOf(m)<0)m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',m);}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="common.skip">تخطَّ إلى المحتوى</a>
+
+<header class="topbar">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="../../">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="1.8" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
+      <span data-i18n="common.brand">مختبر الفيزياء</span>
+    </a>
+    <div class="navlinks">
+      <a href="../../" data-i18n="common.navHome">الرئيسية</a>
+      <a href="../../#courses" data-i18n="common.navCourses">المقررات</a>
+      <a href="../../about.html" data-i18n="common.navAbout">عن الموقع</a>
+    </div>
+    <button class="lang-btn" type="button" data-lang-toggle data-i18n="common.toggle" data-i18n-attr="aria-label:common.toggleAria" aria-label="Switch to English">EN</button>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="page-head wrap">
+    <p class="kicker"><a href="../" data-i18n="f02.kicker">مختبر فيزياء 101 · التجربة 02</a></p>
+    <h1 data-i18n="f02.h1">السقوط الحر</h1>
+    <p class="lead" data-i18n="f02.lead"></p>
+  </section>
+
+  <div class="wrap lab-flow">
+
+    <section class="lab-box" aria-labelledby="h-start">
+      <h2 class="pl-h3" id="h-start" data-i18n="f02.startH">قبل أن تبدأ</h2>
+      <div id="start"></div>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-aim">
+      <h2 class="pl-h3" id="h-aim" data-i18n="f02.aimH">1. الهدف</h2>
+      <div class="lab-idea">
+        <p class="lab-idea-h" data-i18n="f02.ideaH">الفكرة ببساطة</p>
+        <p data-i18n-html="f02.idea"></p>
+      </div>
+      <div class="lab-text" data-i18n-html="f02.aim"></div>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-pred">
+      <h2 class="pl-h3" id="h-pred" data-i18n="f02.predH">2. توقّعك قبل القياس</h2>
+      <div id="pred"></div>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-th">
+      <h2 class="pl-h3" id="h-th" data-i18n="f02.thH">3. النظرية باختصار</h2>
+      <h3 class="lab-cap" data-i18n="f02.termsH">المصطلحات في سطر واحد</h3>
+      <dl class="lab-terms">
+        <div data-i18n-html="f02.tFree"></div>
+        <div data-i18n-html="f02.tG"></div>
+        <div data-i18n-html="f02.tMag"></div>
+        <div data-i18n-html="f02.tPad"></div>
+        <div data-i18n-html="f02.tDelay"></div>
+        <div data-i18n-html="f02.tLin"></div>
+      </dl>
+      <div class="lab-two lab-gap">
+        <figure class="lab-fig">
+          <svg viewBox="0 0 420 260" direction="ltr" role="img" data-i18n-attr="aria-label:f02.fig1">
+            <rect class="f-ink" x="60" y="16" width="8" height="220"/>
+            <line class="f-ink" x1="30" y1="236" x2="200" y2="236"/>
+            <rect class="f-ink" x="68" y="34" width="60" height="6"/>
+            <rect class="f-fill-acc" x="112" y="26" width="34" height="22" rx="3"/>
+            <circle class="f-ball" cx="129" cy="58" r="10"/>
+            <rect class="f-ink" x="104" y="224" width="50" height="8"/>
+            <line class="f-guide" x1="160" y1="68" x2="160" y2="222"/>
+            <line class="f-acc" x1="166" y1="68" x2="178" y2="68"/><line class="f-acc" x1="166" y1="222" x2="178" y2="222"/>
+            <line class="f-acc" x1="172" y1="70" x2="172" y2="220"/>
+            <g class="f-tick-s"><line x1="68" y1="60" x2="76" y2="60"/><line x1="68" y1="100" x2="76" y2="100"/><line x1="68" y1="140" x2="76" y2="140"/><line x1="68" y1="180" x2="76" y2="180"/><line x1="68" y1="220" x2="76" y2="220"/></g>
+            <rect class="f-ink" x="270" y="100" width="130" height="60" rx="8"/>
+            <text class="f-strong" x="335" y="136">0.4521 s</text>
+            <path class="f-ink f-none" d="M146,37 L240,37 L240,112 L270,112"/>
+            <path class="f-ink f-none" d="M154,228 L250,228 L250,148 L270,148"/>
+            <text x="190" y="30" data-i18n="f02.fMag">مغناطيس كهربائي</text>
+            <text x="129" y="88" data-i18n="f02.fBall">كرة فولاذية</text>
+            <text class="f-tw" x="205" y="150" data-i18n="f02.fY">الارتفاع y</text>
+            <text x="129" y="254" data-i18n="f02.fPad">صحن حساس</text>
+            <text x="335" y="178" data-i18n="f02.fTimer">مؤقّت رقمي</text>
+            <text class="f-tw" x="290" y="96" data-i18n="f02.fStart">بدء</text>
+            <text class="f-tw" x="290" y="200" data-i18n="f02.fStop">إيقاف</text>
+            <text x="36" y="130" transform="rotate(-90 36 130)" data-i18n="f02.fScale">مسطرة مترية</text>
+          </svg>
+          <figcaption data-i18n="f02.fig1"></figcaption>
+        </figure>
+        <div>
+          <div class="lab-text" data-i18n-html="f02.th1"></div>
+          <div class="lab-text" data-i18n-html="f02.th2"></div>
+        </div>
+      </div>
+      <div class="lab-text" data-i18n-html="f02.th3"></div>
+      <div class="lab-text" data-i18n-html="f02.th4"></div>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-proc">
+      <h2 class="pl-h3" id="h-proc" data-i18n="f02.procH">4. الأدوات وخطوات العمل</h2>
+      <div class="lab-text" data-i18n-html="f02.equip"></div>
+      <ol class="lab-steps">
+        <li><span data-i18n="f02.s1"></span> <span class="lab-why"><b data-i18n="f02.why">لماذا؟</b> <span data-i18n-html="f02.s1w"></span></span></li>
+        <li><span data-i18n="f02.s2"></span> <span class="lab-why"><b data-i18n="f02.why">لماذا؟</b> <span data-i18n-html="f02.s2w"></span></span></li>
+        <li><span data-i18n="f02.s3"></span> <span class="lab-why"><b data-i18n="f02.why">لماذا؟</b> <span data-i18n-html="f02.s3w"></span></span></li>
+        <li><span data-i18n="f02.s4"></span> <span class="lab-why"><b data-i18n="f02.why">لماذا؟</b> <span data-i18n-html="f02.s4w"></span></span></li>
+        <li><span data-i18n="f02.s5"></span> <span class="lab-why"><b data-i18n="f02.why">لماذا؟</b> <span data-i18n-html="f02.s5w"></span></span></li>
+        <li><span data-i18n="f02.s6"></span> <span class="lab-why"><b data-i18n="f02.why">لماذا؟</b> <span data-i18n-html="f02.s6w"></span></span></li>
+      </ol>
+    </section>
+
+    <!-- ===== Part A ===== -->
+    <header class="lab-part">
+      <h2 data-i18n="f02.partA">الجزء A</h2>
+      <p data-i18n="f02.partAlead"></p>
+    </header>
+
+    <section class="lab-box" aria-labelledby="h-a1">
+      <h3 class="pl-h3" id="h-a1" data-i18n="f02.a1H">A1</h3>
+      <p class="pl-hint" data-i18n="f02.a1Help"></p>
+      <div id="fall" class="lab-gap"></div>
+      <h4 class="lab-cap" data-i18n="f02.t1"></h4>
+      <div id="t1"></div>
+      <h4 class="lab-cap" data-i18n="f02.g1"></h4>
+      <div id="g1"></div>
+      <p class="pl-hint lab-gap" data-i18n-html="f02.gHelp"></p>
+      <div class="pl-tools"><button type="button" class="btn btn-ghost pl-btn" id="fillA" data-i18n="f02.fill">خذ الميل من الرسم</button></div>
+      <p class="pl-hint pl-bad" id="fillAMsg" aria-live="polite"></p>
+      <div id="calcA" class="lab-gap"></div>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-qa">
+      <h3 class="pl-h3" id="h-qa" data-i18n="f02.qaH">أسئلة التحليل: الجزء A</h3>
+      <div id="askA"></div>
+    </section>
+
+    <!-- ===== Part B ===== -->
+    <header class="lab-part">
+      <h2 data-i18n="f02.partB">الجزء B</h2>
+      <p data-i18n="f02.partBlead"></p>
+    </header>
+
+    <section class="lab-box" aria-labelledby="h-b1">
+      <h3 class="pl-h3" id="h-b1" data-i18n="f02.b1H">B1</h3>
+      <p class="pl-hint" data-i18n-html="f02.b1Help"></p>
+      <h4 class="lab-cap" data-i18n="f02.g2"></h4>
+      <div id="g2"></div>
+      <div id="delay" class="pl-out" aria-live="polite"></div>
+      <p class="pl-hint lab-gap" data-i18n-html="f02.bHelp"></p>
+      <div class="pl-tools"><button type="button" class="btn btn-ghost pl-btn" id="fillB" data-i18n="f02.fillB">خذ الميل من رسم 2</button></div>
+      <p class="pl-hint pl-bad" id="fillBMsg" aria-live="polite"></p>
+      <div id="calcB" class="lab-gap"></div>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-qb">
+      <h3 class="pl-h3" id="h-qb" data-i18n="f02.qbH">أسئلة التحليل: الجزء B</h3>
+      <div id="askB"></div>
+    </section>
+
+    <!-- ===== Conclusion and report ===== -->
+    <section class="lab-box" aria-labelledby="h-cer">
+      <h2 class="pl-h3" id="h-cer" data-i18n="f02.cerH">8. الاستنتاج</h2>
+      <p class="pl-hint" data-i18n="f02.cerHelp"></p>
+      <div id="cer"></div>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-imp">
+      <h2 class="pl-h3" id="h-imp" data-i18n="f02.impH">9. مصادر الخطأ وما تحسّنه</h2>
+      <div id="imp"></div>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-ext">
+      <h2 class="pl-h3" id="h-ext" data-i18n="f02.extH">10. أسئلة إضافية</h2>
+      <div id="ext"></div>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-quiz">
+      <h2 class="pl-h3" id="h-quiz" data-i18n="f02.quizH">11. اختبر نفسك</h2>
+      <div id="quiz" class="lab-gap"></div>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-rep">
+      <h2 class="pl-h3" id="h-rep" data-i18n="f02.repH">التقرير</h2>
+      <div id="report" class="lab-gap"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span class="credit" data-i18n-html="common.credit">صمّم هذا الموقع: <a href="https://www.linkedin.com/in/bandar-alsaleh-8a0957123" target="_blank" rel="noopener">بندر بن فهد الصالح</a></span>
+    <span data-i18n="common.indep">هذا المشروع شخصي.</span>
+    <a href="../../about.html" data-i18n="common.aboutLink">عن الموقع</a>
+  </div>
+</footer>
+
+<script src="../../js/strings.js"></script>
+<script src="../../js/lab/strings.js"></script>
+<script src="../../js/engines/strings.js"></script>
+<script src="strings.js"></script>
+<script src="../../js/i18n.js"></script>
+<script src="../../js/theme.js"></script>
+<script src="../../js/motion.js"></script>
+<script src="../../vendor/katex/katex.min.js"></script>
+<script src="../../vendor/katex/auto-render.min.js"></script>
+<script src="../../js/math.js"></script>
+<script src="../../js/lab/core.js"></script>
+<script src="../../js/lab/random.js"></script>
+<script src="../../js/lab/identity.js"></script>
+<script src="../../js/lab/table.js"></script>
+<script src="../../js/lab/graph.js"></script>
+<script src="../../js/lab/uncertainty.js"></script>
+<script src="../../js/lab/ask.js"></script>
+<script src="../../js/lab/quiz.js"></script>
+<script src="../../js/lab/report.js"></script>
+<script src="../../js/engines/freefall.js"></script>
+<script src="lab.js"></script>
+<script src="../../js/pwa.js"></script>
+</body>
+</html>

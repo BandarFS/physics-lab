@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="g01.title">الدرس 01: الرسم البياني · مختبر الفيزياء</title>
+<meta name="description" content="كيف ترسم بياناتك رسمًا يفهمه غيرك، وكيف تستخرج من خط مستقيم قيمة فيزيائية بعدم يقينها." data-i18n-attr="content:g01.lead">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../icons/icon-180.png">
+<link rel="preload" href="../../fonts/plex-arabic-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<script>try{if(localStorage.getItem('physicslab.lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script>
+<script>try{var m=localStorage.getItem('physicslab.theme');if(['light','dark','black'].indexOf(m)<0)m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',m);}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="common.skip">تخطَّ إلى المحتوى</a>
+
+<header class="topbar">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="../../">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="1.8" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
+      <span data-i18n="common.brand">مختبر الفيزياء</span>
+    </a>
+    <div class="navlinks">
+      <a href="../../" data-i18n="common.navHome">الرئيسية</a>
+      <a href="../../#courses" data-i18n="common.navCourses">المقررات</a>
+      <a href="../../about.html" data-i18n="common.navAbout">عن الموقع</a>
+    </div>
+    <button class="lang-btn" type="button" data-lang-toggle data-i18n="common.toggle" data-i18n-attr="aria-label:common.toggleAria" aria-label="Switch to English">EN</button>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="page-head wrap">
+    <p class="kicker"><a href="../" data-i18n="g01.kicker">مختبر فيزياء 101 · الدرس 01</a></p>
+    <h1 data-i18n="g01.h1">الرسم البياني: من جدول أرقام إلى قانون</h1>
+    <p class="lead" data-i18n="g01.lead">كيف ترسم بياناتك رسمًا يفهمه غيرك، وكيف تستخرج من خط مستقيم قيمة فيزيائية بعدم يقينها.</p>
+  </section>
+
+  <div class="wrap lab-flow">
+
+    <section class="lab-box" aria-labelledby="h-why">
+      <h2 class="pl-h3" id="h-why" data-i18n="g01.whyH">1. لماذا نرسم؟</h2>
+      <div class="lab-idea">
+        <p class="lab-idea-h" data-i18n="g01.ideaH">الفكرة ببساطة</p>
+        <p data-i18n-html="g01.idea"></p>
+      </div>
+      <div class="lab-text" data-i18n-html="g01.goals"></div>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-ana">
+      <h2 class="pl-h3" id="h-ana" data-i18n="g01.anaH">2. تشريح رسم جيد</h2>
+      <div class="lab-two">
+        <figure class="lab-fig">
+          <svg viewBox="0 0 420 300" direction="ltr" role="img" data-i18n-attr="aria-label:g01.fig">
+            <g class="f-grid">
+              <line x1="70" y1="240" x2="390" y2="240"/><line x1="70" y1="200" x2="390" y2="200"/><line x1="70" y1="160" x2="390" y2="160"/><line x1="70" y1="120" x2="390" y2="120"/><line x1="70" y1="80" x2="390" y2="80"/><line x1="70" y1="40" x2="390" y2="40"/>
+              <line x1="134" y1="40" x2="134" y2="240"/><line x1="198" y1="40" x2="198" y2="240"/><line x1="262" y1="40" x2="262" y2="240"/><line x1="326" y1="40" x2="326" y2="240"/><line x1="390" y1="40" x2="390" y2="240"/>
+            </g>
+            <line class="f-ink" x1="70" y1="240" x2="395" y2="240"/><line class="f-ink" x1="70" y1="240" x2="70" y2="35"/>
+            <g class="f-tick"><text x="70" y="256">0</text><text x="134" y="256">0.2</text><text x="198" y="256">0.4</text><text x="262" y="256">0.6</text><text x="326" y="256">0.8</text><text x="390" y="256">1.0</text>
+              <text x="58" y="244">0</text><text x="58" y="204">0.5</text><text x="58" y="164">1.0</text><text x="58" y="124">1.5</text><text x="58" y="84">2.0</text><text x="58" y="44">2.5</text></g>
+            <line class="f-acc" x1="70" y1="222" x2="390" y2="62"/>
+            <path class="f-tri" d="M118,198 L342,198 L342,86"/>
+            <g class="f-bars"><line x1="102" y1="196" x2="102" y2="216"/><line x1="166" y1="172" x2="166" y2="192"/><line x1="230" y1="134" x2="230" y2="154"/><line x1="294" y1="108" x2="294" y2="128"/><line x1="358" y1="68" x2="358" y2="88"/></g>
+            <g class="f-pts"><circle cx="102" cy="206" r="4"/><circle cx="166" cy="182" r="4"/><circle cx="230" cy="144" r="4"/><circle cx="294" cy="118" r="4"/><circle cx="358" cy="78" r="4"/></g>
+            <text class="f-strong" x="230" y="20" data-i18n="g01.fTitle">العنوان: v مقابل t</text>
+            <text x="230" y="284" data-i18n="g01.fAxX">الزمن t (s)</text>
+            <text x="20" y="140" transform="rotate(-90 20 140)" data-i18n="g01.fAxY">السرعة v (m/s)</text>
+            <text class="f-tw" x="150" y="105" data-i18n="g01.fLine">الخط الأفضل</text>
+            <text class="f-tw" x="300" y="215" data-i18n="g01.fTri">مثلث الميل</text>
+            <text class="f-tw" x="390" y="58" data-i18n="g01.fBar">شريط الخطأ</text>
+            <text class="f-tw" x="134" y="272" data-i18n="g01.fScale">تدريج 1-2-5</text>
+          </svg>
+          <figcaption data-i18n="g01.fig">الشكل 1: أجزاء الرسم البياني الجيد</figcaption>
+        </figure>
+        <div class="lab-text" data-i18n-html="g01.rules"></div>
+      </div>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-sc">
+      <h2 class="pl-h3" id="h-sc" data-i18n="g01.scH">3. جرّب: اختر التدريج</h2>
+      <p class="pl-hint" data-i18n="g01.scHelp"></p>
+      <div id="scale" class="lab-gap"></div>
+      <p class="lab-gap" data-i18n-html="g01.scRule"></p>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-fit">
+      <h2 class="pl-h3" id="h-fit" data-i18n="g01.fitH">4. جرّب: ارسم أفضل خط بنفسك</h2>
+      <p class="pl-hint" data-i18n="g01.fitHelp"></p>
+      <div id="fitline" class="lab-gap"></div>
+      <div class="lab-text lab-gap" data-i18n-html="g01.lsq"></div>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-sl">
+      <h2 class="pl-h3" id="h-sl" data-i18n="g01.slH">5. الميل من نقطتين على الخط</h2>
+      <div class="lab-text" data-i18n-html="g01.sl"></div>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-lin">
+      <h2 class="pl-h3" id="h-lin" data-i18n="g01.linH">6. جرّب: حوّل المنحنى إلى خط مستقيم</h2>
+      <p class="pl-hint" data-i18n-html="g01.linHelp"></p>
+      <div class="pl-tools" id="linPick"></div>
+      <div id="linGraph"></div>
+      <p class="lab-gap" id="linOut" aria-live="polite"></p>
+      <div class="lab-text" data-i18n-html="g01.linTable"></div>
+      <div class="pl-table-wrap">
+        <table class="pl-table g01-lt">
+          <thead><tr><th data-i18n="g01.ltLaw">القانون</th><th data-i18n="g01.ltPlot">ارسم</th><th data-i18n="g01.ltSlope">الميل</th><th data-i18n="g01.ltInt">المقطع</th></tr></thead>
+          <tbody>
+            <tr><td>\( y = \tfrac12 g t^2 \)</td><td>\( y \) <span data-i18n="g01.vs">مقابل</span> \( t^2 \)</td><td>\( g/2 \)</td><td>\( 0 \)</td></tr>
+            <tr><td>\( T = 2\pi\sqrt{L/g} \)</td><td>\( T^2 \) <span data-i18n="g01.vs">مقابل</span> \( L \)</td><td>\( 4\pi^2/g \)</td><td>\( 0 \)</td></tr>
+            <tr><td>\( v^2 = v_0^2 + 2as \)</td><td>\( v^2 \) <span data-i18n="g01.vs">مقابل</span> \( s \)</td><td>\( 2a \)</td><td>\( v_0^2 \)</td></tr>
+            <tr><td>\( T = 2\pi\sqrt{m/k} \)</td><td>\( T^2 \) <span data-i18n="g01.vs">مقابل</span> \( m \)</td><td>\( 4\pi^2/k \)</td><td>\( 0 \)</td></tr>
+            <tr><td>\( N = N_0 e^{-\lambda t} \)</td><td>\( \ln N \) <span data-i18n="g01.vs">مقابل</span> \( t \)</td><td>\( -\lambda \)</td><td>\( \ln N_0 \)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-int">
+      <h2 class="pl-h3" id="h-int" data-i18n="g01.intH">7. ماذا يقول لك المقطع؟</h2>
+      <div class="lab-text" data-i18n-html="g01.int"></div>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-quiz">
+      <h2 class="pl-h3" id="h-quiz" data-i18n="g01.quizH">8. اختبر نفسك</h2>
+      <div id="quiz" class="lab-gap"></div>
+    </section>
+
+    <a class="lab-box g01-next" href="../lab-01/">
+      <span class="kicker" data-i18n="g01.nextH">التالي</span>
+      <span class="g01-next-t" data-i18n="g01.next">التجربة 01: القياس وعدم اليقين</span>
+      <span class="pl-hint" data-i18n="g01.nextLead"></span>
+    </a>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span class="credit" data-i18n-html="common.credit">صمّم هذا الموقع: <a href="https://www.linkedin.com/in/bandar-alsaleh-8a0957123" target="_blank" rel="noopener">بندر بن فهد الصالح</a></span>
+    <span data-i18n="common.indep">هذا المشروع شخصي.</span>
+    <a href="../../about.html" data-i18n="common.aboutLink">عن الموقع</a>
+  </div>
+</footer>
+
+<script src="../../js/strings.js"></script>
+<script src="../../js/lab/strings.js"></script>
+<script src="strings.js"></script>
+<script src="../../js/i18n.js"></script>
+<script src="../../js/theme.js"></script>
+<script src="../../js/motion.js"></script>
+<script src="../../vendor/katex/katex.min.js"></script>
+<script src="../../vendor/katex/auto-render.min.js"></script>
+<script src="../../js/math.js"></script>
+<script src="../../js/lab/core.js"></script>
+<script src="../../js/lab/graph.js"></script>
+<script src="../../js/lab/quiz.js"></script>
+<script src="lesson.js"></script>
+<script src="../../js/pwa.js"></script>
+</body>
+</html>

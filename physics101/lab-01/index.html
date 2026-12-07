@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="m01.title">التجربة 01: القياس وعدم اليقين · مختبر الفيزياء</title>
+<meta name="description" content="تقرأ الورنية والميكرومتر، وتصحّح خطأ الصفر، وتحسب كثافة أسطوانة بعدم يقينها، ثم تقارن ساعة يدك بمؤقّت رقمي." data-i18n-attr="content:m01.lead">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../icons/icon-180.png">
+<link rel="preload" href="../../fonts/plex-arabic-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<script>try{if(localStorage.getItem('physicslab.lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script>
+<script>try{var m=localStorage.getItem('physicslab.theme');if(['light','dark','black'].indexOf(m)<0)m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',m);}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="common.skip">تخطَّ إلى المحتوى</a>
+
+<header class="topbar">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="../../">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="1.8" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
+      <span data-i18n="common.brand">مختبر الفيزياء</span>
+    </a>
+    <div class="navlinks">
+      <a href="../../" data-i18n="common.navHome">الرئيسية</a>
+      <a href="../../#courses" data-i18n="common.navCourses">المقررات</a>
+      <a href="../../about.html" data-i18n="common.navAbout">عن الموقع</a>
+    </div>
+    <button class="lang-btn" type="button" data-lang-toggle data-i18n="common.toggle" data-i18n-attr="aria-label:common.toggleAria" aria-label="Switch to English">EN</button>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="page-head wrap">
+    <p class="kicker"><a href="../" data-i18n="m01.kicker">مختبر فيزياء 101 · التجربة 01</a></p>
+    <h1 data-i18n="m01.h1">القياس وعدم اليقين</h1>
+    <p class="lead" data-i18n="m01.lead"></p>
+  </section>
+
+  <div class="wrap lab-flow">
+
+    <section class="lab-box" aria-labelledby="h-start">
+      <h2 class="pl-h3" id="h-start" data-i18n="m01.startH">قبل أن تبدأ</h2>
+      <div id="start"></div>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-aim">
+      <h2 class="pl-h3" id="h-aim" data-i18n="m01.aimH">1. الهدف</h2>
+      <div class="lab-idea">
+        <p class="lab-idea-h" data-i18n="m01.ideaH">الفكرة ببساطة</p>
+        <p data-i18n-html="m01.idea"></p>
+      </div>
+      <div class="lab-text" data-i18n-html="m01.aim"></div>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-pred">
+      <h2 class="pl-h3" id="h-pred" data-i18n="m01.predH">2. توقّعك قبل القياس</h2>
+      <div id="pred"></div>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-th">
+      <h2 class="pl-h3" id="h-th" data-i18n="m01.thH">3. النظرية باختصار</h2>
+      <h3 class="lab-cap" data-i18n="m01.termsH">المصطلحات في سطر واحد</h3>
+      <dl class="lab-terms">
+        <div data-i18n-html="m01.tLC"></div>
+        <div data-i18n-html="m01.tZero"></div>
+        <div data-i18n-html="m01.tRand"></div>
+        <div data-i18n-html="m01.tSys"></div>
+        <div data-i18n-html="m01.tPrec"></div>
+        <div data-i18n-html="m01.tAcc"></div>
+        <div data-i18n-html="m01.tSD"></div>
+        <div data-i18n-html="m01.tSE"></div>
+        <div data-i18n-html="m01.tProp"></div>
+        <div data-i18n-html="m01.tReact"></div>
+      </dl>
+      <figure class="lab-fig lab-gap m01-fig">
+        <svg viewBox="0 0 440 150" direction="ltr" role="img" data-i18n-attr="aria-label:m01.fig1"><g><circle class="f-ring" cx="55" cy="52" r="40"/><circle class="f-ring" cx="55" cy="52" r="26"/><circle class="f-ring" cx="55" cy="52" r="12"/><circle class="f-fill-acc" cx="55" cy="52" r="2.5"/><circle class="f-hit" cx="57" cy="49" r="3.2"/><circle class="f-hit" cx="52" cy="53" r="3.2"/><circle class="f-hit" cx="58" cy="55" r="3.2"/><circle class="f-hit" cx="54" cy="50" r="3.2"/><circle class="f-hit" cx="56" cy="53" r="3.2"/></g><g><circle class="f-ring" cx="165" cy="52" r="40"/><circle class="f-ring" cx="165" cy="52" r="26"/><circle class="f-ring" cx="165" cy="52" r="12"/><circle class="f-fill-acc" cx="165" cy="52" r="2.5"/><circle class="f-hit" cx="185" cy="35" r="3.2"/><circle class="f-hit" cx="188" cy="38" r="3.2"/><circle class="f-hit" cx="183" cy="39" r="3.2"/><circle class="f-hit" cx="186" cy="33" r="3.2"/><circle class="f-hit" cx="189" cy="36" r="3.2"/></g><g><circle class="f-ring" cx="275" cy="52" r="40"/><circle class="f-ring" cx="275" cy="52" r="26"/><circle class="f-ring" cx="275" cy="52" r="12"/><circle class="f-fill-acc" cx="275" cy="52" r="2.5"/><circle class="f-hit" cx="290" cy="40" r="3.2"/><circle class="f-hit" cx="261" cy="60" r="3.2"/><circle class="f-hit" cx="281" cy="70" r="3.2"/><circle class="f-hit" cx="258" cy="43" r="3.2"/><circle class="f-hit" cx="284" cy="55" r="3.2"/><circle class="f-hit" cx="271" cy="36" r="3.2"/></g><g><circle class="f-ring" cx="385" cy="52" r="40"/><circle class="f-ring" cx="385" cy="52" r="26"/><circle class="f-ring" cx="385" cy="52" r="12"/><circle class="f-fill-acc" cx="385" cy="52" r="2.5"/><circle class="f-hit" cx="407" cy="62" r="3.2"/><circle class="f-hit" cx="379" cy="30" r="3.2"/><circle class="f-hit" cx="415" cy="46" r="3.2"/><circle class="f-hit" cx="389" cy="76" r="3.2"/><circle class="f-hit" cx="397" cy="32" r="3.2"/></g><text x="55" y="112" data-i18n="m01.fA"></text><text x="165" y="112" data-i18n="m01.fB"></text><text x="275" y="112" data-i18n="m01.fC"></text><text x="385" y="112" data-i18n="m01.fD"></text><text class="f-tw" x="165" y="132" data-i18n="m01.fBnote"></text><text class="f-tw" x="275" y="132" data-i18n="m01.fCnote"></text></svg>
+        <figcaption data-i18n="m01.fig1"></figcaption>
+      </figure>
+      <div class="lab-text" data-i18n-html="m01.th1"></div>
+      <div class="lab-text" data-i18n-html="m01.th2"></div>
+      <div class="lab-text" data-i18n-html="m01.th3"></div>
+      <div class="lab-text" data-i18n-html="m01.th4"></div>
+      <div class="lab-text" data-i18n-html="m01.th5"></div>
+      <div class="lab-text" data-i18n-html="m01.th6"></div>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-proc">
+      <h2 class="pl-h3" id="h-proc" data-i18n="m01.procH">4. الأدوات وخطوات العمل</h2>
+      <div class="lab-text" data-i18n-html="m01.equip"></div>
+      <ol class="lab-steps">
+        <li><span data-i18n="m01.s1"></span> <span class="lab-why"><b data-i18n="m01.why">لماذا؟</b> <span data-i18n-html="m01.s1w"></span></span></li>
+        <li><span data-i18n="m01.s2"></span> <span class="lab-why"><b data-i18n="m01.why">لماذا؟</b> <span data-i18n-html="m01.s2w"></span></span></li>
+        <li><span data-i18n="m01.s3"></span> <span class="lab-why"><b data-i18n="m01.why">لماذا؟</b> <span data-i18n-html="m01.s3w"></span></span></li>
+        <li><span data-i18n="m01.s4"></span> <span class="lab-why"><b data-i18n="m01.why">لماذا؟</b> <span data-i18n-html="m01.s4w"></span></span></li>
+        <li><span data-i18n="m01.s5"></span> <span class="lab-why"><b data-i18n="m01.why">لماذا؟</b> <span data-i18n-html="m01.s5w"></span></span></li>
+        <li><span data-i18n="m01.s6"></span> <span class="lab-why"><b data-i18n="m01.why">لماذا؟</b> <span data-i18n-html="m01.s6w"></span></span></li>
+        <li><span data-i18n="m01.s7"></span> <span class="lab-why"><b data-i18n="m01.why">لماذا؟</b> <span data-i18n-html="m01.s7w"></span></span></li>
+        <li><span data-i18n="m01.s8"></span> <span class="lab-why"><b data-i18n="m01.why">لماذا؟</b> <span data-i18n-html="m01.s8w"></span></span></li>
+      </ol>
+    </section>
+
+    <!-- ===== Part A ===== -->
+    <header class="lab-part">
+      <h2 data-i18n="m01.partA">الجزء A</h2>
+      <p data-i18n="m01.partAlead"></p>
+    </header>
+
+    <section class="lab-box" aria-labelledby="h-a1">
+      <h3 class="pl-h3" id="h-a1" data-i18n="m01.a1H">A1</h3>
+      <p class="pl-hint" data-i18n="m01.a1Help"></p>
+      <div id="vern" class="lab-gap"></div>
+      <h4 class="lab-cap" data-i18n="m01.t0"></h4>
+      <div id="t0"></div>
+      <h4 class="lab-cap" data-i18n="m01.t1"></h4>
+      <div id="t1"></div>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-a2">
+      <h3 class="pl-h3" id="h-a2" data-i18n="m01.a2H">A2</h3>
+      <p class="pl-hint" data-i18n="m01.a2Help"></p>
+      <div id="mic" class="lab-gap"></div>
+      <h4 class="lab-cap" data-i18n="m01.t2"></h4>
+      <div id="t2"></div>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-a3">
+      <h3 class="pl-h3" id="h-a3" data-i18n="m01.a3H">A3</h3>
+      <p class="lab-idea" id="mass"></p>
+      <p class="pl-hint" data-i18n="m01.resHelp"></p>
+      <div id="resA" class="pl-table-wrap" aria-live="polite"></div>
+      <p class="pl-hint lab-gap" data-i18n-html="m01.rhoHelp"></p>
+      <div class="pl-tools"><button type="button" class="btn btn-ghost pl-btn" id="fillRho" data-i18n="m01.fill">خذ القيم من الجداول</button></div>
+      <p class="pl-hint pl-bad" id="fillRhoMsg" aria-live="polite"></p>
+      <div id="calcA" class="lab-gap"></div>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-qa">
+      <h3 class="pl-h3" id="h-qa" data-i18n="m01.qaH">أسئلة التحليل: الجزء A</h3>
+      <div id="askA"></div>
+    </section>
+
+    <!-- ===== Part B ===== -->
+    <header class="lab-part">
+      <h2 data-i18n="m01.partB">الجزء B</h2>
+      <p data-i18n="m01.partBlead"></p>
+    </header>
+
+    <section class="lab-box" aria-labelledby="h-b1">
+      <h3 class="pl-h3" id="h-b1" data-i18n="m01.b1H">B1</h3>
+      <p class="pl-hint" data-i18n="m01.b1Help"></p>
+      <div id="fall" class="lab-gap"></div>
+      <h4 class="lab-cap" data-i18n="m01.t3"></h4>
+      <div id="t3"></div>
+      <p class="pl-hint" data-i18n="m01.bResHelp"></p>
+      <div id="resB" class="pl-out" aria-live="polite"></div>
+      <div id="calcB" class="lab-gap"></div>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-qb">
+      <h3 class="pl-h3" id="h-qb" data-i18n="m01.qbH">أسئلة التحليل: الجزء B</h3>
+      <div id="askB"></div>
+    </section>
+
+    <!-- ===== Conclusion and report ===== -->
+    <section class="lab-box" aria-labelledby="h-cer">
+      <h2 class="pl-h3" id="h-cer" data-i18n="m01.cerH">8. الاستنتاج</h2>
+      <p class="pl-hint" data-i18n="m01.cerHelp"></p>
+      <div id="cer"></div>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-imp">
+      <h2 class="pl-h3" id="h-imp" data-i18n="m01.impH">9. مصادر الخطأ وما تحسّنه</h2>
+      <div id="imp"></div>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-ext">
+      <h2 class="pl-h3" id="h-ext" data-i18n="m01.extH">10. أسئلة إضافية</h2>
+      <div id="ext"></div>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-quiz">
+      <h2 class="pl-h3" id="h-quiz" data-i18n="m01.quizH">11. اختبر نفسك</h2>
+      <div id="quiz" class="lab-gap"></div>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-rep">
+      <h2 class="pl-h3" id="h-rep" data-i18n="m01.repH">التقرير</h2>
+      <div id="report" class="lab-gap"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span class="credit" data-i18n-html="common.credit">صمّم هذا الموقع: <a href="https://www.linkedin.com/in/bandar-alsaleh-8a0957123" target="_blank" rel="noopener">بندر بن فهد الصالح</a></span>
+    <span data-i18n="common.indep">هذا المشروع شخصي.</span>
+    <a href="../../about.html" data-i18n="common.aboutLink">عن الموقع</a>
+  </div>
+</footer>
+
+<script src="../../js/strings.js"></script>
+<script src="../../js/lab/strings.js"></script>
+<script src="../../js/engines/strings.js"></script>
+<script src="strings.js"></script>
+<script src="../../js/i18n.js"></script>
+<script src="../../js/theme.js"></script>
+<script src="../../js/motion.js"></script>
+<script src="../../vendor/katex/katex.min.js"></script>
+<script src="../../vendor/katex/auto-render.min.js"></script>
+<script src="../../js/math.js"></script>
+<script src="../../js/lab/core.js"></script>
+<script src="../../js/lab/random.js"></script>
+<script src="../../js/lab/identity.js"></script>
+<script src="../../js/lab/table.js"></script>
+<script src="../../js/lab/uncertainty.js"></script>
+<script src="../../js/lab/ask.js"></script>
+<script src="../../js/lab/quiz.js"></script>
+<script src="../../js/lab/report.js"></script>
+<script src="../../js/engines/gauges.js"></script>
+<script src="../../js/engines/freefall.js"></script>
+<script src="lab.js"></script>
+<script src="../../js/pwa.js"></script>
+</body>
+</html>

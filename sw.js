@@ -3,7 +3,7 @@
    IMPORTANT: when you change any file listed below, raise VERSION
    by one (v1 -> v2). That tells every device to fetch the new copy.
    ============================================================ */
-var VERSION = 'v19';
+var VERSION = 'v21';
 var CACHE = 'physics-lab-' + VERSION;
 
 var PRECACHE = [
@@ -33,6 +33,8 @@ var PRECACHE = [
   'js/engines/strings.js',
   'js/engines/counting.js',
   'js/engines/counting-panel.js',
+  'js/engines/gauges.js',
+  'js/engines/freefall.js',
   'vendor/katex/katex.min.css',
   'vendor/katex/katex.min.js',
   'vendor/katex/auto-render.min.js',
@@ -75,6 +77,21 @@ var PRECACHE = [
   'nuclear/lab-02/index.html',
   'nuclear/lab-02/strings.js',
   'nuclear/lab-02/lab.js',
+  'physics101/',
+  'physics101/index.html',
+  'physics101/strings.js',
+  'physics101/lesson-01/',
+  'physics101/lesson-01/index.html',
+  'physics101/lesson-01/strings.js',
+  'physics101/lesson-01/lesson.js',
+  'physics101/lab-01/',
+  'physics101/lab-01/index.html',
+  'physics101/lab-01/strings.js',
+  'physics101/lab-01/lab.js',
+  'physics101/lab-02/',
+  'physics101/lab-02/index.html',
+  'physics101/lab-02/strings.js',
+  'physics101/lab-02/lab.js',
   'fonts/plex-arabic-arabic-400.woff2',
   'fonts/plex-arabic-arabic-500.woff2',
   'fonts/plex-arabic-arabic-600.woff2',

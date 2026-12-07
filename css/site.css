@@ -561,3 +561,36 @@ body.pl-noscroll { overflow: hidden; }
 .lab-steps li { margin-bottom: 8px; }
 .lab-why { display: block; font-size: var(--fs-small); color: var(--c-muted); line-height: 1.7; }
 .lab-why b { color: var(--c-accent); font-weight: 600; }
+
+/* ---------- 15. Physics 101 pages (physics101/): lesson figures and "try it" boxes, gauges, free-fall panel ---------- */
+.lab-fig .f-grid line { stroke: var(--c-line); stroke-width: 1; }
+.lab-fig .f-tick text { font-size: 11px; fill: var(--c-faint); }
+.lab-fig .f-bars line { stroke: var(--c-ink); stroke-width: 1.4; }
+.lab-fig .f-pts circle { fill: var(--c-ink); }
+.lab-fig .f-tri { stroke: var(--c-warm); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+.lab-fig .f-strong { fill: var(--c-ink); font-weight: 600; font-size: 13px; }
+.g01-ruler svg { width: 100%; height: auto; display: block; margin-top: 10px; }
+.g01-ruler .g01-tk { stroke: var(--c-line-strong); stroke-width: 1; }
+.g01-ruler .g01-tk-big { stroke: var(--c-ink); stroke-width: 1.5; }
+.g01-ruler .g01-tl { fill: var(--c-muted); font-size: 13px; text-anchor: middle; font-family: var(--font-main); }
+.g01-ruler .g01-tl-data { fill: var(--c-accent); }
+.g01-ruler .g01-data { fill: var(--c-accent); opacity: .75; }
+.g01-ruler .g01-data.is-out { fill: var(--c-bad); }
+.g01-fit-box { width: 100%; }
+.g01-fit-box canvas { display: block; touch-action: none; cursor: grab; }
+.g01-lt td, .g01-lt th { text-align: center; }
+a.g01-next { display: flex; flex-direction: column; gap: 4px; color: var(--c-ink); border: 1px solid var(--c-accent); transition: transform .3s ease; }
+a.g01-next:hover { transform: translateY(-2px); }
+.g01-next-t { font-size: 22px; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { a.g01-next { transition: none; } }
+.gg .cnt-stage canvas { touch-action: pan-y; }
+.gg-read { display: flex; align-items: center; gap: 8px; }
+.gg-input { width: 110px; }
+.cnt-status.is-ok { color: var(--c-sim-blue); font-weight: 600; }
+.ff-watch { min-width: 150px; }
+.m01-fig svg { max-width: 640px; }
+.lab-fig .f-ring { stroke: var(--c-line-strong); stroke-width: 1.2; fill: none; }
+.lab-fig .f-hit { fill: var(--c-warm); }
+.m01-res td, .m01-res th { white-space: nowrap; }
+.lab-fig .f-ball { fill: var(--c-muted); }
+.lab-fig .f-tick-s line { stroke: var(--c-ink); stroke-width: 1.2; }
