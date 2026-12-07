@@ -119,6 +119,8 @@
      points: [{x, y, ey}]   ey = uncertainty in y (optional)
      opts.weighted: use 1/ey² weights (default: yes when every point has ey > 0)
      opts.origin:   force the line through (0, 0)
+     Rules (D24): weighted when every point has an error bar; if chi2/dof > 1
+     the uncertainties are scaled by sqrt(chi2/dof); cov = covariance(m, c).
      Returns slope m ± um, intercept c ± uc, and a goodness number:
        weighted   -> chi2 and chi2/dof
        unweighted -> R² ; the uncertainties come from the scatter of the points */
@@ -133,16 +135,16 @@
     var w = p.map(function (q) { return weighted ? 1 / (q.ey * q.ey) : 1; });
     var S = 0, Sx = 0, Sy = 0, Sxx = 0, Sxy = 0;
     p.forEach(function (q, i) { S += w[i]; Sx += w[i] * q.x; Sy += w[i] * q.y; Sxx += w[i] * q.x * q.x; Sxy += w[i] * q.x * q.y; });
-    var m, c, vm, vc, D;
+    var m, c, vm, vc, cov, D;
     if (opts.origin) {
       if (Sxx === 0) return null;
-      m = Sxy / Sxx; c = 0; vm = 1 / Sxx; vc = 0;
+      m = Sxy / Sxx; c = 0; vm = 1 / Sxx; vc = 0; cov = 0;
     } else {
       D = S * Sxx - Sx * Sx;
       if (D === 0) return null;
       m = (S * Sxy - Sx * Sy) / D;
       c = (Sxx * Sy - Sx * Sxy) / D;
-      vm = S / D; vc = Sxx / D;
+      vm = S / D; vc = Sxx / D; cov = -Sx / D;
     }
     var dof = n - (opts.origin ? 1 : 2);
     var chi2 = 0, ssr = 0, sst = 0, ybar = Sy / S;
@@ -150,12 +152,21 @@
       var r = q.y - (m * q.x + c);
       chi2 += w[i] * r * r; ssr += r * r; sst += (q.y - ybar) * (q.y - ybar);
     });
+    var scaled = false;
     if (!weighted) {                       // scale by the scatter of the points
       var s2 = dof > 0 ? ssr / dof : NaN;
-      vm *= s2; vc *= s2;
+      vm *= s2; vc *= s2; cov *= s2;
+    } else if (dof > 0 && chi2 / dof > 1) {
+      // D24: the points scatter more than their error bars say, so the error
+      // bars alone would give too small an uncertainty. Scale by chi2/dof (PDG method).
+      var k = chi2 / dof;
+      vm *= k; vc *= k; cov *= k; scaled = true;
     }
     return {
       m: m, um: Math.sqrt(vm), c: c, uc: Math.sqrt(vc), n: n, weighted: weighted, origin: !!opts.origin,
+      cov: cov,          // covariance of slope and intercept (they are correlated, D24):
+                         // a lab that uses both, e.g. x-intercept = -c/m, must include it
+      scaled: scaled,    // true when the uncertainties were scaled by sqrt(chi2/dof)
       dof: dof, chi2: weighted ? chi2 : NaN, chi2r: weighted && dof > 0 ? chi2 / dof : NaN,
       r2: sst > 0 ? 1 - ssr / sst : NaN,
       at: function (x) { return m * x + c; }

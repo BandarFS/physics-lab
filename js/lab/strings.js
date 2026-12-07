@@ -29,6 +29,7 @@
     'lab.gR2': 'معامل التحديد:',
     'lab.gFromLine': 'الميل من نقطتين على الخط:',
     'lab.gWeighted': 'ملاءمة موزونة (weighted fit): النقطة ذات الخطأ الأصغر تؤثر أكثر. قيمة χ²/dof القريبة من 1 تعني أن الخط يمر داخل أشرطة الخطأ كما ينبغي.',
+    'lab.gScaled': 'النقاط متشتتة أكثر مما تقوله أشرطة الخطأ (χ²/dof أكبر من 1)، فكبّرنا عدم اليقين في الميل والمقطع بضربه في √(χ²/dof).',
     'lab.gUnweighted': 'ملاءمة بالمربعات الصغرى (least squares). عدم اليقين في الميل محسوب من تشتت النقاط حول الخط.',
 
     // Uncertainty calculator
@@ -117,6 +118,7 @@
     'lab.gR2': 'Coefficient of determination:',
     'lab.gFromLine': 'Slope from two points on the line:',
     'lab.gWeighted': 'Weighted fit: a point with a smaller error counts more. χ²/dof close to 1 means the line passes through the error bars as it should.',
+    'lab.gScaled': 'The points scatter more than their error bars say (χ²/dof above 1), so we enlarged the slope and intercept uncertainties by √(χ²/dof).',
     'lab.gUnweighted': 'Least-squares fit. The slope uncertainty comes from the scatter of the points about the line.',
 
     'lab.u_repeat': 'Repeated readings',

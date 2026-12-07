@@ -225,6 +225,7 @@
         line('lab.gFromLine', '(' + PL.fmt(q.y2, 4) + ' − ' + PL.fmt(q.y1, 4) + ') / (' + PL.fmt(q.x2, 4) + ' − ' + PL.fmt(q.x1, 4) + ') = ' + PL.fmt((q.y2 - q.y1) / (q.x2 - q.x1), 4));
       }
       out.appendChild(PL.el('p', 'pl-hint', PL.t(fit.weighted ? 'lab.gWeighted' : 'lab.gUnweighted')));
+      if (fit.scaled) out.appendChild(PL.el('p', 'pl-hint', PL.t('lab.gScaled')));
     }
 
     /* ---------- hover / tap: show the nearest point ---------- */
