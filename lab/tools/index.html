@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="tools.title">ورشة أدوات المختبر · مختبر الفيزياء</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../icons/icon-180.png">
+<link rel="preload" href="../../fonts/plex-arabic-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.css">
+<script>try{if(localStorage.getItem('physicslab.lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="common.skip">تخطَّ إلى المحتوى</a>
+
+<header class="topbar">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="../../">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="1.8" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
+      <span data-i18n="common.brand">مختبر الفيزياء</span>
+    </a>
+    <div class="navlinks">
+      <a href="../../" data-i18n="common.navHome">الرئيسية</a>
+      <a href="../../#courses" data-i18n="common.navCourses">المقررات</a>
+      <a href="../../about.html" data-i18n="common.navAbout">عن الموقع</a>
+    </div>
+    <button class="lang-btn" type="button" data-lang-toggle data-i18n="common.toggle" data-i18n-attr="aria-label:common.toggleAria" aria-label="Switch to English">EN</button>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="page-head wrap">
+    <p class="kicker" data-i18n="tools.kicker">للمطوّر والمدرّس</p>
+    <h1 data-i18n="tools.h1">ورشة أدوات المختبر</h1>
+    <p class="lead" data-i18n="tools.lead">هنا تُجرَّب الأدوات المشتركة التي ستستعملها كل التجارب: الجدول، والرسم، وحاسبة عدم اليقين، والتقرير، واختبر نفسك. المثال: تحلّل الباريوم ⁦Ba-137m⁩.</p>
+  </section>
+
+  <div class="wrap" style="display:flex;flex-direction:column;gap:28px;padding-bottom:var(--sec-y)">
+
+    <section class="lab-box" aria-labelledby="h-table">
+      <h2 class="pl-h3" id="h-table" data-i18n="tools.h1Table">1. جدول البيانات</h2>
+      <p class="pl-hint" data-i18n="tools.tableHelp">اكتب قراءاتك في الخانات البيضاء. الأعمدة الزرقاء تُحسب وحدها. اضغط Enter للانتقال إلى الصف التالي.</p>
+      <div class="pl-tools"><button type="button" class="btn btn-primary pl-btn" id="sample" data-i18n="tools.sample">املأ ببيانات تجريبية</button></div>
+      <p class="pl-hint" data-i18n="tools.sampleNote">البيانات التجريبية محاكاة: عدّات عشوائية (بواسون) من نصف عمر ⁦2.552 min⁩ ⁦(NNDC)⁩.</p>
+      <div id="table" style="margin-top:14px"></div>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-graph">
+      <h2 class="pl-h3" id="h-graph" data-i18n="tools.h1Graph">2. الرسم البياني</h2>
+      <p class="pl-hint" data-i18n="tools.graphHelp">نرسم ln N مقابل الزمن، فيصبح التحلّل خطًا مستقيمًا ميله ⁦−λ⁩. المس أي نقطة لترى قيمتها.</p>
+      <div id="graph" style="margin-top:12px"></div>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-unc">
+      <h2 class="pl-h3" id="h-unc" data-i18n="tools.h1Unc">3. حاسبة عدم اليقين</h2>
+      <div class="pl-tools" style="margin-top:0;margin-bottom:10px"><button type="button" class="btn btn-ghost pl-btn" id="use-slope" data-i18n="tools.useSlope">خذ الميل من الرسم</button></div>
+      <div id="calc"></div>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-quiz">
+      <h2 class="pl-h3" id="h-quiz" data-i18n="tools.h1Quiz">4. اختبر نفسك</h2>
+      <div id="quiz" style="margin-top:14px"></div>
+    </section>
+
+    <section class="lab-box" aria-labelledby="h-report">
+      <h2 class="pl-h3" id="h-report" data-i18n="tools.h1Report">5. التقرير</h2>
+      <div id="report" style="margin-top:14px"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span class="credit" data-i18n-html="common.credit">صمّم هذا الموقع: <a href="https://www.linkedin.com/in/bandar-alsaleh-8a0957123" target="_blank" rel="noopener">بندر بن فهد الصالح</a></span>
+    <span data-i18n="common.indep">هذا المشروع شخصي.</span>
+    <span data-i18n="common.inspired">بُني بمساعدة الذكاء الاصطناعي.</span>
+    <a href="../../about.html" data-i18n="common.aboutLink">عن الموقع</a>
+  </div>
+</footer>
+
+<script src="../../js/strings.js"></script>
+<script src="../../js/lab/strings.js"></script>
+<script src="strings.js"></script>
+<script src="../../js/i18n.js"></script>
+<script src="../../js/lab/core.js"></script>
+<script src="../../js/lab/table.js"></script>
+<script src="../../js/lab/graph.js"></script>
+<script src="../../js/lab/uncertainty.js"></script>
+<script src="../../js/lab/quiz.js"></script>
+<script src="../../js/lab/report.js"></script>
+<script src="demo.js"></script>
+<script src="../../js/pwa.js"></script>
+</body>
+</html>
