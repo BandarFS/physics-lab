@@ -42,13 +42,19 @@
   PL.FreeFall.G_HAIL = G_HAIL;
 
   var audio = null;
-  function knock() {                               // the ball hitting the pad
+  function knock() {                               // steel ball on a metal plate: a short bright «clack» and a low thump
     try {
       audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-      var len = Math.floor(audio.sampleRate * 0.05), buf = audio.createBuffer(1, len, audio.sampleRate), d = buf.getChannelData(0);
-      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 6);
-      var s = audio.createBufferSource(); s.buffer = buf;
-      var gn = audio.createGain(); gn.gain.value = 0.6; s.connect(gn); gn.connect(audio.destination); s.start();
+      var n = audio.currentTime;
+      [[2650, .32, .045], [4100, .16, .03], [1450, .18, .06]].forEach(function (p) {   // ring of the plate
+        var o = audio.createOscillator(), g = audio.createGain();
+        o.frequency.value = p[0]; g.gain.setValueAtTime(p[1], n); g.gain.exponentialRampToValueAtTime(0.0001, n + p[2]);
+        o.connect(g); g.connect(audio.destination); o.start(n); o.stop(n + p[2] + .01);
+      });
+      var t = audio.createOscillator(), tg = audio.createGain();                         // the thump of the stand
+      t.frequency.setValueAtTime(160, n); t.frequency.exponentialRampToValueAtTime(60, n + .08);
+      tg.gain.setValueAtTime(.5, n); tg.gain.exponentialRampToValueAtTime(0.0001, n + .09);
+      t.connect(tg); tg.connect(audio.destination); t.start(n); t.stop(n + .1);
     } catch (e) { /* no sound: fine */ }
   }
 
@@ -193,69 +199,106 @@
     function size() {
       var b = stage.getBoundingClientRect();
       dpr = Math.min(window.devicePixelRatio || 1, 3);
-      W = Math.max(280, b.width); H = W < 560 ? 330 : 360;
+      W = Math.max(280, b.width); H = W < 560 ? 340 : 380;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       cv.style.width = W + 'px'; cv.style.height = H + 'px';
       draw();
     }
     function col(n, f) { return PL.cssVar(n, f); }
+    /* Half-realistic drawing (D39): metal stand, copper coil, steel ball, impact pad, timer box.
+       Device colours are the colours of the real objects; page colours come from site.css. */
+    function lin(ctx, x0, y0, x1, y1, stops) {
+      var g = ctx.createLinearGradient(x0, y0, x1, y1);
+      stops.forEach(function (s) { g.addColorStop(s[0], s[1]); }); return g;
+    }
+    function rr(ctx, x, y, w, h, r) {
+      ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+    }
+    var METAL = [[0, '#8E959F'], [.45, '#EEF0F3'], [1, '#6F7680']];
     function draw() {
       if (!W) return;
       var ctx = cv.getContext('2d');
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var bg = col('--c-sim-bg', '#0E1117'), grid = col('--c-sim-grid', '#2E3646'), txt = col('--c-sim-text', '#E8EAF0'),
-          mut = col('--c-sim-muted', '#A9B0BF'), blue = col('--c-sim-blue', '#58C4DD'), yel = col('--c-sim-yellow', '#FFD866'),
-          dead = col('--c-sim-dead', '#262D3B'), panel = col('--c-sim-panel', '#0B0E14'), font = col('--font-main', 'sans-serif');
+      var bg = col('--c-band', '#F6F7F9'), mut = col('--c-muted', '#5B6170'),
+          acc = col('--c-accent', '#2457D6'), font = col('--font-main', 'sans-serif');
       ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
       ctx.direction = 'ltr';
       var narrow = W < 560;
-      var pad = H - 34, top = 30, ymax = o.ymax + 0.08, k = (pad - top) / ymax;   // px per metre
-      var px = narrow ? W * 0.3 : W * 0.26, R = 8;
-      // stand and metre scale
-      ctx.fillStyle = dead; ctx.fillRect(px - 52, top - 10, 8, pad - top + 18);
-      ctx.fillRect(px - 90, pad + 8, 150, 8);
-      ctx.strokeStyle = mut; ctx.fillStyle = mut; ctx.font = '11px ' + font; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      var pad = H - 44, top = 34, ymax = o.ymax + 0.08, k = (pad - top) / ymax;   // px per metre
+      var px = narrow ? W * 0.34 : W * 0.28, R = 9, rod = px - 60;
+      // shadow, base and rod
+      ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.beginPath(); ctx.ellipse(px - 10, pad + 32, 120, 7, 0, 0, 2 * Math.PI); ctx.fill();
+      ctx.fillStyle = lin(ctx, 0, pad + 12, 0, pad + 30, [[0, '#4A505A'], [1, '#22262D']]);
+      rr(ctx, rod - 40, pad + 12, 190, 18, 5); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(rod - 36, pad + 13, 182, 2);
+      ctx.fillStyle = lin(ctx, rod, 0, rod + 11, 0, METAL);
+      rr(ctx, rod, top - 18, 11, pad - top + 32, 3); ctx.fill();
+      // metre scale on the rod (cm)
+      ctx.strokeStyle = mut; ctx.fillStyle = mut; ctx.lineWidth = 1; ctx.font = '11px ' + font;
+      ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
       for (var c = 0; c <= Math.round(ymax * 100); c += 5) {
-        var yy = Math.round(pad - c / 100 * k) + 0.5, l = c % 10 === 0 ? 10 : 5;
-        ctx.beginPath(); ctx.moveTo(px - 44, yy); ctx.lineTo(px - 44 + l, yy); ctx.stroke();
-        if (c % 20 === 0) ctx.fillText(String(c), px - 58, yy);
+        var yy = Math.round(pad - c / 100 * k) + 0.5, l = c % 10 === 0 ? 9 : 5;
+        ctx.beginPath(); ctx.moveTo(rod + 11, yy); ctx.lineTo(rod + 11 + l, yy); ctx.stroke();
+        if (c % 20 === 0) ctx.fillText(String(c), rod - 6, yy);
       }
-      ctx.textAlign = 'right'; ctx.fillText('cm', px - 58, top - 16);
-      // impact pad
-      ctx.fillStyle = grid; ctx.fillRect(px - 30, pad, 60, 8);
-      ctx.fillStyle = st.ball >= 1 ? yel : blue; ctx.fillRect(px - 22, pad - 3, 44, 3);
-      // electromagnet at height y (bottom of the ball at y above the pad)
-      var yb = pad - st.y * k;                       // bottom of the held ball
-      var magY = yb - 2 * R;
-      ctx.fillStyle = dead; ctx.fillRect(px - 44, magY - 14, 30, 6);   // arm
-      ctx.fillStyle = grid; ctx.fillRect(px - 16, magY - 22, 32, 22);
-      ctx.fillStyle = st.held && st.phase !== 'done' && !(st.ball > 0) ? yel : panel;          // lamp: on while the magnet holds
-      ctx.beginPath(); ctx.arc(px + 24, magY - 11, 4, 0, 2 * Math.PI); ctx.fill();
+      ctx.fillText('cm', rod - 6, top - 24);
+      // impact pad: metal plate on a dark block; it flashes blue when hit
+      ctx.fillStyle = '#2B2F36'; rr(ctx, px - 30, pad + 4, 60, 9, 2); ctx.fill();
+      ctx.fillStyle = lin(ctx, 0, pad - 6, 0, pad + 5, [[0, '#B4BAC3'], [1, '#5C626B']]);
+      rr(ctx, px - 34, pad - 6, 68, 11, 3); ctx.fill();
+      ctx.fillStyle = st.ball >= 1 ? acc : 'rgba(255,255,255,.45)'; ctx.fillRect(px - 32, pad - 6, 64, 2);
+      // electromagnet at height y (the bottom of the held ball is y above the pad)
+      var yb = pad - 6 - st.y * k, magY = yb - 2 * R;
+      ctx.fillStyle = '#30353D'; rr(ctx, rod - 4, magY - 26, 19, 22, 4); ctx.fill();               // clamp on the rod
+      ctx.fillStyle = '#8A9099'; ctx.beginPath(); ctx.arc(rod + 5.5, magY - 15, 3, 0, 2 * Math.PI); ctx.fill();
+      ctx.fillStyle = lin(ctx, 0, magY - 20, 0, magY - 11, METAL); ctx.fillRect(rod + 15, magY - 20, px - 16 - rod - 15, 9);   // arm
+      ctx.fillStyle = lin(ctx, px - 16, 0, px + 16, 0, [[0, '#7A3F15'], [.5, '#E39A5A'], [1, '#6E3712']]);            // copper coil
+      ctx.fillRect(px - 16, magY - 32, 32, 28);
+      ctx.strokeStyle = 'rgba(90,40,10,.45)'; ctx.lineWidth = 1;
+      for (var w = magY - 30; w < magY - 5; w += 3) { ctx.beginPath(); ctx.moveTo(px - 16, w + .5); ctx.lineTo(px + 16, w + .5); ctx.stroke(); }
+      ctx.fillStyle = '#2E3238'; rr(ctx, px - 18, magY - 35, 36, 5, 2); ctx.fill(); rr(ctx, px - 18, magY - 5, 36, 5, 2); ctx.fill();
+      ctx.fillStyle = '#8D939C'; ctx.fillRect(px - 4, magY, 8, 2);                                  // pole piece
+      var lampOn = st.held && st.phase !== 'done' && !(st.ball > 0);                                 // lamp: on while the magnet holds
+      ctx.fillStyle = lampOn ? '#F5B82E' : '#5A5F68'; ctx.beginPath(); ctx.arc(px + 26, magY - 18, 4, 0, 2 * Math.PI); ctx.fill();
       // height arrow
-      ctx.strokeStyle = blue; ctx.fillStyle = blue; ctx.lineWidth = 1.2; ctx.setLineDash([4, 4]);
-      ctx.beginPath(); ctx.moveTo(px + 40, yb); ctx.lineTo(px + 40, pad); ctx.stroke(); ctx.setLineDash([]);
-      ctx.font = '600 13px ' + font; ctx.textAlign = 'left';
-      ctx.fillText('y = ' + (st.y * 100).toFixed(1) + ' cm', px + 48, (yb + pad) / 2);
-      // ball
-      var by = yb - R + st.ball * (pad - yb);
-      var g = ctx.createRadialGradient(px - 3, by - 3, 1, px, by, R);
-      g.addColorStop(0, txt); g.addColorStop(1, mut);
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, Math.min(by, pad - R), R, 0, 2 * Math.PI); ctx.fill();
-      // timer box with cables
-      var bx = narrow ? W * 0.56 : W * 0.6, bw = narrow ? W - bx - 12 : Math.min(300, W - bx - 30), byy = narrow ? 70 : 90, bh = 96;
-      ctx.strokeStyle = grid; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.moveTo(px + 16, magY - 16); ctx.lineTo(bx - 24, magY - 16); ctx.lineTo(bx - 24, byy + 30); ctx.lineTo(bx, byy + 30); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(px + 30, pad + 4); ctx.lineTo(bx - 12, pad + 4); ctx.lineTo(bx - 12, byy + bh - 20); ctx.lineTo(bx, byy + bh - 20); ctx.stroke();
-      ctx.fillStyle = panel; ctx.strokeStyle = grid;
-      ctx.beginPath(); ctx.rect(bx, byy, bw, bh); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = mut; ctx.font = '11px ' + font; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-      ctx.fillText(PL.t('ff.timer'), bx + bw / 2, byy + 8);
-      ctx.fillStyle = yel; ctx.font = '600 ' + (narrow ? Math.min(26, Math.floor(bw / 6.2)) : 34) + 'px ui-monospace, Menlo, Consolas, monospace'; ctx.textBaseline = 'middle';
-      ctx.fillText(st.shown.toFixed(4) + ' s', bx + bw / 2, byy + bh / 2 + 6);
+      ctx.strokeStyle = acc; ctx.fillStyle = acc; ctx.lineWidth = 1.3; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(px + 42, yb); ctx.lineTo(px + 42, pad - 6); ctx.stroke(); ctx.setLineDash([]);
+      ctx.beginPath(); ctx.moveTo(px + 36, yb); ctx.lineTo(px + 48, yb); ctx.moveTo(px + 36, pad - 6); ctx.lineTo(px + 48, pad - 6); ctx.stroke();
+      ctx.font = '600 13px ' + font; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText('y = ' + (st.y * 100).toFixed(1) + ' cm', px + 52, (yb + pad - 6) / 2);
+      // steel ball
+      var by = Math.min(yb - R + st.ball * (pad - 6 - yb), pad - 6 - R);
+      var g = ctx.createRadialGradient(px - 3, by - 4, 1, px, by, R + 1);
+      g.addColorStop(0, '#FFFFFF'); g.addColorStop(.3, '#C9CED6'); g.addColorStop(.85, '#5E6570'); g.addColorStop(1, '#3A3F47');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, by, R, 0, 2 * Math.PI); ctx.fill();
+      // timer box, cables (red from the magnet, black from the pad)
+      var bw = narrow ? Math.min(150, W - px - 70) : Math.min(230, W * 0.34), bh = narrow ? 84 : 104;
+      var bx = W - bw - (narrow ? 10 : 30), byy = narrow ? 60 : 84;
+      ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+      ctx.strokeStyle = '#C0392B'; ctx.beginPath(); ctx.moveTo(px, magY - 35);
+      ctx.bezierCurveTo(px + 40, magY - 80, bx - 60, byy - 10, bx, byy + bh * .35); ctx.stroke();
+      ctx.strokeStyle = '#2C3E50'; ctx.beginPath(); ctx.moveTo(px + 34, pad);
+      ctx.bezierCurveTo(px + 110, pad + 8, bx - 40, byy + bh + 70, bx + bw * .5, byy + bh); ctx.stroke();
+      ctx.lineCap = 'butt';
+      ctx.fillStyle = lin(ctx, 0, byy, 0, byy + bh, [[0, '#3B414B'], [1, '#22262D']]); rr(ctx, bx, byy, bw, bh, 12); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.fillRect(bx + 6, byy + 2, bw - 12, 2);
+      var lx = bx + 10, ly = byy + 12, lw = bw - 20, lh = bh * .5;
+      ctx.fillStyle = '#0D1A12'; rr(ctx, lx, ly, lw, lh, 6); ctx.fill();
+      ctx.fillStyle = '#8CF5A8'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      ctx.font = '600 ' + Math.min(narrow ? 24 : 32, Math.floor(lw / 5.6)) + 'px ui-monospace, Menlo, Consolas, monospace';
+      ctx.fillText(st.shown.toFixed(4), lx + lw - 22, ly + lh / 2 + 1);
+      ctx.fillStyle = '#4E8F62'; ctx.font = '12px ' + font; ctx.fillText('s', lx + lw - 8, ly + lh / 2 + 2);
+      ctx.fillStyle = '#AEB4BE'; ctx.font = '11px ' + font; ctx.textAlign = 'left';
+      ctx.direction = PL.lang() === 'ar' ? 'rtl' : 'ltr';
+      ctx.textAlign = 'center'; ctx.fillText(PL.t('ff.timer'), bx + bw / 2, byy + bh - 14);
+      ctx.direction = 'ltr';
+      ctx.fillStyle = st.busy ? '#F1C40F' : '#2ECC71'; ctx.beginPath(); ctx.arc(bx + 18, byy + bh - 14, 4, 0, 2 * Math.PI); ctx.fill();
       if (hand) {
-        ctx.fillStyle = mut; ctx.font = '11px ' + font; ctx.textBaseline = 'top';
-        ctx.fillText(PL.t('ff.stopwatch'), bx + bw / 2, byy + bh + 16);
-        ctx.fillStyle = blue; ctx.font = '600 26px ui-monospace, Menlo, Consolas, monospace';
+        ctx.fillStyle = mut; ctx.font = '11px ' + font; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+        ctx.direction = PL.lang() === 'ar' ? 'rtl' : 'ltr';
+        ctx.fillText(PL.t('ff.stopwatch'), bx + bw / 2, byy + bh + 16); ctx.direction = 'ltr';
+        ctx.fillStyle = acc; ctx.font = '600 26px ui-monospace, Menlo, Consolas, monospace';
         var sw = st.phase === 'running' ? (performance.now() - tStart) / 1000 : (st.hand || 0);
         ctx.fillText(sw.toFixed(2) + ' s', bx + bw / 2, byy + bh + 34);
         if (st.phase === 'running') requestAnimationFrame(draw);

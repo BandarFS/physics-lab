@@ -15,6 +15,11 @@
      graph.update(table.rows());   // redraw with new data
      graph.result()                // the fit: { m, um, c, uc, chi2r, r2, n, ... }
      graph.image()                 // PNG picture for the report
+   The student's own line (D39): add  own: true, id: 'lab-g1'  and the best-fit
+   line is hidden. Two handles let the student drag their own straight line;
+   graph.result() is then that line { own, m, c, x1, y1, x2, y2, n },
+   graph.bestFit() the hidden least-squares fit (for comparison only), and
+   onLine(line) runs while the line moves. The handles are saved on this device.
    Colours come from css/site.css (D20).
    ============================================================ */
 (function () {
@@ -24,6 +29,15 @@
   PL.Graph = function (host, o) {
     var state = { fit: o.fit !== false, origin: !!o.origin, triangle: o.triangle !== false };
     var rows = [], fit = null, hover = -1;
+    var own = !!o.own, HKEY = own && o.id ? 'physicslab.line.' + o.id : null, hand = null, moved = false, drag = -1, box0 = null;
+    if (HKEY) try { var hs = JSON.parse(localStorage.getItem(HKEY)); if (Array.isArray(hs) && hs.length === 2) { hand = hs; moved = true; } } catch (e) {}
+    function saveHand() { if (HKEY) try { localStorage.setItem(HKEY, JSON.stringify(hand)); } catch (e) {} }
+    function ownLine() {
+      if (!hand) return null;
+      var m = (hand[1][1] - hand[0][1]) / (hand[1][0] - hand[0][0]);
+      return { own: true, m: m, c: hand[0][1] - m * hand[0][0], x1: hand[0][0], y1: hand[0][1], x2: hand[1][0], y2: hand[1][1], n: pts().length,
+        at: function (x) { return hand[0][1] + m * (x - hand[0][0]); } };
+    }
 
     host.innerHTML = '';
     host.classList.add('pl-graph');
@@ -46,8 +60,8 @@
     }
     function build() {
       bar.innerHTML = '';
-      bar.appendChild(chip('fit', 'lab.gFit'));
-      if (state.fit) {
+      if (!own) bar.appendChild(chip('fit', 'lab.gFit'));
+      if (state.fit && !own) {
         bar.appendChild(chip('origin', 'lab.gOrigin'));
         bar.appendChild(chip('triangle', 'lab.gTriangle'));
       }
@@ -106,7 +120,7 @@
       ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
 
       var P = pts();
-      fit = state.fit ? PL.fit(P, { origin: state.origin }) : null;
+      fit = state.fit || own ? PL.fit(P, { origin: state.origin }) : null;
       var R = ranges(P);
       var tx = PL.niceTicks(R.x0, R.x1, W < 480 ? 4 : 7), ty = PL.niceTicks(R.y0, R.y1, H < 300 ? 4 : 6);
       ctx.font = '12px ' + C.font;
@@ -115,6 +129,11 @@
       sx = (W - pad.l - pad.r) / (tx.hi - tx.lo); sy = (H - pad.t - pad.b) / (ty.hi - ty.lo);
       X = function (v) { return pad.l + (v - tx.lo) * sx; };
       Y = function (v) { return H - pad.b - (v - ty.lo) * sy; };
+      box0 = { x0: tx.lo, x1: tx.hi, y0: ty.lo, y1: ty.hi };
+      if (own && !moved && P.length >= 2) {     // until the student moves it: flat through the middle, so they must tilt it
+        var ym = P.reduce(function (a, p) { return a + p.y; }, 0) / P.length, span = R.x1 - R.x0;
+        hand = [[R.x0 + .15 * span, ym], [R.x1 - .1 * span, ym]];
+      }
 
       // grid + tick labels
       ctx.lineWidth = 1; ctx.strokeStyle = C.grid; ctx.fillStyle = C.muted; ctx.direction = 'ltr';
@@ -146,8 +165,17 @@
       ctx.save();
       ctx.beginPath(); ctx.rect(pad.l, pad.t, W - pad.l - pad.r, H - pad.t - pad.b); ctx.clip();
 
+      // the student's own line, with a dashed slope triangle between the handles
+      if (own && hand) {
+        var L = ownLine();
+        ctx.strokeStyle = C.accent; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(X(tx.lo), Y(L.at(tx.lo))); ctx.lineTo(X(tx.hi), Y(L.at(tx.hi))); ctx.stroke();
+        ctx.setLineDash([5, 4]); ctx.strokeStyle = C.muted; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(X(L.x1), Y(L.y1)); ctx.lineTo(X(L.x2), Y(L.y1)); ctx.lineTo(X(L.x2), Y(L.y2)); ctx.stroke();
+        ctx.setLineDash([]);
+      }
       // fit line
-      if (fit) {
+      if (fit && !own) {
         ctx.strokeStyle = C.accent; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(X(tx.lo), Y(fit.at(tx.lo))); ctx.lineTo(X(tx.hi), Y(fit.at(tx.hi))); ctx.stroke();
         if (state.triangle) triangle(ctx, C, P);
@@ -172,6 +200,11 @@
       P.forEach(function (p, i) {
         ctx.beginPath(); ctx.arc(X(p.x), Y(p.y), i === hover && !forPrint ? 6 : 4.5, 0, 2 * Math.PI);
         ctx.fillStyle = C.ink; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = C.bg; ctx.stroke();
+      });
+
+      if (own && hand) hand.forEach(function (h, i) {
+        ctx.beginPath(); ctx.arc(X(h[0]), Y(h[1]), drag === i ? 12 : 10, 0, 2 * Math.PI);
+        ctx.fillStyle = C.accent; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = C.bg; ctx.stroke();
       });
 
       if (!P.length) {
@@ -209,6 +242,16 @@
 
     function writeOut(P) {
       out.innerHTML = '';
+      if (own) {
+        var L = ownLine();
+        if (!L) { out.appendChild(PL.el('p', 'pl-hint', PL.t('lab.gNeed'))); return; }
+        var p = PL.el('p', 'pl-res');
+        p.appendChild(PL.el('span', 'pl-res-k', PL.t('lab.gOwnPts')));
+        p.appendChild(PL.el('span', 'ltr pl-res-v', '(' + PL.fmt(L.x1, 4) + ', ' + PL.fmt(L.y1, 4) + ')   (' + PL.fmt(L.x2, 4) + ', ' + PL.fmt(L.y2, 4) + ')'));
+        out.appendChild(p);
+        out.appendChild(PL.el('p', 'pl-hint', PL.t('lab.gOwnHelp')));
+        return;
+      }
       if (!state.fit) return;
       if (!fit) { out.appendChild(PL.el('p', 'pl-hint', PL.t('lab.gNeed'))); return; }
       var su = o.slopeUnit ? ' ' + o.slopeUnit : '';
@@ -231,8 +274,40 @@
     }
 
     /* ---------- hover / tap: show the nearest point ---------- */
+    function grab(ev) {                // the student's line: press on a handle to move it
+      if (!own || !hand) return false;
+      var r = cv.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top, best = -1, bd = 30 * 30;
+      hand.forEach(function (h, i) { var dx = X(h[0]) - mx, dy = Y(h[1]) - my, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = i; } });
+      if (best < 0) return false;
+      drag = best; moved = true; tip.hidden = true;
+      try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
+      ev.preventDefault(); draw(); return true;
+    }
+    function move(ev) {
+      var r = cv.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top, b = box0;
+      var x = b.x0 + (mx - pad.l) / sx, y = b.y0 + (H - pad.b - my) / sy;
+      x = Math.max(b.x0, Math.min(b.x1, x)); y = Math.max(b.y0, Math.min(b.y1, y));
+      var other = hand[1 - drag][0], gap = (b.x1 - b.x0) * .04;
+      if (Math.abs(x - other) < gap) x = other + (x >= other ? gap : -gap);   // keep the two handles apart
+      hand[drag] = [x, y]; draw();
+      if (o.onLine) o.onLine(ownLine());
+    }
+    function release() { if (drag < 0) return; drag = -1; moved = true; saveHand(); draw(); if (o.onLine) o.onLine(ownLine()); }
+    if (own) {
+      cv.style.touchAction = 'none';
+      cv.addEventListener('pointerdown', function (ev) { grab(ev); });
+      cv.addEventListener('pointerup', release);
+      cv.addEventListener('pointercancel', release);
+    }
+
+    function onHandle(mx, my) {
+      return own && hand && hand.some(function (h) { var dx = X(h[0]) - mx, dy = Y(h[1]) - my; return dx * dx + dy * dy < 30 * 30; });
+    }
     function near(ev) {
+      if (drag >= 0) { move(ev); return; }
       var r = cv.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top;
+      if (own) cv.style.cursor = onHandle(mx, my) ? 'grab' : '';
+      if (onHandle(mx, my)) { tip.hidden = true; if (hover >= 0) { hover = -1; draw(); } return; }
       var P = pts(), best = -1, bd = 24 * 24;
       P.forEach(function (p, i) { var dx = X(p.x) - mx, dy = Y(p.y) - my, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = i; } });
       if (best !== hover) { hover = best; draw(); }
@@ -248,7 +323,7 @@
       tip.style.top = Math.max(4, Y(p.y) - tip.offsetHeight - 12) + 'px';
     }
     cv.addEventListener('pointermove', near);
-    cv.addEventListener('pointerdown', near);
+    cv.addEventListener('pointerdown', function (ev) { if (drag < 0) near(ev); });
     cv.addEventListener('pointerleave', function () { hover = -1; tip.hidden = true; draw(); });
 
     if (window.ResizeObserver) new ResizeObserver(size).observe(box);
@@ -262,7 +337,9 @@
 
     return {
       update: function (r) { rows = r || []; draw(); },
-      result: function () { return fit; },
+      result: function () { return own ? ownLine() : fit; },
+      bestFit: function () { return fit; },
+      resetLine: function () { hand = null; moved = false; if (HKEY) try { localStorage.removeItem(HKEY); } catch (e) {} draw(); },
       settings: function () { return Object.assign({}, state); },
       slopeUnit: o.slopeUnit || '',
       // A sharp picture for the report, drawn at a fixed size

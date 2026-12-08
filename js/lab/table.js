@@ -11,6 +11,9 @@
          { key: 'uN', label: 'lab02.colUN', compute: function (r) { return Math.sqrt(r.N); } }
        ],
        // { key: 'src', label: 'lab02.colSrc', text: true } is a column of words, not numbers
+       // { key: 'tm', label: 'f02.colTm', input: true, check: function (r) { return mean; }, tol: function (w) { return 0.001; } }
+       //   is a column the STUDENT works out (D39): the box turns green when right, red when wrong
+       noAdd: true,                      // hide "add a row" (rows come from the apparatus)
        rows: [],                         // starting rows (optional)
        minRows: 5,                       // empty rows shown so the student can type
        onChange: function (rows) { ... } // e.g. redraw the graph
@@ -95,11 +98,14 @@
             if (c.text) inp.dataset.text = '1';
             inp.value = raw[c.key] === undefined ? '' : raw[c.key];
             inp.setAttribute('aria-label', PL.t(c.label) + ' ' + (ri + 1));
-            mark(inp);
+            mark(inp); if (c.check) judge(inp, c, raw);
             inp.addEventListener('input', function () {
               raw[c.key] = inp.value; mark(inp);
-              refreshCalc(row, raw); changed();
+              refreshCalc(row, raw);
+              Array.prototype.forEach.call(row.querySelectorAll('input[data-check]'), function (x) { judge(x, cols[+x.dataset.check], raw); });
+              changed();
             });
+            if (c.check) inp.dataset.check = String(cols.indexOf(c));
             inp.addEventListener('keydown', function (e) {
               if (e.key === 'Enter') { e.preventDefault(); moveDown(ri, c.key); }
             });
@@ -121,6 +127,24 @@
       var bad = !inp.dataset.text && inp.value.trim() !== '' && !PL.isNum(PL.parse(inp.value));
       inp.classList.toggle('is-bad', bad);
       inp.setAttribute('aria-invalid', bad ? 'true' : 'false');
+    }
+    // A box the student works out: right (green) or wrong (red)
+    function judge(inp, c, raw) {
+      var v = PL.parse(inp.value), w = c.check(solve(raw)), st = null;
+      if (inp.value.trim() !== '' && PL.isNum(w)) st = PL.isNum(v) && Math.abs(v - w) <= c.tol(w);
+      inp.classList.toggle('is-ok', st === true);
+      inp.classList.toggle('is-wrong', st === false);
+      return st;
+    }
+    function allChecked() {
+      var list = data.filter(function (r) { return !isEmpty(r); });
+      return list.length > 0 && list.every(function (raw) {
+        return cols.every(function (c) {
+          if (!c.check) return true;
+          var w = c.check(solve(raw)), v = PL.parse(raw[c.key]);
+          return PL.isNum(w) && PL.isNum(v) && Math.abs(v - w) <= c.tol(w);
+        });
+      });
     }
     function refreshCalc(row, raw) {
       var r = solve(raw), tds = row.children;
@@ -150,7 +174,8 @@
       var csv = PL.el('button', 'btn btn-ghost pl-btn', PL.t('lab.tCsv'));
       csv.type = 'button';
       csv.addEventListener('click', downloadCSV);
-      foot.appendChild(add); foot.appendChild(clr); foot.appendChild(csv);
+      if (!opts.noAdd) foot.appendChild(add);
+      foot.appendChild(clr); foot.appendChild(csv);
     }
 
     function toCSV() {
@@ -172,6 +197,8 @@
     return {
       rows: rows,
       columns: cols,
+      allChecked: allChecked,
+      raw: function () { return data.filter(function (r) { return !isEmpty(r); }).map(function (r) { return Object.assign({}, r); }); },
       addRow: function (obj) {
         // fill the first empty row, or add a new one
         var i = data.findIndex(isEmpty);
