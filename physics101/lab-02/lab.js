@@ -9,7 +9,7 @@
      5. PL.Steps          derivations with «التالي» and «فهمت» (D36)
      6. PL.Graph own:true the student's own line (D39)
      7. PL.Check/PL.Done  answer boxes and the circle beside each question
-     8. PL.Ask / PL.Report  written answers and the report (D25)
+     8. PL.Ask / PL.Quiz / PL.Report  written answers, test yourself (optional), report (D25)
    This file only wires them together.
    ⚠️ VERIFY: the release delay range (3–9 ms), the timer scatter (0.3 ms),
    and the 1 mm height uncertainty used for χ² (03.1.02).
@@ -144,6 +144,13 @@
   $('cer').addEventListener('input', function () { checkAll(); });
   function q4ok() { return cer.items().every(function (x) { return x.a.length >= 10; }); }
 
+  /* ---------- Test yourself: optional, no circle, does not hold back the report ---------- */
+  var quiz = PL.Quiz($('quiz'), {
+    questions: [1, 2, 3].map(function (i, k) {
+      return { q: 'f02.k' + i, opts: ['a', 'b', 'c'].map(function (x) { return 'f02.k' + i + x; }), right: [1, 0, 2][k], exp: 'f02.k' + i + 'e' };
+    })
+  });
+
   /* ---------- Advanced: release delay δ from t̄ against √y ---------- */
   PL.Steps($('der2'), {
     id: V + '-der2',
@@ -276,7 +283,8 @@
         { graph: g2, caption: 'f02.g2', fitLines: false },
         { ask: askB, caption: 'f02.advH' }] },
       { title: 'lab.rResult', items: [{ lines: resultLines }] },
-      { title: 'lab.rCER', items: [{ ask: cer }] }
+      { title: 'lab.rCER', items: [{ ask: cer }] },
+      { title: 'lab.rQuiz', items: [{ quiz: quiz }] }
     ]
   });
 
