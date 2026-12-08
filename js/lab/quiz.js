@@ -59,6 +59,7 @@
       var s = result();
       score.textContent = s.done ? PL.t('lab.qScore', { s: s.right, n: s.total }) : '';
       again.textContent = PL.t('lab.qReset');
+      if (window.PL_math) window.PL_math.render(grid);   // equations in an explanation (D28)
     }
     function result() {
       return {

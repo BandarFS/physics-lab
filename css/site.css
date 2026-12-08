@@ -374,7 +374,7 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
 .pl-graph-box { position: relative; height: 380px; margin-top: 12px; }
 @media (max-width: 760px) { .pl-graph-box { height: 300px; } }
 .pl-graph-box canvas { touch-action: pan-y; }
-.pl-tip {
+.pl-tip { pointer-events: none;
   position: absolute; pointer-events: none; padding: 6px 10px; border-radius: 10px;
   background: var(--c-ink); color: var(--c-bg); font-size: var(--fs-tiny); line-height: 1.5; white-space: nowrap;
 }
@@ -594,3 +594,65 @@ a.g01-next:hover { transform: translateY(-2px); }
 .m01-res td, .m01-res th { white-space: nowrap; }
 .lab-fig .f-ball { fill: var(--c-muted); }
 .lab-fig .f-tick-s line { stroke: var(--c-ink); stroke-width: 1.2; }
+
+/* ---------- 16. Clean lab page (D35–D39): thin lines between sections, few boxes, the student works ----------
+   First used by physics101/lab-02/. Later labs copy that page. */
+.lab-clean { max-width: 820px; margin-inline: auto; padding-top: 48px; padding-bottom: var(--sec-y); }
+.lab-head h1 { font-size: clamp(30px, 5.5vw, 44px); line-height: 1.2; font-weight: 700; margin: 6px 0 28px; text-wrap: balance; }
+.lab-sep { border: 0; border-top: 1px solid var(--c-line); margin: 44px 0; }
+.lab-sep-big { border-top: 2px dashed var(--c-line-strong); margin: 64px 0 20px; }
+.lab-h { display: flex; gap: 12px; align-items: baseline; font-size: 22px; font-weight: 700; line-height: 1.4; margin: 0 0 12px; }
+.lab-h .n { color: var(--c-accent); }
+.lab-sub { font-size: 18px; font-weight: 700; margin: 26px 0 10px; }
+.lab-goal { font-size: 19px; line-height: 1.85; }
+.lab-simple { border-inline-start: 3px solid var(--c-accent); padding-inline-start: 16px; color: var(--c-muted); margin-top: 16px; line-height: 1.85; }
+.lab-simple b { color: var(--c-ink); }
+.lab-q { margin-top: 44px; }
+.lab-q:first-of-type { margin-top: 12px; }
+.lab-qh { display: flex; gap: 12px; align-items: center; font-size: 19px; font-weight: 700; margin: 0 0 10px; }
+.lab-eq { margin: 10px 0; overflow-x: auto; }
+.lab-line { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; direction: ltr; font-size: 18px; margin: 14px 0; }
+.lab-tag { font-size: 13px; font-weight: 500; color: var(--c-muted); border: 1px solid var(--c-line-strong); border-radius: var(--radius-pill); padding: 2px 10px; }
+/* the circle beside each question: green when done */
+.pl-dot { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--c-line-strong); display: inline-grid; place-items: center; color: #fff; font-size: 14px; transition: background .3s, border-color .3s; }
+.pl-dot.is-done { background: #22A559; border-color: #22A559; }
+.pl-dot.is-done::after { content: "✓"; }
+/* boxes the student fills: dashed until answered, then green (right) or red (wrong) */
+.pl-box { width: 6.4em; min-height: 42px; border: 1.5px dashed var(--c-muted); border-radius: 10px; background: var(--c-bg); color: var(--c-ink); font: inherit; font-size: 16px; text-align: center; padding: 0 6px; }
+select.pl-box { width: auto; padding: 0 10px; cursor: pointer; }
+.pl-box.is-ok, .pl-table input.is-ok { border: 1.5px solid var(--c-good); background: var(--c-good-bg); }
+.pl-box.is-wrong, .pl-table input.is-wrong { border: 1.5px solid var(--c-bad); background: var(--c-bad-bg); }
+.pl-fb { font-size: 15px; min-height: 1.6em; margin-top: 6px; line-height: 1.7; }
+.pl-fb.is-ok { color: var(--c-good); }
+.pl-fb.is-wrong { color: var(--c-bad); }
+/* step-by-step derivation (js/lab/steps.js, D36) */
+.pl-steps-list { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-direction: column; gap: 6px; }
+.pl-step { display: flex; align-items: center; gap: 14px; padding: 8px 14px; border-radius: 14px; opacity: .5; }
+.pl-step.is-now { opacity: 1; background: var(--c-badge-2-bg); }
+.pl-step-say { flex: none; width: 160px; font-size: var(--fs-small); font-weight: 600; color: #E0702A; }
+.pl-step-eq { flex: 1; text-align: center; font-size: 19px; overflow-x: auto; }
+.pl-step-n { align-self: center; margin: 0; }
+@media (max-width: 600px) {
+  .pl-step { flex-direction: column; align-items: stretch; gap: 2px; }
+  .pl-step-say { width: auto; text-align: center; }
+  .pl-step-eq { font-size: 17px; }
+}
+/* the advanced part, folded (D35) */
+.lab-adv { border-top: 1px solid var(--c-line); }
+.lab-adv summary { cursor: pointer; list-style: none; padding: 18px 4px; font-size: 20px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: var(--tap); }
+.lab-adv summary::-webkit-details-marker { display: none; }
+.lab-arr { color: var(--c-accent); transition: transform .25s; }
+.lab-adv[open] .lab-arr { transform: rotate(180deg); }
+.lab-adv-in { padding: 0 4px 28px; }
+/* the free-fall apparatus on a light page band (D39): half-realistic, not a dark simulation box */
+.cnt.ff { background: var(--c-band); color: var(--c-ink); }
+.cnt.ff .cnt-controls { border-top-color: var(--c-line); }
+.cnt.ff .cnt-label, .cnt.ff .cnt-unit { color: var(--c-muted); }
+.cnt.ff .cnt-step { border-color: var(--c-line-strong); color: var(--c-ink); background: var(--c-bg); }
+.cnt.ff .cnt-v { border-color: var(--c-line-strong); background: var(--c-bg); color: var(--c-ink); }
+.cnt.ff .pl-chip { background: var(--c-bg); color: var(--c-ink); border-color: var(--c-line-strong); }
+.cnt.ff .pl-chip[aria-pressed="true"] { background: var(--c-accent); color: var(--c-on-accent); border-color: var(--c-accent); }
+.cnt.ff .cnt-status { color: var(--c-muted); }
+.cnt.ff .cnt-status.pl-bad { color: var(--c-bad); }
+.cnt.ff .cnt-status.is-ok { color: var(--c-accent); }
+@media (prefers-reduced-motion: reduce) { .pl-dot, .lab-arr { transition: none; } }

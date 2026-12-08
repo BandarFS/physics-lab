@@ -3,7 +3,7 @@
    IMPORTANT: when you change any file listed below, raise VERSION
    by one (v1 -> v2). That tells every device to fetch the new copy.
    ============================================================ */
-var VERSION = 'v21';
+var VERSION = 'v23';
 var CACHE = 'physics-lab-' + VERSION;
 
 var PRECACHE = [
@@ -29,6 +29,8 @@ var PRECACHE = [
   'js/lab/identity.js',
   'js/lab/histogram.js',
   'js/lab/ask.js',
+  'js/lab/check.js',
+  'js/lab/steps.js',
   'js/math.js',
   'js/engines/strings.js',
   'js/engines/counting.js',
