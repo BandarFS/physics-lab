@@ -601,6 +601,19 @@ body.pl-noscroll { overflow: hidden; }
 .lab-fig .f-ring { stroke: var(--c-line-strong); stroke-width: 1.2; fill: none; }
 .lab-fig .f-hit { fill: var(--c-warm); }
 .m01-res td, .m01-res th { white-space: nowrap; }
+.m01-q .pl-box { width: 6.2em; min-height: 38px; }
+.m01-q td { white-space: nowrap; }
+.m01-q td:first-child { white-space: normal; min-width: 5.5em; }
+.m01-q th { white-space: normal; vertical-align: bottom; }
+@media (max-width: 520px) {
+  .m01-q .pl-box { width: 4.4em; font-size: 15px; padding: 0 2px; }
+  .m01-q td:first-child { min-width: 4.6em; }
+  .m01-q td, .m01-q th { padding-inline: 3px; }
+}
+.m01-pm span { color: var(--c-muted); }
+.m01-metals { max-width: 360px; margin-inline: auto; }
+.gg-drag { display: block; margin-top: 4px; font-size: var(--fs-small); }
+.gg-pan { margin-top: 8px; }
 .lab-fig .f-ball { fill: var(--c-muted); }
 .lab-fig .f-tick-s line { stroke: var(--c-ink); stroke-width: 1.2; }
 
