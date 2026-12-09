@@ -9,10 +9,12 @@
        type: 'vernier',                 // or 'micrometer'
        zero: 0.04,                      // zero error in mm (a systematic error)
        targets: [ { key: 'zero', label: 'gg.tZero' },
-                  { key: 'L', label: 'lab01.tL' }, { key: 'D', label: 'lab01.tD' } ],
+                  { key: 'L', label: 'lab01.tL', max: 5 }, { key: 'D', label: 'lab01.tD', max: 3 } ],   // max: readings wanted
        size: function (key, pos) { … },  // true size in mm of this target at position pos (zero → 0)
-       onReading: function (key, mm, pos) { … }   // a correct reading
+       onReading: function (key, mm, pos) { … },  // a correct reading
+       done: function (key) { … }        // optional: how many readings of key are already in the table
      });
+     vern.reset()   // a new student ID: start again from place 1
    A "practice" target is always added: random sizes, nothing goes to the tables.
    Vernier: 0.02 mm (50 divisions over 49 mm). Micrometer: 0.01 mm (0.5 mm pitch, 50 divisions).
    Colours come from css/site.css (--c-sim-*) and follow the display mode.
@@ -29,7 +31,7 @@
   PL.GaugePanel = function (host, o) {
     var S = SPEC[o.type], isV = o.type === 'vernier';
     var targets = o.targets.concat([{ key: 'practice', label: 'gg.tPractice' }]);
-    var st = { key: targets[0].key, pos: {}, zoom: 1, v0: null, tries: 0, typed: '', msg: '', msgKind: '' };
+    var st = { key: targets[0].key, pos: {}, zoom: 0, v0: null, tries: 0, typed: '', msg: '', msgKind: '' };   // zoom 0: choose from the width
     var practice = null;   // { s } for the practice target
 
     host.innerHTML = '';
@@ -41,7 +43,12 @@
     host.appendChild(stage); host.appendChild(ctl); host.appendChild(status);
 
     function round(x) { return Math.round(x / S.lc) * S.lc; }
-    function pos() { return st.pos[st.key] || 1; }
+    function pos() {                       // the place being measured: after the readings already in the table
+      if (!st.pos[st.key]) st.pos[st.key] = (o.done && st.key !== 'practice' ? o.done(st.key) || 0 : 0) + 1;
+      return st.pos[st.key];
+    }
+    function target() { return targets.filter(function (x) { return x.key === st.key; })[0]; }
+    function full() { var t = target(); return !!(t.max && pos() > t.max); }
     function trueSize() {
       if (st.key === 'practice') return practice.s;
       return st.key === 'zero' ? 0 : o.size(st.key, pos());
@@ -81,11 +88,13 @@
         [1, 2, 4, 8].forEach(function (z) {
           zg.appendChild(chip(PL.iso('×' + z), st.zoom === z, function () { st.zoom = z; st.v0 = null; build(); draw(); }));
         });
-        var l = PL.el('button', 'cnt-step', '‹'); l.type = 'button'; l.setAttribute('aria-label', PL.t('gg.panL'));
-        var r = PL.el('button', 'cnt-step', '›'); r.type = 'button'; r.setAttribute('aria-label', PL.t('gg.panR'));
+        var pr = PL.el('div', 'cnt-row gg-pan'); pr.dir = 'ltr'; zg.parentNode.appendChild(pr);   // the arrows on their own row
+        var l = PL.el('button', 'cnt-step', '←'); l.type = 'button'; l.setAttribute('aria-label', PL.t('gg.panL'));
+        var r = PL.el('button', 'cnt-step', '→'); r.type = 'button'; r.setAttribute('aria-label', PL.t('gg.panR'));
         l.addEventListener('click', function () { pan(-span() / 4); });
         r.addEventListener('click', function () { pan(span() / 4); });
-        zg.appendChild(l); zg.appendChild(r);
+        pr.appendChild(l); pr.appendChild(r);
+        zg.parentNode.appendChild(PL.el('span', 'pl-hint gg-drag', PL.t('gg.dragHint')));
       }
       var act = PL.el('div', 'cnt-actions'); ctl.appendChild(act);
       var lab = PL.el('label', 'gg-read');
@@ -97,7 +106,7 @@
       lab.appendChild(input); lab.appendChild(PL.el('span', 'cnt-unit ltr', 'mm'));
       act.appendChild(lab);
       act.appendChild(button('btn btn-primary pl-btn', 'gg.check', check));
-      if (st.key !== 'zero') act.appendChild(button('btn btn-ghost pl-btn', st.key === 'practice' ? 'gg.another' : 'gg.newPos', next));
+      if (st.key !== 'zero' && !full()) act.appendChild(button('btn btn-ghost pl-btn', st.key === 'practice' ? 'gg.another' : 'gg.newPos', next));
       status.textContent = st.msg; status.className = 'cnt-status' + (st.msgKind ? ' ' + st.msgKind : '');
       cv.setAttribute('aria-label', PL.t(isV ? 'gg.ariaV' : 'gg.ariaM'));
     }
@@ -120,6 +129,7 @@
       return PL.t('gg.howM', { a: PL.iso(sl.toFixed(1) + ' mm'), n: k, b: PL.iso((k * 0.01).toFixed(2) + ' mm'), r: PL.iso(r.toFixed(2) + ' mm') });
     }
     function check() {
+      if (full()) { say(PL.t('gg.full', { n: target().max }), 'is-ok'); return; }
       var v = PL.parse(String(st.typed).replace(/[−–]/g, '-'));
       var r = reading();
       if (!PL.isNum(v)) { say(PL.t('gg.typeFirst'), 'pl-bad'); return; }
@@ -132,7 +142,7 @@
           var was = pos();
           st.pos[st.key] = was + 1; st.typed = ''; st.v0 = null;
           build(); draw();
-          say(PL.t('gg.right', { r: PL.iso(r.toFixed(2) + ' mm'), n: was }), 'is-ok');
+          say(PL.t('gg.right', { r: PL.iso(r.toFixed(2) + ' mm'), n: was }) + (full() ? ' ' + PL.t('gg.full', { n: target().max }) : ''), 'is-ok');
         }
         return;
       }
@@ -163,6 +173,7 @@
       var b = stage.getBoundingClientRect();
       dpr = Math.min(window.devicePixelRatio || 1, 3);
       W = Math.max(280, b.width); H = isV ? 240 : 230;
+      if (isV && !st.zoom) { st.zoom = W < 600 ? 4 : 2; st.v0 = null; build(); }
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       cv.style.width = W + 'px'; cv.style.height = H + 'px';
       draw();
@@ -184,7 +195,7 @@
       // which target and position
       ctx.fillStyle = C.mut; ctx.font = '12px ' + C.font; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
       var t = targets.filter(function (x) { return x.key === st.key; })[0];
-      var tag = PL.t(t.label) + (st.key === 'zero' || st.key === 'practice' ? '' : ' · ' + PL.t('gg.posN', { n: pos() }));
+      var tag = PL.t(t.label) + (st.key === 'zero' || st.key === 'practice' ? '' : full() ? ' ✓' : ' · ' + PL.t('gg.posN', { n: pos() }));
       ctx.direction = PL.lang() === 'ar' ? 'rtl' : 'ltr';
       ctx.textAlign = PL.lang() === 'ar' ? 'right' : 'left';
       ctx.fillText(tag, PL.lang() === 'ar' ? W - 12 : 12, 10);
@@ -295,6 +306,7 @@
 
     return {
       setZero: function (z) { o.zero = z; st.v0 = null; draw(); },
+      reset: function () { st.pos = {}; reset(); build(); draw(); },
       redraw: function () { st.v0 = null; draw(); }
     };
   };

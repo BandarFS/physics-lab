@@ -79,7 +79,13 @@
     'gg.howV': 'المسطرة الرئيسية قبل صفر الورنية: {a}. وخط الورنية المنطبق رقمه {n}، أي {n} × ⁦0.02⁩ = {b}. القراءة = {r}. اكتبها ثم اضغط «تحقّق».',
     'gg.howM': 'الجلبة: {a}. والأسطوانة على الخط: {n}، أي {n} × ⁦0.01⁩ = {b}. القراءة = {r}. اكتبها ثم اضغط «تحقّق».',
     'gg.howMneg': 'صفر الأسطوانة فوق الخط الأفقي، والخط يقابل {n}. إذن القراءة سالبة: −(50 − {n}) × ⁦0.01⁩ = {r}. هذا خطأ صفر سالب. اكتبها ثم اضغط «تحقّق».',
-    'gg.zoomHint': 'صغير؟ اختر تكبير ×4 أو ×8'
+    'gg.zoomHint': 'صغير؟ اختر تكبير ×4 أو ×8',
+    'gg.full': 'اكتملت قراءات هذه الكمية ({n}). اختر كمية أخرى من «ماذا تقيس؟».',
+    'gg.dragHint': 'اسحب الرسم بإصبعك يمينًا أو يسارًا، أو استعمل الأسهم.',
+    'rp.aria': 'سطح مائل طويل عليه كرة فولاذية، وبوابتان ضوئيتان، ومؤقّت رقمي، وساعة يدوية',
+    'rp.ready': 'استعد',
+    'rp.missed': 'وصلت الكرة ولم تبدأ ساعتك. اضغط «استعد» وحاول من جديد.',
+    'rp.armed': 'انتبه: البوابة ستُطلق الكرة في لحظة لا تعرفها. اضغط «ابدأ الساعة» حين تراها تتحرك، ثم «أوقف الساعة» حين تسمعها تضرب الحاجز في الأسفل. (أو استعمل زر المسافة)'
   });
   Object.assign(S.en, {
     'gg.ariaV': 'Vernier caliper: the main scale in millimetres, the blue vernier scale under it, and the object between the jaws',
@@ -108,7 +114,13 @@
     'gg.howV': 'Main scale before the vernier zero: {a}. The vernier line that lines up is number {n}, so {n} × 0.02 = {b}. Reading = {r}. Type it, then press “Check”.',
     'gg.howM': 'Sleeve: {a}. Thimble on the line: {n}, so {n} × 0.01 = {b}. Reading = {r}. Type it, then press “Check”.',
     'gg.howMneg': 'The thimble zero is above the horizontal line, and the line meets {n}. So the reading is negative: −(50 − {n}) × 0.01 = {r}. This is a negative zero error. Type it, then press “Check”.',
-    'gg.zoomHint': 'Too small? Choose zoom ×4 or ×8'
+    'gg.zoomHint': 'Too small? Choose zoom ×4 or ×8',
+    'gg.full': 'All readings of this quantity are done ({n}). Choose another quantity under “What are you measuring?”.',
+    'gg.dragHint': 'Drag the drawing left or right with your finger, or use the arrows.',
+    'rp.aria': 'A long sloping track with a steel ball, two light gates, a digital timer and a hand stopwatch',
+    'rp.ready': 'Get ready',
+    'rp.missed': 'The ball arrived but your watch never started. Press “Get ready” and try again.',
+    'rp.armed': 'Watch: the gate will let the ball go at a moment you do not know. Press “Start the watch” when you see it move, then “Stop the watch” when you hear it hit the stop at the bottom. (Or use the space bar.)'
   });
 })();
 

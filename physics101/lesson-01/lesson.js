@@ -1,30 +1,68 @@
 /* ============================================================
-   03.2.01 Physics 101, Lesson 01: Graphs.
-   Three small "try it" boxes; everything else is text in strings.js.
-     1. Choose the scale (the 1-2-5 rule)
-     2. Draw the best line yourself (drag two points; χ² tells you how close)
-     3. Straighten a curve: y against t, then y against t² (shared PL.Graph)
+   03.2.01 Physics 101, Lesson 01: Graphs (clean template, D35–D39).
+   The student works, the page checks (PL.Check). A circle beside each "try it":
+     sc   choose the scale: largest value ÷ squares, then round UP to 1-2-5 (Dr. Bandar's rule)
+     —    by hand and by computer: data table, printable paper (paper.html), copy for a spreadsheet
+     fit  draw the best line yourself (drag two points; above/below and error-bar counts)
+     sl   slope of your own line from its two points, with the unit
+     lin  predict, then straighten a curve: y against t, then y against t² (shared PL.Graph)
+   Advanced (folded): χ² of the student's own line, the best fit, common straightening tricks.
    Then the shared Test yourself (PL.Quiz). No report: this is a lesson.
    Colours come from css/site.css and follow the display mode.
    ============================================================ */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
+  // a table cell whose number stays left-to-right inside Arabic text
+  function td(text) { var c = PL.el('td'); c.appendChild(PL.el('span', 'ltr', text)); return c; }
   function col(n, f) { return PL.cssVar(n, f); }
 
   /* ---------- 1. Choose the scale ---------- */
   (function scale() {
     var host = $('scale'), MAX = 37.4, N = 10, pick = 0;
+    function rel(w) { return Math.abs(w) * 0.006 + 1e-9; }
+    var cDiv = PL.Check($('scDiv'), { want: function () { return MAX / N; }, tol: rel, onChange: done });
+    // practice: [largest, unit, squares, division, scale]
+    var ROWS = [[0.90, 'm', 10, 0.09, 0.1], [7.3, 'N', 8, 0.9125, 1], [14, 's', 10, 1.4, 2]], boxes = [];
+    var tab = $('scPract');
+    function head() {          // only the header row changes with the language; the boxes stay
+      var old = tab.querySelector('thead'); if (old) old.remove();
+      var tr = PL.el('tr');
+      ['g01.scMax', 'g01.scN', 'g01.scDiv', 'g01.scRes'].forEach(function (k) { tr.appendChild(PL.el('th', null, PL.t(k))); });
+      var th = PL.el('thead'); th.appendChild(tr); tab.insertBefore(th, tab.firstChild);
+    }
+    head();
+    var tb = PL.el('tbody'); tab.appendChild(tb);
+    ROWS.forEach(function (r) {
+      var tr = PL.el('tr');
+      tr.appendChild(td(r[0] + ' ' + r[1]));
+      tr.appendChild(td(String(r[2])));
+      var a = PL.el('input', 'pl-box'), b = PL.el('input', 'pl-box');
+      a.setAttribute('aria-label', r[0] + ' / ' + r[2]); b.setAttribute('aria-label', 'scale ' + r[1]);
+      var td1 = PL.el('td'), td2 = PL.el('td'), u = PL.el('span', null, ' ' + r[1]);
+      td2.dir = 'ltr';
+      td1.appendChild(a); td2.appendChild(b); td2.appendChild(u);
+      tr.appendChild(td1); tr.appendChild(td2); tb.appendChild(tr);
+      boxes.push(PL.Check(a, { want: function () { return r[3]; }, tol: rel, onChange: done }));
+      boxes.push(PL.Check(b, { want: function () { return r[4]; }, tol: rel, onChange: done }));
+    });
+    function done() {
+      var all = cDiv.ok() && pick === 5 && boxes.every(function (x) { return x.ok(); });
+      PL.Done('sc', all);
+      var fb = $('scFb');
+      fb.textContent = boxes.every(function (x) { return x.ok(); }) ? PL.t('g01.scDone') : '';
+      fb.className = 'pl-fb' + (fb.textContent ? ' is-ok' : '');
+    }
     var bar = PL.el('div', 'pl-tools'), fig = PL.el('div', 'g01-ruler'), out = PL.el('p', 'pl-verdict');
     out.setAttribute('aria-live', 'polite');
     host.appendChild(bar); host.appendChild(fig); host.appendChild(out);
     function render() {
       bar.innerHTML = '';
-      bar.appendChild(PL.el('span', 'pl-hint', PL.t('g01.scPick')));
+      bar.appendChild(PL.el('span', 'pl-hint', PL.t('g01.scStep2')));
       [1, 2, 3, 4, 5, 10].forEach(function (s) {
         var b = PL.el('button', 'pl-chip', PL.iso(s + ' cm')); b.type = 'button';
         b.setAttribute('aria-pressed', pick === s ? 'true' : 'false');
-        b.addEventListener('click', function () { pick = s; render(); });
+        b.addEventListener('click', function () { pick = s; render(); done(); });
         bar.appendChild(b);
       });
       fig.innerHTML = ''; out.textContent = ''; out.className = 'pl-verdict';
@@ -57,16 +95,67 @@
       out.textContent = msg;
       out.classList.add(good ? 'is-in' : 'is-out');
     }
-    document.addEventListener('langchange', render);
-    render();
+    document.addEventListener('langchange', function () { render(); head(); done(); });
+    render(); done();
   })();
 
-  /* ---------- 2. Draw the best line yourself ---------- */
+  /* ---------- Shared data: a cart rolling down a slope, v = 0.12 + 1.46 t, fixed scatter (σ = 0.04 m/s) ---------- */
+  var CART = [[0.1, 0.285], [0.2, 0.38], [0.3, 0.565], [0.4, 0.74], [0.5, 0.825], [0.6, 0.98], [0.7, 1.165]];
+
+  /* ---------- By hand and by computer ---------- */
+  (function hand() {
+    var tab = $('cartT');
+    function render() {
+      tab.innerHTML = '';
+      var tr = PL.el('tr');
+      ['g01.colT', 'g01.colV', 'g01.colS'].forEach(function (k) { tr.appendChild(PL.el('th', null, PL.t(k))); });
+      var th = PL.el('thead'); th.appendChild(tr); tab.appendChild(th);
+      var tb = PL.el('tbody');
+      CART.forEach(function (p) {
+        var r = PL.el('tr');
+        r.appendChild(td(p[0].toFixed(1))); r.appendChild(td(p[1].toFixed(3))); r.appendChild(td('0.04'));
+        tb.appendChild(r);
+      });
+      tab.appendChild(tb);
+    }
+    render();
+    document.addEventListener('langchange', render);
+
+    // the spreadsheet figure: cells and points
+    var NS = 'http://www.w3.org/2000/svg';
+    function add(g, tag, at, text) {
+      var e = document.createElementNS(NS, tag);
+      Object.keys(at).forEach(function (k) { e.setAttribute(k, at[k]); });
+      if (text !== undefined) e.textContent = text;
+      g.appendChild(e); return e;
+    }
+    var cells = $('pcCells'), pts = $('pcPts');
+    CART.forEach(function (p, i) {
+      var y = 40 + i * 20;
+      add(cells, 'rect', { x: 10, y: y, width: 70, height: 20 }); add(cells, 'rect', { x: 80, y: y, width: 70, height: 20 });
+      add(cells, 'text', { x: 45, y: y + 14 }, p[0].toFixed(1)); add(cells, 'text', { x: 115, y: y + 14 }, p[1].toFixed(3));
+    });
+    function cx(t) { return 205 + t / 0.8 * 230; }
+    function cy(v) { return 185 - v / 1.4 * 160; }
+    add(pts, 'line', { 'class': 'g01-trend', x1: cx(0), y1: cy(0.12), x2: cx(0.8), y2: cy(0.12 + 1.4643 * 0.8) });
+    CART.forEach(function (p) { add(pts, 'circle', { 'class': 'g01-pt', cx: cx(p[0]), cy: cy(p[1]), r: 4 }); });
+
+    // copy as tab-separated text, ready to paste into cell A1
+    $('copyBtn').addEventListener('click', function () {
+      var txt = 't (s)\tv (m/s)\n' + CART.map(function (p) { return p[0] + '\t' + p[1]; }).join('\n');
+      var msg = $('copyMsg');
+      function ok() { msg.textContent = PL.t('g01.copied'); }
+      function fail() { msg.textContent = PL.t('g01.copyFail'); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, fail);
+      else fail();
+    });
+  })();
+
+  /* ---------- Draw the best line yourself (its line feeds the slope boxes and the advanced χ²) ---------- */
+  var Line = { H: null, listeners: [] };
   (function fitLine() {
     var host = $('fitline');
-    // A cart rolling down a slope: v = 0.12 + 1.45 t, with fixed scatter (σ = 0.04 m/s)
-    var P = [[0.1, 0.285], [0.2, 0.38], [0.3, 0.565], [0.4, 0.74], [0.5, 0.825], [0.6, 0.98], [0.7, 1.165]]
-      .map(function (p) { return { x: p[0], y: p[1], ey: 0.04 }; });
+    var P = CART.map(function (p) { return { x: p[0], y: p[1], ey: 0.04 }; });
     var best = PL.fit(P), chiMin = best.chi2;
     var X0 = 0, X1 = 0.8, Y0 = 0, Y1 = 1.4;
     var START = [{ x: 0.1, y: 0.5 }, { x: 0.7, y: 0.8 }];
@@ -169,23 +258,25 @@
     }
 
     function report() {
-      var L = line(), c2 = chi(L);
+      var L = line();
       var inBar = P.filter(function (p) { return Math.abs(p.y - (L.m * p.x + L.c)) <= p.ey; }).length;
-      var a = H[0].x < H[1].x ? H[0] : H[1], b = a === H[0] ? H[1] : H[0];
+      var above = P.filter(function (p) { return p.y > L.m * p.x + L.c; }).length, below = P.length - above;
+      var good = inBar >= 6 && Math.abs(above - below) <= 2;
       out.innerHTML = '';
-      function res(k, v, big) {
-        var p = PL.el('p', 'pl-res' + (big ? ' pl-res-big' : ''));
+      function res(k, v) {
+        var p = PL.el('p', 'pl-res');
         var key = PL.el('span', 'pl-res-k'); key.innerHTML = PL.t(k); p.appendChild(key);
         p.appendChild(PL.el('span', 'pl-res-v ltr', v)); out.appendChild(p);
       }
-      res('g01.fitChi', PL.fmt(c2, 3), true);
-      res('g01.fitMin', PL.fmt(chiMin, 3));
+      res('g01.fitAbove', String(above));
+      res('g01.fitBelow', String(below));
       res('g01.fitIn', inBar + ' / ' + P.length);
-      res('g01.fitSlope', 'Δv/Δt = (' + b.y.toFixed(3) + ' − ' + a.y.toFixed(3) + ') / (' + b.x.toFixed(3) + ' − ' + a.x.toFixed(3) + ') = ' +
-        PL.fmt(L.m, 3) + ' m/s²');
-      if (showBest) res('g01.fitBest', 'a = ' + PL.fmtU(best.m, best.um) + ' m/s²,   v₀ = ' + PL.fmtU(best.c, best.uc) + ' m/s');
-      if (c2 < chiMin + 1.5) out.appendChild(PL.el('p', 'pl-verdict is-in', PL.t('g01.fitGood')));
-      if (window.PL_math) window.PL_math.render(out);
+      out.appendChild(PL.el('p', 'pl-verdict ' + (good ? 'is-in' : 'is-out'), PL.t(good ? 'g01.fitOk' : 'g01.fitNo')));
+      PL.Done('fit', good);
+      Line.good = good;
+      Line.H = H.map(function (h) { return { x: h.x, y: h.y }; });
+      Line.chi = chi(L); Line.chiMin = chiMin; Line.best = best; Line.n = P.length;
+      Line.listeners.forEach(function (f) { f(); });
     }
 
     function buttons() {
@@ -224,16 +315,28 @@
 
   /* ---------- 3. Straighten a curve (shared graph tool) ---------- */
   (function linearize() {
-    // A ball dropped from rest (g = 9.79 m/s²), timing scatter about 0.5 ms
-    var D = [[0.20, 0.2024], [0.40, 0.2857], [0.60, 0.3504], [0.80, 0.4040], [1.00, 0.4524], [1.20, 0.4949]]
+    // A ball dropped from rest (g = 9.81 m/s², D33), timing scatter about 0.4 ms
+    var D = [[0.20, 0.2022], [0.40, 0.2854], [0.60, 0.3500], [0.80, 0.4036], [1.00, 0.4519], [1.20, 0.4944]]
       .map(function (r) { return { y: r[0], uy: 0.002, t: r[1], t2: r[1] * r[1] }; });
-    var mode = 't', pick = $('linPick'), out = $('linOut');
+    var mode = 't', pick = $('linPick'), out = $('linOut'), guess = '', seenT2 = false, ask = $('linAsk');
     var hostT = PL.el('div'), hostT2 = PL.el('div');
     $('linGraph').appendChild(hostT); $('linGraph').appendChild(hostT2);
     var gT = PL.Graph(hostT, { x: 't', y: 'y', ey: 'uy', xLabel: 'g01.linColT', xUnit: 's', yLabel: 'g01.linColY', yUnit: 'm', fit: false, triangle: false });
     var gT2 = PL.Graph(hostT2, { x: 't2', y: 'y', ey: 'uy', xLabel: 'g01.linColT2', xUnit: 's²', yLabel: 'g01.linColY', yUnit: 'm', slopeUnit: 'm/s²', fit: true, triangle: true });
-    gT.update(D); gT2.update(D);
     function render() {
+      ask.innerHTML = '';
+      [['t', 'g01.linT'], ['t2', 'g01.linT2']].forEach(function (m) {
+        var b = PL.el('button', 'pl-chip', PL.t(m[1])); b.type = 'button';
+        b.setAttribute('aria-pressed', guess === m[0] ? 'true' : 'false');
+        b.disabled = !!guess;
+        b.addEventListener('click', function () { guess = m[0]; mode = m[0]; render(); });
+        ask.appendChild(b);
+      });
+      $('linBox').hidden = !guess;
+      if (!guess) return;
+      if (mode === 't2') seenT2 = true;
+      PL.Done('lin', seenT2);
+      $('linPred').textContent = PL.t(guess === 't' ? 'g01.linPredT' : 'g01.linPredT2');
       pick.innerHTML = '';
       [['t', 'g01.linT'], ['t2', 'g01.linT2']].forEach(function (m) {
         var b = PL.el('button', 'pl-chip', PL.t(m[1])); b.type = 'button';
@@ -242,10 +345,11 @@
         pick.appendChild(b);
       });
       hostT.hidden = mode !== 't'; hostT2.hidden = mode !== 't2';
+      if (mode === 't') gT.update(D); else gT2.update(D);   // draw only when visible, so the canvas has its size
       if (mode === 't') out.textContent = PL.t('g01.linCurve');
       else {
         var f = gT2.result();
-        out.innerHTML = PL.t('g01.linLine') + ' <span class="ltr">g = 2m = ' + (f ? PL.fmtU(2 * f.m, 2 * f.um) : '…') + ' m/s²</span>';
+        out.innerHTML = PL.t('g01.linLine') + ' <span class="ltr">m = ' + (f ? PL.fmt(f.m, 4) : '…') + ' m/s², &nbsp; g = 2 × ' + (f ? PL.fmt(f.m, 4) + ' = ' + PL.fmt(2 * f.m, 3) : '…') + ' m/s²</span>';
         if (window.PL_math) window.PL_math.render(out);
       }
     }
@@ -253,10 +357,58 @@
     render();
   })();
 
+  /* ---------- Slope of the student's own line ---------- */
+  (function slope() {
+    function pts() {
+      var H = Line.H; if (!H) return null;
+      var a = H[0].x < H[1].x ? H[0] : H[1], b = a === H[0] ? H[1] : H[0];
+      return { a: a, b: b, dv: b.y - a.y, dt: b.x - a.x };
+    }
+    var cDv = PL.Check($('slDv'), { want: function () { var p = pts(); return p ? p.dv : NaN; }, tol: function () { return 0.0021; }, onChange: all });
+    var cDt = PL.Check($('slDt'), { want: function () { var p = pts(); return p ? p.dt : NaN; }, tol: function () { return 0.0021; }, onChange: all });
+    var cM = PL.Check($('slM'), { want: function () { var p = pts(); return p ? p.dv / p.dt : NaN; }, tol: function (w) { return Math.abs(w) * 0.015 + 0.002; }, onChange: all });
+    var cU = PL.Check($('slU'), { want: function () { return 'm/s²'; }, onChange: all });
+    function all() {
+      var p = pts(), fb = $('slFb');
+      if (p) $('slPts').innerHTML = 'P₁ = (' + p.a.x.toFixed(3) + ' s, ' + p.a.y.toFixed(3) + ' m/s) &nbsp;&nbsp; P₂ = (' + p.b.x.toFixed(3) + ' s, ' + p.b.y.toFixed(3) + ' m/s)';
+      [cDv, cDt, cM, cU].forEach(function (c) { c.test(); });
+      var far = p && p.dt >= 0.3, ok = cDv.ok() && cDt.ok() && cM.ok() && cU.ok();
+      fb.className = 'pl-fb';
+      if (p && !far) { fb.textContent = PL.t('g01.slClose'); fb.classList.add('is-wrong'); }
+      else if (ok) { fb.innerHTML = PL.t('g01.slOk'); fb.classList.add('is-ok'); }
+      else fb.textContent = '';
+      PL.Done('sl', ok && far);
+    }
+    Line.listeners.push(all);
+    document.addEventListener('langchange', all);
+    all();
+  })();
+
+  /* ---------- Advanced: χ² of the student's own line ---------- */
+  (function chiBox() {
+    var out = $('chiOut');
+    function render() {
+      if (!Line.H) return;
+      out.innerHTML = '';
+      function res(k, v, big) {
+        var p = PL.el('p', 'pl-res' + (big ? ' pl-res-big' : ''));
+        p.appendChild(PL.el('span', 'pl-res-k', PL.t(k)));
+        p.appendChild(PL.el('span', 'pl-res-v ltr', v)); out.appendChild(p);
+      }
+      res('g01.chiYou', PL.fmt(Line.chi, 3), true);
+      res('g01.chiMin', PL.fmt(Line.chiMin, 3));
+      res('g01.chiDof', String(Line.n - 2));
+      var b = Line.best;
+      res('g01.fitBest', 'a = ' + PL.fmtU(b.m, b.um) + ' m/s²,   v₀ = ' + PL.fmtU(b.c, b.uc) + ' m/s');
+      if (Line.chi < Line.chiMin + 1.5) out.appendChild(PL.el('p', 'pl-verdict is-in', PL.t('g01.chiGood')));
+    }
+    Line.listeners.push(render);
+    document.addEventListener('langchange', render);
+    render();
+  })();
+
   /* ---------- Test yourself ---------- */
-  PL.Quiz($('quiz'), {
-    questions: [1, 2, 3, 4, 5, 6].map(function (i, k) {
-      return { q: 'g01.q' + i, opts: ['a', 'b', 'c'].map(function (x) { return 'g01.q' + i + x; }), right: [1, 1, 1, 2, 1, 1][k], exp: 'g01.q' + i + 'e' };
-    })
-  });
+  function qz(i, right) { return { q: 'g01.q' + i, opts: ['a', 'b', 'c'].map(function (x) { return 'g01.q' + i + x; }), right: right, exp: 'g01.q' + i + 'e' }; }
+  PL.Quiz($('quiz'), { questions: [qz(1, 1), qz(2, 1), qz(3, 1), qz(6, 1)] });
+  PL.Quiz($('quizAdv'), { questions: [qz(5, 1)] });
 })();

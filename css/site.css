@@ -579,10 +579,19 @@ body.pl-noscroll { overflow: hidden; }
 .g01-fit-box { width: 100%; }
 .g01-fit-box canvas { display: block; touch-action: none; cursor: grab; }
 .g01-lt td, .g01-lt th { text-align: center; }
-a.g01-next { display: flex; flex-direction: column; gap: 4px; color: var(--c-ink); border: 1px solid var(--c-accent); transition: transform .3s ease; }
-a.g01-next:hover { transform: translateY(-2px); }
-.g01-next-t { font-size: 22px; font-weight: 700; }
-@media (prefers-reduced-motion: reduce) { a.g01-next { transition: none; } }
+/* lesson 01 in the clean template (chat #12): spreadsheet figure, circles in headings */
+.lab-h .pl-dot { align-self: center; margin-inline-start: 4px; }
+.lab-fig .g01-sheet rect { fill: var(--c-bg); stroke: var(--c-line-strong); stroke-width: 1; }
+.lab-fig .g01-sheet .g01-cell-h { fill: var(--c-band); }
+.lab-fig .g01-cells text { fill: var(--c-ink); font-size: 12px; }
+.lab-fig .g01-chart { fill: var(--c-bg); stroke: var(--c-line-strong); stroke-width: 1; }
+.lab-fig .g01-trend { stroke: var(--c-accent); stroke-width: 2; }
+.lab-fig .g01-pt { fill: var(--c-ink); }
+.lab-fig .g01-eq { font-size: 14px; font-weight: 600; }
+.lab-line .pl-box { width: 6.4em; }
+#scPract .pl-box { width: 5.4em; min-height: 36px; }
+/* the basic straightening box shows only the line; the numbers come in the lesson's own sentence */
+#linGraph .pl-fit-out, #linGraph .pl-graph-bar { display: none; }
 .gg .cnt-stage canvas { touch-action: pan-y; }
 .gg-read { display: flex; align-items: center; gap: 8px; }
 .gg-input { width: 110px; }
@@ -592,6 +601,19 @@ a.g01-next:hover { transform: translateY(-2px); }
 .lab-fig .f-ring { stroke: var(--c-line-strong); stroke-width: 1.2; fill: none; }
 .lab-fig .f-hit { fill: var(--c-warm); }
 .m01-res td, .m01-res th { white-space: nowrap; }
+.m01-q .pl-box { width: 6.2em; min-height: 38px; }
+.m01-q td { white-space: nowrap; }
+.m01-q td:first-child { white-space: normal; min-width: 5.5em; }
+.m01-q th { white-space: normal; vertical-align: bottom; }
+@media (max-width: 520px) {
+  .m01-q .pl-box { width: 4.4em; font-size: 15px; padding: 0 2px; }
+  .m01-q td:first-child { min-width: 4.6em; }
+  .m01-q td, .m01-q th { padding-inline: 3px; }
+}
+.m01-pm span { color: var(--c-muted); }
+.m01-metals { max-width: 360px; margin-inline: auto; }
+.gg-drag { display: block; margin-top: 4px; font-size: var(--fs-small); }
+.gg-pan { margin-top: 8px; }
 .lab-fig .f-ball { fill: var(--c-muted); }
 .lab-fig .f-tick-s line { stroke: var(--c-ink); stroke-width: 1.2; }
 
@@ -656,3 +678,35 @@ select.pl-box { width: auto; padding: 0 10px; cursor: pointer; }
 .cnt.ff .cnt-status.pl-bad { color: var(--c-bad); }
 .cnt.ff .cnt-status.is-ok { color: var(--c-accent); }
 @media (prefers-reduced-motion: reduce) { .pl-dot, .lab-arr { transition: none; } }
+
+/* ---------- 17. Physics 101, Lesson 00 (why experiments): small pieces used only there ---------- */
+.i00-stage svg { width: 100%; max-width: 360px; height: auto; display: block; margin: 8px auto 0; }
+.i00-ink { stroke: var(--c-ink); stroke-width: 2; }
+.i00-floor { stroke: var(--c-ink); stroke-width: 3; stroke-linecap: round; }
+.i00-heavy { fill: var(--c-ink); }
+.i00-mag { fill: #B5652B; }
+.i00-light { fill: var(--c-warm); }
+.i00-lbl { fill: var(--c-bg); font-size: 12px; font-weight: 600; text-anchor: middle; font-family: var(--font-main); }
+.i00-lbl.is-out { fill: var(--c-muted); text-anchor: start; }
+.i00-quote { margin: 24px 0; padding: 4px 0; padding-inline-start: 18px; border-inline-start: 3px solid var(--c-warm); }
+.i00-quote p { font-size: 19px; line-height: 1.85; margin: 0 0 8px; }
+.i00-quote footer { font-size: var(--fs-small); color: var(--c-muted); }
+#cycle svg { width: 100%; max-width: 440px; height: auto; }
+.i00-arc { fill: none; stroke: var(--c-accent); stroke-width: 2; }
+.i00-arc.is-new { stroke-dasharray: 6 5; }
+.i00-arrhead { fill: var(--c-accent); }
+.i00-node { fill: var(--c-bg); stroke: var(--c-line-strong); stroke-width: 1.5; }
+.i00-node.is-first { stroke: var(--c-accent); stroke-width: 2; }
+.lab-fig .i00-node-t { fill: var(--c-ink); font-size: 15px; font-weight: 600; }
+.lab-fig .i00-mid { fill: var(--c-faint); font-size: 14px; }
+.lab-fig .i00-new { fill: var(--c-accent); font-size: 13px; }
+.lab-fig .i00-band { fill: var(--c-badge-2-bg); stroke: var(--c-accent); stroke-width: 1; stroke-dasharray: 4 3; }
+.i00-flow { list-style: none; padding: 0; margin: 14px 0 18px; display: flex; flex-wrap: wrap; gap: 8px 6px; counter-reset: i00; }
+.i00-flow li { counter-increment: i00; border: 1px solid var(--c-line-strong); border-radius: var(--radius-pill); padding: 4px 14px; font-size: 15px; display: inline-flex; align-items: center; gap: 6px; }
+.i00-flow li::before { content: counter(i00); color: var(--c-accent); font-weight: 700; font-size: 13px; }
+.i00-flow li.is-opt { border-style: dashed; color: var(--c-muted); }
+.i00-flow li:last-child { border-color: var(--c-accent); }
+.i00-clean { margin-top: 20px; padding: 16px 20px; border-radius: 14px; border: 2px solid var(--c-warm); }
+.i00-clean p { margin: 0; line-height: 1.85; }
+.i00-clean .i00-clean-h { font-weight: 700; font-size: 18px; color: var(--c-warm); margin-bottom: 4px; }
+.i00-dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #22A559; background: #22A559; vertical-align: -2px; }
