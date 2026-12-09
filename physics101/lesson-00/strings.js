@@ -92,7 +92,9 @@
     /* 7 */
     'i00.safeH': 'السلامة في المعمل الحقيقي',
     'i00.safeIntro': '<p>تجارب الموقع افتراضية وآمنة، لكن المعمل الحقيقي فيه كهرباء وأوزان وأجسام تتحرك. قبل أي تجربة حقيقية:</p>',
-    'i00.safe': '<ol><li>اقرأ خطوات التجربة قبل أن تلمس أي جهاز، واسأل المعيد إذا لم تتأكد.</li><li>لا أكل ولا شرب في المعمل، وأبعد السوائل عن الأجهزة.</li><li>الكهرباء: لا تشغّل الدائرة قبل أن يراجعها المعيد، وافصل المصدر قبل تغيير أي توصيلة.</li><li>الأجسام الساقطة والمتحركة: ثبّت الحامل جيدًا، وأبعد يدك ورأسك عن مسار الكرة أو العربة.</li><li>الأوزان والنوابض: ضع الأوزان بهدوء، ولا تشدّ النابض أكثر من حدّه.</li><li>الليزر (في مختبر 102): لا تنظر إلى الشعاع مباشرة ولا تُوجّهه إلى أحد.</li><li>أبلغ المعيد فورًا عن أي جهاز مكسور أو أي إصابة، مهما كانت صغيرة.</li><li>قبل أن تخرج: أطفئ الأجهزة ورتّب مكانك.</li></ol>',
+    'i00.safe': '<ol><li>اقرأ خطوات التجربة قبل أن تلمس أي جهاز، واسأل مشرف المعمل إذا لم تتأكد.</li><li>لا أكل ولا شرب في المعمل، وأبعد السوائل عن الأجهزة.</li><li>الكهرباء: لا تشغّل الدائرة قبل أن يراجعها مشرف المعمل، وافصل المصدر قبل تغيير أي توصيلة.</li><li>الأجسام الساقطة والمتحركة: ثبّت الحامل جيدًا، وأبعد يدك ورأسك عن مسار الكرة أو العربة.</li><li>الأوزان والنوابض: ضع الأوزان بهدوء، ولا تشدّ النابض أكثر من حدّه.</li><li>الأجهزة الساخنة والخاصة: لا تلمس سخّانًا أو جسمًا ساخنًا بيدك، واتبع تعليمات كل جهاز كما يشرحها مشرف المعمل.</li><li>أبلغ مشرف المعمل فورًا عن أي جهاز مكسور أو أي إصابة، مهما كانت صغيرة.</li></ol>',
+    'i00.cleanH': 'قبل أن تخرج: أهم قاعدة',
+    'i00.clean': 'خذ أوراقك وأغراضك معك، وارمِ المخلّفات في السلة، وأعد كل أداة إلى مكانها، وأطفئ الأجهزة، واترك طاولتك نظيفة كما وجدتها. المعمل يشترك فيه طلاب الشعب الأخرى بعدك.',
 
     /* 8 */
     'i00.quizH': 'اختبر نفسك',
@@ -196,7 +198,9 @@
 
     'i00.safeH': 'Safety in the real lab',
     'i00.safeIntro': '<p>The labs on this site are virtual and safe, but a real lab has electricity, weights and moving objects. Before any real experiment:</p>',
-    'i00.safe': '<ol><li>Read the steps before you touch any equipment, and ask your instructor if you are not sure.</li><li>No food or drink in the lab, and keep liquids away from the equipment.</li><li>Electricity: do not switch a circuit on before the instructor checks it, and switch the supply off before changing any connection.</li><li>Falling and moving objects: clamp the stand firmly, and keep your hands and head out of the path of the ball or cart.</li><li>Weights and springs: put weights down gently, and never stretch a spring past its limit.</li><li>Lasers (in the 102 lab): never look into the beam or point it at anyone.</li><li>Tell the instructor at once about any broken equipment or any injury, however small.</li><li>Before you leave: switch the equipment off and tidy your place.</li></ol>',
+    'i00.safe': '<ol><li>Read the steps before you touch any equipment, and ask your lab instructor if you are not sure.</li><li>No food or drink in the lab, and keep liquids away from the equipment.</li><li>Electricity: do not switch a circuit on before your lab instructor checks it, and switch the supply off before changing any connection.</li><li>Falling and moving objects: clamp the stand firmly, and keep your hands and head out of the path of the ball or cart.</li><li>Weights and springs: put weights down gently, and never stretch a spring past its limit.</li><li>Hot and special equipment: never touch a heater or a hot object with your bare hand, and follow each device’s instructions as your lab instructor explains them.</li><li>Tell your lab instructor at once about any broken equipment or any injury, however small.</li></ol>',
+    'i00.cleanH': 'Before you leave: the most important rule',
+    'i00.clean': 'Take your papers and belongings with you, put rubbish in the bin, return every instrument to its place, switch the equipment off, and leave your bench as clean as you found it. Other sections use the lab after you.',
 
     'i00.quizH': 'Test yourself',
     'i00.tag': 'Optional',

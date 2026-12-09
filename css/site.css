@@ -684,4 +684,7 @@ select.pl-box { width: auto; padding: 0 10px; cursor: pointer; }
 .i00-flow li::before { content: counter(i00); color: var(--c-accent); font-weight: 700; font-size: 13px; }
 .i00-flow li.is-opt { border-style: dashed; color: var(--c-muted); }
 .i00-flow li:last-child { border-color: var(--c-accent); }
+.i00-clean { margin-top: 20px; padding: 16px 20px; border-radius: 14px; border: 2px solid var(--c-warm); }
+.i00-clean p { margin: 0; line-height: 1.85; }
+.i00-clean .i00-clean-h { font-weight: 700; font-size: 18px; color: var(--c-warm); margin-bottom: 4px; }
 .i00-dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #22A559; background: #22A559; vertical-align: -2px; }
