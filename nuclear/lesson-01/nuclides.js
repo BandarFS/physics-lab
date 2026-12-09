@@ -1,6 +1,5 @@
 /* 05.1.01 Lesson 01: "How empty is the atom?", the nuclide builder, and Test yourself.
-   Test yourself is written here for now. When the shared Test-yourself tool (02.1) exists,
-   move these questions into it instead of copying this code. */
+   Test yourself uses the shared tool PL.Quiz (02.1); only the answer key is here. */
 (function () {
   'use strict';
   var D = window.L01_DATA, EL = window.L01_ELEMENTS, STABLE = window.L01_STABLE, LONG = window.L01_LONGLIVED;
@@ -117,46 +116,17 @@
     if (btns[idx] && !btns[idx].disabled) btns[idx].focus();
   }
 
-  /* ---------- 3. Test yourself ---------- */
-  var QUIZ = [{ k: 'q1', right: 0 }, { k: 'q2', right: 1 }, { k: 'q3', right: 1 }, { k: 'q4', right: 1 }, { k: 'q5', right: 2 }, { k: 'q6', right: 1 }];
-  var answers = QUIZ.map(function () { return -1; });
-  var box = document.getElementById('quiz-box'), score = document.getElementById('quiz-score');
-
-  function renderQuiz() {
-    box.innerHTML = '';
-    QUIZ.forEach(function (q, qi) {
-      var card = el('div', 'card l01-q');
-      card.appendChild(el('p', 'l01-q-text', (qi + 1) + '. ' + t('l01.' + q.k)));
-      var list = el('div', 'l01-q-opts'); list.setAttribute('role', 'group');
-      ['a', 'b', 'c'].forEach(function (letter, oi) {
-        var b = el('button', null, t('l01.' + q.k + letter)); b.type = 'button';
-        var answered = answers[qi] >= 0;
-        if (answered) {
-          b.disabled = true;
-          if (oi === q.right) b.classList.add('is-right');
-          else if (oi === answers[qi]) b.classList.add('is-wrong');
-        }
-        b.addEventListener('click', function () { answers[qi] = oi; renderQuiz(); });
-        list.appendChild(b);
-      });
-      card.appendChild(list);
-      if (answers[qi] >= 0) {
-        var exp = el('p', 'l01-q-exp');
-        exp.appendChild(el('strong', null, (answers[qi] === q.right ? t('l01.qRight') : t('l01.qWrong')) + ' '));
-        exp.appendChild(document.createTextNode(t('l01.' + q.k + 'e')));
-        card.appendChild(exp);
-      }
-      box.appendChild(card);
+  /* ---------- 3. Test yourself: the shared tool PL.Quiz (js/lab/quiz.js) ---------- */
+  if (window.PL && PL.Quiz) {
+    PL.Quiz(document.getElementById('quiz'), {
+      questions: [0, 1, 1, 1, 2, 1].map(function (right, i) {
+        var k = 'l01.q' + (i + 1);
+        return { q: k, opts: [k + 'a', k + 'b', k + 'c'], right: right, exp: k + 'e' };
+      })
     });
-    var done = answers.filter(function (a) { return a >= 0; }).length;
-    var right = answers.filter(function (a, i) { return a === QUIZ[i].right; }).length;
-    score.textContent = done ? fill(t('l01.qScore'), { s: right, n: QUIZ.length }) : '';
   }
-  document.getElementById('quiz-reset').addEventListener('click', function () {
-    answers = QUIZ.map(function () { return -1; }); renderQuiz();
-  });
 
-  function renderAll() { showScale(); renderCard(0); renderCard(1); renderRelation(); renderQuiz(); }
+  function renderAll() { showScale(); renderCard(0); renderCard(1); renderRelation(); }
   document.addEventListener('langchange', renderAll);
   renderAll();
 })();

@@ -3,7 +3,7 @@
    IMPORTANT: when you change any file listed below, raise VERSION
    by one (v1 -> v2). That tells every device to fetch the new copy.
    ============================================================ */
-var VERSION = 'v26';
+var VERSION = 'v29';
 var CACHE = 'physics-lab-' + VERSION;
 
 var PRECACHE = [
@@ -76,10 +76,15 @@ var PRECACHE = [
   'nuclear/lesson-01/data.js',
   'nuclear/lesson-01/zoom.js',
   'nuclear/lesson-01/nuclides.js',
+  'nuclear/lesson-01/img/hair-sem.jpg',
+  'nuclear/lesson-01/img/rbc-sem.jpg',
+  'nuclear/lesson-01/img/flu-tem.jpg',
   'nuclear/lab-02/',
   'nuclear/lab-02/index.html',
   'nuclear/lab-02/strings.js',
   'nuclear/lab-02/lab.js',
+  'nuclear/lab-02/lab.css',
+  'nuclear/lab-02/img/gm-tubes.jpg',
   'physics101/',
   'physics101/index.html',
   'physics101/strings.js',

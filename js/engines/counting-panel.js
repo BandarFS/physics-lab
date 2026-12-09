@@ -24,18 +24,52 @@
   'use strict';
   var PL = window.PL;
 
-  var audio = null;
-  function click(when) {                   // a short tick, like a real counter's speaker
+  /* ---------- Sound «أ» (D42): a dry tick, like a real counter's small speaker ----------
+     Each pulse is a short ring at 3.2 kHz, a very short crack, and a soft 850 Hz body,
+     about 9 ms long. Five versions, each a little higher or lower, so a run of clicks
+     never sounds like a machine gun. */
+  var audio = null, ticks = null, master = null;
+  function ctx() {
+    if (audio) return audio;
+    audio = new (window.AudioContext || window.webkitAudioContext)();
+    master = audio.createGain(); master.gain.value = 0.35; master.connect(audio.destination);
+    ticks = [];
+    var sr = audio.sampleRate, len = Math.floor(sr * 0.009);
+    [1, 0.95, 1.05, 0.975, 1.025].forEach(function (j) {
+      var buf = audio.createBuffer(1, len, sr), d = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) {
+        var t = i / sr;
+        d[i] = Math.exp(-t / 0.0011) * Math.sin(2 * Math.PI * 3200 * j * t) * 0.85 +
+               (Math.random() * 2 - 1) * Math.exp(-t / 0.00012) * 0.55 +
+               Math.exp(-t / 0.0018) * Math.sin(2 * Math.PI * 850 * j * t) * 0.25;
+        if (i < 8) d[i] *= i / 8;                // no hard edge at the start
+      }
+      ticks.push(buf);
+    });
+    return audio;
+  }
+  function click(when) {                   // one pulse, 'when' seconds from now
     try {
-      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-      var len = Math.floor(audio.sampleRate * 0.004), buf = audio.createBuffer(1, len, audio.sampleRate), d = buf.getChannelData(0);
-      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
-      var s = audio.createBufferSource(); s.buffer = buf;
-      var g = audio.createGain(); g.gain.value = 0.5;
-      s.connect(g); g.connect(audio.destination);
-      s.start(audio.currentTime + (when || 0));
+      var a = ctx();
+      if (a.state === 'suspended') a.resume();
+      var s = a.createBufferSource(); s.buffer = ticks[Math.floor(Math.random() * ticks.length)];
+      var g = a.createGain(); g.gain.value = 0.75 + Math.random() * 0.25;
+      s.connect(g); g.connect(master);
+      s.start(a.currentTime + 0.03 + (when || 0));
     } catch (e) { /* no sound: fine */ }
   }
+  // Clicks at a REAL rate (per second) for dt seconds: random (Poisson) times, like real decays.
+  // A long count is shown faster than real time, but the sound always keeps the real rate,
+  // so a quiet source still sounds quiet. Above ~300 clicks a second we play 300: it is a roar anyway.
+  function clicks(rate, dt) {
+    rate = Math.min(rate, 300);
+    var at = -Math.log(1 - Math.random()) / rate;
+    while (at < dt) { click(at); at += -Math.log(1 - Math.random()) / rate; }
+  }
+  // For a page that only wants to let the student hear the counter (lab-02 «اسمعه»)
+  PL.GMSound = {
+    play: function (rate, seconds) { clicks(rate, seconds); return seconds; }
+  };
 
   PL.CountingPanel = function (host, o) {
     var st = {
@@ -134,8 +168,12 @@
       var s = source(), n = st.rep;
       var list = o.engine.series({ kind: o.kind + '-rep', V: st.V, t: st.t, src: s.src }, n);
       st.busy = true; build(); shown.t = st.t;
-      var i = 0, step = reduce ? n : Math.max(1, Math.round(n / 60));
-      (function tick() {
+      var i = 0, step = reduce ? n : Math.max(1, Math.round(n / 60)), prev = performance.now();
+      var rate = list.reduce(function (a, b) { return a + b; }, 0) / (n * st.t);   // real counts per second
+      (function tick(now) {
+        now = now || performance.now();
+        if (st.sound) clicks(rate, Math.min(0.1, (now - prev) / 1000));
+        prev = now;
         i = Math.min(n, i + step);
         shown.N = list[i - 1];
         status.textContent = PL.t('cnt.repeating', { i: PL.iso(i), n: PL.iso(n) });
@@ -149,12 +187,12 @@
       })();
     }
 
-    // Play one reading: the counter runs up while the clock runs (faster than real time when long)
+    // Play one reading: the counter runs up while the clock runs (faster than real time when long; the sound never)
     function run(r, done) {
       st.busy = true; build(); status.classList.remove('pl-bad');
       status.textContent = PL.t('cnt.counting');
       var D = reduce ? 0.3 : (r.t <= 3 ? r.t : Math.min(3, 1 + Math.log10(r.t)));   // seconds on screen
-      var full = r.events.length === r.N, start = performance.now(), last = 0, ei = 0;
+      var full = r.events.length === r.N, start = performance.now(), lastNow = start, ei = 0;
       discharge = r.discharge;
       (function frame(now) {
         var e = Math.min(1, (now - start) / 1000 / D), s = e * r.t;
@@ -164,11 +202,12 @@
         shown.N = full ? ei : Math.round(r.N * e);
         shown.t = s;
         for (var f = 0; f < Math.min(fresh, 6); f++) flashes.push({ y: Math.random(), a: 1 });
-        if (st.sound && fresh) {
-          var dt = (s - last) / (r.t / D);           // real seconds in this frame
-          for (var c = 0; c < Math.min(fresh, 12); c++) click(Math.random() * dt);
+        if (st.sound) {
+          var wall = Math.min(0.1, (now - lastNow) / 1000);   // real seconds in this frame
+          if (r.t <= D && r.N / r.t <= 300) { for (var c = n0; c < ei; c++) click(Math.random() * wall); }  // shown in real time: each count is a click
+          else clicks(r.N / r.t, wall);                       // shown faster: keep the real rate
         }
-        last = s;
+        lastNow = now;
         draw();
         if (e < 1) { raf = requestAnimationFrame(frame); return; }
         shown.N = r.N; shown.t = r.t; draw();

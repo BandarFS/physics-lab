@@ -34,32 +34,29 @@
 </header>
 
 <main id="main">
+  <article class="wrap lab-clean">
+    <header class="lab-head">
+      <p class="kicker"><a href="../" data-i18n="l01.crumb">الفيزياء النووية · الدرس 01</a></p>
+      <h1 data-i18n="l01.h1">رحلة إلى داخل النواة</h1>
+    </header>
 
-  <!-- 1. Hero -->
-  <section class="hero wrap l01-hero">
-    <p class="l01-crumb fx"><a href="../" data-i18n="l01.crumb">الفيزياء النووية · الدرس 01</a></p>
-    <p class="kicker fx" data-i18n="l01.kicker">الدرس 01 · من المادة إلى الكواركات</p>
-    <h1 class="fx" data-i18n="l01.h1">رحلة إلى داخل النواة</h1>
-    <p class="lead fx2" data-i18n="l01.lead">نبدأ بكوب ماء على الطاولة، ثم نكبّر عشر مرات بعد عشر مرات حتى نصل إلى قلب الذرة. في الطريق سترى كم هي صغيرة النواة، وكم هي فارغة الذرة.</p>
-    <p class="l01-goal fx2" data-i18n="l01.goal">الهدف: أن تعرف حجم الذرة والنواة والنيوكليون بقوى العشرة ⁦(powers of ten)⁩، وأن تميّز بين النظائر والأيزوتونات والأيزوبارات والأيزومرات.</p>
-    <div class="actions fx2">
-      <a class="btn btn-primary" href="#zoom" data-i18n="l01.start">ابدأ الرحلة</a>
-      <a class="btn btn-ghost" href="#terms" data-i18n="l01.toTerms">المصطلحات</a>
-    </div>
-  </section>
+    <section aria-labelledby="h-goal">
+      <h2 class="lab-h" id="h-goal" data-i18n="l01.goalH">الهدف</h2>
+      <p class="lab-goal" data-i18n="l01.goal2"></p>
+      <p class="lab-simple"><b data-i18n="l01.simpleK">الهدف ببساطة:</b> <span data-i18n="l01.lead"></span></p>
+    </section>
 
-  <!-- 2. The zoom journey (powers of ten) -->
-  <section id="zoom" class="sec sim-band">
-    <div class="wrap">
-      <p class="kicker" data-i18n="l01.zKicker">جرّب بنفسك</p>
-      <h2 data-i18n="l01.zTitle">كل خطوة تكبير ×10</h2>
-      <p class="lead" data-i18n="l01.zLead">حرّك المؤشر، أو اضغط «تشغيل» لتأخذك المحاكاة في الرحلة كلها. الأحجام في الرسم محسوبة من القيم المقيسة، لا مرسومة باليد.</p>
+    <hr class="lab-sep">
+    <!-- 1. The zoom journey (powers of ten) -->
+    <section id="zoom" aria-labelledby="h-zoom">
+      <h2 class="lab-h" id="h-zoom"><span class="n ltr">1</span><span data-i18n="l01.zH">رحلة التكبير</span></h2>
+      <p class="lab-text" data-i18n="l01.zLead"></p>
 
       <div id="z-stage" class="l01-stage">
         <div class="l01-hud">
           <div class="l01-hud-text" aria-live="polite">
             <p class="l01-stop-name" id="z-name">كوب ماء</p>
-            <p class="l01-stop-desc" id="z-desc">كوب ماء عادي ارتفاعه نحو 10 سم، وقطرة تسقط فيه. هذا عالمنا اليومي: نقيسه بالسنتيمتر.</p>
+            <p class="l01-stop-desc" id="z-desc"></p>
           </div>
           <div class="l01-meter">
             <span class="l01-meter-row"><span data-i18n="l01.viewWidth">عرض المشهد</span> <span class="ltr sim-value" id="z-width">25.1 cm</span></span>
@@ -69,6 +66,11 @@
         </div>
         <div class="sim-box l01-box">
           <canvas id="z-canvas" role="img" aria-label="محاكاة تقريب من كوب ماء إلى داخل البروتون" data-i18n-attr="aria-label:l01.canvasAria"></canvas>
+          <figure id="z-photo" class="l01-photo" aria-live="polite">
+            <span class="l01-photo-tag" data-i18n="l01.phReal">صورة حقيقية</span>
+            <img src="img/hair-sem.jpg" alt="" width="180" height="180" decoding="async">
+            <figcaption><span class="l01-photo-cap"></span> <a href="#" target="_blank" rel="noopener"></a></figcaption>
+          </figure>
         </div>
         <div class="sim-controls">
           <button id="z-play" class="btn btn-sim" type="button">تشغيل</button>
@@ -82,17 +84,14 @@
         </div>
         <div class="l01-stops" role="group" aria-label="محطات الرحلة" data-i18n-attr="aria-label:l01.stopsLabel" id="z-stops"></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 3. How empty is the atom? -->
-  <section id="empty" class="sec">
-    <div class="wrap">
-      <p class="kicker center" data-i18n="l01.eKicker">تمرين ذهني</p>
-      <h2 class="sec-title" data-i18n="l01.eTitle">كم هي فارغة الذرة؟</h2>
-      <p class="sec-lead" data-i18n="l01.eLead">لنكبّر ذرة الهيدروجين حتى تصبح نواتها (بروتون واحد) بحجم شيء تعرفه. كم يصبح حجم الذرة كلها؟</p>
-
-      <div class="card card-outline l01-scale">
+    <hr class="lab-sep">
+    <!-- 2. How empty is the atom? -->
+    <section id="empty" aria-labelledby="h-empty">
+      <h2 class="lab-h" id="h-empty"><span class="n ltr">2</span><span data-i18n="l01.eTitle">كم هي فارغة الذرة؟</span></h2>
+      <p class="lab-text" data-i18n="l01.eLead"></p>
+      <div class="l01-scale">
         <p class="l01-label" data-i18n="l01.ePick">اجعل النواة بحجم:</p>
         <div class="l01-chips" role="group" id="e-opts">
           <button type="button" class="l01-chip" data-d="0.0005" aria-pressed="false" data-i18n="l01.o1">حبة رمل (0.5 ملم)</button>
@@ -102,65 +101,52 @@
         <p class="l01-label" data-i18n="l01.eThen">تصبح الذرة بقطر:</p>
         <p class="l01-big"><span class="ltr" id="e-out">630 m</span></p>
         <p class="l01-pitch" id="e-pitch"></p>
-        <p class="l01-note" data-i18n="l01.eNote">قارنّا نصف قطر بور ⁦(Bohr radius)⁩ للذرة بنصف قطر شحنة البروتون: النسبة نحو 63,000. الذرة ليس لها سطح حادّ، فهذه النسبة مقياس تقريبي للحجم.</p>
+        <p class="l01-note" data-i18n="l01.eNote"></p>
       </div>
+      <h3 class="lab-sub" data-i18n="l01.massTitle">والكتلة؟</h3>
+      <p class="lab-text" data-i18n="l01.massText"></p>
+      <h3 class="lab-sub" data-i18n="l01.densTitle">كثافة النواة</h3>
+      <p class="lab-text" data-i18n="l01.densText"></p>
+    </section>
 
-      <div class="grid2 l01-facts">
-        <div class="card card-outline">
-          <span class="card-title" data-i18n="l01.massTitle">والكتلة؟</span>
-          <span class="card-meta" data-i18n="l01.massText">كتلة البروتون أكبر من كتلة الإلكترون 1836 مرة. لذلك 99.95% من كتلة ذرة الهيدروجين في نواتها.</span>
-        </div>
-        <div class="card card-outline">
-          <span class="card-title" data-i18n="l01.densTitle">كثافة النواة</span>
-          <span class="card-meta" data-i18n="l01.densText">المادة النووية كثيفة جدًا: نحو ⁦2.3×10¹⁷ kg/m³⁩. ملعقة صغيرة منها (5 مل) كتلتها نحو مليار طن!</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. Key terms -->
-  <section id="terms" class="sec band">
-    <div class="wrap">
-      <p class="kicker center" data-i18n="l01.tKicker">المصطلحات</p>
-      <h2 class="sec-title" data-i18n="l01.tTitle">أسماء العائلة النووية</h2>
-      <p class="sec-lead" data-i18n="l01.tLead">كل نواة تُعرَّف بعددين: عدد البروتونات Z ويسمّى العدد الذري (atomic number)، وعدد النيوترونات N. ومجموعهما ⁦A = Z + N⁩ هو العدد الكتلي (mass number).</p>
-
-      <div class="card l01-notation">
+    <hr class="lab-sep">
+    <!-- 3. Key terms -->
+    <section id="terms" aria-labelledby="h-terms">
+      <h2 class="lab-h" id="h-terms"><span class="n ltr">3</span><span data-i18n="l01.termsH">المصطلحات</span></h2>
+      <p class="lab-text" data-i18n="l01.tLead"></p>
+      <div class="l01-notation">
         <div class="l01-nuc-big ltr" aria-label="oxygen-16: A = 16, Z = 8">
           <span class="l01-az"><span class="l01-a">16</span><span class="l01-z">8</span></span><span class="l01-sym">O</span>
           <span class="l01-n">8</span>
         </div>
         <div class="l01-notation-text">
-          <span class="card-title" data-i18n="l01.notTitle">طريقة الكتابة</span>
-          <span class="card-meta" data-i18n="l01.notText">نكتب A فوق رمز العنصر يسارًا، وZ تحته. مثال: نواة الأكسجين التي رأيناها في الرحلة.</span>
+          <span class="l01-term" data-i18n="l01.notTitle">طريقة الكتابة</span>
+          <span class="l01-tdesc" data-i18n="l01.notText"></span>
           <p class="l01-eq ltr math">A = Z + N &nbsp;·&nbsp; 16 = 8 + 8</p>
         </div>
       </div>
+      <dl class="l01-tlist">
+        <div><dt data-i18n="l01.t1n"></dt><dd data-i18n="l01.t1d"></dd></div>
+        <div><dt data-i18n="l01.t2n"></dt><dd data-i18n="l01.t2d"></dd></div>
+        <div><dt data-i18n="l01.t3n"></dt><dd data-i18n="l01.t3d"></dd></div>
+        <div><dt data-i18n="l01.t4n"></dt><dd data-i18n="l01.t4d"></dd></div>
+        <div><dt data-i18n="l01.t5n"></dt><dd data-i18n="l01.t5d"></dd></div>
+        <div><dt data-i18n="l01.t6n"></dt><dd data-i18n="l01.t6d"></dd></div>
+        <div><dt data-i18n="l01.t7n"></dt><dd data-i18n="l01.t7d"></dd></div>
+      </dl>
+      <p class="l01-tip" data-i18n="l01.tip"></p>
+    </section>
 
-      <div class="l01-terms">
-        <div class="card"><span class="l01-term" data-i18n="l01.t1n">عنصر (element)</span><span class="card-meta" data-i18n="l01.t1d">كل الذرات التي لها العدد نفسه من البروتونات Z. كل ذرة فيها 8 بروتونات هي أكسجين.</span></div>
-        <div class="card"><span class="l01-term" data-i18n="l01.t2n">مركّب (compound)</span><span class="card-meta" data-i18n="l01.t2d">مادة من عنصرين أو أكثر مرتبطة كيميائيًا، مثل الماء H₂O.</span></div>
-        <div class="card"><span class="l01-term" data-i18n="l01.t3n">نويدة (nuclide)</span><span class="card-meta" data-i18n="l01.t3d">نواة محددة بـ Z وN معًا (وبحالة طاقتها). مثل ¹⁶O أو ¹⁴C.</span></div>
-        <div class="card"><span class="l01-term" data-i18n="l01.t4n">نظائر (isotopes)</span><span class="card-meta" data-i18n="l01.t4d">نفس Z ومختلفة N. مثل ¹²C و¹⁴C: كلاهما كربون.</span></div>
-        <div class="card"><span class="l01-term" data-i18n="l01.t5n">أيزوتونات (isotones)</span><span class="card-meta" data-i18n="l01.t5d">نفس N ومختلفة Z. مثل ¹⁴C و¹⁶O: في كل منهما 8 نيوترونات.</span></div>
-        <div class="card"><span class="l01-term" data-i18n="l01.t6n">أيزوبارات (isobars)</span><span class="card-meta" data-i18n="l01.t6d">نفس A ومختلفة Z. مثل ¹⁴C و¹⁴N.</span></div>
-        <div class="card l01-wide"><span class="l01-term" data-i18n="l01.t7n">أيزومرات (isomers)</span><span class="card-meta" data-i18n="l01.t7d">نفس Z ونفس N، لكن النواة في حالة طاقة أعلى تبقى مدة قابلة للقياس. مثل ¹³⁷ᵐBa، عمر نصفه 2.552 دقيقة ويُطلق أشعة غاما طاقتها ⁦662 keV⁩. ستقيسه في التجربة 3.</span></div>
-      </div>
-      <p class="l01-tip" data-i18n="l01.tip">طريقة للحفظ بالإنجليزية: ⁦isotoPe = same Protons · isotoNe = same Neutrons · isobAr = same A · isomEr = Excited⁩</p>
-    </div>
-  </section>
-
-  <!-- 5. Build two nuclei -->
-  <section id="build" class="sec">
-    <div class="wrap">
-      <p class="kicker center" data-i18n="l01.bKicker">ابنِ نواتك</p>
-      <h2 class="sec-title" data-i18n="l01.bTitle">ابنِ نواتين وقارن بينهما</h2>
-      <p class="sec-lead" data-i18n="l01.bLead">أضف بروتونات ونيوترونات لكل نواة، ثم انظر ما العلاقة بينهما.</p>
+    <hr class="lab-sep">
+    <!-- 4. Build two nuclei -->
+    <section id="build" aria-labelledby="h-build">
+      <h2 class="lab-h" id="h-build"><span class="n ltr">4</span><span data-i18n="l01.bTitle">ابنِ نواتين وقارن بينهما</span></h2>
+      <p class="lab-text" data-i18n="l01.bLead"></p>
       <div class="grid2 l01-builder">
-        <div class="card card-outline l01-nuc" id="nucA" data-z="6" data-n="6">
+        <div class="l01-nuc" id="nucA" data-z="6" data-n="6">
           <span class="l01-label" data-i18n="l01.nucA">النواة الأولى</span>
         </div>
-        <div class="card card-outline l01-nuc" id="nucB" data-z="6" data-n="8">
+        <div class="l01-nuc" id="nucB" data-z="6" data-n="8">
           <span class="l01-label" data-i18n="l01.nucB">النواة الثانية</span>
         </div>
       </div>
@@ -168,38 +154,32 @@
         <span class="l01-label" data-i18n="l01.rel">العلاقة بينهما:</span>
         <span class="l01-rel-text" id="b-rel"></span>
       </div>
-      <p class="l01-note center" data-i18n="l01.bLimit">هذه الأداة تغطي العناصر من الهيدروجين ⁦(Z = 1)⁩ إلى الكالسيوم ⁦(Z = 20)⁩.</p>
-    </div>
-  </section>
+      <p class="l01-note" data-i18n="l01.bLimit"></p>
+    </section>
 
-  <!-- 6. Test yourself -->
-  <section id="quiz" class="sec band">
-    <div class="wrap">
-      <p class="kicker center" data-i18n="l01.qKicker">اختبر نفسك</p>
-      <h2 class="sec-title" data-i18n="l01.qTitle">ستة أسئلة سريعة</h2>
-      <div class="l01-quiz" id="quiz-box"></div>
-      <div class="l01-quiz-foot">
-        <span class="l01-score" id="quiz-score" aria-live="polite"></span>
-        <button type="button" class="btn btn-ghost" id="quiz-reset" data-i18n="l01.qReset">أعد الاختبار</button>
-      </div>
-    </div>
-  </section>
+    <hr class="lab-sep">
+    <!-- 5. Test yourself (shared tool PL.Quiz) -->
+    <section id="quiz-sec" aria-labelledby="h-quiz">
+      <h2 class="lab-h" id="h-quiz"><span data-i18n="l01.quizH">اختبر نفسك</span> <span class="lab-tag" data-i18n="l01.tag">اختياري</span></h2>
+      <div id="quiz" class="lab-gap"></div>
+    </section>
 
-  <!-- 7. Summary -->
-  <section id="summary" class="sec">
-    <div class="wrap l01-summary">
-      <h2 class="sec-title" data-i18n="l01.sumTitle">ماذا تعلّمنا؟</h2>
-      <ol>
-        <li data-i18n="l01.sum1">المادة التي تبدو متصلة مكوّنة من جزيئات، والجزيئات من ذرات.</li>
-        <li data-i18n="l01.sum2">الذرة أكبر من نواتها بعشرات الآلاف من المرات، وهي فراغ في معظمها.</li>
-        <li data-i18n="l01.sum3">النواة فيها كل كتلة الذرة تقريبًا، وتتكوّن من بروتونات ونيوترونات (نيوكليونات، nucleons).</li>
-        <li data-i18n="l01.sum4">البروتون نفسه مكوّن من كواركات، والكوارك لا حجم مقيسًا له حتى الآن.</li>
-        <li data-i18n="l01.sum5">نصف النويدة بـ Z وN وA، ومنها نعرف النظائر والأيزوتونات والأيزوبارات والأيزومرات.</li>
+    <hr class="lab-sep">
+    <!-- 6. Summary -->
+    <section id="summary" aria-labelledby="h-sum">
+      <h2 class="lab-h" id="h-sum" data-i18n="l01.sumTitle">ماذا تعلّمنا؟</h2>
+      <ol class="l01-sum">
+        <li data-i18n="l01.sum1"></li>
+        <li data-i18n="l01.sum2"></li>
+        <li data-i18n="l01.sum3"></li>
+        <li data-i18n="l01.sum4"></li>
+        <li data-i18n="l01.sum5"></li>
       </ol>
-      <p class="l01-next"><span class="btn btn-ghost l01-soon" data-i18n="l01.nextLesson">الدرس التالي: اكتشاف النواة (تجربة رذرفورد)</span></p>
-      <p class="l01-note" data-i18n="l01.sources">مصادر القيم: ⁦CODATA 2022 (NIST)⁩، وجدول أنصاف أقطار الشحنة النووية ⁦(IAEA; Angeli &amp; Marinova 2013)⁩، وتعاون ⁦ZEUS (2016)⁩، وكتاب ⁦Krane, Introductory Nuclear Physics⁩.</p>
-    </div>
-  </section>
+      <p class="l01-next"><span class="btn btn-ghost l01-soon" aria-disabled="true"><span data-i18n="l01.nextLesson"></span> · <span data-i18n="l01.soon">قريبًا</span></span></p>
+      <p class="l01-note" data-i18n="l01.sources"></p>
+      <p class="l01-note" data-i18n="l01.photoCredits"></p>
+    </section>
+  </article>
 </main>
 
 <footer class="footer">
@@ -211,11 +191,14 @@
 </footer>
 
 <script src="../../js/strings.js"></script>
+<script src="../../js/lab/strings.js"></script>
 <script src="strings.js"></script>
 <script src="../../js/i18n.js"></script>
 <script src="../../js/theme.js"></script>
 <script src="../../js/motion.js"></script>
 <script src="../../js/pwa.js"></script>
+<script src="../../js/lab/core.js"></script>
+<script src="../../js/lab/quiz.js"></script>
 <script src="data.js"></script>
 <script src="zoom.js"></script>
 <script src="nuclides.js"></script>

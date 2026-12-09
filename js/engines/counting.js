@@ -107,7 +107,7 @@
         },
         // For the lab page only, never shown as the answer:
         technician: function () { return { tau: tube.tau * 1e6, u: 5 }; },  // τ "measured with an oscilloscope" (µs)
-        limits: function () { return { start: tube.Vk - 50, dischargeFrom: tube.Vb }; },
+        limits: function () { return { start: tube.Vk - 50, top: tube.Vk + 40, dischargeFrom: tube.Vb }; },   // top: where the plateau begins
         _tube: tube, _rates: rates            // for testing in the browser console
       };
     }
