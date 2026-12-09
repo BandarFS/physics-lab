@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="i00.title">الدرس 00: لماذا نُجري التجارب؟ · مختبر الفيزياء</title>
+<meta name="description" content="درس قصير قبل المعمل: لماذا الفيزياء علم تجريبي، وماذا ستفعل هنا، وما المهارات التي ستخرج بها." data-i18n-attr="content:i00.lead">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../icons/icon-180.png">
+<link rel="preload" href="../../fonts/plex-arabic-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<script>try{if(localStorage.getItem('physicslab.lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script>
+<script>try{var m=localStorage.getItem('physicslab.theme');if(['light','dark','black'].indexOf(m)<0)m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',m);}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="common.skip">تخطَّ إلى المحتوى</a>
+
+<header class="topbar">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="../../">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="1.8" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
+      <span data-i18n="common.brand">مختبر الفيزياء</span>
+    </a>
+    <div class="navlinks">
+      <a href="../../" data-i18n="common.navHome">الرئيسية</a>
+      <a href="../../#courses" data-i18n="common.navCourses">المقررات</a>
+      <a href="../../about.html" data-i18n="common.navAbout">عن الموقع</a>
+    </div>
+    <button class="lang-btn" type="button" data-lang-toggle data-i18n="common.toggle" data-i18n-attr="aria-label:common.toggleAria" aria-label="Switch to English">EN</button>
+  </nav>
+</header>
+
+<main id="main">
+  <article class="wrap lab-clean">
+    <header class="lab-head">
+      <p class="kicker"><a href="../" data-i18n="i00.kicker">مختبر فيزياء 101 · الدرس 00</a></p>
+      <h1 data-i18n="i00.h1">قبل أن نبدأ: لماذا نُجري التجارب؟</h1>
+    </header>
+
+    <section aria-labelledby="h-goal">
+      <h2 class="lab-h" id="h-goal" data-i18n="i00.goalH">الهدف</h2>
+      <p class="lab-goal" data-i18n="i00.goal"></p>
+      <p class="lab-simple"><b data-i18n="i00.simpleK">الهدف ببساطة:</b> <span data-i18n="i00.simple"></span></p>
+    </section>
+
+    <hr class="lab-sep">
+    <section aria-labelledby="h-nat">
+      <h2 class="lab-h" id="h-nat"><span class="n ltr">1</span><span data-i18n="i00.natH"></span></h2>
+      <div class="lab-text" data-i18n-html="i00.nat1"></div>
+      <h3 class="lab-sub" data-i18n="i00.tryH"></h3>
+      <p data-i18n-html="i00.tryQ"></p>
+      <div id="drop"></div>
+      <div class="lab-text lab-gap" data-i18n-html="i00.nat2"></div>
+      <blockquote class="i00-quote">
+        <p data-i18n="i00.quote"></p>
+        <footer data-i18n="i00.quoteBy"></footer>
+      </blockquote>
+      <div class="lab-text" data-i18n-html="i00.nat3"></div>
+    </section>
+
+    <hr class="lab-sep">
+    <section aria-labelledby="h-cyc">
+      <h2 class="lab-h" id="h-cyc"><span class="n ltr">2</span><span data-i18n="i00.cycH"></span></h2>
+      <div class="lab-text" data-i18n-html="i00.cyc1"></div>
+      <figure class="lab-fig">
+        <div id="cycle"></div>
+        <figcaption data-i18n="i00.cycFig"></figcaption>
+      </figure>
+      <div class="lab-text" data-i18n-html="i00.cyc2"></div>
+    </section>
+
+    <hr class="lab-sep">
+    <section aria-labelledby="h-unc">
+      <h2 class="lab-h" id="h-unc"><span class="n ltr">3</span><span data-i18n="i00.uncH"></span></h2>
+      <div class="lab-text" data-i18n-html="i00.unc1"></div>
+      <figure class="lab-fig">
+        <svg viewBox="0 0 420 130" direction="ltr" role="img" data-i18n-attr="aria-label:i00.uncFig">
+          <line class="f-ink" x1="30" y1="80" x2="390" y2="80"/>
+          <g class="f-tick-s"><line x1="60" y1="74" x2="60" y2="86"/><line x1="135" y1="74" x2="135" y2="86"/><line x1="210" y1="74" x2="210" y2="86"/><line x1="285" y1="74" x2="285" y2="86"/><line x1="360" y1="74" x2="360" y2="86"/></g>
+          <g class="f-tick"><text x="60" y="104">152.2</text><text x="135" y="104">152.3</text><text x="210" y="104">152.4</text><text x="285" y="104">152.5</text><text x="360" y="104">152.6</text></g>
+          <text x="210" y="124">L (cm)</text>
+          <rect class="i00-band" x="135" y="68" width="150" height="24" rx="6"/>
+          <g class="f-dots"><circle cx="135" cy="80" r="6"/><circle cx="285" cy="80" r="6"/><circle cx="210" cy="80" r="6"/></g>
+          <text class="f-strong" x="135" y="48">152.3</text><text class="f-strong" x="210" y="48">152.4</text><text class="f-strong" x="285" y="48">152.5</text>
+          <text class="f-tw" x="135" y="28">A</text><text class="f-tw" x="210" y="28">B</text><text class="f-tw" x="285" y="28">C</text>
+        </svg>
+        <figcaption data-i18n="i00.uncFig"></figcaption>
+      </figure>
+      <div class="lab-text" data-i18n-html="i00.unc2"></div>
+    </section>
+
+    <hr class="lab-sep">
+    <section aria-labelledby="h-exp">
+      <h2 class="lab-h" id="h-exp"><span class="n ltr">4</span><span data-i18n="i00.expH"></span></h2>
+      <h3 class="lab-sub" data-i18n="i00.mapH"></h3>
+      <div class="lab-text" data-i18n-html="i00.map"></div>
+      <h3 class="lab-sub" data-i18n="i00.pageH"></h3>
+      <p data-i18n="i00.pageIntro"></p>
+      <ol class="i00-flow">
+        <li data-i18n="i00.f1"></li><li data-i18n="i00.f2"></li><li data-i18n="i00.f3"></li><li data-i18n="i00.f4"></li><li data-i18n="i00.f5"></li><li data-i18n="i00.f6"></li><li class="is-opt" data-i18n="i00.f7"></li><li class="is-opt" data-i18n="i00.f8"></li><li data-i18n="i00.f9"></li>
+      </ol>
+      <div class="lab-text" data-i18n-html="i00.pageNotes"></div>
+      <div class="lab-simple" data-i18n-html="i00.notReplace"></div>
+    </section>
+
+    <hr class="lab-sep">
+    <section aria-labelledby="h-sk">
+      <h2 class="lab-h" id="h-sk"><span class="n ltr">5</span><span data-i18n="i00.skH"></span></h2>
+      <div class="lab-text" data-i18n-html="i00.skIntro"></div>
+      <dl class="lab-terms">
+        <div data-i18n-html="i00.sk1"></div>
+        <div data-i18n-html="i00.sk2"></div>
+        <div data-i18n-html="i00.sk3"></div>
+        <div data-i18n-html="i00.sk4"></div>
+        <div data-i18n-html="i00.sk5"></div>
+        <div data-i18n-html="i00.sk6"></div>
+      </dl>
+      <p class="pl-hint lab-gap" data-i18n="i00.skSrc"></p>
+    </section>
+
+    <hr class="lab-sep">
+    <section aria-labelledby="h-hon">
+      <h2 class="lab-h" id="h-hon"><span class="n ltr">6</span><span data-i18n="i00.honH"></span></h2>
+      <div class="lab-text" data-i18n-html="i00.hon"></div>
+    </section>
+
+    <hr class="lab-sep">
+    <section aria-labelledby="h-safe">
+      <h2 class="lab-h" id="h-safe"><span class="n ltr">7</span><span data-i18n="i00.safeH"></span></h2>
+      <div class="lab-text" data-i18n-html="i00.safeIntro"></div>
+      <div class="lab-text" data-i18n-html="i00.safe"></div>
+    </section>
+
+    <hr class="lab-sep">
+    <section aria-labelledby="h-quiz">
+      <h2 class="lab-h" id="h-quiz"><span data-i18n="i00.quizH">اختبر نفسك</span> <span class="lab-tag" data-i18n="i00.tag">اختياري</span></h2>
+      <p class="pl-hint" data-i18n="i00.quizHelp"></p>
+      <div id="quiz" class="lab-gap"></div>
+    </section>
+
+    <hr class="lab-sep">
+    <div class="actions"><a class="btn btn-primary" href="../lesson-01/" data-i18n="i00.next">التالي: درس الرسم البياني</a></div>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span class="credit" data-i18n-html="common.credit">صمّم هذا الموقع: <a href="https://www.linkedin.com/in/bandar-alsaleh-8a0957123" target="_blank" rel="noopener">بندر بن فهد الصالح</a></span>
+    <span data-i18n="common.indep">هذا المشروع شخصي.</span>
+    <a href="../../about.html" data-i18n="common.aboutLink">عن الموقع</a>
+  </div>
+</footer>
+
+<script src="../../js/strings.js"></script>
+<script src="../../js/lab/strings.js"></script>
+<script src="strings.js"></script>
+<script src="../../js/i18n.js"></script>
+<script src="../../js/theme.js"></script>
+<script src="../../js/motion.js"></script>
+<script src="../../vendor/katex/katex.min.js"></script>
+<script src="../../vendor/katex/auto-render.min.js"></script>
+<script src="../../js/math.js"></script>
+<script src="../../js/lab/core.js"></script>
+<script src="../../js/lab/quiz.js"></script>
+<script src="lesson.js"></script>
+<script src="../../js/pwa.js"></script>
+</body>
+</html>
