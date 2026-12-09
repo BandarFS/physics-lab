@@ -46,10 +46,10 @@
 
     // Stops
     'l01.s1n': 'كوب ماء', 'l01.s1d': 'كوب ماء عادي ارتفاعه نحو 10 سم، وقطرة تسقط فيه. هذا عالمنا اليومي: نقيسه بالسنتيمتر.',
-    'l01.s2n': 'قطرة ماء', 'l01.s2d': 'قطرة قطرها نحو 4 ملم. تبدو ماءً متصلًا بلا فراغات. هل هي كذلك فعلًا؟ لنكبّر.',
-    'l01.s3n': 'بعرض شعرة', 'l01.s3d': 'عرض المشهد الآن قريب من عرض شعرة إنسان (نحو 0.07 ملم). الماء ما زال يبدو أملس تمامًا.',
-    'l01.s4n': 'بحجم خلية دم', 'l01.s4d': 'خلية الدم الحمراء قطرها نحو 7.5 ميكرومتر (micrometre). حتى هنا لا نرى أي حبيبات في الماء.',
-    'l01.s5n': 'بحجم فيروس', 'l01.s5d': 'فيروس الإنفلونزا نحو 100 نانومتر (nanometre). كبّرنا عشرات الآلاف من المرات، والماء ما زال متصلًا في عيوننا.',
+    'l01.s2n': 'قطرة ماء', 'l01.s2d': 'قطرة قطرها نحو 4 ملم، سقطت فيها قطعة شعرة صغيرة. تبدو ماءً متصلًا بلا فراغات. هل هي كذلك فعلًا؟ لنكبّر.',
+    'l01.s3n': 'بعرض شعرة', 'l01.s3d': 'هذه الشعرة نفسها بعد التكبير: عرضها نحو 0.07 ملم، وسطحها حراشف متراكبة ⁦(cuticle)⁩. أما الماء حولها فما زال يبدو أملس تمامًا.',
+    'l01.s4n': 'بحجم خلية دم', 'l01.s4d': 'وضعنا بجانب الشعرة خلية دم حمراء للمقارنة، قطرها نحو 7.5 ميكرومتر ⁦(micrometre)⁩. حتى هنا لا نرى أي حبيبات في الماء.',
+    'l01.s5n': 'بحجم فيروس', 'l01.s5d': 'ووضعنا هنا فيروس إنفلونزا للمقارنة، قطره نحو 100 نانومتر ⁦(nanometre)⁩. كبّرنا عشرات الآلاف من المرات، والماء ما زال متصلًا في عيوننا.',
     'l01.s6n': 'الجزيئات تظهر', 'l01.s6d': 'أخيرًا! الماء ليس متصلًا: إنه جزيئات (molecules) متلاصقة، المسافة بين كل جزيء وجاره نحو 0.3 نانومتر، وكلها تهتز بلا توقف.',
     'l01.s7n': 'جزيء ماء H₂O', 'l01.s7d': 'جزيء واحد: ذرة أكسجين وذرتا هيدروجين، بزاوية 104.5° تقريبًا. الماء مركّب (compound) من عنصرين (elements).',
     'l01.s8n': 'ذرة الأكسجين', 'l01.s8d': 'ذرة أكسجين قطرها نحو 0.3 نانومتر. ما تراه ليس كرة صلبة، بل سحابة إلكترونية ⁦(electron cloud)⁩: أماكن يُحتمل وجود الإلكترونات الثمانية فيها.',
@@ -185,10 +185,10 @@
     'l01.pointLike': 'a point: no measured size',
 
     'l01.s1n': 'A glass of water', 'l01.s1d': 'An ordinary glass about 10 cm tall, with a drop falling into it. This is our everyday world: we measure it in centimetres.',
-    'l01.s2n': 'A drop of water', 'l01.s2d': 'A drop about 4 mm across. It looks like smooth, continuous water. Is it really? Let us zoom in.',
-    'l01.s3n': 'The width of a hair', 'l01.s3d': 'The view is now about as wide as a human hair (about 0.07 mm). The water still looks perfectly smooth.',
-    'l01.s4n': 'A blood cell', 'l01.s4d': 'A red blood cell is about 7.5 micrometres across. Even here we see no grains in the water.',
-    'l01.s5n': 'A virus', 'l01.s5d': 'An influenza virus is about 100 nanometres. We have zoomed tens of thousands of times, and the water still looks continuous.',
+    'l01.s2n': 'A drop of water', 'l01.s2d': 'A drop about 4 mm across, with a small piece of hair in it. It looks like smooth, continuous water. Is it really? Let us zoom in.',
+    'l01.s3n': 'The width of a hair', 'l01.s3d': 'The same hair, zoomed in: about 0.07 mm wide, its surface covered in overlapping scales (the cuticle). The water around it still looks perfectly smooth.',
+    'l01.s4n': 'A blood cell', 'l01.s4d': 'Beside the hair we placed a red blood cell for comparison, about 7.5 micrometres across. Even here we see no grains in the water.',
+    'l01.s5n': 'A virus', 'l01.s5d': 'Here we placed an influenza virus for comparison, about 100 nanometres across. We have zoomed tens of thousands of times, and the water still looks continuous.',
     'l01.s6n': 'Molecules appear', 'l01.s6d': 'At last! Water is not continuous: it is packed molecules, about 0.3 nm apart, all jiggling without stop.',
     'l01.s7n': 'A water molecule, H₂O', 'l01.s7d': 'One molecule: an oxygen atom and two hydrogen atoms, at an angle of about 104.5°. Water is a compound of two elements.',
     'l01.s8n': 'The oxygen atom', 'l01.s8d': 'An oxygen atom, about 0.3 nm across. It is not a hard ball but an electron cloud: the places where its eight electrons are likely to be found.',
@@ -277,5 +277,53 @@
     'l01.sum5': 'We describe a nuclide by Z, N and A, and from them we recognise isotopes, isotones, isobars and isomers.',
     'l01.nextLesson': 'Next lesson: discovering the nucleus (Rutherford\'s experiment)',
     'l01.sources': 'Sources of values: CODATA 2022 (NIST), table of nuclear charge radii (IAEA, Angeli & Marinova 2013), ZEUS Collaboration 2016, Krane: Introductory Nuclear Physics.'
+  });
+  // Added in chat #13 (clean layout, real objects in the zoom, seeing limits, photos)
+  Object.assign(S.ar, {
+    'l01.goalH': 'الهدف',
+    'l01.goal2': 'أن تعرف حجم الذرة والنواة والنيوكليون بقوى العشرة ⁦(powers of ten)⁩، وأن تميّز بين النظائر والأيزوتونات والأيزوبارات والأيزومرات.',
+    'l01.simpleK': 'الهدف ببساطة:',
+    'l01.forCompare': 'وضعناها هنا للمقارنة',
+    'l01.seeH': 'حدود الرؤية',
+    'l01.see1': 'هنا ينتهي المجهر الضوئي: لا يميّز ما هو أصغر من نحو ⁦0.2 µm⁩. الفيروس لا نراه إلا بالمجهر الإلكتروني.',
+    'l01.see2': 'المجهر الإلكتروني يُظهر الذرات بقعًا صغيرة فقط، ولا يُظهر ما بداخلها.',
+    'l01.see3': 'لا يرى أي مجهر النواة. عرفنا وجودها وحجمها من تجارب التشتّت، مثل تجربة رذرفورد في الدرس 02.',
+    'l01.phReal': 'صورة حقيقية',
+    'l01.phHair': 'شعرة إنسان بالمجهر الإلكتروني الماسح ⁦(SEM)⁩',
+    'l01.phHairBy': 'Lola Sõukand · CC BY 4.0',
+    'l01.phCell': 'خلية دم حمراء بالمجهر الإلكتروني الماسح (ألوان مضافة)',
+    'l01.phCellBy': 'NCI · ملك عام',
+    'l01.phVirus': 'فيروسات إنفلونزا بالمجهر الإلكتروني النافذ ⁦(TEM)⁩',
+    'l01.phVirusBy': 'CDC, C. Goldsmith · ملك عام',
+    'l01.zH': 'رحلة التكبير',
+    'l01.termsH': 'المصطلحات: أسماء العائلة النووية',
+    'l01.quizH': 'اختبر نفسك',
+    'l01.tag': 'اختياري',
+    'l01.photoCredits': 'الصور الحقيقية: شعرة ⁦(Lola Sõukand, CC BY 4.0, مقصوصة)⁩، وخلية دم ⁦(NCI, public domain)⁩، وفيروس الإنفلونزا ⁦(CDC / C. Goldsmith, public domain)⁩، كلها من ⁦Wikimedia Commons⁩. الرسوم في الرحلة نماذج مرسومة بأحجامها الحقيقية، وليست صورًا.',
+    'l01.soon': 'قريبًا'
+  });
+
+  Object.assign(S.en, {
+    'l01.goalH': 'Goal',
+    'l01.goal2': 'Know the sizes of the atom, the nucleus and the nucleon in powers of ten, and tell isotopes, isotones, isobars and isomers apart.',
+    'l01.simpleK': 'In simple words:',
+    'l01.forCompare': 'placed here for comparison',
+    'l01.seeH': 'Where seeing ends',
+    'l01.see1': 'Light microscopes end here: they cannot separate details smaller than about 0.2 µm. A virus can only be seen with an electron microscope.',
+    'l01.see2': 'An electron microscope shows atoms only as small blobs, not what is inside them.',
+    'l01.see3': 'No microscope can see the nucleus. We know it exists, and how big it is, from scattering experiments such as Rutherford\'s (Lesson 02).',
+    'l01.phReal': 'Real photo',
+    'l01.phHair': 'A human hair in a scanning electron microscope (SEM)',
+    'l01.phHairBy': 'Lola Sõukand · CC BY 4.0',
+    'l01.phCell': 'A red blood cell in a scanning electron microscope (colours added)',
+    'l01.phCellBy': 'NCI · public domain',
+    'l01.phVirus': 'Influenza viruses in a transmission electron microscope (TEM)',
+    'l01.phVirusBy': 'CDC, C. Goldsmith · public domain',
+    'l01.zH': 'The zoom journey',
+    'l01.termsH': 'Key terms: the nuclear family names',
+    'l01.quizH': 'Test yourself',
+    'l01.tag': 'optional',
+    'l01.photoCredits': 'Real photos: hair (Lola Sõukand, CC BY 4.0, cropped), red blood cell (NCI, public domain), influenza virus (CDC / C. Goldsmith, public domain), all from Wikimedia Commons. The drawings in the journey are models drawn at their true sizes, not photos.',
+    'l01.soon': 'coming soon'
   });
 })();

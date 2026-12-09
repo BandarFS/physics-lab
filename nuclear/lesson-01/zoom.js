@@ -34,7 +34,7 @@
   }
 
   /* ---------- the stops of the journey: v = -log10(width of view in metres) ---------- */
-  var STOPS = [0.6, 2.15, 3.85, 5.0, 6.6, 8.4, 9.15, 9.45, 12.0, 14.0, 14.55, 17.7];
+  var STOPS = [0.6, 2.15, 3.85, 4.75, 6.6, 8.4, 9.15, 9.45, 12.0, 14.0, 14.55, 17.7];
   var V_MIN = 0, V_MAX = 17.7;
 
   /* ---------- helpers ---------- */
@@ -142,22 +142,12 @@
 
     g.fillStyle = C['sim-panel']; g.fillRect(0, 0, W, H);
 
-    /* 1. glass of water (visible while v < 3) */
+    /* 0. a measuring grid that keeps growing: lines every 10^k m (finer lines fade in) */
+    grid(cam, X, Y, s);
+
+    /* 1. glass of water (visible while v < 3), drawn half-realistic */
     var glassA = 1 - smooth(v, 2.2, 3.0);
-    if (glassA > 0) {
-      var top = 0.015, bot = 0.105, ht = 0.035, hb = 0.028, water = 0.04;
-      var lerpX = function (y) { return ht + (hb - ht) * (y - top) / (bot - top); };
-      g.globalAlpha = glassA;
-      g.beginPath(); g.moveTo(X(-lerpX(water)), Y(water)); g.lineTo(X(lerpX(water)), Y(water));
-      g.lineTo(X(hb), Y(bot)); g.lineTo(X(-hb), Y(bot)); g.closePath();
-      g.fillStyle = rgba(C['sim-blue'], 0.18); g.fill();
-      g.beginPath(); g.moveTo(X(-ht), Y(top)); g.lineTo(X(-hb), Y(bot)); g.lineTo(X(hb), Y(bot)); g.lineTo(X(ht), Y(top));
-      g.strokeStyle = C['sim-axis']; g.lineWidth = 2; g.stroke();
-      g.beginPath(); g.moveTo(X(-lerpX(water)), Y(water)); g.lineTo(X(lerpX(water)), Y(water));
-      g.strokeStyle = rgba(C['sim-blue'], 0.8); g.lineWidth = 1.5; g.stroke();
-      if (v < 1.6) label(t('l01.gGlass'), X(ht) + 14, Y(top + 0.04), C['sim-muted'], 13, 'left');
-      g.globalAlpha = 1;
-    }
+    if (glassA > 0) glass(X, Y, glassA);
 
     /* 2. the drop, then "inside the water" */
     var dropR = D.dropDiameter / 2, dropPx = dropR * s;
@@ -166,19 +156,14 @@
     if (dropPx > diag * 1.2) {
       g.fillStyle = tint; g.fillRect(0, 0, W, H);
     } else if (dropPx > 0.5) {
-      var dx = X(0), dy = Y(0);
-      g.beginPath(); // a drop: round bottom, pointed top
-      g.moveTo(dx, dy - dropPx * 1.6);
-      g.bezierCurveTo(dx + dropPx * 0.55, dy - dropPx * 0.9, dx + dropPx, dy - dropPx * 0.4, dx + dropPx, dy);
-      g.arc(dx, dy, dropPx, 0, Math.PI, false);
-      g.bezierCurveTo(dx - dropPx, dy - dropPx * 0.4, dx - dropPx * 0.55, dy - dropPx * 0.9, dx, dy - dropPx * 1.6);
-      g.fillStyle = rgba(C['sim-blue'], 0.28); g.fill();
-      g.strokeStyle = C['sim-blue']; g.lineWidth = 1.5; g.stroke();
-      if (dropPx > 6 && dropPx < W * 0.6 && v > 1.2) label(t('l01.gDrop'), dx + dropPx + 12, dy, C['sim-muted'], 13, 'left');
+      drop(X(0), Y(0), dropPx);
+      if (dropPx > 6 && dropPx < W * 0.6 && v > 1.2) label(t('l01.gDrop'), X(0) + dropPx + 12, Y(0), C['sim-muted'], 13, 'left');
     }
 
-    /* 3. comparison ghosts (dashed): hair, red blood cell, virus */
-    ghosts(cam, X, Y, s);
+    /* 3. real things in the drop: a piece of hair, and (for comparison) a red blood cell and a virus */
+    hair(cam, X, Y, s);
+    redCell(X, Y, s);
+    virus(X, Y, s);
 
     /* 4. the sea of water molecules */
     var a = D.waterSpacing, dpx = a * s;
@@ -230,8 +215,9 @@
     var qA = smooth(v, 14.2, 14.5);
     if (qA > 0.01) quarks(X, Y, s, qA);
 
-    /* 9. scale bar */
+    /* 9. scale bar, and "where seeing ends" notes */
     scaleBar(cam);
+    seeNote();
   }
 
   function molecule(x, y, s, angle, k, alpha, dotOnly, hAlpha, oAlpha) {
@@ -375,38 +361,218 @@
     g.globalAlpha = 1;
   }
 
-  function ghosts(cam, X, Y, s) {
-    var list = [
-      { v: STOPS[2], key: 'l01.gHair', draw: function (al) {
-        var cx = 0.25 * Math.pow(10, -STOPS[2]), hw = D.hairWidth / 2;
-        var xa = X(cx - hw), xb = X(cx + hw);
-        g.fillStyle = rgba(C['sim-yellow'], 0.06 * al); g.fillRect(xa, 0, xb - xa, H);
-        g.setLineDash([6, 6]); g.strokeStyle = rgba(C['sim-yellow'], 0.7 * al); g.lineWidth = 1.5;
-        g.beginPath(); g.moveTo(xa, 0); g.lineTo(xa, H); g.moveTo(xb, 0); g.lineTo(xb, H); g.stroke(); g.setLineDash([]);
-        return { x: (xa + xb) / 2, y: 22 };
-      } },
-      { v: STOPS[3], key: 'l01.gCell', draw: function (al) {
-        var cx = X(0.22 * Math.pow(10, -STOPS[3])), cy = Y(0.1 * Math.pow(10, -STOPS[3])), r = D.redCell / 2 * s;
-        g.setLineDash([6, 6]); g.strokeStyle = rgba(C['sim-yellow'], 0.7 * al); g.lineWidth = 1.5;
-        g.beginPath(); g.ellipse(cx, cy, r, r * 0.92, 0.3, 0, 6.2832); g.stroke();
-        g.beginPath(); g.ellipse(cx, cy, r * 0.45, r * 0.4, 0.3, 0, 6.2832); g.stroke(); g.setLineDash([]);
-        return { x: cx, y: cy - r - 14 };
-      } },
-      { v: STOPS[4], key: 'l01.gVirus', draw: function (al) {
-        var cx = X(0.25 * Math.pow(10, -STOPS[4])), cy = Y(-0.05 * Math.pow(10, -STOPS[4])), r = D.virus / 2 * s;
-        g.setLineDash([5, 5]); g.strokeStyle = rgba(C['sim-yellow'], 0.7 * al); g.lineWidth = 1.5; circle(cx, cy, r); g.stroke(); g.setLineDash([]);
-        g.beginPath();
-        for (var q = 0; q < 16; q++) { var an = q / 16 * 6.2832; g.moveTo(cx + Math.cos(an) * r, cy + Math.sin(an) * r); g.lineTo(cx + Math.cos(an) * r * 1.18, cy + Math.sin(an) * r * 1.18); }
-        g.stroke();
-        return { x: cx, y: cy - r * 1.18 - 14 };
-      } }
-    ];
-    list.forEach(function (gh) {
-      var al = clamp(1 - Math.abs(v - gh.v) / 0.9, 0, 1);
-      if (al <= 0) return;
-      var pos = gh.draw(al);
-      g.globalAlpha = al; label(t(gh.key), pos.x, pos.y, C['sim-yellow'], 13, 'center'); g.globalAlpha = 1;
+  /* ---------- the measuring grid: it keeps growing, so the zoom never looks frozen ---------- */
+  function grid(cam, X, Y, s) {
+    var on = smooth(v, 1.3, 2.0);
+    if (on <= 0.01) return;
+    var e0 = Math.floor(Math.log10(cam.w));
+    g.lineWidth = 1;
+    for (var e = e0 - 2; e <= e0; e++) {
+      var sp = Math.pow(10, e), px = sp * s;
+      var a = on * smooth(px, 7, 45) * (1 - smooth(px, W * 0.55, W * 1.1)) * 0.55;
+      if (a <= 0.01) continue;
+      // lines at whole multiples of sp, counted from the point we zoom into (0, 0)
+      var i0 = Math.floor((cam.cx - W / 2 / s) / sp), i1 = Math.ceil((cam.cx + W / 2 / s) / sp);
+      var j0 = Math.floor((cam.cy - H / 2 / s) / sp), j1 = Math.ceil((cam.cy + H / 2 / s) / sp);
+      if (i1 - i0 > 400 || j1 - j0 > 400) continue;
+      g.strokeStyle = rgba(C['sim-grid'], a);
+      g.beginPath();
+      for (var i = i0; i <= i1; i++) { var x = Math.round(X(i * sp)) + 0.5; g.moveTo(x, 0); g.lineTo(x, H); }
+      for (var j = j0; j <= j1; j++) { var y = Math.round(Y(j * sp)) + 0.5; g.moveTo(0, y); g.lineTo(W, y); }
+      g.stroke();
+    }
+  }
+
+  /* ---------- the glass: thick walls, a rim, water with a curved surface ---------- */
+  function glass(X, Y, alpha) {
+    var top = 0.015, bot = 0.105, ht = 0.035, hb = 0.028, water = 0.045, base = 0.007;
+    var lerpX = function (y) { return ht + (hb - ht) * (y - top) / (bot - top); };
+    g.globalAlpha = alpha;
+    // water
+    var wx = lerpX(water), gr = g.createLinearGradient(0, Y(water), 0, Y(bot - base));
+    gr.addColorStop(0, rgba(C['sim-blue'], 0.34)); gr.addColorStop(1, rgba(C['sim-blue'], 0.14));
+    g.beginPath(); g.moveTo(X(-wx), Y(water)); g.lineTo(X(wx), Y(water));
+    g.lineTo(X(lerpX(bot - base)), Y(bot - base)); g.lineTo(X(-lerpX(bot - base)), Y(bot - base)); g.closePath();
+    g.fillStyle = gr; g.fill();
+    // water surface (seen a little from above)
+    g.beginPath(); g.ellipse(X(0), Y(water), wx * (X(1) - X(0)), wx * 0.12 * (X(1) - X(0)), 0, 0, 6.2832);
+    g.fillStyle = rgba(C['sim-blue'], 0.22); g.fill(); g.strokeStyle = rgba(C['sim-blue'], 0.8); g.lineWidth = 1.2; g.stroke();
+    // thick glass base
+    var bgr = g.createLinearGradient(0, Y(bot - base), 0, Y(bot));
+    bgr.addColorStop(0, 'rgba(255,255,255,0.10)'); bgr.addColorStop(1, 'rgba(255,255,255,0.30)');
+    g.beginPath(); g.moveTo(X(-lerpX(bot - base)), Y(bot - base)); g.lineTo(X(lerpX(bot - base)), Y(bot - base));
+    g.lineTo(X(hb), Y(bot)); g.lineTo(X(-hb), Y(bot)); g.closePath(); g.fillStyle = bgr; g.fill();
+    // walls
+    g.strokeStyle = 'rgba(225,235,245,0.75)'; g.lineWidth = 2.2;
+    g.beginPath(); g.moveTo(X(-ht), Y(top)); g.lineTo(X(-hb), Y(bot)); g.lineTo(X(hb), Y(bot)); g.lineTo(X(ht), Y(top)); g.stroke();
+    // rim
+    g.beginPath(); g.ellipse(X(0), Y(top), ht * (X(1) - X(0)), ht * 0.12 * (X(1) - X(0)), 0, 0, 6.2832);
+    g.strokeStyle = 'rgba(225,235,245,0.6)'; g.lineWidth = 1.5; g.stroke();
+    // light reflected on the glass
+    g.strokeStyle = 'rgba(255,255,255,0.22)'; g.lineWidth = Math.max(2, (X(0.004) - X(0)));
+    g.beginPath(); g.moveTo(X(-ht * 0.72), Y(top + 0.012)); g.lineTo(X(-hb * 0.74), Y(bot - 0.016)); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,0.12)'; g.lineWidth = Math.max(1, (X(0.0015) - X(0)));
+    g.beginPath(); g.moveTo(X(ht * 0.8), Y(top + 0.02)); g.lineTo(X(hb * 0.8), Y(bot - 0.03)); g.stroke();
+    if (v < 1.6) label(t('l01.gGlass'), X(ht) + 14, Y(top + 0.04), C['sim-muted'], 13, 'left');
+    g.globalAlpha = 1;
+  }
+
+  /* ---------- the drop: round bottom, pointed top, with a shine ---------- */
+  function drop(dx, dy, r) {
+    g.beginPath();
+    g.moveTo(dx, dy - r * 1.6);
+    g.bezierCurveTo(dx + r * 0.55, dy - r * 0.9, dx + r, dy - r * 0.4, dx + r, dy);
+    g.arc(dx, dy, r, 0, Math.PI, false);
+    g.bezierCurveTo(dx - r, dy - r * 0.4, dx - r * 0.55, dy - r * 0.9, dx, dy - r * 1.6);
+    var gr = g.createRadialGradient(dx - r * 0.25, dy - r * 0.2, r * 0.1, dx, dy, r * 1.3);
+    gr.addColorStop(0, rgba(C['sim-blue'], 0.18)); gr.addColorStop(0.75, rgba(C['sim-blue'], 0.30)); gr.addColorStop(1, rgba(C['sim-blue'], 0.55));
+    g.fillStyle = gr; g.fill();
+    g.strokeStyle = rgba(C['sim-blue'], 0.9); g.lineWidth = 1.5; g.stroke();
+    if (r > 4) { // shine
+      g.fillStyle = 'rgba(255,255,255,0.55)';
+      g.beginPath(); g.ellipse(dx - r * 0.42, dy - r * 0.35, r * 0.12, r * 0.24, 0.5, 0, 6.2832); g.fill();
+      g.fillStyle = 'rgba(255,255,255,0.18)';
+      g.beginPath(); g.ellipse(dx + r * 0.45, dy + r * 0.5, r * 0.16, r * 0.07, -0.6, 0, 6.2832); g.fill();
+    }
+  }
+
+  /* ---------- a piece of human hair in the drop, with its cuticle scales ---------- */
+  // The hair lies just beside the point we zoom into, so we pass it on the way in.
+  var HAIR = { ang: 78 * Math.PI / 180, gap: 8e-6, len: 3.0e-3 };
+  function hair(cam, X, Y, s) {
+    var hw = D.hairWidth / 2, wpx = hw * s;
+    if (wpx < 0.35 || v > 5.6) return;
+    var ax = Math.cos(HAIR.ang), ay = Math.sin(HAIR.ang), nx = ay, ny = -ax;   // along the hair, and across it
+    var off = HAIR.gap + hw, px0 = nx * off, py0 = ny * off;                     // a point on the hair's axis
+    var diag = Math.sqrt(W * W + H * H) / s;
+    if (Math.abs((cam.cx - px0) * nx + (cam.cy - py0) * ny) > diag + hw) return; // not in view
+    var c = (cam.cx - px0) * ax + (cam.cy - py0) * ay;                           // view centre, along the hair
+    var a0 = Math.max(-HAIR.len / 2, c - diag), a1 = Math.min(HAIR.len / 2, c + diag);
+    if (a1 <= a0) return;
+    g.save();
+    g.translate(X(px0), Y(py0)); g.rotate(HAIR.ang);
+    var x0 = a0 * s, x1 = a1 * s;
+    var gr = g.createLinearGradient(0, -wpx, 0, wpx);
+    gr.addColorStop(0, '#2A1A10'); gr.addColorStop(0.22, '#6A4630'); gr.addColorStop(0.42, '#A27B5C');
+    gr.addColorStop(0.6, '#7A5338'); gr.addColorStop(1, '#24160D');
+    g.fillStyle = gr; g.fillRect(x0, -wpx, x1 - x0, 2 * wpx);
+    // cuticle: overlapping scales, each edge about 6 µm apart along the hair
+    var sp = 6e-6, spx = sp * s;
+    if (spx > 5) {
+      var k0 = Math.floor(a0 / sp), k1 = Math.ceil(a1 / sp);
+      if (k1 - k0 < 500) {
+        for (var k = k0; k <= k1; k++) {
+          var xb = k * spx, wav = hash(k, 3, 9) * 6.2832, bow = 0.55 + 0.35 * hash(k, 4, 9);
+          g.beginPath();
+          for (var q = 0; q <= 24; q++) {
+            var yy = -wpx + 2 * wpx * q / 24, u = yy / wpx;
+            var xx = xb + spx * (bow * (1 - u * u) * 0.6 + 0.12 * Math.sin(u * 5 + wav));
+            q ? g.lineTo(xx, yy) : g.moveTo(xx, yy);
+          }
+          g.strokeStyle = 'rgba(255,236,214,0.32)'; g.lineWidth = Math.min(2.2, 0.6 + spx * 0.02); g.stroke();
+          g.save(); g.translate(Math.min(3, spx * 0.06), 0); g.strokeStyle = 'rgba(20,10,4,0.35)'; g.stroke(); g.restore();
+        }
+      }
+    }
+    // a soft shine along the hair
+    g.fillStyle = 'rgba(255,255,255,0.08)'; g.fillRect(x0, -wpx * 0.35, x1 - x0, wpx * 0.18);
+    g.restore();
+    var la = clamp(1 - Math.abs(v - STOPS[2]) / 0.9, 0, 1);
+    if (la > 0) {
+      g.globalAlpha = la;
+      var lx = clamp(X(px0 + ax * c) , 90, W - 90), ly = 22;
+      label(t('l01.gHair'), lx, ly, C['sim-yellow'], 13, 'center', 600);
+      g.globalAlpha = 1;
+    }
+  }
+
+  /* ---------- a red blood cell beside the hair (placed here for comparison) ---------- */
+  var CELL = { x: 4.0e-6, y: 1.0e-6 };
+  function redCell(X, Y, s) {
+    var r = D.redCell / 2 * s, al = 1 - smooth(v, 6.4, 6.9);
+    if (r < 1.2 || al <= 0) return;
+    var cx = X(CELL.x), cy = Y(CELL.y);
+    if (cx + r < 0 || cx - r > W || cy + r < 0 || cy - r > H) return;
+    g.save(); g.globalAlpha = al; g.translate(cx, cy); g.rotate(0.35); g.scale(1, 0.9);
+    var gr = g.createRadialGradient(-r * 0.12, -r * 0.1, 0, 0, 0, r);
+    gr.addColorStop(0, '#5E1012'); gr.addColorStop(0.3, '#861B1E'); gr.addColorStop(0.62, '#DC5E55');
+    gr.addColorStop(0.8, '#C9463F'); gr.addColorStop(1, '#560D0F');
+    g.beginPath(); g.arc(0, 0, r, 0, 6.2832); g.fillStyle = gr; g.fill();
+    if (r > 8) { // soft light on the upper rim
+      var hl = g.createRadialGradient(-r * 0.45, -r * 0.5, 0, -r * 0.45, -r * 0.5, r * 0.55);
+      hl.addColorStop(0, 'rgba(255,215,205,0.30)'); hl.addColorStop(1, 'rgba(255,215,205,0)');
+      g.fillStyle = hl; g.beginPath(); g.arc(0, 0, r, 0, 6.2832); g.fill();
+    }
+    g.restore();
+    var la = clamp(1 - Math.abs(v - STOPS[3]) / 0.8, 0, 1);
+    if (la > 0) {
+      g.globalAlpha = la * al;
+      var ly = cy - r - 30 < 14 ? Math.min(H - 40, cy + r * 0.9 + 22) : cy - r - 30;
+      label(t('l01.gCell'), clamp(cx, 90, W - 90), ly, C['sim-yellow'], 13, 'center', 600);
+      label(t('l01.forCompare'), clamp(cx, 90, W - 90), ly + 17, C['sim-muted'], 12, 'center');
+      g.globalAlpha = 1;
+    }
+  }
+
+  /* ---------- an influenza virus (placed here for comparison): a ball with spikes ---------- */
+  var VIRUS = { x: 70e-9, y: -25e-9 };
+  function virus(X, Y, s) {
+    var r = D.virus / 2 * s, al = 1 - smooth(v, 6.8, 7.1);
+    if (r < 1.2 || al <= 0) return;
+    var cx = X(VIRUS.x), cy = Y(VIRUS.y), sl = r * 0.26;
+    if (cx + r + sl < 0 || cx - r - sl > W || cy + r + sl < 0 || cy - r - sl > H) return;
+    g.save(); g.globalAlpha = al;
+    if (r > 10) { // spikes (the proteins on its surface)
+      var n = Math.min(90, Math.round(r * 0.9));
+      for (var i = 0; i < n; i++) {
+        var an = i / n * 6.2832 + hash(i, 1, 5) * 0.05, l = sl * (0.85 + 0.3 * hash(i, 2, 5));
+        var ca = Math.cos(an), sa = Math.sin(an);
+        g.strokeStyle = '#B8A46A'; g.lineWidth = Math.max(1, r * 0.025);
+        g.beginPath(); g.moveTo(cx + ca * r * 0.97, cy + sa * r * 0.97); g.lineTo(cx + ca * (r + l), cy + sa * (r + l)); g.stroke();
+        g.fillStyle = '#D9C687'; g.beginPath(); g.arc(cx + ca * (r + l), cy + sa * (r + l), Math.max(1, r * 0.035), 0, 6.2832); g.fill();
+      }
+    }
+    var gr = g.createRadialGradient(cx - r * 0.35, cy - r * 0.35, r * 0.1, cx, cy, r);
+    gr.addColorStop(0, '#B9AACF'); gr.addColorStop(0.55, '#7D6C9A'); gr.addColorStop(1, '#3E3254');
+    g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, r, 0, 6.2832); g.fill();
+    g.restore();
+    var la = clamp(1 - Math.abs(v - STOPS[4]) / 0.8, 0, 1);
+    if (la > 0) {
+      g.globalAlpha = la * al;
+      var ly = cy - r - sl - 30 < 14 ? Math.min(H - 40, cy + r + sl + 20) : cy - r - sl - 30;
+      label(t('l01.gVirus'), clamp(cx, 90, W - 90), ly, C['sim-yellow'], 13, 'center', 600);
+      label(t('l01.forCompare'), clamp(cx, 90, W - 90), ly + 17, C['sim-muted'], 12, 'center');
+      g.globalAlpha = 1;
+    }
+  }
+
+  /* ---------- where seeing ends: three short notes ---------- */
+  var SEE = [{ a: 6.0, b: 7.6, key: 'l01.see1' }, { a: 8.95, b: 9.75, key: 'l01.see2' }, { a: 11.3, b: 13.4, key: 'l01.see3' }];
+  function seeNote() {
+    SEE.forEach(function (n) {
+      var al = smooth(v, n.a, n.a + 0.25) * (1 - smooth(v, n.b - 0.25, n.b));
+      if (al <= 0.01) return;
+      g.globalAlpha = al;
+      g.font = '500 13px ' + C.font;
+      if ('direction' in g) g.direction = lang() === 'ar' ? 'rtl' : 'ltr';
+      var maxW = Math.min(330, W * 0.62), lines = wrap(t(n.key), maxW - 24), lh = 19;
+      var bw = maxW, bh = lines.length * lh + 34, bx = W - bw - 14, by = H - bh - 14;
+      g.fillStyle = rgba(C['sim-bg'], 0.82); g.strokeStyle = rgba(C['sim-yellow'], 0.55); g.lineWidth = 1;
+      g.beginPath(); if (g.roundRect) g.roundRect(bx, by, bw, bh, 12); else g.rect(bx, by, bw, bh); g.fill(); g.stroke();
+      var rtl = lang() === 'ar', tx = rtl ? bx + bw - 12 : bx + 12;
+      label('◉ ' + t('l01.seeH'), tx, by + 15, C['sim-yellow'], 12, rtl ? 'right' : 'left', 600);
+      lines.forEach(function (ln, i) { label(ln, tx, by + 36 + i * lh, C['sim-text'], 13, rtl ? 'right' : 'left'); });
+      g.globalAlpha = 1;
     });
+  }
+  function wrap(text, maxW) {
+    var words = String(text).split(' '), out = [], line = '';
+    words.forEach(function (w) {
+      var test = line ? line + ' ' + w : w;
+      if (g.measureText(test).width > maxW && line) { out.push(line); line = w; } else line = test;
+    });
+    if (line) out.push(line);
+    return out;
   }
 
   /* ---------- scale bar (1-2-5 rule) ---------- */
@@ -451,6 +617,7 @@
     var z = v - STOPS[0];
     $('z-zoom').textContent = z < 0 ? '×' + Math.pow(10, z).toFixed(2) : z < 3 ? '×' + Math.round(Math.pow(10, z)) : '×10' + sup(Math.round(z));
     var k = currentStop();
+    updatePhoto(force);
     if (k !== lastStop || force) {
       lastStop = k;
       $('z-name').textContent = t('l01.s' + (k + 1) + 'n');
@@ -464,6 +631,29 @@
     nextBtn.disabled = v >= STOPS[STOPS.length - 1] - 0.01;
     if (Math.abs(+slider.value - v) > 0.005) slider.value = v.toFixed(2);
     playBtn.textContent = playing ? t('l01.pause') : (v >= V_MAX - 0.01 ? t('l01.again') : t('l01.play'));
+  }
+
+  /* ---------- small real microscope photos, shown beside the drawing at three stops ---------- */
+  var PHOTOS = [
+    { a: 3.2, b: 4.3, src: 'img/hair-sem.jpg', cap: 'l01.phHair', by: 'l01.phHairBy', href: 'https://commons.wikimedia.org/wiki/File:SEM_image_of_a_hair_by_Lola_S%C3%B5ukand.jpg' },
+    { a: 4.3, b: 5.6, src: 'img/rbc-sem.jpg', cap: 'l01.phCell', by: 'l01.phCellBy', href: 'https://commons.wikimedia.org/wiki/File:Red_White_Blood_cells.jpg' },
+    { a: 6.0, b: 7.2, src: 'img/flu-tem.jpg', cap: 'l01.phVirus', by: 'l01.phVirusBy', href: 'https://commons.wikimedia.org/wiki/File:EM_of_influenza_virus.jpg' }
+  ];
+  var photoBox = $('z-photo'), photoNow = -2;
+  function updatePhoto(force) {
+    if (!photoBox) return;
+    var k = -1;
+    PHOTOS.forEach(function (p, i) { if (v >= p.a && v < p.b) k = i; });
+    if (k === photoNow && !force) return;
+    photoNow = k;
+    if (k < 0) { photoBox.classList.remove('is-on'); return; }
+    var p = PHOTOS[k];
+    var img = photoBox.querySelector('img');
+    if (img.getAttribute('src') !== p.src) img.setAttribute('src', p.src);
+    img.setAttribute('alt', t(p.cap));
+    photoBox.querySelector('.l01-photo-cap').textContent = t(p.cap);
+    var a = photoBox.querySelector('a'); a.href = p.href; a.textContent = t(p.by);
+    photoBox.classList.add('is-on');
   }
 
   function buildStops() {
