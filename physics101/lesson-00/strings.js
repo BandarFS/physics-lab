@@ -73,7 +73,6 @@
     'i00.f8': 'للمستوى المتقدم',
     'i00.f9': 'التقرير PDF',
     'i00.pageNotes': '<ul><li>بجانب كل سؤال <span class="i00-dot" aria-hidden="true"></span> دائرة تصير خضراء حين تُكمله. الجهاز يعطيك القراءات فقط، وأنت تحسب، والصفحة تصحّح لك فورًا.</li><li><strong>اختبر نفسك</strong> و<strong>للمستوى المتقدم</strong> اختياريان. الأول لتتأكد من الفهم، والثاني لمن يريد أن يتعمّق.</li><li>التقرير يُفتح بعد الأسئلة، ويُصنع ملف PDF على جهازك أنت.</li><li>الرقم الجامعي اختياري: يعطيك بيانات مختلفة عن زملائك. لا يُرسل إلى أي مكان ولا يُحفظ إلا على جهازك.</li></ul>',
-    'i00.notReplace': '<p><strong>مهم:</strong> هذا الموقع يجهّزك للمعمل ويكمّله، ولا يغني عن حضور المعمل الحقيقي ولا عن تعليمات معيدك.</p>',
 
     /* 5 */
     'i00.skH': 'المهارات التي ستكسبها',
@@ -181,7 +180,6 @@
     'i00.f8': 'Advanced level',
     'i00.f9': 'PDF report',
     'i00.pageNotes': '<ul><li>Beside each question there is a circle <span class="i00-dot" aria-hidden="true"></span> that turns green when you finish it. The apparatus gives you only the readings; you do the working, and the page checks it at once.</li><li><strong>Test yourself</strong> and <strong>Advanced level</strong> are optional. The first checks your understanding; the second is for those who want to go deeper.</li><li>The report opens after the questions, and the PDF is made on your own device.</li><li>Your university ID is optional: it gives you data different from your classmates’. It is never sent anywhere and is kept only on your device.</li></ul>',
-    'i00.notReplace': '<p><strong>Important:</strong> this site prepares you for the lab and adds to it. It does not replace attending the real lab or your instructor’s directions.</p>',
 
     'i00.skH': 'The skills you will gain',
     'i00.skIntro': '<p>Six skills you build lab by lab, and where each one helps you after the lab:</p>',
