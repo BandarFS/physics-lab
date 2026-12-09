@@ -1,0 +1,39 @@
+/* 05.2.02 Nuclear Lab 2: styles for this page only (the setup drawing, the photo, the «اسمعه» row).
+   Everything else comes from css/site.css. */
+.gm-setup svg { max-width: 720px; }
+.gm-setup .bg { fill: var(--c-sim-bg); }
+.gm-setup text { fill: var(--c-sim-muted); font-size: 13px; }
+.gm-setup text.hd { fill: var(--c-sim-text); font-weight: 600; font-size: 14px; }
+.gm-setup .ta-s { text-anchor: start; }
+.gm-setup .ta-e { text-anchor: end; }
+.gm-setup .disp-k { font-size: 10px; fill: #8A919E; }
+.gm-setup .disp-v { font: 600 32px ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.gm-setup .disp-s { font: 600 15px ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.gm-setup text.c-red { fill: #FF5545; }
+.gm-setup text.c-green { fill: #4ADE80; }
+.gm-setup text.c-yel { fill: #FFD866; }
+.gm-setup .num { display: none; }
+.gm-setup .num circle { fill: var(--c-sim-blue); }
+.gm-setup .num text { fill: var(--c-sim-bg); font: 700 20px var(--font-main); text-anchor: middle; }
+.gm-legend { display: none; }
+/* On a phone the drawing is about half size, so the words would be too small:
+   numbers in the drawing, and the words in a list under it */
+@media (max-width: 600px) {
+  .gm-setup .lbl, .gm-setup .lead { display: none; }
+  .gm-setup .num { display: inline; }
+  .gm-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 16px; margin: 8px 0 0; padding-inline-start: 1.6em;
+    font-size: var(--fs-small); color: var(--c-muted); text-align: start; }
+}
+.gm-setup .lead line { stroke: var(--c-sim-muted); stroke-width: 1; opacity: .7; }
+
+.gm-photo { margin: 0; }
+.gm-photo img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.gm-photo figcaption { font-size: var(--fs-small); color: var(--c-muted); margin-top: 6px; line-height: 1.6; }
+.gm-photo a { overflow-wrap: anywhere; }
+
+.gm-how { margin: 8px 0 0; padding-inline-start: 1.4em; line-height: 1.8; }
+.gm-how li + li { margin-top: 4px; }
+.gm-hear { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.gm-gap { display: inline-block; width: 18px; }
+.gm-verdict { min-width: 170px; }
+.gm-nums, .gm-m12 { font-weight: 600; text-align: left; margin: 6px 0 10px; }

@@ -10,7 +10,8 @@
      var h = PL.Histogram(document.getElementById('hist'), {
        id: 'lab02-low',                   // saved on this device under this name
        xLabel: 'lab02.axCounts',          // key in the strings files
-       curves: true                       // draw Poisson + Gauss (default yes)
+       curves: true,                      // draw Poisson + Gauss (default yes)
+       lines: true                        // show x̄, s, √x̄ and the verdict under it (false: the lab asks the student instead)
      });
      h.set([3, 5, 4, 2, …], { t: 10, source: 'none', V: 900 });   // readings + how they were taken
      h.stats()   // { n, mean, sd, var, ratio, uRatio, ... }
@@ -159,6 +160,7 @@
         legend.appendChild(PL.el('span', 'pl-hist-key is-poisson', PL.t('lab.hPoisson')));
         legend.appendChild(PL.el('span', 'pl-hist-key is-gauss', PL.t('lab.hGauss')));
       }
+      if (o.lines === false) return;
       lines().forEach(function (l) {
         var p = PL.el('p', 'pl-res');
         if (l[0] === null) p.appendChild(PL.el('span', 'pl-res-k', l[1]));
