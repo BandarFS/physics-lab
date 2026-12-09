@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title data-i18n="g01.title">الدرس 01: الرسم البياني · مختبر الفيزياء</title>
-<meta name="description" content="كيف ترسم بياناتك رسمًا يفهمه غيرك، وكيف تستخرج من خط مستقيم قيمة فيزيائية بعدم يقينها." data-i18n-attr="content:g01.lead">
+<meta name="description" content="كيف ترسم بياناتك رسمًا صحيحًا بيدك وبالحاسب، وكيف تستخرج من ميل الخط قيمة فيزيائية بوحدتها." data-i18n-attr="content:g01.lead">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
@@ -34,25 +34,27 @@
 </header>
 
 <main id="main">
-  <section class="page-head wrap">
-    <p class="kicker"><a href="../" data-i18n="g01.kicker">مختبر فيزياء 101 · الدرس 01</a></p>
-    <h1 data-i18n="g01.h1">الرسم البياني: من جدول أرقام إلى قانون</h1>
-    <p class="lead" data-i18n="g01.lead">كيف ترسم بياناتك رسمًا يفهمه غيرك، وكيف تستخرج من خط مستقيم قيمة فيزيائية بعدم يقينها.</p>
-  </section>
+  <article class="wrap lab-clean">
+    <header class="lab-head">
+      <p class="kicker"><a href="../" data-i18n="g01.kicker">مختبر فيزياء 101 · الدرس 01</a></p>
+      <h1 data-i18n="g01.h1">الرسم البياني: من جدول أرقام إلى قانون</h1>
+    </header>
 
-  <div class="wrap lab-flow">
-
-    <section class="lab-box" aria-labelledby="h-why">
-      <h2 class="pl-h3" id="h-why" data-i18n="g01.whyH">1. لماذا نرسم؟</h2>
-      <div class="lab-idea">
-        <p class="lab-idea-h" data-i18n="g01.ideaH">الفكرة ببساطة</p>
-        <p data-i18n-html="g01.idea"></p>
-      </div>
-      <div class="lab-text" data-i18n-html="g01.goals"></div>
+    <section aria-labelledby="h-goal">
+      <h2 class="lab-h" id="h-goal" data-i18n="g01.goalH">الهدف</h2>
+      <p class="lab-goal" data-i18n="g01.goal"></p>
+      <p class="lab-simple"><b data-i18n="g01.simpleK">الهدف ببساطة:</b> <span data-i18n="g01.simple"></span></p>
     </section>
 
-    <section class="lab-box" aria-labelledby="h-ana">
-      <h2 class="pl-h3" id="h-ana" data-i18n="g01.anaH">2. تشريح رسم جيد</h2>
+    <hr class="lab-sep">
+    <section aria-labelledby="h-why">
+      <h2 class="lab-h" id="h-why"><span class="n ltr">1</span><span data-i18n="g01.whyH"></span></h2>
+      <div class="lab-text" data-i18n-html="g01.idea"></div>
+    </section>
+
+    <hr class="lab-sep">
+    <section aria-labelledby="h-ana">
+      <h2 class="lab-h" id="h-ana"><span class="n ltr">2</span><span data-i18n="g01.anaH"></span></h2>
       <div class="lab-two">
         <figure class="lab-fig">
           <svg viewBox="0 0 420 300" direction="ltr" role="img" data-i18n-attr="aria-label:g01.fig">
@@ -81,62 +83,134 @@
       </div>
     </section>
 
-    <section class="lab-box" aria-labelledby="h-sc">
-      <h2 class="pl-h3" id="h-sc" data-i18n="g01.scH">3. جرّب: اختر التدريج</h2>
-      <p class="pl-hint" data-i18n="g01.scHelp"></p>
-      <div id="scale" class="lab-gap"></div>
-      <p class="lab-gap" data-i18n-html="g01.scRule"></p>
+    <hr class="lab-sep">
+    <section aria-labelledby="h-sc">
+      <h2 class="lab-h" id="h-sc"><span class="n ltr">3</span><span data-i18n="g01.scH"></span><span class="pl-dot" data-done="sc"></span></h2>
+      <div class="lab-text" data-i18n-html="g01.scRule"></div>
+      <p class="lab-gap"><strong data-i18n="g01.scTry"></strong></p>
+      <p class="pl-hint" data-i18n="g01.scStep1"></p>
+      <div class="lab-line"><span>37.4 ÷ 10 =</span><input class="pl-box" id="scDiv" aria-label="37.4 / 10"><span>cm</span></div>
+      <div id="scale"></div>
+      <h3 class="lab-sub" data-i18n="g01.scPractH"></h3>
+      <div class="pl-table-wrap"><table class="pl-table g01-lt" id="scPract"></table></div>
+      <p class="pl-fb" id="scFb" aria-live="polite"></p>
     </section>
 
-    <section class="lab-box" aria-labelledby="h-fit">
-      <h2 class="pl-h3" id="h-fit" data-i18n="g01.fitH">4. جرّب: ارسم أفضل خط بنفسك</h2>
-      <p class="pl-hint" data-i18n="g01.fitHelp"></p>
+    <hr class="lab-sep">
+    <section aria-labelledby="h-hand">
+      <h2 class="lab-h" id="h-hand"><span class="n ltr">4</span><span data-i18n="g01.handH"></span></h2>
+      <div class="lab-text" data-i18n-html="g01.handIntro"></div>
+      <div class="pl-table-wrap"><table class="pl-table g01-lt" id="cartT"></table></div>
+      <p class="pl-hint" data-i18n="g01.dataCap"></p>
+      <div class="lab-two lab-gap">
+        <div>
+          <h3 class="lab-sub" data-i18n="g01.byHandH"></h3>
+          <div class="lab-text" data-i18n-html="g01.byHand"></div>
+          <div class="pl-tools"><a class="btn btn-ghost pl-btn" href="paper.html" target="_blank" rel="noopener" data-i18n="g01.paperBtn">اطبع ورقة رسم بياني</a></div>
+        </div>
+        <div>
+          <h3 class="lab-sub" data-i18n="g01.byPcH"></h3>
+          <div class="lab-text" data-i18n-html="g01.byPc"></div>
+          <div class="pl-tools"><button class="btn btn-ghost pl-btn" type="button" id="copyBtn" data-i18n="g01.copyBtn">انسخ البيانات للحاسب</button></div>
+          <p class="pl-hint" id="copyMsg" aria-live="polite"></p>
+        </div>
+      </div>
+      <figure class="lab-fig lab-gap">
+        <svg viewBox="0 0 460 220" direction="ltr" role="img" data-i18n-attr="aria-label:g01.pcFig">
+          <g class="g01-sheet">
+            <rect class="g01-cell-h" x="10" y="20" width="70" height="20"/><rect class="g01-cell-h" x="80" y="20" width="70" height="20"/>
+            <text class="f-strong" x="45" y="34">A: t (s)</text><text class="f-strong" x="115" y="34">B: v (m/s)</text>
+          </g>
+          <g class="g01-sheet g01-cells" id="pcCells"></g>
+          <rect class="g01-chart" x="175" y="10" width="275" height="200" rx="6"/>
+          <line class="f-ink" x1="205" y1="185" x2="435" y2="185"/><line class="f-ink" x1="205" y1="185" x2="205" y2="25"/>
+          <g id="pcPts"></g>
+          <text class="f-tw g01-eq" x="300" y="50">y = 1.4643x + 0.12</text>
+          <text x="320" y="204">t (s)</text>
+          <text x="190" y="105" transform="rotate(-90 190 105)">v (m/s)</text>
+        </svg>
+        <figcaption data-i18n="g01.pcFig"></figcaption>
+      </figure>
+      <p class="lab-simple" data-i18n="g01.handCmp"></p>
+    </section>
+
+    <hr class="lab-sep">
+    <section aria-labelledby="h-fit">
+      <h2 class="lab-h" id="h-fit"><span class="n ltr">5</span><span data-i18n="g01.fitH"></span><span class="pl-dot" data-done="fit"></span></h2>
+      <p data-i18n="g01.fitHelp"></p>
       <div id="fitline" class="lab-gap"></div>
-      <div class="lab-text lab-gap" data-i18n-html="g01.lsq"></div>
     </section>
 
-    <section class="lab-box" aria-labelledby="h-sl">
-      <h2 class="pl-h3" id="h-sl" data-i18n="g01.slH">5. الميل من نقطتين على الخط</h2>
-      <div class="lab-text" data-i18n-html="g01.sl"></div>
+    <hr class="lab-sep">
+    <section aria-labelledby="h-sl">
+      <h2 class="lab-h" id="h-sl"><span class="n ltr">6</span><span data-i18n="g01.slH"></span><span class="pl-dot" data-done="sl"></span></h2>
+      <div class="lab-text" data-i18n-html="g01.slIntro"></div>
+      <p class="lab-line" id="slPts"></p>
+      <p class="pl-hint" data-i18n="g01.slDo"></p>
+      <div class="lab-line"><span>Δv = v₂ − v₁ =</span><input class="pl-box" id="slDv" aria-label="delta v"><span>m/s</span></div>
+      <div class="lab-line"><span>Δt = t₂ − t₁ =</span><input class="pl-box" id="slDt" aria-label="delta t"><span>s</span></div>
+      <div class="lab-line"><span>m = Δv / Δt =</span><input class="pl-box" id="slM" aria-label="slope">
+        <select class="pl-box pl-unit" id="slU" aria-label="unit"><option value="" data-i18n="g01.unit">الوحدة</option><option>m/s</option><option>m/s²</option><option>s</option><option>m·s</option></select></div>
+      <p class="pl-fb" id="slFb" aria-live="polite"></p>
+      <div class="lab-text" data-i18n-html="g01.slWhy"></div>
     </section>
 
-    <section class="lab-box" aria-labelledby="h-lin">
-      <h2 class="pl-h3" id="h-lin" data-i18n="g01.linH">6. جرّب: حوّل المنحنى إلى خط مستقيم</h2>
-      <p class="pl-hint" data-i18n-html="g01.linHelp"></p>
-      <div class="pl-tools" id="linPick"></div>
-      <div id="linGraph"></div>
-      <p class="lab-gap" id="linOut" aria-live="polite"></p>
-      <div class="lab-text" data-i18n-html="g01.linTable"></div>
-      <div class="pl-table-wrap">
-        <table class="pl-table g01-lt">
-          <thead><tr><th data-i18n="g01.ltLaw">القانون</th><th data-i18n="g01.ltPlot">ارسم</th><th data-i18n="g01.ltSlope">الميل</th><th data-i18n="g01.ltInt">المقطع</th></tr></thead>
-          <tbody>
-            <tr><td>\( y = \tfrac12 g t^2 \)</td><td>\( y \) <span data-i18n="g01.vs">مقابل</span> \( t^2 \)</td><td>\( g/2 \)</td><td>\( 0 \)</td></tr>
-            <tr><td>\( T = 2\pi\sqrt{L/g} \)</td><td>\( T^2 \) <span data-i18n="g01.vs">مقابل</span> \( L \)</td><td>\( 4\pi^2/g \)</td><td>\( 0 \)</td></tr>
-            <tr><td>\( v^2 = v_0^2 + 2as \)</td><td>\( v^2 \) <span data-i18n="g01.vs">مقابل</span> \( s \)</td><td>\( 2a \)</td><td>\( v_0^2 \)</td></tr>
-            <tr><td>\( T = 2\pi\sqrt{m/k} \)</td><td>\( T^2 \) <span data-i18n="g01.vs">مقابل</span> \( m \)</td><td>\( 4\pi^2/k \)</td><td>\( 0 \)</td></tr>
-            <tr><td>\( N = N_0 e^{-\lambda t} \)</td><td>\( \ln N \) <span data-i18n="g01.vs">مقابل</span> \( t \)</td><td>\( -\lambda \)</td><td>\( \ln N_0 \)</td></tr>
-          </tbody>
-        </table>
+    <hr class="lab-sep">
+    <section aria-labelledby="h-lin">
+      <h2 class="lab-h" id="h-lin"><span class="n ltr">7</span><span data-i18n="g01.linH"></span><span class="pl-dot" data-done="lin"></span></h2>
+      <p data-i18n-html="g01.linHelp"></p>
+      <p class="lab-gap"><strong data-i18n="g01.linAsk"></strong></p>
+      <div class="pl-tools" id="linAsk"></div>
+      <div id="linBox" hidden>
+        <p class="pl-hint" id="linPred"></p>
+        <div class="pl-tools" id="linPick"></div>
+        <div id="linGraph"></div>
+        <p class="lab-gap" id="linOut" aria-live="polite"></p>
       </div>
     </section>
 
-    <section class="lab-box" aria-labelledby="h-int">
-      <h2 class="pl-h3" id="h-int" data-i18n="g01.intH">7. ماذا يقول لك المقطع؟</h2>
+    <hr class="lab-sep">
+    <section aria-labelledby="h-int">
+      <h2 class="lab-h" id="h-int"><span class="n ltr">8</span><span data-i18n="g01.intH"></span></h2>
       <div class="lab-text" data-i18n-html="g01.int"></div>
     </section>
 
-    <section class="lab-box" aria-labelledby="h-quiz">
-      <h2 class="pl-h3" id="h-quiz" data-i18n="g01.quizH">8. اختبر نفسك</h2>
+    <hr class="lab-sep">
+    <section aria-labelledby="h-quiz">
+      <h2 class="lab-h" id="h-quiz"><span data-i18n="g01.quizH">اختبر نفسك</span> <span class="lab-tag" data-i18n="g01.tag">اختياري</span></h2>
+      <p class="pl-hint" data-i18n="g01.quizHelp"></p>
       <div id="quiz" class="lab-gap"></div>
     </section>
 
-    <a class="lab-box g01-next" href="../lab-01/">
-      <span class="kicker" data-i18n="g01.nextH">التالي</span>
-      <span class="g01-next-t" data-i18n="g01.next">التجربة 01: القياس وعدم اليقين</span>
-      <span class="pl-hint" data-i18n="g01.nextLead"></span>
-    </a>
-  </div>
+    <hr class="lab-sep lab-sep-big">
+    <details class="lab-adv" id="adv">
+      <summary><span><span data-i18n="g01.advH">للمستوى المتقدم</span> <span class="lab-tag" data-i18n="g01.tag">اختياري</span></span><span class="lab-arr" aria-hidden="true">▾</span></summary>
+      <div class="lab-adv-in">
+        <h3 class="lab-sub" data-i18n="g01.barH"></h3>
+        <div class="lab-text" data-i18n-html="g01.bar"></div>
+        <h3 class="lab-sub" data-i18n="g01.lsqH"></h3>
+        <div class="lab-text" data-i18n-html="g01.lsq"></div>
+        <div class="pl-out" id="chiOut" aria-live="polite"></div>
+        <h3 class="lab-sub" data-i18n="g01.ltH"></h3>
+        <div class="pl-table-wrap">
+          <table class="pl-table g01-lt">
+            <thead><tr><th data-i18n="g01.ltLaw">القانون</th><th data-i18n="g01.ltPlot">ارسم</th><th data-i18n="g01.ltSlope">الميل</th><th data-i18n="g01.ltInt">المقطع</th></tr></thead>
+            <tbody>
+              <tr><td>\( y = \tfrac12 g t^2 \)</td><td>\( y \) <span data-i18n="g01.vs">مقابل</span> \( t^2 \)</td><td>\( g/2 \)</td><td>\( 0 \)</td></tr>
+              <tr><td>\( T = 2\pi\sqrt{L/g} \)</td><td>\( T^2 \) <span data-i18n="g01.vs">مقابل</span> \( L \)</td><td>\( 4\pi^2/g \)</td><td>\( 0 \)</td></tr>
+              <tr><td>\( v^2 = v_0^2 + 2as \)</td><td>\( v^2 \) <span data-i18n="g01.vs">مقابل</span> \( s \)</td><td>\( 2a \)</td><td>\( v_0^2 \)</td></tr>
+              <tr><td>\( T = 2\pi\sqrt{m/k} \)</td><td>\( T^2 \) <span data-i18n="g01.vs">مقابل</span> \( m \)</td><td>\( 4\pi^2/k \)</td><td>\( 0 \)</td></tr>
+              <tr><td>\( N = N_0 e^{-\lambda t} \)</td><td>\( \ln N \) <span data-i18n="g01.vs">مقابل</span> \( t \)</td><td>\( -\lambda \)</td><td>\( \ln N_0 \)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="quizAdv" class="lab-gap"></div>
+      </div>
+    </details>
+
+    <hr class="lab-sep">
+    <div class="actions"><a class="btn btn-primary" href="../lab-01/" data-i18n="g01.next">التالي: التجربة 01، القياس وعدم اليقين</a></div>
+  </article>
 </main>
 
 <footer class="footer">
@@ -159,6 +233,7 @@
 <script src="../../js/lab/core.js"></script>
 <script src="../../js/lab/graph.js"></script>
 <script src="../../js/lab/quiz.js"></script>
+<script src="../../js/lab/check.js"></script>
 <script src="lesson.js"></script>
 <script src="../../js/pwa.js"></script>
 </body>

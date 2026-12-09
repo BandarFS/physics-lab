@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title data-i18n="g01.paperTitle">ورقة رسم بياني · مختبر الفيزياء</title>
+<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/plex-arabic-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.css">
+<script>try{if(localStorage.getItem('physicslab.lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script>
+<!-- 03.2.01 Lesson 01: printable millimetre graph paper (A4). Always light, whatever the display mode. -->
+<style>
+  html, body { background: #fff; color: #16181D; }
+  .gp-bar { max-width: 210mm; margin: 16px auto; padding: 0 12px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .gp-bar h1 { font-size: 20px; margin: 0; flex: 1 1 100%; }
+  .gp-bar p { margin: 0; color: #5E6472; flex: 1 1 100%; }
+  .gp-sheet { width: 210mm; min-height: 297mm; margin: 0 auto 24px; padding: 14mm 15mm 0; box-sizing: border-box; background: #fff; box-shadow: 0 2px 16px rgba(0,0,0,.12); }
+  .gp-name, .gp-title { font-size: 12pt; margin: 0 0 4mm; white-space: pre; direction: inherit; }
+  .gp-data { border-collapse: collapse; margin: 0 0 5mm; font-size: 10pt; direction: ltr; }
+  .gp-data th, .gp-data td { border: 0.3mm solid #999; padding: 0.8mm 3mm; text-align: center; }
+  .gp-grid { display: block; width: 180mm; height: 210mm; }
+  .gp-grid .m1 { stroke: #F2B79B; stroke-width: 0.12; }
+  .gp-grid .m5 { stroke: #E8946C; stroke-width: 0.22; }
+  .gp-grid .m10 { stroke: #D9693A; stroke-width: 0.38; }
+  @page { size: A4; margin: 0; }
+  @media print {
+    .gp-bar { display: none; }
+    .gp-sheet { margin: 0; box-shadow: none; }
+  }
+  @media (max-width: 800px) { .gp-sheet { zoom: 0.45; } }
+</style>
+</head>
+<body>
+<div class="gp-bar">
+  <h1 data-i18n="g01.paperH">ورقة رسم بياني ملّيمترية (A4)</h1>
+  <p data-i18n="g01.paperHelp"></p>
+  <button class="btn btn-primary" type="button" onclick="window.print()" data-i18n="g01.paperPrint">اطبع</button>
+  <a class="btn btn-ghost" href="./" data-i18n="g01.paperBack">ارجع إلى الدرس</a>
+</div>
+
+<div class="gp-sheet">
+  <p class="gp-name" data-i18n="g01.paperName"></p>
+  <p class="gp-title" data-i18n="g01.paperGraph"></p>
+  <table class="gp-data">
+    <tr><th>t (s)</th><td>0.1</td><td>0.2</td><td>0.3</td><td>0.4</td><td>0.5</td><td>0.6</td><td>0.7</td></tr>
+    <tr><th>v (m/s)</th><td>0.285</td><td>0.380</td><td>0.565</td><td>0.740</td><td>0.825</td><td>0.980</td><td>1.165</td></tr>
+    <tr><th>σ (m/s)</th><td colspan="7">0.04</td></tr>
+  </table>
+  <svg class="gp-grid" id="grid" viewBox="0 0 180 210" aria-hidden="true"></svg>
+</div>
+
+<script>
+// Draw the grid in millimetres: thin every 1 mm, medium every 5 mm, thick every 10 mm (1 cm).
+(function () {
+  var svg = document.getElementById('grid'), ns = 'http://www.w3.org/2000/svg', W = 180, H = 210;
+  function line(x1, y1, x2, y2, c) {
+    var l = document.createElementNS(ns, 'line');
+    l.setAttribute('x1', x1); l.setAttribute('y1', y1); l.setAttribute('x2', x2); l.setAttribute('y2', y2);
+    l.setAttribute('class', c); svg.appendChild(l);
+  }
+  [['m1', 1], ['m5', 5], ['m10', 10]].forEach(function (k) {
+    for (var x = 0; x <= W; x++) if (x % k[1] === 0 && (k[1] === 10 || x % (k[1] * (k[1] === 1 ? 5 : 2)) !== 0)) line(x, 0, x, H, k[0]);
+    for (var y = 0; y <= H; y++) if (y % k[1] === 0 && (k[1] === 10 || y % (k[1] * (k[1] === 1 ? 5 : 2)) !== 0)) line(0, y, W, y, k[0]);
+  });
+})();
+</script>
+<script src="../../js/strings.js"></script>
+<script src="strings.js"></script>
+<script src="../../js/i18n.js"></script>
+</body>
+</html>

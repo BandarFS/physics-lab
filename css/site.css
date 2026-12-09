@@ -579,10 +579,19 @@ body.pl-noscroll { overflow: hidden; }
 .g01-fit-box { width: 100%; }
 .g01-fit-box canvas { display: block; touch-action: none; cursor: grab; }
 .g01-lt td, .g01-lt th { text-align: center; }
-a.g01-next { display: flex; flex-direction: column; gap: 4px; color: var(--c-ink); border: 1px solid var(--c-accent); transition: transform .3s ease; }
-a.g01-next:hover { transform: translateY(-2px); }
-.g01-next-t { font-size: 22px; font-weight: 700; }
-@media (prefers-reduced-motion: reduce) { a.g01-next { transition: none; } }
+/* lesson 01 in the clean template (chat #12): spreadsheet figure, circles in headings */
+.lab-h .pl-dot { align-self: center; margin-inline-start: 4px; }
+.lab-fig .g01-sheet rect { fill: var(--c-bg); stroke: var(--c-line-strong); stroke-width: 1; }
+.lab-fig .g01-sheet .g01-cell-h { fill: var(--c-band); }
+.lab-fig .g01-cells text { fill: var(--c-ink); font-size: 12px; }
+.lab-fig .g01-chart { fill: var(--c-bg); stroke: var(--c-line-strong); stroke-width: 1; }
+.lab-fig .g01-trend { stroke: var(--c-accent); stroke-width: 2; }
+.lab-fig .g01-pt { fill: var(--c-ink); }
+.lab-fig .g01-eq { font-size: 14px; font-weight: 600; }
+.lab-line .pl-box { width: 6.4em; }
+#scPract .pl-box { width: 5.4em; min-height: 36px; }
+/* the basic straightening box shows only the line; the numbers come in the lesson's own sentence */
+#linGraph .pl-fit-out, #linGraph .pl-graph-bar { display: none; }
 .gg .cnt-stage canvas { touch-action: pan-y; }
 .gg-read { display: flex; align-items: center; gap: 8px; }
 .gg-input { width: 110px; }
