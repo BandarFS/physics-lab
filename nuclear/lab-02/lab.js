@@ -13,7 +13,7 @@
      8. PL.Ask / PL.Quiz / PL.Report
    This file only wires them together.
    ⚠️ VERIFY: tube and source numbers are in js/engines/counting.js and 05.2.02;
-   the V₁/V₂ windows accepted below (plateau start −25…+90 V, end −130…+25 V).
+   V₁/V₂ are judged from the student's own data with the 10 % rule (Dr. Bandar agreed 2026-12-09).
    ============================================================ */
 (function () {
   'use strict';
@@ -98,11 +98,29 @@
     quiet = true; t1.setRows(rows); quiet = false;
     fill();
   }
+  // The plateau read from the student's own numbers (D42, Dr. Bandar 2026-12-09), with the 10 % rule:
+  //   a = first voltage after which the rate rises by no more than 10 % in the next step (V₁: a or the next one)
+  //   b = last voltage before the rate jumps by more than 10 % in one step (V₂: b or the one before)
+  var JUMP = 1.10;
+  function curve() {
+    var by = {};
+    t1.rows().forEach(function (r) { if (r.t > 0) by[r.V] = { V: r.V, R: r.N / r.t }; });   // a repeated voltage: the last reading
+    return Object.keys(by).map(function (k) { return by[k]; }).sort(function (x, y) { return x.V - y.V; });
+  }
+  function plateau() {
+    var c = curve(), a = -1, b = -1;
+    for (var i = 0; i + 1 < c.length; i++) {
+      if (c[i].R < 1) continue;
+      if (a < 0) { if (c[i + 1].R <= JUMP * c[i].R) a = i; }
+      else if (c[i + 1].R > JUMP * c[i].R) { b = i; break; }
+    }
+    return { c: c, a: a, b: b };
+  }
   function q1ok() {
     var rows = t1.rows();
     if (rows.length < 8 || !t1.allChecked()) return false;
-    var L = gm.limits(), vs = rows.map(function (r) { return r.V; });
-    return Math.min.apply(null, vs) <= L.start && Math.max.apply(null, vs) >= L.dischargeFrom;
+    var L = gm.limits(), P = plateau();
+    return Math.min.apply(null, rows.map(function (r) { return r.V; })) <= L.start && P.a >= 0 && P.b > P.a;
   }
   var panel1 = PL.CountingPanel($('panel1'), {
     engine: engine, kind: 'a',
@@ -118,11 +136,9 @@
   });
   function rowAt(v) { var hit = null; t1.rows().forEach(function (r) { if (Math.abs(r.V - v) < 0.5) hit = r; }); return hit; }
   function typed(id) { return PL.parse($(id).value); }
-  function v1ok(v) { var L = gm.limits(); return !!rowAt(v) && v >= L.top - 25 && v <= L.top + 90; }
-  function v2ok(v) {
-    var L = gm.limits(), a = typed('v1');
-    return !!rowAt(v) && v >= L.dischargeFrom - 130 && v <= L.dischargeFrom + 25 && (!v1ok(a) || v >= a + 100);
-  }
+  function idx(v) { var c = plateau().c; for (var i = 0; i < c.length; i++) if (Math.abs(c[i].V - v) < 0.5) return i; return -1; }
+  function v1ok(v) { var P = plateau(), i = idx(v); return i >= 0 && (i === P.a || i === P.a + 1); }
+  function v2ok(v) { var P = plateau(), i = idx(v); return i >= 0 && (i === P.b || i === P.b - 1) && i > P.a; }
   var cV1 = check('v1', function () { var v = typed('v1'); return q1ok() && v1ok(v) ? v : NaN; }, function () { return 0.5; });
   var cV2 = check('v2', function () { var v = typed('v2'); return q1ok() && v2ok(v) ? v : NaN; }, function () { return 0.5; });
   var cDV = check('dv', function () { return cV1.ok() && cV2.ok() ? cV2.value() - cV1.value() : NaN; }, function () { return 0.5; });
@@ -130,9 +146,9 @@
   function q2ok() { return q1ok() && cV1.ok() && cV2.ok() && cDV.ok() && cOp.ok(); }
   function opV() { return Math.round(cOp.value()); }
   function q2feedback() {
-    var L = gm.limits();
-    if (cV1.filled() && !cV1.ok()) { var a = typed('v1'); return fb('fb2', !rowAt(a) ? 'lab02.fbNotRow' : a < L.top - 25 ? 'lab02.fbV1low' : 'lab02.fbV1high'); }
-    if (cV2.filled() && !cV2.ok()) { var b = typed('v2'); return fb('fb2', !rowAt(b) ? 'lab02.fbNotRow' : b > L.dischargeFrom + 25 ? 'lab02.fbV2high' : 'lab02.fbV2low'); }
+    var P = plateau();
+    if (cV1.filled() && !cV1.ok()) { var a = idx(typed('v1')); return fb('fb2', a < 0 ? 'lab02.fbNotRow' : a < P.a ? 'lab02.fbV1low' : 'lab02.fbV1high'); }
+    if (cV2.filled() && !cV2.ok()) { var b = idx(typed('v2')); return fb('fb2', b < 0 ? 'lab02.fbNotRow' : b > P.b ? 'lab02.fbV2high' : 'lab02.fbV2low'); }
     if (cDV.filled() && !cDV.ok()) return fb('fb2', 'lab02.fbDV');
     if (cOp.filled() && !cOp.ok()) return fb('fb2', 'lab02.fbOp');
     if (q2ok()) return fb('fb2', 'lab02.fbOpOk', true, { v: PL.iso(opV() + ' V') });
@@ -354,17 +370,8 @@
   // The graph stops at the first jump after the plateau: the discharge rates (thousands per second)
   // would squash the plateau into a flat line at the bottom
   function graphRows() {
-    var pts = t1.rows().map(function (r) { return { V: r.V, R: r.N / r.t }; }).sort(function (a, b) { return a.V - b.V; });
-    var out = [], flat = false;      // flat: two neighbours with many counts and almost the same rate
-    for (var i = 0; i < pts.length; i++) {
-      var pr = out[out.length - 1];
-      out.push(pts[i]);
-      if (!pr || pr.R < 5) continue;
-      var k = pts[i].R / pr.R;
-      if (flat && k > 1.3) break;
-      if (k < 1.15) flat = true;
-    }
-    $('g1Cut').hidden = out.length === pts.length;
+    var P = plateau(), out = P.b >= 0 ? P.c.slice(0, P.b + 2) : P.c;   // up to and with the first jump
+    $('g1Cut').hidden = out.length === P.c.length;
     return out;
   }
   function refresh() {
