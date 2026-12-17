@@ -39,7 +39,7 @@
     'l02.p5': 'الفراغ',
     'l02.p5d': 'الجهاز كله مفرّغ من الهواء، لأن ألفا تتوقف بعد بضعة سنتيمترات في الهواء.',
     'l02.s2b': '<p><b>المفاجأة (1909):</b> وجد جايجر ومارسدن أن نحو <b>1 من كل 8000</b> جسيم ألفا ارتدّ إلى الخلف (بزاوية أكبر من ⁦90°⁩) عن صفيحة من البلاتين. في نموذج طومسون يجب ألّا يرتدّ أي جسيم تقريبًا.</p>',
-    'l02.quote': '«كان الأمر لا يُصدَّق تقريبًا، كأنك أطلقت قذيفة مدفع قطرها 15 بوصة على ورقة مناديل، فارتدّت وأصابتك.»',
+    'l02.quote': '«كان الأمر لا يُصدَّق تقريبًا، كأنك أطلقت قذيفة مدفع قطرها نحو 38 cm على ورقة مناديل، فارتدّت وأصابتك.»',
     'l02.quoteBy': 'رذرفورد، محاضرة في جامعة كامبردج، 1936',
     'l02.s2c': '<p>فكّر رذرفورد طويلًا، ثم نشر في 1911 تفسيره: الشحنة الموجبة ومعظم الكتلة مركّزة في <b>نواة</b> ⁦(nucleus)⁩ صغيرة جدًا في مركز الذرة. وفي 1913 اختبر جايجر ومارسدن قانونه بدقة على الذهب، وستستعمل أرقامهم الحقيقية في السؤال 3.</p>',
 
@@ -228,7 +228,7 @@
     'l02.p5': 'Vacuum',
     'l02.p5d': 'All the air is pumped out, because alphas stop after a few centimetres of air.',
     'l02.s2b': '<p><b>The surprise (1909):</b> Geiger and Marsden found that about <b>1 in 8000</b> alpha particles came back (turned by more than 90°) from a platinum plate. In Thomson\'s model almost none should.</p>',
-    'l02.quote': '“It was almost as incredible as if you fired a 15-inch shell at a piece of tissue paper and it came back and hit you.”',
+    'l02.quote': '“It was almost as incredible as if you fired a 15-inch [38 cm] shell at a piece of tissue paper and it came back and hit you.”',
     'l02.quoteBy': 'Rutherford, lecture at Cambridge, 1936',
     'l02.s2c': '<p>Rutherford thought it over for a long time, and in 1911 published his explanation: the positive charge and nearly all the mass sit in a very small <b>nucleus</b> at the centre of the atom. In 1913 Geiger and Marsden tested his law carefully on gold; you will use their real numbers in question 3.</p>',
 
