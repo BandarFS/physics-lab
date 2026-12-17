@@ -3,7 +3,7 @@
    IMPORTANT: when you change any file listed below, raise VERSION
    by one (v1 -> v2). That tells every device to fetch the new copy.
    ============================================================ */
-var VERSION = 'v29';
+var VERSION = 'v30';
 var CACHE = 'physics-lab-' + VERSION;
 
 var PRECACHE = [
@@ -38,6 +38,7 @@ var PRECACHE = [
   'js/engines/gauges.js',
   'js/engines/ramp.js',
   'js/engines/freefall.js',
+  'js/engines/charged.js',
   'vendor/katex/katex.min.css',
   'vendor/katex/katex.min.js',
   'vendor/katex/auto-render.min.js',
@@ -79,6 +80,14 @@ var PRECACHE = [
   'nuclear/lesson-01/img/hair-sem.jpg',
   'nuclear/lesson-01/img/rbc-sem.jpg',
   'nuclear/lesson-01/img/flu-tem.jpg',
+  'nuclear/lesson-02/',
+  'nuclear/lesson-02/index.html',
+  'nuclear/lesson-02/lesson.css',
+  'nuclear/lesson-02/strings.js',
+  'nuclear/lesson-02/data.js',
+  'nuclear/lesson-02/sim.js',
+  'nuclear/lesson-02/lesson.js',
+  'nuclear/lesson-02/img/geiger-rutherford.jpg',
   'nuclear/lab-02/',
   'nuclear/lab-02/index.html',
   'nuclear/lab-02/strings.js',

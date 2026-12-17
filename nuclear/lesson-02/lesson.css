@@ -1,0 +1,85 @@
+/* 05.1.02 Lesson 02: layout for this lesson only.
+   Colours, fonts and sizes come from the shared variables in css/site.css (D20). */
+
+/* ---------- figures (SVG) ---------- */
+.lab-fig .l02-pud-a { stop-color: var(--c-warm); stop-opacity: .38; }
+.lab-fig .l02-pud-b { stop-color: var(--c-warm); stop-opacity: .14; }
+.lab-fig .l02-pud { stroke: var(--c-warm); stroke-width: 1.5; }
+.lab-fig .l02-plus { fill: var(--c-warm); font-size: 20px; font-weight: 700; text-anchor: middle; }
+.lab-fig .l02-el circle { fill: var(--c-accent); }
+.lab-fig .l02-lead-a { stop-color: var(--c-faint); }
+.lab-fig .l02-lead-b { stop-color: var(--c-muted); }
+.lab-fig .l02-edge { stroke: var(--c-ink); stroke-width: 1; }
+.lab-fig .l02-src { fill: var(--c-warm); }
+.lab-fig .l02-gold-a { stop-color: var(--c-warm); }
+.lab-fig .l02-gold-b { stop-color: var(--c-sim-yellow); }
+.lab-fig .l02-vac { fill: var(--c-band); stroke: var(--c-line-strong); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.lab-fig .l02-beam { stroke: var(--c-accent); stroke-width: 3; stroke-linecap: round; }
+.lab-fig .l02-ray { stroke: var(--c-accent); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.lab-fig .l02-arm { stroke: var(--c-faint); stroke-width: 6; stroke-linecap: round; opacity: .5; }
+.lab-fig .l02-screen { fill: var(--c-good); opacity: .75; stroke: var(--c-ink); stroke-width: 1; }
+.lab-fig .l02-scope { fill: var(--c-muted); stroke: var(--c-ink); stroke-width: 1; }
+.lab-fig .l02-turn { fill: none; stroke: var(--c-faint); stroke-width: 1.2; stroke-dasharray: 3 4; }
+.lab-fig .l02-call circle { fill: var(--c-ink); }
+.lab-fig .l02-call text { fill: var(--c-bg); font-size: 12px; font-weight: 700; }
+.l02-app svg { max-width: 520px; }
+.l02-num { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--c-ink); color: var(--c-bg); font-size: 12px; font-weight: 700; margin-inline-end: 4px; }
+
+.l02-quote { margin: 22px 0; padding: 4px 18px; border-inline-start: 3px solid var(--c-accent); font-size: 19px; line-height: 1.8; }
+.l02-quote footer { font-size: var(--fs-small); color: var(--c-muted); margin-top: 6px; }
+
+/* ---------- simulation ---------- */
+.l02-sim { margin-top: 18px; padding: 16px 18px 18px; }
+@media (max-width: 560px) { .l02-sim { padding: 14px 12px; margin-inline: -8px; } }
+.l02-modes { gap: 8px; }
+.l02-sub { font-size: 17px; font-weight: 700; margin: 26px 0 6px; color: var(--c-sim-text); }
+.l02-note { font-size: var(--fs-small); color: var(--c-sim-muted); line-height: 1.75; margin: 8px 0 0; }
+.l02-canvas { margin-top: 12px; height: 380px; border-radius: 14px; overflow: hidden; border: 1px solid var(--c-sim-line); }
+.l02-canvas canvas { display: block; width: 100%; height: 100%; }
+@media (max-width: 560px) { .l02-canvas { height: 320px; } }
+.l02-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.l02-tools .btn { min-width: 0; }
+.l02-hud { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 14px; }
+.l02-hud > div { display: flex; flex-direction: column; gap: 2px; min-width: 120px; }
+.l02-hud .sim-value { font-size: 20px; }
+.l02-bars { margin-top: 8px; display: grid; gap: 6px; }
+.l02-bar { display: grid; grid-template-columns: 70px 1fr 84px; gap: 10px; align-items: center; font-size: var(--fs-small); color: var(--c-sim-muted); }
+.l02-bar-l, .l02-bar-n { direction: ltr; }
+.l02-bar-n { text-align: end; color: var(--c-sim-text); }
+.l02-bar-t { height: 12px; border-radius: 6px; background: var(--c-sim-line); overflow: hidden; display: flex; }
+[dir="rtl"] .l02-bar-t { flex-direction: row-reverse; }
+.l02-bar-f { height: 100%; background: var(--c-sim-blue); border-radius: 6px; transition: width .4s; }
+.l02-bar.is-back .l02-bar-f { background: var(--c-sim-yellow); }
+.l02-bar.is-back .l02-bar-l { color: var(--c-sim-yellow); }
+.l02-sliders { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 12px; }
+
+/* ---------- data table + plot ---------- */
+.l02-data { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 760px) { .l02-data { grid-template-columns: minmax(0, 1fr); } }
+.l02-tbl { border-collapse: collapse; width: 100%; font-size: 15px; }
+.l02-tbl caption { caption-side: bottom; font-size: var(--fs-tiny, 12px); color: var(--c-faint); text-align: start; padding-top: 6px; line-height: 1.6; }
+.l02-tbl th, .l02-tbl td { padding: 6px 10px; border-bottom: 1px solid var(--c-line); text-align: center; }
+.l02-tbl th { font-weight: 600; color: var(--c-muted); font-size: var(--fs-small); }
+.l02-tbl tr.is-mark td { background: var(--c-badge-2-bg); font-weight: 600; }
+.l02-plot svg { max-width: 520px; }
+.lab-fig .l02-gl { stroke: var(--c-line); stroke-width: 1; }
+.lab-fig .l02-tk { fill: var(--c-faint); font-size: 11px; }
+.lab-fig .l02-ax { fill: var(--c-muted); font-size: 13px; }
+.lab-fig .l02-curve { fill: none; stroke: var(--c-accent); stroke-width: 2; }
+.lab-fig .l02-pt { fill: var(--c-warm); stroke: var(--c-bg); stroke-width: 1.5; }
+
+/* ---------- questions ---------- */
+.l02-ask { margin-top: 14px; }
+.l02-sel { min-width: 8em; }
+.l02-center { text-align: center; }
+.l02-tf { padding-inline-start: 22px; margin: 10px 0 0; display: grid; gap: 10px; }
+.l02-tf-row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--c-line); }
+.l02-tf-t { flex: 1 1 260px; line-height: 1.7; }
+
+/* ---------- summary ---------- */
+.l02-sum { padding-inline-start: 22px; line-height: 1.9; }
+.l02-next { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.l02-soon { opacity: .6; cursor: default; }
+.l02-src { font-size: var(--fs-small); color: var(--c-faint); line-height: 1.7; margin-top: 18px; }
+.l02-photo img { width: 100%; max-width: 520px; height: auto; border-radius: 12px; display: block; margin: 0 auto; }
+.l02-photo a { color: var(--c-accent); }

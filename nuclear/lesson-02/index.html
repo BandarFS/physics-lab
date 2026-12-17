@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="l02.title">الدرس 02: اكتشاف النواة · مختبر الفيزياء</title>
+<meta name="description" content="كيف اكتُشفت النواة: تجربة جايجر ومارسدن ورذرفورد، محاكاة لتشتت جسيمات ألفا، وأقرب مسافة، وقانون رذرفورد ببيانات 1913." data-i18n-attr="content:l02.simple">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../icons/icon-180.png">
+<link rel="preload" href="../../fonts/plex-arabic-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="lesson.css">
+<script>try{if(localStorage.getItem('physicslab.lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script>
+<script>try{var m=localStorage.getItem('physicslab.theme');if(['light','dark','black'].indexOf(m)<0)m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',m);}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="common.skip">تخطَّ إلى المحتوى</a>
+
+<header class="topbar">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="../../">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="1.8" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
+      <span data-i18n="common.brand">مختبر الفيزياء</span>
+    </a>
+    <div class="navlinks">
+      <a href="../../" data-i18n="common.navHome">الرئيسية</a>
+      <a href="../../#courses" data-i18n="common.navCourses">المقررات</a>
+      <a href="../../about.html" data-i18n="common.navAbout">عن الموقع</a>
+    </div>
+    <button class="lang-btn" type="button" data-lang-toggle data-i18n="common.toggle" data-i18n-attr="aria-label:common.toggleAria" aria-label="Switch to English">EN</button>
+  </nav>
+</header>
+
+<main id="main">
+  <article class="wrap lab-clean">
+    <header class="lab-head">
+      <p class="kicker"><a href="../" data-i18n="l02.crumb">الفيزياء النووية · الدرس 02</a></p>
+      <h1 data-i18n="l02.h1">اكتشاف النواة</h1>
+    </header>
+
+    <section aria-labelledby="h-goal">
+      <h2 class="lab-h" id="h-goal" data-i18n="l02.goalH">الهدف</h2>
+      <p class="lab-goal" data-i18n="l02.goal"></p>
+      <p class="lab-simple"><b data-i18n="l02.simpleK">الهدف ببساطة:</b> <span data-i18n="l02.simple"></span></p>
+    </section>
+
+    <hr class="lab-sep">
+    <!-- 1. Before 1911: Thomson's plum pudding -->
+    <section aria-labelledby="h-s1">
+      <h2 class="lab-h" id="h-s1"><span class="n ltr">1</span><span data-i18n="l02.s1H">قبل 1911</span></h2>
+      <div class="lab-text" data-i18n-html="l02.s1"></div>
+      <figure class="lab-fig lab-gap">
+        <svg viewBox="0 0 300 220" role="img" aria-labelledby="f1c">
+          <defs><radialGradient id="l02pud" cx="38%" cy="35%" r="70%"><stop offset="0" class="l02-pud-a"/><stop offset="1" class="l02-pud-b"/></radialGradient></defs>
+          <circle cx="150" cy="110" r="86" fill="url(#l02pud)" class="l02-pud"/>
+          <text x="150" y="104" class="l02-plus">+ &#8201;+ &#8201;+</text><text x="150" y="134" class="l02-plus">+ &#8201;+ &#8201;+</text>
+          <g class="l02-el"><circle cx="161.7" cy="110.0" r="5"/><circle cx="135.1" cy="123.6" r="5"/><circle cx="152.3" cy="84.0" r="5"/><circle cx="168.8" cy="134.5" r="5"/><circle cx="115.5" cy="103.9" r="5"/><circle cx="182.6" cy="89.2" r="5"/><circle cx="139.1" cy="150.6" r="5"/><circle cx="129.2" cy="69.9" r="5"/><circle cx="195.2" cy="126.5" r="5"/><circle cx="103.0" cy="129.4" r="5"/><circle cx="172.7" cy="61.6" r="5"/><circle cx="166.7" cy="163.4" r="5"/><circle cx="99.5" cy="80.8" r="5"/><circle cx="209.2" cy="97.0" r="5"/><circle cx="113.9" cy="161.4" r="5"/><circle cx="141.6" cy="45.6" r="5"/><circle cx="201.2" cy="153.2" r="5"/><circle cx="81.0" cy="112.9" r="5"/></g>
+        </svg>
+        <figcaption id="f1c"><span data-i18n="l02.f1Cap"></span></figcaption>
+      </figure>
+    </section>
+
+    <hr class="lab-sep">
+    <!-- 2. The experiment -->
+    <section aria-labelledby="h-s2">
+      <h2 class="lab-h" id="h-s2"><span class="n ltr">2</span><span data-i18n="l02.s2H">التجربة</span></h2>
+      <div class="lab-text" data-i18n-html="l02.s2"></div>
+      <figure class="lab-fig lab-gap l02-photo">
+        <img src="img/geiger-rutherford.jpg" width="640" height="397" alt="" data-i18n-attr="alt:l02.phAlt" loading="lazy" decoding="async">
+        <figcaption><span data-i18n="l02.phCap"></span> <a href="https://commons.wikimedia.org/wiki/File:Geiger-Rutherford.jpg" target="_blank" rel="noopener" data-i18n="l02.phCredit"></a></figcaption>
+      </figure>
+      <figure class="lab-fig lab-gap l02-app">
+        <svg viewBox="0 0 480 280" role="img" aria-labelledby="f2c">
+          <defs>
+            <linearGradient id="l02lead" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="l02-lead-a"/><stop offset="1" class="l02-lead-b"/></linearGradient>
+            <linearGradient id="l02gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="l02-gold-a"/><stop offset=".5" class="l02-gold-b"/><stop offset="1" class="l02-gold-a"/></linearGradient>
+          </defs>
+          <circle cx="260" cy="140" r="122" class="l02-vac"/>
+          <rect x="24" y="112" width="56" height="56" rx="4" fill="url(#l02lead)" class="l02-edge"/>
+          <circle cx="62" cy="140" r="6" class="l02-src"/>
+          <rect x="104" y="112" width="18" height="24" fill="url(#l02lead)" class="l02-edge"/><rect x="104" y="144" width="18" height="24" fill="url(#l02lead)" class="l02-edge"/>
+          <line x1="68" y1="140" x2="258" y2="140" class="l02-beam"/>
+          <rect x="257" y="104" width="5" height="72" fill="url(#l02gold)"/>
+          <g transform="rotate(-50 260 140)">
+            <line x1="262" y1="140" x2="372" y2="140" class="l02-arm"/>
+            <line x1="262" y1="140" x2="350" y2="140" class="l02-ray"/>
+            <rect x="350" y="124" width="6" height="32" class="l02-screen"/>
+            <rect x="356" y="131" width="64" height="18" rx="3" class="l02-scope"/>
+            <rect x="418" y="127" width="14" height="26" rx="3" class="l02-scope"/>
+          </g>
+          <path d="M 400 140 A 140 140 0 0 0 350 33" class="l02-turn"/>
+          <g class="l02-call"><circle cx="52" cy="92" r="10"/><text x="52" y="96">1</text></g><g class="l02-call"><circle cx="113" cy="92" r="10"/><text x="113" y="96">2</text></g><g class="l02-call"><circle cx="248" cy="92" r="10"/><text x="248" y="96">3</text></g><g class="l02-call"><circle cx="338" cy="92" r="10"/><text x="338" y="96">4</text></g><g class="l02-call"><circle cx="170" cy="252" r="10"/><text x="170" y="256">5</text></g>
+        </svg>
+        <figcaption id="f2c"><span data-i18n="l02.f2Cap"></span></figcaption>
+      </figure>
+      <dl class="lab-terms lab-gap l02-parts">
+        <div><dt><span class="l02-num ltr">1</span> <span data-i18n="l02.p1"></span></dt><dd data-i18n="l02.p1d"></dd></div>
+        <div><dt><span class="l02-num ltr">2</span> <span data-i18n="l02.p2"></span></dt><dd data-i18n="l02.p2d"></dd></div>
+        <div><dt><span class="l02-num ltr">3</span> <span data-i18n="l02.p3"></span></dt><dd data-i18n="l02.p3d"></dd></div>
+        <div><dt><span class="l02-num ltr">4</span> <span data-i18n="l02.p4"></span></dt><dd data-i18n="l02.p4d"></dd></div>
+        <div><dt><span class="l02-num ltr">5</span> <span data-i18n="l02.p5"></span></dt><dd data-i18n="l02.p5d"></dd></div>
+      </dl>
+      <div class="lab-text lab-gap" data-i18n-html="l02.s2b"></div>
+      <blockquote class="l02-quote"><p data-i18n="l02.quote"></p><footer data-i18n="l02.quoteBy"></footer></blockquote>
+      <div class="lab-text" data-i18n-html="l02.s2c"></div>
+    </section>
+
+    <hr class="lab-sep">
+    <!-- 3. Simulation (engine: js/engines/charged.js) -->
+    <section aria-labelledby="h-s3">
+      <h2 class="lab-h" id="h-s3"><span class="n ltr">3</span><span data-i18n="l02.s3H">جرّب بنفسك</span></h2>
+      <p class="lab-text" data-i18n="l02.s3"></p>
+      <div class="cnt l02-sim">
+        <div class="l02-modes cnt-row" role="group" aria-labelledby="l02-ml">
+          <span class="cnt-label" id="l02-ml" data-i18n="l02.modelL">النموذج</span>
+          <button class="pl-chip" type="button" data-model="thomson" aria-pressed="true" data-i18n="l02.mT"></button>
+          <button class="pl-chip" type="button" data-model="rutherford" aria-pressed="false" data-i18n="l02.mR"></button>
+        </div>
+        <p class="l02-note" id="l02-note-model" aria-live="polite"></p>
+
+        <h3 class="l02-sub" data-i18n="l02.foilH"></h3>
+        <div class="l02-canvas"><canvas id="l02-foil" role="img" data-i18n-attr="aria-label:l02.foilAria"></canvas></div>
+        <div class="l02-tools">
+          <button class="btn btn-sim" type="button" data-fire="1000" data-i18n="l02.fire1"></button>
+          <button class="btn btn-sim-ghost" type="button" data-fire="100000" data-i18n="l02.fire2"></button>
+          <button class="btn btn-sim-ghost" type="button" data-fire="1000000" data-i18n="l02.fire3"></button>
+          <button class="btn btn-sim-ghost" type="button" id="l02-reset" data-i18n="l02.reset"></button>
+        </div>
+        <div class="l02-hud" aria-live="polite">
+          <div><span class="cnt-label" data-i18n="l02.tot"></span><b class="sim-value" id="l02-tot">0</b></div>
+          <div><span class="cnt-label" data-i18n="l02.back"></span><b class="sim-value" id="l02-back">0</b></div>
+          <div><span class="cnt-label" data-i18n="l02.ratio"></span><b class="sim-value" id="l02-ratio">—</b></div>
+        </div>
+        <p class="l02-note" data-i18n="l02.bars"></p>
+        <div class="l02-bars" id="l02-bars"></div>
+
+        <h3 class="l02-sub" data-i18n="l02.oneH"></h3>
+        <p class="l02-note" data-i18n="l02.oneLead"></p>
+        <div class="l02-canvas l02-canvas-one"><canvas id="l02-one" role="img" data-i18n-attr="aria-label:l02.oneAria"></canvas></div>
+        <div class="l02-sliders">
+          <label class="sim-slider"><span><span id="l02-blab"></span>: <b class="sim-value" id="l02-bv"></b></span><input type="range" id="l02-b" min="0" max="100" step="0.25" value="12.5"></label>
+          <label class="sim-slider"><span><span data-i18n="l02.kLab"></span>: <b class="sim-value" id="l02-kv"></b></span><input type="range" id="l02-k" min="2" max="10" step="0.01" value="7.69"></label>
+        </div>
+        <div class="l02-hud">
+          <div><span class="cnt-label" data-i18n="l02.thL"></span><b class="sim-value" id="l02-th"></b></div>
+          <div><span class="cnt-label" data-i18n="l02.dL"></span><b class="sim-value" id="l02-d"></b></div>
+          <div><span class="cnt-label" data-i18n="l02.rmL"></span><b class="sim-value" id="l02-rm"></b></div>
+        </div>
+        <p class="l02-note" data-i18n="l02.oneNote"></p>
+      </div>
+    </section>
+
+    <hr class="lab-sep">
+    <!-- 4. Why Thomson fails + Q1 -->
+    <section aria-labelledby="h-s4">
+      <h2 class="lab-h" id="h-s4"><span class="n ltr">4</span><span data-i18n="l02.s4H"></span></h2>
+      <div class="lab-text" data-i18n-html="l02.s4"></div>
+      <div class="lab-q" aria-labelledby="h-q1">
+        <h3 class="lab-qh" id="h-q1"><span class="pl-dot" data-done="q1"></span><span data-i18n="l02.q1H"></span></h3>
+        <p data-i18n="l02.q1"></p>
+        <div class="lab-line"><span>800 × 0.01° =</span><input class="pl-box" id="q1a" aria-label="800 × 0.01"><span>°</span></div>
+        <p class="l02-ask" data-i18n="l02.q1Pick"></p>
+        <div class="lab-line"><select class="pl-box pl-unit l02-sel" id="q1b" aria-label="yes or no"><option value="" data-i18n="l02.choose">اختر</option><option value="yes" data-i18n="l02.yes">نعم</option><option value="no" data-i18n="l02.no">لا</option></select></div>
+        <p class="pl-fb" id="fb1" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <hr class="lab-sep">
+    <!-- 5. Closest approach + Q2 -->
+    <section aria-labelledby="h-s5">
+      <h2 class="lab-h" id="h-s5"><span class="n ltr">5</span><span data-i18n="l02.s5H"></span></h2>
+      <div class="lab-text" data-i18n-html="l02.s5"></div>
+      <div id="der" class="lab-gap"></div>
+      <div class="lab-q" aria-labelledby="h-q2">
+        <h3 class="lab-qh" id="h-q2"><span class="pl-dot" data-done="q2"></span><span data-i18n="l02.q2H"></span></h3>
+        <p class="pl-hint" id="q2Lock" data-i18n="l02.q2Lock"></p>
+        <div id="q2b" hidden>
+          <p data-i18n="l02.q2"></p>
+          <div class="lab-line"><span>d = 2 × 79 × 1.44 ÷ 7.69 =</span><input class="pl-box" id="q2d" aria-label="d"><span>fm</span></div>
+          <p data-i18n="l02.q2b"></p>
+          <div class="lab-line"><span>144 000 ÷ d =</span><input class="pl-box" id="q2r" aria-label="atom radius divided by d"></div>
+          <p class="pl-fb" id="fb2" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="lab-sep">
+    <!-- 6. Rutherford's law + Q3 -->
+    <section aria-labelledby="h-s6">
+      <h2 class="lab-h" id="h-s6"><span class="n ltr">6</span><span data-i18n="l02.s6H"></span></h2>
+      <div class="lab-text" data-i18n-html="l02.s6"></div>
+      <div class="lab-eq">\[ N(\theta) \propto \frac{1}{\sin^4(\theta/2)} \]</div>
+      <div class="lab-text" data-i18n-html="l02.s6b"></div>
+      <div class="l02-data lab-gap">
+        <div class="l02-tbl-wrap"><table class="l02-tbl" id="l02-tbl"><caption data-i18n="l02.tCap"></caption><thead><tr><th data-i18n="l02.tAng"></th><th data-i18n="l02.tN"></th></tr></thead><tbody></tbody></table></div>
+        <figure class="lab-fig l02-plot"><div id="l02-plot"></div><figcaption data-i18n="l02.f3Cap"></figcaption></figure>
+      </div>
+      <div class="lab-q" aria-labelledby="h-q3">
+        <h3 class="lab-qh" id="h-q3"><span class="pl-dot" data-done="q3"></span><span data-i18n="l02.q3H"></span></h3>
+        <p data-i18n="l02.q3"></p>
+        <div class="lab-eq">\[ \frac{N(60^\circ)}{N(120^\circ)} = \frac{\sin^4 60^\circ}{\sin^4 30^\circ} \]</div>
+        <div class="lab-line"><span>sin⁴30° = 0.5⁴ =</span><input class="pl-box" id="q3a" aria-label="sin^4 30"></div>
+        <div class="lab-line"><span>sin⁴60° = 0.866⁴ =</span><input class="pl-box" id="q3b" aria-label="sin^4 60"></div>
+        <div class="lab-line"><span data-i18n="l02.q3Pred"></span><input class="pl-box" id="q3c" aria-label="predicted ratio"></div>
+        <p class="l02-ask" data-i18n="l02.q3Meas"></p>
+        <div class="lab-line"><input class="pl-box" id="q3d" aria-label="measured ratio"></div>
+        <p class="l02-ask" data-i18n="l02.q3Pick"></p>
+        <div class="lab-line"><select class="pl-box pl-unit l02-sel" id="q3e" aria-label="yes or no"><option value="" data-i18n="l02.choose">اختر</option><option value="yes" data-i18n="l02.yes">نعم</option><option value="no" data-i18n="l02.no">لا</option></select></div>
+        <p class="pl-fb" id="fb3" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <hr class="lab-sep">
+    <!-- 7. Conclusion Q4 -->
+    <section aria-labelledby="h-q4">
+      <div class="lab-q">
+        <h2 class="lab-qh" id="h-q4"><span class="pl-dot" data-done="q4"></span><span data-i18n="l02.q4H"></span></h2>
+        <p data-i18n="l02.q4"></p>
+        <ol class="l02-tf" id="q4list"></ol>
+        <p class="pl-fb" id="fb4" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <hr class="lab-sep">
+    <section aria-labelledby="h-quiz">
+      <h2 class="lab-h" id="h-quiz"><span data-i18n="l02.quizH">اختبر نفسك</span> <span class="lab-tag" data-i18n="l02.tag">اختياري</span></h2>
+      <div id="quiz" class="lab-gap"></div>
+    </section>
+
+    <hr class="lab-sep lab-sep-big">
+    <details class="lab-adv" id="adv">
+      <summary><span><span data-i18n="l02.advH">للمستوى المتقدم</span> <span class="lab-tag" data-i18n="l02.tag">اختياري</span></span><span class="lab-arr" aria-hidden="true">▾</span></summary>
+      <div class="lab-adv-in">
+        <h3 class="lab-sub" data-i18n="l02.a1H"></h3>
+        <div class="lab-text" data-i18n-html="l02.a1"></div>
+        <div class="lab-eq">\[ \theta_\text{max} \approx \frac{2Zke^2}{K\,R} = \frac{d}{R} \]</div>
+        <div class="lab-eq">\[ \theta_\text{max} \approx \frac{29.6\ \text{fm}}{144\,000\ \text{fm}} \approx 2\times10^{-4}\ \text{rad} \]</div>
+        <div class="lab-text" data-i18n-html="l02.a1b"></div>
+
+        <h3 class="lab-sub" data-i18n="l02.a2H"></h3>
+        <div class="lab-text" data-i18n-html="l02.a2"></div>
+        <div class="lab-eq">\[ b = \frac{d}{2}\cot\frac{\theta}{2} \]</div>
+        <div class="lab-eq">\[ \theta = 2\arctan\frac{d}{2b} \]</div>
+        <p data-i18n="l02.a2b"></p>
+        <div class="lab-line"><span>b(90°) = d ÷ 2 =</span><input class="pl-box" id="a2" aria-label="b for 90 degrees"><span>fm</span></div>
+
+        <h3 class="lab-sub" data-i18n="l02.a3H"></h3>
+        <div class="lab-text" data-i18n-html="l02.a3"></div>
+        <div class="lab-eq">\[ n\,t = 5.91\times10^{22}\ \text{cm}^{-3} \times 2.1\times10^{-5}\ \text{cm} \]</div>
+        <div class="lab-eq">\[ n\,t = 1.24\times10^{18}\ \text{cm}^{-2} = 1.24\times10^{-8}\ \text{fm}^{-2} \]</div>
+        <p data-i18n="l02.a3x"></p>
+        <div class="lab-eq">\[ f(>\theta) = \pi\, n\, t\, b^2 \]</div>
+        <p data-i18n="l02.a3b"></p>
+        <div class="lab-line"><span>f = π × 1.24×10⁻⁸ × 14.8² =</span><input class="pl-box" id="a3" aria-label="fraction"></div>
+        <p class="pl-hint ltr l02-center">8.5e-6 = 8.5×10⁻⁶</p>
+        <div class="lab-text" data-i18n-html="l02.a3c"></div>
+        <div class="lab-eq">\[ N(\theta) = \frac{N_i\, n\, t\, d^2}{16\, r^2 \sin^4(\theta/2)} \]</div>
+        <p data-i18n="l02.a3d"></p>
+        <div class="lab-line"><span>477 × sin⁴30° =</span><input class="pl-box" id="a4" aria-label="N times sin^4"></div>
+        <p class="pl-hint" data-i18n="l02.a3e"></p>
+
+        <h3 class="lab-sub" data-i18n="l02.a4H"></h3>
+        <div class="lab-text" data-i18n-html="l02.a4"></div>
+      </div>
+    </details>
+
+    <hr class="lab-sep">
+    <section aria-labelledby="h-sum">
+      <h2 class="lab-h" id="h-sum" data-i18n="l02.sumH">ماذا تعلّمنا؟</h2>
+      <ol class="l02-sum">
+        <li data-i18n="l02.sum1"></li><li data-i18n="l02.sum2"></li><li data-i18n="l02.sum3"></li><li data-i18n="l02.sum4"></li><li data-i18n="l02.sum5"></li>
+      </ol>
+      <p class="pl-hint" data-i18n="l02.lab"></p>
+      <p class="l02-next">
+        <a class="btn btn-ghost" href="../lesson-01/" data-i18n="l02.prev"></a>
+        <span class="btn btn-ghost l02-soon" aria-disabled="true"><span data-i18n="l02.next"></span> · <span data-i18n="l02.soon">قريبًا</span></span>
+      </p>
+      <p class="l02-src" data-i18n="l02.sources"></p>
+    </section>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span class="credit" data-i18n-html="common.credit">صمّم هذا الموقع: <a href="https://www.linkedin.com/in/bandar-alsaleh-8a0957123" target="_blank" rel="noopener">بندر بن فهد الصالح</a></span>
+    <span data-i18n="common.indep">مشروع شخصي مستقل، وليس موقعًا رسميًا لأي جامعة.</span>
+    <a href="../../about.html" data-i18n="common.aboutLink">عن الموقع</a>
+  </div>
+</footer>
+
+<script src="../../js/strings.js"></script>
+<script src="../../js/lab/strings.js"></script>
+<script src="strings.js"></script>
+<script src="../../js/i18n.js"></script>
+<script src="../../js/theme.js"></script>
+<script src="../../js/motion.js"></script>
+<script src="../../vendor/katex/katex.min.js"></script>
+<script src="../../vendor/katex/auto-render.min.js"></script>
+<script src="../../js/math.js"></script>
+<script src="../../js/lab/core.js"></script>
+<script src="../../js/lab/check.js"></script>
+<script src="../../js/lab/steps.js"></script>
+<script src="../../js/lab/quiz.js"></script>
+<script src="../../js/engines/charged.js"></script>
+<script src="data.js"></script>
+<script src="sim.js"></script>
+<script src="lesson.js"></script>
+<script src="../../js/pwa.js"></script>
+</body>
+</html>
