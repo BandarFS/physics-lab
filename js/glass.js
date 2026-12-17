@@ -1,5 +1,5 @@
 /* ============================================================
-   Physics Lab: the glass look (D44), one file for the whole site.
+   Physics Lab: the glass look (D51), one file for the whole site.
    CSS section 17 in css/site.css makes the glass. This file adds:
    1. The moving light: the shine on each glass edge follows the finger,
       the mouse, or the scrolling (CSS variables --hx, --hy, --la).

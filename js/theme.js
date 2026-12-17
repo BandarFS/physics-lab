@@ -12,7 +12,7 @@
      (localStorage, key physicslab.theme). Nothing is sent anywhere.
    - Printing always uses light colours. Canvas drawings listen for
      document.addEventListener('themechange', fn) and read colours again.
-   Glass (D44): a second row in the same picker, «زجاجي» or «بسيط».
+   Glass (D51): a second row in the same picker, «زجاجي» or «بسيط».
    It puts data-glass="glass|basic" on <html> and remembers it (key
    physicslab.glass). js/glass.js may switch a slow device to basic
    by itself; it saves "auto-basic", which counts as basic. Event: glasschange.
@@ -47,7 +47,7 @@
   var mode = saved();
   var pickers = [];
 
-  // glass or basic (D44). The <head> line has already set data-glass; this keeps it in step.
+  // glass or basic (D51). The <head> line has already set data-glass; this keeps it in step.
   var GKEY = 'physicslab.glass';
   function glassNow() { return root.getAttribute('data-glass') === 'glass' ? 'glass' : 'basic'; }
   function setGlass(g, auto) {
@@ -102,7 +102,7 @@
     wrap.className = 'theme-pick';
     var icon = document.createElement('span');
     var select = document.createElement('select');
-    // two rows in the phone's own menu: colours, then glass (D44)
+    // two rows in the phone's own menu: colours, then glass (D51)
     var groups = [document.createElement('optgroup'), document.createElement('optgroup')];
     MODES.concat(['g:glass', 'g:basic']).forEach(function (m) {
       var o = document.createElement('option');
@@ -133,7 +133,7 @@
     get mode() { return mode; },          // what the student chose: auto, light, dark or black
     get theme() { return resolve(mode); }, // what is on screen now: light, dark or black
     set: set,
-    get glass() { return glassNow(); },   // glass or basic (D44)
+    get glass() { return glassNow(); },   // glass or basic (D51)
     setGlass: setGlass
   };
 

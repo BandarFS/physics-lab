@@ -711,9 +711,9 @@ select.pl-box { width: auto; padding: 0 10px; cursor: pointer; }
 .i00-clean .i00-clean-h { font-weight: 700; font-size: 18px; color: var(--c-warm); margin-bottom: 4px; }
 .i00-dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #22A559; background: #22A559; vertical-align: -2px; }
 
-/* ---------- 17. Glass look (D44): «زجاجي» or «بسيط» in the display picker ----------
+/* ---------- 17. Glass look (D51): «زجاجي» or «بسيط» in the display picker ----------
    js/theme.js puts data-glass="glass|basic" on <html> (a line in each page's <head> sets it first).
-   «بسيط» (basic) is the look from before D44, made as light as possible for old devices:
+   «بسيط» (basic) is the look from before D51, made as light as possible for old devices:
    no live blur, no moving background, no appear-on-scroll motion.
    «زجاجي» needs backdrop-filter and :where(); a browser without them simply shows the basic look.
    js/glass.js adds the moving light (--hx, --hy, --la) and, in Chrome/Edge only, light bending at the edges.
@@ -750,7 +750,7 @@ select.pl-box { width: auto; padding: 0 10px; cursor: pointer; }
 :root[data-glass="basic"] .reveal { opacity: 1; transform: none; }
 
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  /* the soft light behind every page: two layers that drift slowly (no squares, D44) */
+  /* the soft light behind every page: two layers that drift slowly (no squares, D51) */
   :root[data-glass="glass"] body::before, :root[data-glass="glass"] body::after {
     content: ""; position: fixed; z-index: -1; pointer-events: none; width: 70vmax; height: 70vmax; border-radius: 50%;
   }
