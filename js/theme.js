@@ -12,6 +12,10 @@
      (localStorage, key physicslab.theme). Nothing is sent anywhere.
    - Printing always uses light colours. Canvas drawings listen for
      document.addEventListener('themechange', fn) and read colours again.
+   Glass (D44): a second row in the same picker, «زجاجي» or «بسيط».
+   It puts data-glass="glass|basic" on <html> and remembers it (key
+   physicslab.glass). js/glass.js may switch a slow device to basic
+   by itself; it saves "auto-basic", which counts as basic. Event: glasschange.
    Load it after i18n.js on every page.
    ============================================================ */
 (function () {
@@ -43,6 +47,20 @@
   var mode = saved();
   var pickers = [];
 
+  // glass or basic (D44). The <head> line has already set data-glass; this keeps it in step.
+  var GKEY = 'physicslab.glass';
+  function glassNow() { return root.getAttribute('data-glass') === 'glass' ? 'glass' : 'basic'; }
+  function setGlass(g, auto) {
+    if (g !== 'glass' && g !== 'basic') return;
+    try { localStorage.setItem(GKEY, g === 'basic' && auto ? 'auto-basic' : g); } catch (e) { /* private mode */ }
+    if (glassNow() !== g) {
+      root.setAttribute('data-glass', g);
+      document.dispatchEvent(new CustomEvent('glasschange', { detail: { glass: g, auto: !!auto } }));
+    }
+    pickers.forEach(update);
+  }
+  if (!root.getAttribute('data-glass')) root.setAttribute('data-glass', 'glass');
+
   function apply(fire) {
     var shown = resolve(mode);
     if (root.getAttribute('data-theme') !== shown) {
@@ -61,7 +79,13 @@
   function update(p) {
     p.icon.innerHTML = ICONS[mode];
     p.select.value = mode;
-    Array.prototype.forEach.call(p.select.options, function (o) { o.textContent = t('common.theme.' + o.value); });
+    var g = glassNow();
+    Array.prototype.forEach.call(p.select.options, function (o) {
+      if (o.value.indexOf('g:') === 0) o.textContent = (o.value === 'g:' + g ? '✓ ' : '') + t('common.glass.' + o.value.slice(2));
+      else o.textContent = t('common.theme.' + o.value);
+    });
+    p.groups[0].label = t('common.colours');
+    p.groups[1].label = t('common.glass');
     var label = t('common.theme') + ': ' + t('common.theme.' + mode);
     p.select.setAttribute('aria-label', label);
     p.wrap.title = label;
@@ -78,15 +102,22 @@
     wrap.className = 'theme-pick';
     var icon = document.createElement('span');
     var select = document.createElement('select');
-    MODES.forEach(function (m) {
+    // two rows in the phone's own menu: colours, then glass (D44)
+    var groups = [document.createElement('optgroup'), document.createElement('optgroup')];
+    MODES.concat(['g:glass', 'g:basic']).forEach(function (m) {
       var o = document.createElement('option');
       o.value = m;
-      select.appendChild(o);
+      groups[m.indexOf('g:') === 0 ? 1 : 0].appendChild(o);
     });
-    select.addEventListener('change', function () { set(select.value); });
+    select.appendChild(groups[0]); select.appendChild(groups[1]);
+    select.addEventListener('change', function () {
+      var v = select.value;
+      if (v.indexOf('g:') === 0) { setGlass(v.slice(2)); select.value = mode; }
+      else set(v);
+    });
     wrap.appendChild(icon); wrap.appendChild(select);
     tools.appendChild(wrap);
-    var p = { wrap: wrap, icon: icon, select: select };
+    var p = { wrap: wrap, icon: icon, select: select, groups: groups };
     pickers.push(p);
     update(p);
   }
@@ -101,7 +132,9 @@
   window.PL_theme = {
     get mode() { return mode; },          // what the student chose: auto, light, dark or black
     get theme() { return resolve(mode); }, // what is on screen now: light, dark or black
-    set: set
+    set: set,
+    get glass() { return glassNow(); },   // glass or basic (D44)
+    setGlass: setGlass
   };
 
   // follow the device while on "auto"

@@ -13,6 +13,7 @@
   'use strict';
   if (!('IntersectionObserver' in window)) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (document.documentElement.getAttribute('data-glass') === 'basic') return; // «بسيط» is as light as possible (D44)
 
   var PICK = '.sec-title, .sec-lead, .card, .lab-box, .nuc-group, .sim-box, .prose > *, .l01-summary li, [data-reveal]';
 

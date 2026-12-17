@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="lab.css">
 <script>try{if(localStorage.getItem('physicslab.lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script>
 <script>try{var m=localStorage.getItem('physicslab.theme');if(['light','dark','black'].indexOf(m)<0)m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',m);}catch(e){}</script>
+<script>try{var g=localStorage.getItem('physicslab.glass');if(['glass','basic','auto-basic'].indexOf(g)<0)g=window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches?'basic':'glass';document.documentElement.setAttribute('data-glass',g==='glass'?'glass':'basic');}catch(e){document.documentElement.setAttribute('data-glass','glass');}</script>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="common.skip">تخطَّ إلى المحتوى</a>
@@ -383,6 +384,7 @@
 <script src="strings.js"></script>
 <script src="../../js/i18n.js"></script>
 <script src="../../js/theme.js"></script>
+<script src="../../js/glass.js"></script>
 <script src="../../js/motion.js"></script>
 <script src="../../vendor/katex/katex.min.js"></script>
 <script src="../../vendor/katex/auto-render.min.js"></script>
