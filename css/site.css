@@ -710,3 +710,119 @@ select.pl-box { width: auto; padding: 0 10px; cursor: pointer; }
 .i00-clean p { margin: 0; line-height: 1.85; }
 .i00-clean .i00-clean-h { font-weight: 700; font-size: 18px; color: var(--c-warm); margin-bottom: 4px; }
 .i00-dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #22A559; background: #22A559; vertical-align: -2px; }
+
+/* ---------- 17. Glass look (D51): «زجاجي» or «بسيط» in the display picker ----------
+   js/theme.js puts data-glass="glass|basic" on <html> (a line in each page's <head> sets it first).
+   «بسيط» (basic) is the look from before D51, made as light as possible for old devices:
+   no live blur, no moving background, no appear-on-scroll motion.
+   «زجاجي» needs backdrop-filter and :where(); a browser without them simply shows the basic look.
+   js/glass.js adds the moving light (--hx, --hy, --la) and, in Chrome/Edge only, light bending at the edges.
+   Tables, graphs, equations, fields and the printed report never go glassy. */
+:root, .theme-light {
+  --gl-tint: rgba(255, 255, 255, .34);      /* cards */
+  --gl-tint-text: rgba(255, 255, 255, .6);  /* top bar, pills, rows: thicker under text */
+  --gl-rim-hi: rgba(255, 255, 255, .98);    /* the edge that faces the light */
+  --gl-rim-lo: rgba(255, 255, 255, .22);
+  --gl-hair: rgba(22, 30, 60, .10);         /* thin outline so glass shows on white */
+  --gl-hl: rgba(255, 255, 255, .6);         /* moving reflection */
+  --gl-in: rgba(255, 255, 255, .55);        /* light inside the top edge */
+  --gl-shadow: 0 12px 32px rgba(20, 34, 80, .12), 0 2px 6px rgba(20, 34, 80, .06);
+  --gl-a: rgba(36, 87, 214, .30); --gl-b: rgba(88, 196, 221, .34); --gl-c: rgba(140, 170, 255, .30); /* soft light behind the page */
+}
+:root[data-theme="dark"] {
+  --gl-tint: rgba(46, 50, 62, .30); --gl-tint-text: rgba(34, 37, 46, .55);
+  --gl-rim-hi: rgba(255, 255, 255, .55); --gl-rim-lo: rgba(255, 255, 255, .07); --gl-hair: rgba(0, 0, 0, .45);
+  --gl-hl: rgba(255, 255, 255, .16); --gl-in: rgba(255, 255, 255, .16);
+  --gl-shadow: 0 14px 36px rgba(0, 0, 0, .45), 0 2px 6px rgba(0, 0, 0, .3);
+  --gl-a: rgba(31, 79, 214, .42); --gl-b: rgba(88, 196, 221, .26); --gl-c: rgba(107, 155, 255, .24);
+}
+:root[data-theme="black"] {
+  --gl-tint: rgba(28, 29, 34, .36); --gl-tint-text: rgba(18, 19, 23, .66);
+  --gl-rim-hi: rgba(255, 255, 255, .48); --gl-rim-lo: rgba(255, 255, 255, .05); --gl-hair: rgba(0, 0, 0, .6);
+  --gl-hl: rgba(255, 255, 255, .13); --gl-in: rgba(255, 255, 255, .12);
+  --gl-shadow: 0 2px 8px rgba(0, 0, 0, .6);
+  --gl-a: rgba(31, 79, 214, .20); --gl-b: rgba(88, 196, 221, .10); --gl-c: rgba(107, 155, 255, .10); /* dim: OLED stays mostly off */
+}
+
+/* basic: as light as possible (solid top bar, no entrance motion) */
+:root[data-glass="basic"] .topbar { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--c-bg); }
+:root[data-glass="basic"] .fx, :root[data-glass="basic"] .fx2 { animation: none; }
+:root[data-glass="basic"] .reveal { opacity: 1; transform: none; }
+
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  /* the soft light behind every page: two layers that drift slowly (no squares, D51) */
+  :root[data-glass="glass"] body::before, :root[data-glass="glass"] body::after {
+    content: ""; position: fixed; z-index: -1; pointer-events: none; width: 70vmax; height: 70vmax; border-radius: 50%;
+  }
+  :root[data-glass="glass"] body::before {
+    top: -28vmax; inset-inline-end: -20vmax;
+    background: radial-gradient(closest-side, var(--gl-a), transparent);
+    animation: gl-drift-a 26s ease-in-out infinite alternate;
+  }
+  :root[data-glass="glass"] body::after {
+    bottom: -32vmax; inset-inline-start: -24vmax;
+    background: radial-gradient(closest-side, var(--gl-b), transparent), radial-gradient(closest-side at 80% 20%, var(--gl-c), transparent);
+    animation: gl-drift-b 33s ease-in-out infinite alternate;
+  }
+  @keyframes gl-drift-a { to { transform: translate(-16vw, 22vh) scale(1.15); } }
+  @keyframes gl-drift-b { to { transform: translate(20vw, -26vh) scale(.92); } }
+  :root[data-glass="glass"] .band { background: transparent; }
+
+  /* the top bar floats as a glass pill */
+  :root[data-glass="glass"] { scroll-padding-top: calc(var(--header-h) + 18px); }
+  :root[data-glass="glass"] .topbar {
+    background: transparent; border-bottom: 0; -webkit-backdrop-filter: none; backdrop-filter: none;
+    padding: 10px max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left));
+  }
+  :root[data-glass="glass"] .topbar nav { border-radius: var(--radius-pill); padding-inline: 18px 10px; }
+
+  /* the glass material */
+  :root[data-glass="glass"] :where(.topbar nav, .lang-btn, .theme-pick, .btn-primary, .btn-ghost, .card, .nuc-item) {
+    position: relative; isolation: isolate; border-color: transparent;
+    background: var(--gl-tint);
+    box-shadow: var(--gl-shadow), inset 0 1px 0 var(--gl-in), inset 0 0 0 1px var(--gl-hair);
+  }
+  :root[data-glass="glass"] :where(.topbar nav, .lang-btn, .theme-pick, .btn-primary, .btn-ghost, .card) {
+    -webkit-backdrop-filter: blur(16px) saturate(180%); backdrop-filter: blur(16px) saturate(180%);
+  }
+  :root[data-glass="glass"] :where(.topbar nav, .lang-btn, .theme-pick, .nuc-item, .pl-q) { background: var(--gl-tint-text); }
+  /* lesson rows: same look without live blur, so long lists stay smooth on phones */
+  /* the edge catches the light: brightest on the side that faces it (--la from glass.js) */
+  :root[data-glass="glass"] :where(.topbar nav, .lang-btn, .theme-pick, .btn-primary, .btn-ghost, .card, .nuc-item)::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 1.25px; pointer-events: none;
+    background: linear-gradient(var(--la, 135deg), var(--gl-rim-hi), var(--gl-rim-lo) 32%, transparent 50%, var(--gl-rim-lo) 68%, var(--gl-rim-hi));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  /* the moving reflection */
+  :root[data-glass="glass"] :where(.topbar nav, .lang-btn, .theme-pick, .btn-primary, .btn-ghost, .card, .nuc-item)::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(140px 100px at var(--hx, 25%) var(--hy, 0%), var(--gl-hl), transparent 70%),
+                linear-gradient(180deg, var(--gl-in), transparent 38%);
+  }
+  /* coloured glass: the main button keeps its blue but you still see through it */
+  :root[data-glass="glass"] .btn-primary {
+    background: linear-gradient(100deg, rgba(27, 71, 201, .82), rgba(37, 99, 235, .62) 55%, rgba(30, 128, 191, .8));
+    box-shadow: 0 8px 24px rgba(31, 79, 214, .28), inset 0 1px 0 rgba(255, 255, 255, .35);
+  }
+  :root[data-glass="glass"] .btn-primary::after {
+    background: radial-gradient(120px 80px at var(--hx, 25%) var(--hy, 0%), rgba(255, 255, 255, .45), transparent 70%),
+                linear-gradient(180deg, rgba(255, 255, 255, .28), transparent 45%);
+  }
+  :root[data-glass="glass"] .nuc-item.is-open::before {
+    background: linear-gradient(var(--la, 135deg), var(--c-accent), rgba(36, 87, 214, .25) 40%, rgba(88, 196, 221, .6));
+  }
+  /* liquid press: grows and settles with a spring, like iOS */
+  :root[data-glass="glass"] :where(.btn-primary, .btn-ghost, .lang-btn, .theme-pick, a.card, a.nuc-item) {
+    transition: transform .45s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s ease;
+  }
+  :root[data-glass="glass"] :where(.btn-primary, .btn-ghost, .lang-btn, .theme-pick, a.card, a.nuc-item):active { transform: scale(1.04); }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root[data-glass="glass"] body::before, :root[data-glass="glass"] body::after { animation: none; }
+    :root[data-glass="glass"] :where(.btn-primary, .btn-ghost, .lang-btn, .theme-pick, a.card, a.nuc-item) { transition: none; }
+  }
+}
+@media print {
+  body::before, body::after { display: none !important; }
+}
