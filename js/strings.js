@@ -88,7 +88,7 @@ window.STRINGS = {
     'about.indepH': 'مشروع مستقل',
     'about.indepP': 'هذا مشروع شخصي مستقل، وليس موقعًا رسميًا لأي جامعة، ولا تتبنّاه أي جهة.',
     'about.inspH': 'مصدر الإلهام',
-    'about.inspP': 'ألهمني طالب اسمه <strong>عمر</strong>، صنع موقعًا ممتازًا جدًا للفيزياء العامة فيه 7 تجارب. شكرًا لك يا عمر، فكرتك شجعتني أبدأ مشروعًا كبيرًا وشاملًا!',
+    'about.inspP': 'ألهمني طالب اسمه <strong>عمر التميمي</strong>، صنع موقعًا ممتازًا جدًا للفيزياء العامة فيه 7 تجارب. شكرًا لك يا عمر، فكرتك شجعتني أبدأ مشروعًا كبيرًا وشاملًا!',
     'about.aiH': 'كيف بُني',
     'about.aiP': 'بنيت هذا الموقع وراجعت الفيزياء فيه بنفسي، واستعنت بالذكاء الاصطناعي في البرمجة.',
     'about.back': 'العودة إلى الرئيسية'
@@ -175,7 +175,7 @@ window.STRINGS = {
     'about.indepH': 'An independent project',
     'about.indepP': 'This is an independent personal project. It is not an official university website, and no institution endorses it.',
     'about.inspH': 'The inspiration',
-    'about.inspP': 'I was inspired by a student named <strong>Omar</strong>, who made an excellent general physics website with 7 experiments. Thank you, Omar: your idea encouraged me to start a big, complete project!',
+    'about.inspP': 'I was inspired by a student named <strong>Omar Al-Tamimi</strong>, who made an excellent general physics website with 7 experiments. Thank you, Omar: your idea encouraged me to start a big, complete project!',
     'about.aiH': 'How it was built',
     'about.aiP': 'I built this site and checked its physics myself, with help from AI for the programming.',
     'about.back': 'Back to home'
