@@ -93,7 +93,7 @@
 
     // 4. Why Thomson fails
     'l02.s4H': 'لماذا فشل نموذج طومسون؟',
-    'l02.s4': '<p>في ذرة طومسون شيئان فقط يمكن أن يدفعا جسيم ألفا:</p><ul><li><b>الشحنة الموجبة الموزّعة:</b> لأنها منتشرة في كرة كبيرة، فدفعها ضعيف. أكبر انحراف تسببه ذرة واحدة نحو ⁦0.01°⁩ فقط (جرّبه في المحاكاة ب).</li><li><b>الإلكترونات:</b> أخف من ألفا بنحو 7300 مرة. مثل كرة بولينج تصطدم بكرة تنس طاولة: الكرة الثقيلة تكمل طريقها تقريبًا مستقيمة.</li></ul>',
+    'l02.s4': '<p>في ذرة طومسون شيئان فقط يمكن أن يدفعا جسيم ألفا:</p><ul><li><b>الشحنة الموجبة الموزّعة:</b> لأنها منتشرة في كرة كبيرة، فدفعها ضعيف. أكبر انحراف تسببه ذرة واحدة نحو ⁦0.01°⁩ فقط (جرّبه في المحاكاة ج).</li><li><b>الإلكترونات:</b> أخف من ألفا بنحو 7300 مرة. مثل كرة بولينج تصطدم بكرة تنس طاولة: الكرة الثقيلة تكمل طريقها تقريبًا مستقيمة.</li></ul>',
 
     // Questions
     'l02.qH': 'الأسئلة',
@@ -184,12 +184,12 @@
     'l02.a1b': '<p>أي نحو ⁦0.012°⁩. <b>الإلكترون:</b> الجسيم الثقيل لا ينحرف عن جسيم خفيف ساكن بأكثر من \\(\\sin\\theta_\\text{max} = m_e/m_\\alpha = 1/7294\\)، أي \\(1.4\\times10^{-4}\\) rad ≈ ⁦0.008°⁩.</p><p><b>المشي العشوائي</b> ⁦(random walk)⁩: الدفعات من 800 طبقة تأتي في اتجاهات عشوائية، فمجموعها ليس ⁦800 × 0.01°⁩ بل نحو \\(\\sqrt{800}\\times0.01° \\approx 0.3°\\). مثل شخص يمشي خطوات في اتجاهات عشوائية: بعد ⁦N⁩ خطوة يبعد عن البداية نحو \\(\\sqrt N\\) خطوة فقط. لذلك احتمال الوصول إلى ⁦90°⁩ في نموذج طومسون صفر عمليًا.</p>',
     'l02.a2H': 'من معامل التصادم إلى الزاوية',
     'l02.a2': '<p>من مسار القطع الزائد ⁦(hyperbola)⁩ حول النواة نحصل على العلاقة بين ⁦b⁩ و ⁦θ⁩:</p>',
-    'l02.a2b': 'كلما اقترب خط السير من النواة (⁦b⁩ أصغر) كانت الزاوية أكبر. احسب ⁦b⁩ الذي يعطي ⁦θ = 90°⁩ (حيث \\(\\cot 45° = 1\\) و ⁦d = 29.6⁩ fm)، ثم جرّبه في المحاكاة ب:',
+    'l02.a2b': 'كلما اقترب خط السير من النواة (⁦b⁩ أصغر) كانت الزاوية أكبر. احسب ⁦b⁩ الذي يعطي ⁦θ = 90°⁩ (حيث \\(\\cot 45° = 1\\) و ⁦d = 29.6⁩ fm)، ثم جرّبه في المحاكاة ج:',
     'l02.a3H': 'كم جسيمًا يرتدّ؟',
     'l02.a3': '<p>ينحرف الجسيم بأكثر من ⁦θ⁩ إذا مرّ داخل قرص نصف قطره ⁦b(θ)⁩ حول إحدى النوى. مساحة القرص \\(\\pi b^2\\) (هذا هو <b>المقطع العرضي</b> ⁦(cross section)⁩). وفي كل ⁦cm²⁩ من الرقاقة \\(n\\,t\\) نواة، حيث \\(n = 5.91\\times10^{22}\\) ذرة لكل ⁦cm³⁩ و \\(t = 2.1\\times10^{-5}\\) cm، أي \\(n\\,t = 1.24\\times10^{18}\\ \\text{cm}^{-2} = 1.24\\times10^{-8}\\ \\text{fm}^{-2}\\). فالكسر الذي ينحرف بأكثر من ⁦θ⁩:</p>',
     'l02.a3x': 'فالكسر الذي ينحرف بأكثر من ⁦θ⁩:',
     'l02.a3b': 'احسب الكسر الذي يرتدّ بأكثر من ⁦90°⁩ (استعمل ⁦b = 14.8⁩ fm):',
-    'l02.a3c': '<p>أي نحو 1 من كل 117 ألف لرقاقة 1913. قارنه بعدّاد المحاكاة أ بعد إطلاق عدة ملايين. (رقم 1909، أي 1 من كل 8000، كان لصفيحة بلاتين أسمك بكثير، ترتدّ فيها الجسيمات من طبقات كثيرة.)</p><p><b>القانون الكامل:</b> عدد الجسيمات التي تصل إلى شاشة مساحتها ثابتة على بُعد ⁦r⁩ من الرقاقة:</p>',
+    'l02.a3c': '<p>أي نحو 1 من كل 117 ألف لرقاقة 1913. قارنه بعدّاد المحاكاة ب بعد إطلاق عدة ملايين. (رقم 1909، أي 1 من كل 8000، كان لصفيحة بلاتين أسمك بكثير، ترتدّ فيها الجسيمات من طبقات كثيرة.)</p><p><b>القانون الكامل:</b> عدد الجسيمات التي تصل إلى شاشة مساحتها ثابتة على بُعد ⁦r⁩ من الرقاقة:</p>',
     'l02.a3d': 'فإذا صحّ القانون فإن \\(N \\sin^4(\\theta/2)\\) ثابت عند كل الزوايا. هذا العمود موجود في جدول 1913 نفسه. احسب قيمته عند ⁦60°⁩:',
     'l02.a3e': 'تبقى القيمة بين 27.5 و 39.6 في الجدول كله، بينما يتغير ⁦N⁩ نفسه أكثر من 4000 مرة.',
     'l02.a4H': 'متى ينكسر القانون؟',
@@ -293,7 +293,7 @@
     'l02.oneNote': 'In Rutherford\'s model the nucleus and the paths are drawn to true scale (femtometres). The dashed circle has radius d. In Thomson\'s model the scale is a hundred thousand times larger (the whole atom).',
 
     'l02.s4H': 'Why did Thomson\'s model fail?',
-    'l02.s4': '<p>In a Thomson atom only two things can push an alpha particle:</p><ul><li><b>The spread-out positive charge:</b> because it fills a big ball, its push is weak. One atom turns an alpha by at most about 0.01° (try it in simulation B).</li><li><b>The electrons:</b> about 7300 times lighter than an alpha. Like a bowling ball hitting a ping-pong ball: the heavy ball keeps going almost straight.</li></ul>',
+    'l02.s4': '<p>In a Thomson atom only two things can push an alpha particle:</p><ul><li><b>The spread-out positive charge:</b> because it fills a big ball, its push is weak. One atom turns an alpha by at most about 0.01° (try it in simulation C).</li><li><b>The electrons:</b> about 7300 times lighter than an alpha. Like a bowling ball hitting a ping-pong ball: the heavy ball keeps going almost straight.</li></ul>',
 
     'l02.qH': 'Questions',
     'l02.q1H': '1. Are 800 layers enough?',
@@ -378,12 +378,12 @@
     'l02.a1b': '<p>that is about 0.012°. <b>The electron:</b> a heavy particle cannot be turned by a light particle at rest by more than \\(\\sin\\theta_\\text{max} = m_e/m_\\alpha = 1/7294\\), that is \\(1.4\\times10^{-4}\\) rad ≈ 0.008°.</p><p><b>Random walk:</b> the pushes from 800 layers come in random directions, so they add up not to 800 × 0.01° but to about \\(\\sqrt{800}\\times0.01° \\approx 0.3°\\). Like a person taking steps in random directions: after N steps they are only about √N steps from the start. So in Thomson\'s model the chance of reaching 90° is, in practice, zero.</p>',
     'l02.a2H': 'From impact parameter to angle',
     'l02.a2': '<p>The hyperbola-shaped path around the nucleus gives the link between b and θ:</p>',
-    'l02.a2b': 'The closer the line passes to the nucleus (smaller b), the larger the angle. Compute the b that gives θ = 90° (where cot 45° = 1 and d = 29.6 fm), then try it in simulation B:',
+    'l02.a2b': 'The closer the line passes to the nucleus (smaller b), the larger the angle. Compute the b that gives θ = 90° (where cot 45° = 1 and d = 29.6 fm), then try it in simulation C:',
     'l02.a3H': 'How many bounce back?',
     'l02.a3': '<p>A particle turns by more than θ if it passes inside a disc of radius b(θ) around some nucleus. The disc\'s area πb² is the <b>cross section</b>. The number of nuclei per unit area of foil is n t: the number of atoms per volume n times the thickness t:</p>',
     'l02.a3x': 'So the fraction turned by more than θ is:',
     'l02.a3b': 'Compute the fraction that bounces back beyond 90° (use b = 14.8 fm):',
-    'l02.a3c': '<p>That is about 1 in 117 000 for the 1913 foil. Compare it with the counter of simulation A after firing several million. (The 1909 number, 1 in 8000, was for a much thicker platinum plate, where alphas bounce back from many layers.)</p><p><b>The full law:</b> the number of particles reaching a screen of fixed area at distance r from the foil is:</p>',
+    'l02.a3c': '<p>That is about 1 in 117 000 for the 1913 foil. Compare it with the counter of simulation B after firing several million. (The 1909 number, 1 in 8000, was for a much thicker platinum plate, where alphas bounce back from many layers.)</p><p><b>The full law:</b> the number of particles reaching a screen of fixed area at distance r from the foil is:</p>',
     'l02.a3d': 'So if the law is right, N sin⁴(θ/2) is the same at every angle. This column is in the 1913 table itself. Compute its value at 60°:',
     'l02.a3e': 'Across the whole table it stays between 27.5 and 39.6, while N itself changes by more than 4000 times.',
     'l02.a4H': 'When does the law break?',
