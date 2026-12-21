@@ -737,11 +737,11 @@ select.pl-box { width: auto; padding: 0 10px; cursor: pointer; }
   --gl-a: rgba(31, 79, 214, .42); --gl-b: rgba(88, 196, 221, .26); --gl-c: rgba(107, 155, 255, .24);
 }
 :root[data-theme="black"] {
-  --gl-tint: rgba(28, 29, 34, .36); --gl-tint-text: rgba(18, 19, 23, .66);
-  --gl-rim-hi: rgba(255, 255, 255, .48); --gl-rim-lo: rgba(255, 255, 255, .05); --gl-hair: rgba(0, 0, 0, .6);
-  --gl-hl: rgba(255, 255, 255, .13); --gl-in: rgba(255, 255, 255, .12);
+  --gl-tint: rgba(12, 12, 15, .55); --gl-tint-text: rgba(10, 10, 12, .72); /* near-black glass: the lit edge does the work */
+  --gl-rim-hi: rgba(255, 255, 255, .5); --gl-rim-lo: rgba(255, 255, 255, .05); --gl-hair: rgba(0, 0, 0, .6);
+  --gl-hl: rgba(255, 255, 255, .10); --gl-in: rgba(255, 255, 255, .07);
   --gl-shadow: 0 2px 8px rgba(0, 0, 0, .6);
-  --gl-a: rgba(31, 79, 214, .20); --gl-b: rgba(88, 196, 221, .10); --gl-c: rgba(107, 155, 255, .10); /* dim: OLED stays mostly off */
+  --gl-a: rgba(31, 79, 214, .18); --gl-b: rgba(88, 196, 221, .08); --gl-c: transparent; /* only a small glow in two corners */
 }
 
 /* basic: as light as possible (solid top bar, no entrance motion) */
@@ -764,6 +764,11 @@ select.pl-box { width: auto; padding: 0 10px; cursor: pointer; }
     background: radial-gradient(closest-side, var(--gl-b), transparent), radial-gradient(closest-side at 80% 20%, var(--gl-c), transparent);
     animation: gl-drift-b 33s ease-in-out infinite alternate;
   }
+  /* jet black stays black (Dr. Bandar, 2026-12-21): two small glows tucked into the corners, the rest true #000 for OLED */
+  :root[data-theme="black"][data-glass="glass"] body::before, :root[data-theme="black"][data-glass="glass"] body::after { width: 36vmax; height: 36vmax; }
+  :root[data-theme="black"][data-glass="glass"] body::before { top: -16vmax; inset-inline-end: -14vmax; animation-name: gl-drift-k; }
+  :root[data-theme="black"][data-glass="glass"] body::after { bottom: -18vmax; inset-inline-start: -16vmax; animation-name: gl-drift-k; }
+  @keyframes gl-drift-k { to { transform: translate(3vw, 3vh) scale(1.08); } }
   @keyframes gl-drift-a { to { transform: translate(-16vw, 22vh) scale(1.15); } }
   @keyframes gl-drift-b { to { transform: translate(20vw, -26vh) scale(.92); } }
   :root[data-glass="glass"] .band { background: transparent; }
