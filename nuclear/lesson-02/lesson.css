@@ -37,6 +37,14 @@
 .l02-canvas { margin-top: 12px; height: 380px; border-radius: 14px; overflow: hidden; border: 1px solid var(--c-sim-line); }
 .l02-canvas canvas { display: block; width: 100%; height: 100%; }
 @media (max-width: 560px) { .l02-canvas { height: 320px; } }
+.l02-canvas-stream { height: 440px; }
+@media (max-width: 560px) { .l02-canvas-stream { height: 400px; } }
+.l02-sub-first { margin-top: 6px; }
+.l02-sc { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: var(--fs-small); color: var(--c-sim-muted); }
+.l02-sc th, .l02-sc td { padding: 6px 6px; border-bottom: 1px solid var(--c-sim-line); text-align: center; font-weight: 500; line-height: 1.5; }
+.l02-sc tbody th { text-align: start; color: var(--c-sim-text); font-weight: 600; white-space: nowrap; }
+.l02-sc td { color: var(--c-sim-text); font-variant-numeric: tabular-nums; direction: ltr; font-size: 16px; }
+.l02-sc td:last-child { color: var(--c-sim-yellow); font-weight: 700; }
 .l02-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .l02-tools .btn { min-width: 0; }
 .l02-hud { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 14px; }

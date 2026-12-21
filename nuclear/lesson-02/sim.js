@@ -47,8 +47,6 @@
     model = m;
     btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-model') === m)); });
     $('l02-note-model').textContent = PL.t(m === 'thomson' ? 'l02.simNoteT' : 'l02.simNoteR');
-    $('l02-note-stream').textContent = PL.t(m === 'thomson' ? 'l02.streamNoteT' : 'l02.streamNoteR');
-    if (window.L02Stream) window.L02Stream.setModel(m);
     if (!keep) resetFoil();
     oneUpdate();
   }

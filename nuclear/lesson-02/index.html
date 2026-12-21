@@ -115,20 +115,28 @@
       <h2 class="lab-h" id="h-s3"><span class="n ltr">3</span><span data-i18n="l02.s3H">جرّب بنفسك</span></h2>
       <p class="lab-text" data-i18n="l02.s3"></p>
       <div class="cnt l02-sim">
+        <h3 class="l02-sub l02-sub-first" data-i18n="l02.streamH"></h3>
+        <p class="l02-note" data-i18n="l02.streamLead"></p>
+        <div class="l02-canvas l02-canvas-stream"><canvas id="l02-stream" role="img" data-i18n-attr="aria-label:l02.streamAria"></canvas></div>
+        <div class="l02-tools">
+          <button class="btn btn-sim-ghost" type="button" id="l02-stream-play" aria-pressed="false"></button>
+          <button class="btn btn-sim-ghost" type="button" id="l02-stream-reset" data-i18n="l02.reset"></button>
+        </div>
+        <table class="l02-sc">
+          <thead><tr><th></th><th data-i18n="l02.sc0"></th><th data-i18n="l02.sc1"></th><th data-i18n="l02.sc2"></th></tr></thead>
+          <tbody>
+            <tr><th data-i18n="l02.scT"></th><td id="l02-sc00">0</td><td id="l02-sc01">0</td><td id="l02-sc02">0</td></tr>
+            <tr><th data-i18n="l02.scR"></th><td id="l02-sc10">0</td><td id="l02-sc11">0</td><td id="l02-sc12">0</td></tr>
+          </tbody>
+        </table>
+        <p class="l02-note" data-i18n="l02.streamNote"></p>
+
         <div class="l02-modes cnt-row" role="group" aria-labelledby="l02-ml">
           <span class="cnt-label" id="l02-ml" data-i18n="l02.modelL">النموذج</span>
           <button class="pl-chip" type="button" data-model="thomson" aria-pressed="true" data-i18n="l02.mT"></button>
           <button class="pl-chip" type="button" data-model="rutherford" aria-pressed="false" data-i18n="l02.mR"></button>
         </div>
         <p class="l02-note" id="l02-note-model" aria-live="polite"></p>
-
-        <h3 class="l02-sub" data-i18n="l02.streamH"></h3>
-        <p class="l02-note" data-i18n="l02.streamLead"></p>
-        <div class="l02-canvas l02-canvas-stream"><canvas id="l02-stream" role="img" data-i18n-attr="aria-label:l02.streamAria"></canvas></div>
-        <div class="l02-tools">
-          <button class="btn btn-sim-ghost" type="button" id="l02-stream-play" aria-pressed="false"></button>
-        </div>
-        <p class="l02-note" id="l02-note-stream" aria-live="polite"></p>
 
         <h3 class="l02-sub" data-i18n="l02.foilH"></h3>
         <div class="l02-canvas"><canvas id="l02-foil" role="img" data-i18n-attr="aria-label:l02.foilAria"></canvas></div>
