@@ -86,6 +86,7 @@ var PRECACHE = [
   'nuclear/lesson-02/lesson.css',
   'nuclear/lesson-02/strings.js',
   'nuclear/lesson-02/data.js',
+  'nuclear/lesson-02/stream.js',
   'nuclear/lesson-02/sim.js',
   'nuclear/lesson-02/lesson.js',
   'nuclear/lesson-02/img/geiger-rutherford.jpg',
