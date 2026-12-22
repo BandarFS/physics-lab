@@ -17,7 +17,7 @@
   var g = canvas.getContext('2d');
   var $ = function (id) { return document.getElementById(id); };
   var slider = $('d-slider'), playBtn = $('d-play'), prevBtn = $('d-prev'), nextBtn = $('d-next'), fullBtn = $('d-full');
-  var stage = $('d-stage'), stopsBox = $('d-stops'), photoBox = $('d-photo');
+  var stage = $('d-stage'), stopsBox = $('d-stops');
   var reduceQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   // no flight on «بسيط» (D51) or with "reduce motion": the picture fades from stop to stop instead
   function calm() { return reduceQ.matches || document.documentElement.getAttribute('data-glass') === 'basic'; }
@@ -629,7 +629,6 @@
     var w = Math.pow(10, -v), e = Math.floor(-v + 1e-9), k = currentStop();
     $('d-width').textContent = fmt(w);
     $('d-sci').textContent = (Math.round(w / Math.pow(10, e) * 10) / 10).toFixed(1) + ' × 10' + window.PL.sup(e) + ' m';
-    if (photoBox) photoBox.classList.toggle('is-on', v > 1.5 && v < 2.1);
     if (k !== lastStop || force) {
       lastStop = k;
       $('d-name').textContent = t('c00.s' + (k + 1) + 'n');

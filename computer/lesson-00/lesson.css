@@ -22,3 +22,9 @@
 .c00-map li:last-child { background: var(--c-badge-2-bg); color: var(--c-badge-2-fg); }
 .c00-map-n { color: var(--c-accent); font-weight: 700; min-width: 26px; }
 .c00-next { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* the real photo of a die */
+.c00-die { margin-top: 28px; }
+.c00-die img { display: block; width: 100%; height: auto; border-radius: 16px; }
+.c00-die figcaption { margin-top: 10px; line-height: 1.75; text-align: start; }
+.c00-die a { color: var(--c-accent); }

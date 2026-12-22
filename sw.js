@@ -107,6 +107,7 @@ var PRECACHE = [
   'computer/lesson-00/dive.js',
   'computer/lesson-00/switch.js',
   'computer/lesson-00/lesson.js',
+  'computer/lesson-00/img/zen2-die.jpg',
   'physics101/',
   'physics101/index.html',
   'physics101/strings.js',
