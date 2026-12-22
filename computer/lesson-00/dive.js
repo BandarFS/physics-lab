@@ -46,7 +46,7 @@
   function near(stop, half) { return clamp(1.6 - Math.abs(v - STOPS[stop]) / half * 1.6, 0, 1); } // labels appear around their stop
 
   /* ---------- stops: v = -log10(width of the view in metres) ---------- */
-  var STOPS = [0.18, 1.0, 1.7, 2.52, 3.8, 5.7, 6.3, 6.77, 8.7];
+  var STOPS = [0.18, 1.0, 1.7, 2.52, 3.8, 5.7, 6.3, 6.9, 8.7];
   var LESSONS = ['08', '06', '05 · 06', '06', '03 · 04', '03', '02', '02', null]; // which lesson explains it
   var V_MIN = 0, V_MAX = 8.8;
 
@@ -114,6 +114,44 @@
     return [W / 2 - camX * s + x1 * k, H / 2 - camY * s + sy * k];
   }
   function flat(x0, y0, x1, y1) { return [P(x0, y0, 0), P(x1, y0, 0), P(x1, y1, 0), P(x0, y1, 0)]; }
+  // The nucleus on the screen: silicon-28, 14 protons and 14 neutrons, 4 in the middle and 24 around them.
+  // The journey ends at this same atom.
+  var NUCLEONS = (function () {
+    var list = [], i, th, z, golden = Math.PI * (3 - Math.sqrt(5));
+    for (i = 0; i < 28; i++) {
+      var inner = i < 4, n = inner ? 4 : 24, m = inner ? i : i - 4, R = inner ? 10 : 27;
+      z = 1 - 2 * (m + 0.5) / n; th = m * golden;
+      list.push({ x: R * Math.sqrt(1 - z * z) * Math.cos(th), y: R * Math.sqrt(1 - z * z) * Math.sin(th), z: R * z, proton: i % 2 === 0 });
+    }
+    return list.sort(function (p, q) { return p.z - q.z; });
+  })();
+  function wallpaper(L, q) { // a frosted-glass wallpaper, drawn in millimetres on the plane of the screen
+    var o = L(0, 112), ex = L(1, 112), ey = L(0, 113), k, gr, glass = document.documentElement.getAttribute('data-glass') !== 'basic';
+    poly(q, '#0B1B3A');
+    g.save();
+    g.beginPath(); q.forEach(function (p, n) { if (n) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); }); g.closePath(); g.clip();
+    g.transform(ex[0] - o[0], ex[1] - o[1], o[0] - ey[0], o[1] - ey[1], o[0], o[1]);
+    [[-110, -70, 150, '88,196,221'], [115, 60, 160, '122,92,220'], [70, -95, 110, '47,111,216'], [-80, 90, 120, '32,120,190']].forEach(function (b) {
+      gr = g.createRadialGradient(b[0], b[1], 0, b[0], b[1], b[2]);
+      gr.addColorStop(0, 'rgba(' + b[3] + ',.75)'); gr.addColorStop(1, 'rgba(' + b[3] + ',0)');
+      g.fillStyle = gr; g.fillRect(-220, -160, 440, 320);
+    });
+    // the glass plate: a pale sheet with a bright upper edge
+    g.beginPath(); if (g.roundRect) g.roundRect(-104, -84, 208, 168, 30); else g.rect(-104, -84, 208, 168);
+    gr = g.createLinearGradient(-104, -84, 104, 84);
+    gr.addColorStop(0, 'rgba(255,255,255,.34)'); gr.addColorStop(0.45, 'rgba(255,255,255,.10)'); gr.addColorStop(1, 'rgba(255,255,255,.20)');
+    g.fillStyle = gr; if (glass) g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 1.4; g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 1.5;
+    for (k = 0; k < 3; k++) { g.beginPath(); g.ellipse(0, 0, 78, 27, k * Math.PI / 3, 0, TAU); g.stroke(); }
+    NUCLEONS.forEach(function (p) {
+      gr = g.createRadialGradient(p.x - 3.5, p.y - 4, 1, p.x, p.y, 10.5);
+      if (p.proton) { gr.addColorStop(0, '#FFE3D6'); gr.addColorStop(0.4, '#FF8A66'); gr.addColorStop(1, '#B8432A'); }
+      else { gr.addColorStop(0, '#F4FAFF'); gr.addColorStop(0.4, '#A9C6EA'); gr.addColorStop(1, '#456A9C'); }
+      g.fillStyle = gr; g.beginPath(); g.arc(p.x, p.y, 10.5, 0, TAU); g.fill();
+    });
+    g.restore();
+  }
   function laptop() {
     var a = 1 - smooth(v, 0.95, 1.12);
     if (a <= 0) return;
@@ -155,19 +193,7 @@
     var inside = Math.sin(lid - pitch) > 0;
     poly([L(X0, 0), L(X1, 0), L(X1, 222), L(X0, 222)], inside ? '#14171D' : '#8A919D', '#6B727E');
     if (inside) {
-      var q = [L(X0 + 8, 10), L(X1 - 8, 10), L(X1 - 8, 214), L(X0 + 8, 214)], sg = g.createLinearGradient(q[0][0], q[0][1], q[2][0], q[2][1]);
-      sg.addColorStop(0, '#0E2A52'); sg.addColorStop(1, '#2F6FD8');
-      poly(q, sg);
-      g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = Math.max(1, 2.2 * MM * s);
-      for (var k = 0; k < 3; k++) { // the site's atom
-        g.beginPath();
-        for (var m = 0; m <= 40; m++) {
-          var th = m / 40 * TAU, ex = 62 * Math.cos(th), ey = 22 * Math.sin(th), ro = k * Math.PI / 3;
-          var p = L(ex * Math.cos(ro) - ey * Math.sin(ro), 112 + ex * Math.sin(ro) + ey * Math.cos(ro));
-          if (m) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]);
-        }
-        g.stroke();
-      }
+      wallpaper(L, [L(X0 + 8, 10), L(X1 - 8, 10), L(X1 - 8, 214), L(X0 + 8, 214)]);
     }
     g.globalAlpha = 1;
   }
@@ -390,7 +416,7 @@
   function transistors() {
     var px = D.gatePitch * s;
     if (px < 1.2) return;
-    var ex = smooth(v, 5.9, 6.3), ROWS = 3;
+    var ex = smooth(v, 5.9, 6.3) * (1 - smooth(v, 6.38, 6.72)), ROWS = 3; // the corner view turns flat before stop 8
     var a = 1 - smooth(v, 7.5, 7.9), hl = D.gateLength / 2;
     function Q(x, y, d) { return [X(x) + d * 0.5 * s * ex, FY(y) - d * 0.36 * s * ex]; } // d = depth, away from us
     var i0 = Math.floor((camX - W / 2 / s) / D.gatePitch) - 2, i1 = Math.ceil((camX + W / 2 / s) / D.gatePitch) + 1, back = (ROWS - 0.5) * D.finPitch, hw = D.finWidth / 2;
@@ -427,6 +453,23 @@
       g.globalAlpha = 1;
     }
     return a;
+  }
+
+  /* Stop 8: one transistor alone, cut flat, with the same parts, colours and shape as the drawing in switch.js */
+  function alone() {
+    var a = smooth(v, 6.5, 6.8);
+    if (a <= 0.01) return;
+    var hl = D.gateLength / 2, side = D.gatePitch - D.gateLength, x0 = X(-hl - side), x1 = X(hl + side), l = X(-hl), r = X(hl);
+    var top = FY(FIN_TOP), deep = FY(FIN_TOP + 26 * NM), low = FY(FLOOR), rad = 3 * NM * s, gr;
+    function rr(x, y, w, h, fill) { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, Math.min(rad, w / 2, h / 2)); else g.rect(x, y, w, h); g.fillStyle = fill; g.fill(); }
+    g.globalAlpha = a;
+    g.fillStyle = C['sim-panel']; g.fillRect(0, 0, W, H);
+    gr = g.createLinearGradient(0, top, 0, low); gr.addColorStop(0, '#255A73'); gr.addColorStop(1, '#143444');
+    rr(x0, top, x1 - x0, low - top, gr);
+    rr(x0, top, l - x0, deep - top, '#4FA3C2'); rr(r, top, x1 - r, deep - top, '#4FA3C2');
+    g.fillStyle = '#F0E3BE'; g.fillRect(l, top - 2 * NM * s, r - l, 2 * NM * s);
+    rr(l, FY(GATE_TOP), r - l, top - 2 * NM * s - FY(GATE_TOP), '#8C94A3');
+    g.globalAlpha = 1;
   }
 
   /* The silicon crystal: diamond structure, seen along a row of atoms ([110]), 3 layers deep. */
@@ -531,6 +574,7 @@
     }
     if (D.gatePitch * s < 6) { g.fillStyle = '#A9D8E6'; g.fillRect(0, FY(GATE_TOP), W, Math.max(1.5, 78 * NM * s)); }
     transistors();
+    alone();
     planes();
     crystal();
   }
@@ -580,9 +624,12 @@
     }
     a = near(7, 0.3);
     if (a > 0) {
-      pointer(br(t('c00.gGate'), 'gate'), X(1 * NM), FY(-34 * NM), X(-26 * NM), H * 0.1, a, C['sim-yellow']);
-      pointer(br(t('c00.gFin'), 'fin'), X(27 * NM), FY(12 * NM), X(36 * NM), H * 0.9, a, '#9ADDEE');
-      pointer(t('c00.gChan'), X(0), FY(2 * NM), X(-34 * NM), H * 0.9, a);
+      var fs = small ? 12 : 14, mid = FY(FIN_TOP + 13 * NM), sideX = (D.gateLength / 2 + (D.gatePitch - D.gateLength) / 2);
+      pointer(br(t('c00.gGate'), 'gate'), X(0), FY(-36 * NM), X(0), FY(GATE_TOP) - 34, a, C['sim-yellow']);
+      g.globalAlpha = a;
+      text(t('c00.swSrc'), X(-sideX), mid, { size: fs }); text(t('c00.swDrn'), X(sideX), mid, { size: fs });
+      g.globalAlpha = 1;
+      pointer(br(t('c00.gChan'), 'channel'), X(0), FY(FIN_TOP + 3 * NM), X(0), FY(FIN_TOP + 35 * NM), a);
     }
   }
 
@@ -609,7 +656,7 @@
     tilt = smooth(v, 4.4, 5.0) * Math.PI / 2; cosT = Math.cos(tilt);
     // the laptop starts on the left; later the view shifts so the interesting part stays in the middle
     camX = w * table(v, [[0, 0.16], [0.18, 0.02], [0.7, 0]]) + 1 * MM * smooth(v, 0.7, 1.0) * (1 - smooth(v, 1.75, 2.5));
-    camY = (H / s) * table(v, [[0, -0.10], [0.18, -0.15], [0.72, 0], [4.4, 0], [5.4, -0.30], [5.75, -0.30], [6.3, -0.08], [6.77, -0.17], [7.5, 0]]) + 1 * MM * smooth(v, 0.7, 1.0) * (1 - smooth(v, 1.75, 2.5));
+    camY = (H / s) * table(v, [[0, -0.10], [0.18, -0.15], [0.72, 0], [4.4, 0], [5.4, -0.30], [5.75, -0.30], [6.3, -0.08], [6.9, -0.10], [7.5, 0]]) + 1 * MM * smooth(v, 0.7, 1.0) * (1 - smooth(v, 1.75, 2.5));
     baseY = FY(-TOP);
     g.globalAlpha = 1; g.fillStyle = C['sim-panel']; g.fillRect(0, 0, W, H);
     laptop();
@@ -714,6 +761,6 @@
   }
   readColours(); buildStops(); updateText(true);
   requestAnimationFrame(frame);
-  // for testing in the browser console: C00_dive.set(6.77)
+  // for testing in the browser console: C00_dive.set(6.9)
   window.C00_dive = { stops: STOPS, set: function (x) { halt(); v = clamp(x, V_MIN, V_MAX); dirty = true; }, get: function () { return v; } };
 })();

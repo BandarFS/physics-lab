@@ -104,10 +104,16 @@
         <div class="sim-box c00-sw-box"><canvas id="sw-canvas" role="img"></canvas></div>
         <div class="sim-controls">
           <button id="sw-btn" class="btn btn-sim c00-sw-btn" type="button" aria-pressed="false">ارفع الجهد</button>
+          <button id="sw-auto" class="btn btn-sim" type="button" aria-pressed="false">دع ترانزستورًا آخر يتحكم</button>
           <p id="sw-out" class="c00-out" aria-live="polite"></p>
         </div>
       </div>
       <div class="lab-text lab-gap" data-i18n-html="c00.swAha"><p><strong>هذه هي الفكرة كلها:</strong> نسمّي الجهد المرتفع <b class="ltr">1</b> والجهد المنخفض <b class="ltr">0</b>. لا توجد أرقام داخل المعالج، بل جهد يرتفع وينخفض مليارات المرات في الثانية، ومفاتيح يفتحها هذا الجهد ويغلقها دون أي حركة.</p></div>
+      <h3 class="lab-gap c00-faq" data-i18n="c00.fH">أسئلة تخطر على البال</h3>
+      <details class="lab-adv c00-why"><summary data-i18n="c00.f1H">من يرفع الجهد؟ لا يوجد إنسان هناك!</summary><div class="lab-text" data-i18n-html="c00.f1"><p>يرفعه <strong>ترانزستور آخر</strong>. طرف التحكم موصول بسلك يأتي من ترانزستورات قبله، وهي تصل هذا السلك إما بمصدر الطاقة فيرتفع الجهد إلى ⁦1 V⁩، وإما بالأرضي ⁦(ground)⁩ فينخفض إلى ⁦0 V⁩.</p><p>فكل ترانزستور يتحكم في غيره، مثل صف من أحجار الدومينو. اضغط «دع ترانزستورًا آخر يتحكم» لترى ذلك.</p></div></details>
+      <details class="lab-adv c00-why"><summary data-i18n="c00.f2H">ومن يأمر أول ترانزستور؟</summary><div class="lab-text" data-i18n-html="c00.f2"><p>تأتي البداية من خارج السلسلة، من ثلاثة أشياء:</p><ul><li><strong>أنت:</strong> ضغطة على لوحة المفاتيح تغيّر جهدًا في سلك.</li><li><strong>البرنامج:</strong> تعليمات محفوظة في الذاكرة على شكل جهود مرتفعة ومنخفضة.</li><li><strong>الساعة ⁦(clock)⁩:</strong> نبضة منتظمة تقول للجميع «الآن»، مليارات المرات في الثانية.</li></ul><p>نلتقي بالساعة في الدرس 01، وبالذاكرة في الدرس 05.</p></div></details>
+      <details class="lab-adv c00-why"><summary data-i18n="c00.f3H">لماذا تذهب الإلكترونات إلى القناة عندما نرفع الجهد؟</summary><div class="lab-text" data-i18n-html="c00.f3"><p>الجهد المرتفع يجعل طرف التحكم موجب الشحنة، والإلكترون سالب، فينجذب إليه. لكن بينهما عازل ⁦(insulator)⁩ لا يعبره، فتتجمع الإلكترونات تحته مباشرة في طبقة رقيقة. هذه الطبقة هي القناة، وهي جسر بين المصدر والمصرف.</p></div></details>
+      <details class="lab-adv c00-why"><summary data-i18n="c00.f4H">ولماذا لا تبقى الإلكترونات في المنتصف؟</summary><div class="lab-text" data-i18n-html="c00.f4"><p>لأن المصرف موصول بجهد موجب يسحبها إليه. كل إلكترون يخرج إلى المصرف يدخل مكانه إلكترون من المصدر. فالقناة نفسها تبقى ممتلئة ما دام الجهد مرتفعًا، لكن الإلكترونات التي فيها تتبدل باستمرار، مثل ماء النهر.</p><p>وعندما ينخفض الجهد يزول الجذب، فتتفرق الإلكترونات وتختفي القناة.</p></div></details>
       <p class="l01-note"><span class="lab-tag" data-i18n="c00.simpl">تبسيط</span> <span data-i18n="c00.swSimple">جعلنا الجهد المرتفع ⁦1 V⁩ والمنخفض ⁦0 V⁩ للتسهيل. في المعالجات الحقيقية يكون المرتفع بين ⁦0.7⁩ و ⁦1.2 V⁩ تقريبًا. وهذا أحد نوعين من الترانزستورات، والنوع الآخر يعمل بالعكس. نشرحهما في الدرس 02.</span></p>
     </section>
 

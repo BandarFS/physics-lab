@@ -28,3 +28,7 @@
 .c00-die img { display: block; width: 100%; height: auto; border-radius: 16px; }
 .c00-die figcaption { margin-top: 10px; line-height: 1.75; text-align: start; }
 .c00-die a { color: var(--c-accent); }
+
+/* questions under the switch */
+.c00-faq { margin-bottom: 6px; font-size: 20px; }
+.c00-why ul { padding-inline-start: 24px; margin: 10px 0; }
