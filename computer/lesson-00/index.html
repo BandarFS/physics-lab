@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="c00.title">الدرس 00: رحلة إلى داخل المعالج · مختبر الفيزياء</title>
+<meta name="description" content="ماذا يوجد داخل المعالج؟ نكبّر حتى نصل إلى أصغر جزء فيه، ونكتشف أن كل ما يفعله الكمبيوتر يبدأ من جهد كهربائي مرتفع أو منخفض." data-i18n-attr="content:c00.simple">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../icons/icon-180.png">
+<link rel="preload" href="../../fonts/plex-arabic-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../nuclear/lesson-01/lesson.css"><!-- the journey frame (l01-*) is shared with nuclear lesson 01 -->
+<link rel="stylesheet" href="lesson.css">
+<script>try{if(localStorage.getItem('physicslab.lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script>
+<script>try{var m=localStorage.getItem('physicslab.theme');if(['light','dark','black'].indexOf(m)<0)m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',m);}catch(e){}</script>
+<script>try{var g=localStorage.getItem('physicslab.glass');if(['glass','basic','auto-basic'].indexOf(g)<0)g=window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches?'basic':'glass';document.documentElement.setAttribute('data-glass',g==='glass'?'glass':'basic');}catch(e){document.documentElement.setAttribute('data-glass','glass');}</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="common.skip">تخطَّ إلى المحتوى</a>
+
+<header class="topbar">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="../../">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="1.8" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
+      <span data-i18n="common.brand">مختبر الفيزياء</span>
+    </a>
+    <div class="navlinks">
+      <a href="../../" data-i18n="common.navHome">الرئيسية</a>
+      <a href="../../#courses" data-i18n="common.navCourses">المقررات</a>
+      <a href="../../about.html" data-i18n="common.navAbout">عن الموقع</a>
+    </div>
+    <button class="lang-btn" type="button" data-lang-toggle data-i18n="common.toggle" data-i18n-attr="aria-label:common.toggleAria" aria-label="Switch to English">EN</button>
+  </nav>
+</header>
+
+<main id="main">
+  <article class="wrap lab-clean">
+    <header class="lab-head">
+      <p class="kicker"><a href="../" data-i18n="c00.crumb">كيف يعمل الكمبيوتر؟ · الدرس 00</a></p>
+      <h1 data-i18n="c00.h1">رحلة إلى داخل المعالج</h1>
+    </header>
+
+    <section aria-labelledby="h-goal">
+      <h2 class="lab-h" id="h-goal" data-i18n="c00.goalH">الهدف</h2>
+      <p class="lab-goal" data-i18n="c00.goal">التعرّف على الطبقات التي يتكوّن منها المعالج ⁦(processor)⁩، من اللابتوب إلى ذرات السيليكون، وترتيب أحجامها، وتحديد ما يمثّل الصفر والواحد فيه.</p>
+      <p class="lab-simple"><b data-i18n="c00.simpleK">الهدف ببساطة:</b> <span data-i18n="c00.simple">ماذا يوجد داخل المعالج؟ نكبّر حتى نصل إلى أصغر جزء فيه، ونكتشف أن كل ما يفعله الكمبيوتر يبدأ من جهد كهربائي مرتفع أو منخفض.</span></p>
+    </section>
+
+    <hr class="lab-sep">
+    <!-- 1. The journey (dive.js) -->
+    <section aria-labelledby="h-zoom">
+      <h2 class="lab-h" id="h-zoom"><span class="n ltr">1</span><span data-i18n="c00.zH">الرحلة</span></h2>
+      <p class="lab-text" data-i18n="c00.zLead">اضغط «تشغيل» للرحلة كاملة، أو انتقل بين المحطات، أو استخدم شريط التكبير. في كل محطة رقم الدرس الذي يشرحها.</p>
+      <p class="c00-calm" data-i18n="c00.calm">لا تقلق من الأسماء، سنبنيها كلها درسًا درسًا.</p>
+      <div id="d-stage" class="l01-stage">
+        <div class="l01-hud">
+          <div class="l01-hud-text" aria-live="polite">
+            <p class="l01-stop-name"><span id="d-name">اللابتوب</span> <span class="c00-badge" id="d-badge"></span></p>
+            <p class="l01-stop-desc" id="d-desc">لابتوب عرضه نحو ⁦33 cm⁩. المعالج تحت لوحة المفاتيح، على اللوحة الأم ⁦(motherboard)⁩. أزلنا المبرّد والمروحة من الرسم لنراه.</p>
+          </div>
+          <div class="l01-meter">
+            <span class="l01-meter-row"><span data-i18n="c00.width">عرض المشهد</span> <span class="ltr sim-value" id="d-width"></span></span>
+            <span class="l01-meter-row l01-meter-sci"><span class="ltr" id="d-sci"></span></span>
+          </div>
+        </div>
+        <div class="sim-box l01-box">
+          <canvas id="d-canvas" role="img"></canvas>
+        </div>
+        <div class="sim-controls">
+          <button id="d-play" class="btn btn-sim" type="button">تشغيل</button>
+          <button id="d-prev" class="btn btn-sim-ghost" type="button" data-i18n="c00.prev">السابق</button>
+          <button id="d-next" class="btn btn-sim-ghost" type="button" data-i18n="c00.next">التالي</button>
+          <button id="d-full" class="btn btn-sim-ghost" type="button" data-i18n="c00.full" hidden>ملء الشاشة</button>
+          <label class="sim-slider">
+            <span data-i18n="c00.sliderL">مقدار التكبير</span>
+            <input id="d-slider" type="range" min="0" max="8.8" step="0.01" value="0">
+          </label>
+        </div>
+        <div class="l01-stops" role="group" data-i18n-attr="aria-label:c00.stopsL" id="d-stops"></div>
+      </div>
+      <p class="l01-note"><span class="lab-tag" data-i18n="c00.simpl">تبسيط</span> <span data-i18n="c00.zSimple">الأحجام الرئيسة في الرسم حقيقية، لكن توزيع الأحياء وعدد الأنوية مثال عام لا يمثّل معالجًا بعينه، والألوان للتوضيح فقط. وفي الحقيقة تُركّب الرقاقة مقلوبة، والتفصيل في القسم المتقدم.</span></p>
+      <figure class="lab-fig lab-gap c00-die">
+        <img src="img/zen2-die.jpg" width="960" height="683" alt="صورة مجهرية لرقاقة معالج، تظهر فيها الأنوية على الجانبين والذاكرة المخبئية في الوسط" data-i18n-attr="alt:c00.phAlt" loading="lazy" decoding="async">
+        <figcaption><span data-i18n="c00.phCap">صورة حقيقية لرقاقة معالج ⁦AMD Zen 2⁩ بعد إزالة طبقات الأسلاك، ومساحتها نحو ⁦74 mm²⁩. فيها 8 أنوية: أربع على كل جانب، وبينها في الوسط الذاكرة المخبئية المشتركة، وهي المربعات المنتظمة. الألوان من طريقة الإضاءة، لا من المادة نفسها.</span> <a href="https://commons.wikimedia.org/wiki/File:AMD%407nm(12nmIOD)%40Zen2%40Matisse%40Ryzen_5_3600%40100-000000031_BF_1923SUT_9HM6935R90062_DSCx12_CCD_polysilicon%40makro.jpg" target="_blank" rel="noopener" data-i18n="c00.phBy">تصوير: Fritzchens Fritz، ملكية عامة (CC0)، ويكيميديا كومنز</a></figcaption>
+      </figure>
+      <details class="lab-adv c00-why">
+        <summary><span data-i18n="c00.w1H">لماذا؟ كيف تُصنع رقاقة من الرمل؟</span><span class="lab-arr" aria-hidden="true">▾</span></summary>
+        <div class="lab-adv-in lab-text" data-i18n-html="c00.w1"><p>الرمل والكوارتز مادتهما الأساسية واحدة: ثاني أكسيد السيليكون ⁦(SiO₂)⁩. تبدأ الصناعة من صخور كوارتز نقية، لا من رمل الشاطئ:</p><ol><li>يُفصل السيليكون عن الأكسجين في فرن.</li><li>يُنقّى حتى <span class="ltr">99.9999999%</span> على الأقل.</li><li>يُصهر، ثم تُسحب منه ببطء بلورة واحدة أسطوانية قطرها نحو ⁦30 cm⁩.</li><li>تُقطع إلى شرائح ⁦(wafers)⁩ أرق من ⁦1 mm⁩.</li><li>تُطبع الدوائر عليها بالضوء طبقة بعد طبقة، ويستغرق ذلك شهورًا، ثم تُقطع كل شريحة إلى رقائق كثيرة.</li></ol></div>
+      </details>
+      <details class="lab-adv c00-why">
+        <summary><span data-i18n="c00.w2H">لماذا؟ كيف نرى شيئًا أصغر من الضوء؟</span><span class="lab-arr" aria-hidden="true">▾</span></summary>
+        <div class="lab-adv-in lab-text" data-i18n-html="c00.w2"><p>طول موجة الضوء المرئي بين ⁦400⁩ و ⁦700 nm⁩ تقريبًا، والمسافة بين ترانزستور وآخر ⁦50 nm⁩ فقط. لذلك لا يستطيع مجهر ضوئي عادي أن يميّزها. تُستخدم بدلًا منه المجاهر الإلكترونية ⁦(electron microscopes)⁩، لأن طول موجة الإلكترون السريع أقصر بكثير. ولهذا رسمنا المحطات الأخيرة ولم نصوّرها.</p><p>حدود الرؤية نفسها قابلتنا في <a href="../../nuclear/lesson-01/">الدرس النووي 01</a>.</p></div>
+      </details>
+    </section>
+
+    <hr class="lab-sep">
+    <!-- 2. The switch (switch.js) -->
+    <section aria-labelledby="h-sw">
+      <h2 class="lab-h" id="h-sw"><span class="n ltr">2</span><span data-i18n="c00.swH">مفتاح من جهد</span></h2>
+      <p class="lab-text" data-i18n="c00.swLead">ما الذي يجعل هذه القطعة الصغيرة «تحسب»؟ نعود إلى الترانزستور ونغيّر شيئًا واحدًا: الجهد ⁦(voltage)⁩ على طرف التحكم.</p>
+      <div class="l01-stage">
+        <div class="sim-box c00-sw-box"><canvas id="sw-canvas" role="img"></canvas></div>
+        <div class="sim-controls">
+          <button id="sw-btn" class="btn btn-sim c00-sw-btn" type="button" aria-pressed="false">ارفع الجهد</button>
+          <p id="sw-out" class="c00-out" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="lab-text lab-gap" data-i18n-html="c00.swAha"><p><strong>هذه هي الفكرة كلها:</strong> نسمّي الجهد المرتفع <b class="ltr">1</b> والجهد المنخفض <b class="ltr">0</b>. لا توجد أرقام داخل المعالج، بل جهد يرتفع وينخفض مليارات المرات في الثانية، ومفاتيح يفتحها هذا الجهد ويغلقها دون أي حركة.</p></div>
+      <p class="l01-note"><span class="lab-tag" data-i18n="c00.simpl">تبسيط</span> <span data-i18n="c00.swSimple">جعلنا الجهد المرتفع ⁦1 V⁩ والمنخفض ⁦0 V⁩ للتسهيل. في المعالجات الحقيقية يكون المرتفع بين ⁦0.7⁩ و ⁦1.2 V⁩ تقريبًا. وهذا أحد نوعين من الترانزستورات، والنوع الآخر يعمل بالعكس. نشرحهما في الدرس 02.</span></p>
+    </section>
+
+    <hr class="lab-sep">
+    <!-- 3. The student's own sums (D39) -->
+    <section aria-labelledby="h-calc">
+      <h2 class="lab-h" id="h-calc"><span class="n ltr">3</span><span data-i18n="c00.calcH">احسبها بنفسك</span></h2>
+      <div class="lab-q">
+        <h3 class="lab-qh"><span class="pl-dot" data-done="q1"></span><span data-i18n="c00.q1H">الرقاقة بحجم مدينة</span></h3>
+        <p data-i18n="c00.q1">نكبّر الرقاقة كلها حتى تصبح المسافة بين ترانزستور وآخر ⁦(50 nm)⁩ بعرض بلاطة صغيرة ⁦(1 cm)⁩. كم مرة كبّرنا؟</p>
+        <div class="lab-line"><span>0.01 m ÷ (50 × 10⁻⁹ m) =</span><input class="pl-box" id="q1a" aria-label="0.01 / 50e-9"></div>
+        <p data-i18n="c00.q1b">عرض الرقاقة الحقيقي ⁦1 cm⁩ أيضًا. كم يصبح عرضها بعد هذا التكبير؟</p>
+        <div class="lab-line"><input class="pl-box" id="q1b" aria-label="width in km"><span>km</span></div>
+        <p class="pl-fb" id="fb1" aria-live="polite"></p>
+      </div>
+      <div class="lab-q">
+        <h3 class="lab-qh"><span class="pl-dot" data-done="q2"></span><span data-i18n="c00.q2H">كم ذرة؟</span></h3>
+        <p data-i18n="c00.q2">المسافة بين ذرة سيليكون وأقرب جاراتها ⁦0.235 nm⁩. كم مسافة كهذه تتسع لها ⁦50 nm⁩؟</p>
+        <div class="lab-line"><span>50 ÷ 0.235 =</span><input class="pl-box" id="q2a" aria-label="50 / 0.235"></div>
+        <p class="pl-fb" id="fb2" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <hr class="lab-sep">
+    <!-- 4. Course map -->
+    <section aria-labelledby="h-map">
+      <h2 class="lab-h" id="h-map"><span class="n ltr">4</span><span data-i18n="c00.mapH">خريطة الكورس</span></h2>
+      <p class="lab-text" data-i18n="c00.mapLead">نزلنا في الرحلة من الأعلى إلى الأسفل. في الدروس القادمة نصعد من الأسفل إلى الأعلى، وكل طبقة تُبنى من التي تحتها:</p>
+      <ol class="c00-map">
+        <li><span class="c00-map-n ltr">09</span><span data-i18n="c00.m9">تعلّم الآلة والذكاء الاصطناعي</span></li>
+        <li><span class="c00-map-n ltr">08</span><span data-i18n="c00.m8">نظام التشغيل والتطبيقات</span></li>
+        <li><span class="c00-map-n ltr">07</span><span data-i18n="c00.m7">لغات البرمجة</span></li>
+        <li><span class="c00-map-n ltr">06</span><span data-i18n="c00.m6">المعالج</span></li>
+        <li><span class="c00-map-n ltr">05</span><span data-i18n="c00.m5">الذاكرة</span></li>
+        <li><span class="c00-map-n ltr">04</span><span data-i18n="c00.m4">الحساب</span></li>
+        <li><span class="c00-map-n ltr">03</span><span data-i18n="c00.m3">البوابات المنطقية</span></li>
+        <li><span class="c00-map-n ltr">02</span><span data-i18n="c00.m2">الترانزستور</span></li>
+        <li><span class="c00-map-n ltr">01</span><span data-i18n="c00.m1">الجهد: 0 و 1</span></li>
+      </ol>
+      <p class="lab-text" data-i18n="c00.mapEnd">وفي الدرس الأخير نعود إلى محاكاة رذرفورد في هذا الموقع، ونتتبع ضغطة زر واحدة عبر هذه الطبقات كلها.</p>
+    </section>
+
+    <hr class="lab-sep">
+    <section aria-labelledby="h-quiz">
+      <h2 class="lab-h" id="h-quiz"><span data-i18n="c00.quizH">اختبر نفسك</span> <span class="lab-tag" data-i18n="c00.tag">اختياري</span></h2>
+      <div id="quiz" class="lab-gap"></div>
+    </section>
+
+    <hr class="lab-sep lab-sep-big">
+    <details class="lab-adv" id="adv">
+      <summary><span><span data-i18n="c00.advH">للمستوى المتقدم</span> <span class="lab-tag" data-i18n="c00.tag">اختياري</span></span><span class="lab-arr" aria-hidden="true">▾</span></summary>
+      <div class="lab-adv-in">
+        <h3 class="lab-sub" data-i18n="c00.a1H">كم مساحة لكل ترانزستور؟</h3>
+        <div class="lab-text" data-i18n-html="c00.a1"><p>رقاقة الأنوية في معالجات ⁦AMD Zen 2⁩ فيها نحو ⁦3.8⁩ مليار ترانزستور على مساحة نحو ⁦74 mm²⁩. و ⁦1 mm² = 10¹² nm²⁩.</p></div>
+        <div class="lab-line"><span>74 × 10¹² ÷ (3.8 × 10⁹) =</span><input class="pl-box" id="a1a" aria-label="area of one transistor"><span>nm²</span></div>
+        <p data-i18n="c00.a1b">وضلع مربع بهذه المساحة:</p>
+        <div class="lab-line"><input class="pl-box" id="a1b" aria-label="side in nm"><span>nm</span></div>
+        <p class="pl-fb" id="fb3" aria-live="polite"></p>
+        <h3 class="lab-sub" data-i18n="c00.a2H">لماذا تُركّب الرقاقة مقلوبة؟</h3>
+        <div class="lab-text" data-i18n-html="c00.a2"><p>رسمنا الأسلاك فوق والترانزستورات تحتها، وهكذا تُصنع الرقاقة. لكنها تُقلب عند تركيبها ⁦(flip chip)⁩: تصبح الأسلاك في الأسفل، فتتصل بالغلاف عبر آلاف النقاط المعدنية الصغيرة، ويصبح ظهر السيليكون في الأعلى ملاصقًا للمبرّد. السطح اللامع في المحطة الثانية هو هذا الظهر، وفي المحطة الثالثة رسمنا ما وراءه.</p></div>
+      </div>
+    </details>
+
+    <hr class="lab-sep">
+    <section aria-labelledby="h-sum">
+      <h2 class="lab-h" id="h-sum" data-i18n="c00.sumH">ماذا تعلّمنا؟</h2>
+      <ol class="l01-sum">
+        <li data-i18n="c00.sum1">المعالج طبقات: رقاقة، ثم أنوية، ثم دوائر، ثم ترانزستورات من بلورة سيليكون.</li>
+        <li data-i18n="c00.sum2">المسافة بين ترانزستور وآخر نحو ⁦50 nm⁩، أي نحو 200 ذرة.</li>
+        <li data-i18n="c00.sum3">الترانزستور مفتاح يتحكم فيه الجهد، دون أجزاء متحركة.</li>
+        <li data-i18n="c00.sum4">الجهد المرتفع نسمّيه 1 والمنخفض نسمّيه 0، ومنهما يُبنى كل ما يفعله الكمبيوتر.</li>
+      </ol>
+      <p class="l01-next c00-next">
+        <a class="btn btn-ghost" href="../" data-i18n="c00.back">كل دروس الكورس</a>
+        <span class="btn btn-ghost l01-soon" aria-disabled="true"><span><span data-i18n="c00.nextL">الدرس 01: الصفر والواحد</span> · <span data-i18n="c00.soon">قريبًا</span></span></span>
+      </p>
+      <p class="l01-note" data-i18n="c00.sources">المصادر: ثابت شبكة السيليكون ⁦0.54309 nm⁩ من WebElements، ومنه المسافة بين أقرب ذرتين. المسافة بين أطراف التحكم ⁦50 nm⁩ وعدد طبقات الأسلاك: عملية ⁦Intel 4⁩، موقع Real World Tech ⁦(2022)⁩. غلاف المعالج ورقاقة ⁦Zen 2⁩: ويكيبيديا. مراحل التصنيع والنقاوة: IEEE Spectrum. حجم اللابتوب والنواة والشعرة قيم نموذجية تقريبية.</p>
+    </section>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span class="credit" data-i18n-html="common.credit">صمّم هذا الموقع: <a href="https://www.linkedin.com/in/bandar-alsaleh-8a0957123" target="_blank" rel="noopener">بندر بن فهد الصالح</a></span>
+    <span data-i18n="common.indep">مشروع شخصي مستقل، وليس موقعًا رسميًا لأي جامعة.</span>
+    <a href="../../about.html" data-i18n="common.aboutLink">عن الموقع</a>
+  </div>
+</footer>
+
+<script src="../../js/strings.js"></script>
+<script src="../../js/lab/strings.js"></script>
+<script src="strings.js"></script>
+<script src="../../js/i18n.js"></script>
+<script src="../../js/theme.js"></script>
+<script src="../../js/glass.js"></script>
+<script src="../../js/motion.js"></script>
+<script src="../../js/lab/core.js"></script>
+<script src="../../js/lab/check.js"></script>
+<script src="../../js/lab/quiz.js"></script>
+<script src="data.js"></script>
+<script src="dive.js"></script>
+<script src="switch.js"></script>
+<script src="lesson.js"></script>
+<script src="../../js/pwa.js"></script>
+</body>
+</html>

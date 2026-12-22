@@ -1,0 +1,30 @@
+/* 09.1.00 Computer lesson 00: small pieces used only here.
+   The journey frame (l01-*) comes from nuclear/lesson-01/lesson.css; colours come from css/site.css. */
+.c00-calm { margin-top: 8px; color: var(--c-muted); font-size: var(--fs-small); }
+.c00-badge { display: inline-block; vertical-align: middle; margin-inline-start: 8px; padding: 3px 12px; border: 1px solid var(--c-sim-grid); border-radius: var(--radius-pill); font-size: 13px; font-weight: 500; color: var(--c-sim-yellow); }
+.c00-why { margin-top: 14px; }
+.c00-why + .c00-why { margin-top: 0; }
+.c00-why:last-of-type { border-bottom: 1px solid var(--c-line); }
+.c00-why summary { font-size: 17px; }
+.c00-why ol { padding-inline-start: 24px; margin: 10px 0 0; }
+.c00-why a { color: var(--c-accent); }
+
+/* the switch */
+.c00-sw-box { height: 400px; margin-top: 0; }
+.c00-sw-btn { min-width: 150px; }
+.c00-out { flex: 1 1 260px; display: flex; align-items: center; gap: 14px; min-height: 56px; color: var(--c-sim-text); line-height: 1.6; }
+.c00-bit { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 14px; font-size: 28px; background: var(--c-sim-dead); color: var(--c-sim-muted); border: 1px solid var(--c-sim-grid); }
+.c00-bit.is-on { background: var(--c-sim-yellow); color: #1A1A1A; box-shadow: 0 0 26px var(--c-sim-yellow); }
+
+/* the course map: layers on top of each other, the first lesson at the bottom */
+.c00-map { list-style: none; margin: 20px 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.c00-map li { display: flex; align-items: center; gap: 16px; padding: 10px 18px; border-radius: 10px; background: var(--c-band); font-weight: 600; }
+.c00-map li:last-child { background: var(--c-badge-2-bg); color: var(--c-badge-2-fg); }
+.c00-map-n { color: var(--c-accent); font-weight: 700; min-width: 26px; }
+.c00-next { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* the real photo of a die */
+.c00-die { margin-top: 28px; }
+.c00-die img { display: block; width: 100%; height: auto; border-radius: 16px; }
+.c00-die figcaption { margin-top: 10px; line-height: 1.75; text-align: start; }
+.c00-die a { color: var(--c-accent); }
