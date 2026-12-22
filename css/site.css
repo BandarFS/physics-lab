@@ -259,6 +259,7 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
 .card-sub { font-size: var(--fs-small); color: var(--c-faint); unicode-bidi: isolate; align-self: flex-start; }
 .card-meta { font-size: 15px; color: var(--c-muted); margin-top: auto; }
 .card-outline { border: 1px solid var(--c-line); }
+.card-wide { margin-top: 20px; }  /* one card across the whole row, under the three courses */
 
 .badge { align-self: flex-start; font-size: var(--fs-tiny); font-weight: 600; padding: 4px 10px; border-radius: 10px; }
 .badge-1 { background: var(--c-accent-fill); color: var(--c-on-accent); }
@@ -831,3 +832,6 @@ select.pl-box { width: auto; padding: 0 10px; cursor: pointer; }
 @media print {
   body::before, body::after { display: none !important; }
 }
+
+/* ---------- 18. Computer course page (computer/) ---------- */
+.cmp-sub { font-size: var(--fs-h3); font-weight: 700; margin-top: 14px; }
