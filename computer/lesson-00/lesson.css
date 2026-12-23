@@ -10,9 +10,9 @@
 .c00-why a { color: var(--c-accent); }
 
 /* the switch */
-.c00-sw-box { height: 400px; margin-top: 0; }
+.c00-sw-box { height: 466px; margin-top: 0; }
 .c00-sw-btn { min-width: 150px; }
-.c00-out { flex: 1 1 260px; display: flex; align-items: center; gap: 14px; min-height: 56px; color: var(--c-sim-text); line-height: 1.6; }
+.c00-out { order: -1; flex: 1 1 100%; margin: 0; display: flex; align-items: center; gap: 14px; min-height: 104px; color: var(--c-sim-text); line-height: 1.6; }
 .c00-bit { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 14px; font-size: 28px; background: var(--c-sim-dead); color: var(--c-sim-muted); border: 1px solid var(--c-sim-grid); }
 .c00-bit.is-on { background: var(--c-sim-yellow); color: #1A1A1A; box-shadow: 0 0 26px var(--c-sim-yellow); }
 

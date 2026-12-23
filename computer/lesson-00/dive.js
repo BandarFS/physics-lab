@@ -114,86 +114,144 @@
     return [W / 2 - camX * s + x1 * k, H / 2 - camY * s + sy * k];
   }
   function flat(x0, y0, x1, y1) { return [P(x0, y0, 0), P(x1, y0, 0), P(x1, y1, 0), P(x0, y1, 0)]; }
-  // The nucleus on the screen: silicon-28, 14 protons and 14 neutrons, 4 in the middle and 24 around them.
-  // The journey ends at this same atom.
+  // The nucleus on the screen: barium-138, 56 protons and 82 neutrons, in shells of 2, 14, 38 and 84.
   var NUCLEONS = (function () {
-    var list = [], i, th, z, golden = Math.PI * (3 - Math.sqrt(5));
-    for (i = 0; i < 28; i++) {
-      var inner = i < 4, n = inner ? 4 : 24, m = inner ? i : i - 4, R = inner ? 10 : 27;
-      z = 1 - 2 * (m + 0.5) / n; th = m * golden;
-      list.push({ x: R * Math.sqrt(1 - z * z) * Math.cos(th), y: R * Math.sqrt(1 - z * z) * Math.sin(th), z: R * z, proton: i % 2 === 0 });
-    }
+    var list = [], golden = Math.PI * (3 - Math.sqrt(5));
+    [[2, 5], [14, 13], [38, 22], [84, 31]].forEach(function (shell) {
+      for (var m = 0; m < shell[0]; m++) {
+        var z = 1 - 2 * (m + 0.5) / shell[0], q = Math.sqrt(1 - z * z), th = m * golden;
+        list.push({ x: shell[1] * q * Math.cos(th), y: shell[1] * q * Math.sin(th), z: shell[1] * z, mix: hash(list.length, 5, 2) });
+      }
+    });
+    list.slice().sort(function (p, q) { return p.mix - q.mix; }).forEach(function (p, n) { p.proton = n < 56; });
     return list.sort(function (p, q) { return p.z - q.z; });
   })();
-  function wallpaper(L, q) { // a frosted-glass wallpaper, drawn in millimetres on the plane of the screen
-    var o = L(0, 112), ex = L(1, 112), ey = L(0, 113), k, gr, glass = document.documentElement.getAttribute('data-glass') !== 'basic';
+  function ball(light, mid, dark) { // one nucleon, drawn once and then copied
+    var c = document.createElement('canvas'); c.width = c.height = 48;
+    var x = c.getContext('2d'), gr = x.createRadialGradient(16, 15, 2, 24, 24, 23);
+    gr.addColorStop(0, light); gr.addColorStop(0.4, mid); gr.addColorStop(1, dark);
+    x.fillStyle = gr; x.beginPath(); x.arc(24, 24, 23, 0, TAU); x.fill();
+    return c;
+  }
+  var PROTON = ball('#FFE3D6', '#FF8A66', '#B8432A'), NEUTRON = ball('#F4FAFF', '#A9C6EA', '#456A9C');
+
+  function onPlane(o, ex, ey) { // draw in millimetres on a tilted plane: o = origin, ex and ey = one millimetre right and down
+    g.transform(ex[0] - o[0], ex[1] - o[1], ey[0] - o[0], ey[1] - o[1], o[0], o[1]);
+  }
+  function rounded(at, x0, y0, x1, y1, r) { // corner points of a rounded rectangle, projected with at(x, y)
+    var pts = [], k = 6;
+    [[x1 - r, y0 + r, -0.25], [x1 - r, y1 - r, 0], [x0 + r, y1 - r, 0.25], [x0 + r, y0 + r, 0.5]].forEach(function (c) {
+      for (var i = 0; i <= k; i++) { var th = (c[2] + i / k * 0.25) * TAU; pts.push(at(c[0] + r * Math.cos(th), c[1] + r * Math.sin(th))); }
+    });
+    return pts;
+  }
+  function wallpaper(L, q) { // a frosted-glass wallpaper, drawn on the plane of the screen
+    var k, gr, glass = document.documentElement.getAttribute('data-glass') !== 'basic';
     poly(q, '#0B1B3A');
     g.save();
     g.beginPath(); q.forEach(function (p, n) { if (n) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); }); g.closePath(); g.clip();
-    g.transform(ex[0] - o[0], ex[1] - o[1], o[0] - ey[0], o[1] - ey[1], o[0], o[1]);
+    onPlane(L(0, 110), L(1, 110), L(0, 109));
     [[-110, -70, 150, '88,196,221'], [115, 60, 160, '122,92,220'], [70, -95, 110, '47,111,216'], [-80, 90, 120, '32,120,190']].forEach(function (b) {
       gr = g.createRadialGradient(b[0], b[1], 0, b[0], b[1], b[2]);
       gr.addColorStop(0, 'rgba(' + b[3] + ',.75)'); gr.addColorStop(1, 'rgba(' + b[3] + ',0)');
       g.fillStyle = gr; g.fillRect(-220, -160, 440, 320);
     });
-    // the glass plate: a pale sheet with a bright upper edge
-    g.beginPath(); if (g.roundRect) g.roundRect(-104, -84, 208, 168, 30); else g.rect(-104, -84, 208, 168);
-    gr = g.createLinearGradient(-104, -84, 104, 84);
+    // the glass plate: a pale sheet with a bright edge
+    g.beginPath(); if (g.roundRect) g.roundRect(-118, -80, 236, 160, 26); else g.rect(-118, -80, 236, 160);
+    gr = g.createLinearGradient(-118, -80, 118, 80);
     gr.addColorStop(0, 'rgba(255,255,255,.34)'); gr.addColorStop(0.45, 'rgba(255,255,255,.10)'); gr.addColorStop(1, 'rgba(255,255,255,.20)');
     g.fillStyle = gr; if (glass) g.fill();
-    g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 1.4; g.stroke();
-    g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 1.5;
-    for (k = 0; k < 3; k++) { g.beginPath(); g.ellipse(0, 0, 78, 27, k * Math.PI / 3, 0, TAU); g.stroke(); }
-    NUCLEONS.forEach(function (p) {
-      gr = g.createRadialGradient(p.x - 3.5, p.y - 4, 1, p.x, p.y, 10.5);
-      if (p.proton) { gr.addColorStop(0, '#FFE3D6'); gr.addColorStop(0.4, '#FF8A66'); gr.addColorStop(1, '#B8432A'); }
-      else { gr.addColorStop(0, '#F4FAFF'); gr.addColorStop(0.4, '#A9C6EA'); gr.addColorStop(1, '#456A9C'); }
-      g.fillStyle = gr; g.beginPath(); g.arc(p.x, p.y, 10.5, 0, TAU); g.fill();
-    });
+    g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 1.3; g.stroke();
+    for (k = 0; k < 3; k++) { g.beginPath(); g.ellipse(22, 0, 74, 26, k * Math.PI / 3, 0, TAU); g.stroke(); }
+    NUCLEONS.forEach(function (p) { g.drawImage(p.proton ? PROTON : NEUTRON, 22 + p.x - 6.4, p.y - 6.4, 12.8, 12.8); });
+    // the symbol, written the way nuclear physics writes it: mass number above, atomic number below
+    if ('direction' in g) g.direction = 'ltr';
+    g.fillStyle = '#FFFFFF'; g.textBaseline = 'alphabetic';
+    g.textAlign = 'left'; g.font = '700 38px ' + C.font; g.fillText('Ba', -80, -34);
+    g.textAlign = 'right'; g.font = '600 15px ' + C.font; g.fillText('138', -82, -52); g.fillText('56', -82, -29);
+    // a soft reflection across the glass of the screen
+    gr = g.createLinearGradient(-60, -110, 60, 110);
+    gr.addColorStop(0, 'rgba(255,255,255,.13)'); gr.addColorStop(0.42, 'rgba(255,255,255,.04)'); gr.addColorStop(0.43, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.fillRect(-220, -160, 440, 320);
     g.restore();
   }
-  function laptop() {
+
+  // The keys, row by row: [legend, width]. One unit is 19 mm; every row is 14.5 units wide.
+  var KEYS = (function () {
+    function ones(str) { return str.split('').map(function (c) { return [c, 1]; }); }
+    var rows = [
+      [['', 1.5]].concat(ones('            '), [['', 1]]),
+      ones('`1234567890-=').concat([['', 1.5]]),
+      [['', 1.5]].concat(ones('QWERTYUIOP[]\\')),
+      [['', 1.75]].concat(ones("ASDFGHJKL;'"), [['', 1.75]]),
+      [['', 2.25]].concat(ones('ZXCVBNM,./'), [['', 2.25]]),
+      [['', 1], ['', 1], ['', 1], ['', 1.25], ['', 5], ['', 1.25], ['', 1]]
+    ], U = 19, x0 = -14.5 * U / 2, list = [];
+    rows.forEach(function (row, r) {
+      var x = x0;
+      row.forEach(function (k) { list.push({ x: x, y: -59 + r * 18.6, w: k[1] * U, h: 18.6, c: k[0].trim() }); x += k[1] * U; });
+    });
+    var ax = x0 + 11.5 * U, ay = -59 + 5 * 18.6; // the four arrow keys, half height
+    [[0, 1], [1, 0], [1, 1], [2, 1]].forEach(function (k) { list.push({ x: ax + k[0] * U, y: ay + k[1] * 9.3, w: U, h: 9.3, c: '' }); });
+    return list;
+  })();
+
+  function laptop() { // a 14-inch aluminium laptop
     var a = 1 - smooth(v, 0.95, 1.12);
     if (a <= 0) return;
     yaw = table(v, [[0, -0.95], [0.18, -0.42], [0.72, 0]]);
     pitch = table(v, [[0, 0.30], [0.18, 0.62], [0.72, Math.PI / 2]]);
     var lid = table(v, [[0, 0.85], [0.18, 1.88]]); // half open, then open
-    var X0 = -165, X1 = 165, Y0 = -75, Y1 = 155, T = -14;
+    var X0 = -156, X1 = 156, Y0 = -75, Y1 = 146, T = -11, i, gr, mm = MM * s;
+    function D0(x, y) { return P(x, y, 0); }
+    function L(x, l) { return P(x, Y0 + l * Math.cos(lid), l * Math.sin(lid)); }
     g.globalAlpha = a;
-    // soft shadow on the desk
-    var c = P(0, 40, T), r = 260 * MM * s, sh = g.createRadialGradient(c[0], c[1], r * 0.2, c[0], c[1], r);
+    // light from the screen on the desk, then the shadow right under the body
+    var c = P(0, 40, T), r = 260 * mm, sh = g.createRadialGradient(c[0], c[1], r * 0.2, c[0], c[1], r);
     sh.addColorStop(0, 'rgba(88,196,221,.16)'); sh.addColorStop(1, 'rgba(88,196,221,0)');
     g.fillStyle = sh; g.fillRect(0, 0, W, H);
-    // body: front and the side that faces us
-    poly([P(X0, Y1, 0), P(X1, Y1, 0), P(X1, Y1, T), P(X0, Y1, T)], '#5D6470');
-    var sx = yaw < 0 ? X0 : X1;
-    poly([P(sx, Y0, 0), P(sx, Y1, 0), P(sx, Y1, T), P(sx, Y0, T)], '#474D58');
-    var top = flat(X0, Y0, X1, Y1), gr = g.createLinearGradient(top[0][0], top[0][1], top[2][0], top[2][1]);
-    gr.addColorStop(0, '#A3AAB6'); gr.addColorStop(1, '#7C8390');
-    poly(top, gr);
-    // keyboard and trackpad, they turn see-through as we go in
+    poly(rounded(function (x, y) { return P(x, y, T - 5); }, X0 + 2, Y0 + 2, X1 + 3, Y1 + 5, 14), 'rgba(0,0,0,.55)');
+    // body: the side wall follows the rounded corners, and each piece is lit by the way it faces
+    var up = rounded(D0, X0, Y0, X1, Y1, 12), down = rounded(function (x, y) { return P(x, y, T); }, X0, Y0, X1, Y1, 12), n = up.length;
+    for (i = 0; i < n; i++) {
+      var m = (i + 1) % n, face = Math.floor(i / 7) + (i % 7) / 6, lit = Math.round(104 + 46 * Math.cos((face - 1.75) * Math.PI / 2)); // 0 = right wall, 1 = front wall
+      var wall = 'rgb(' + lit + ',' + (lit + 3) + ',' + (lit + 9) + ')';
+      poly([up[i], up[m], down[m], down[i]], wall, wall, 0.6);
+    }
+    var p0 = D0(X0, Y0), p1 = D0(X1, Y1);
+    gr = g.createLinearGradient(p0[0], p0[1], p1[0], p1[1]);
+    gr.addColorStop(0, '#9BA0A8'); gr.addColorStop(0.5, '#C6CAD0'); gr.addColorStop(1, '#AEB3BA');
+    poly(up, gr, 'rgba(255,255,255,.55)', Math.max(0.6, 0.7 * mm));
+    // keyboard, speakers and trackpad: they turn see-through as we go in
     var ka = a * (1 - smooth(v, 0.62, 0.9));
     if (ka > 0.01) {
       g.globalAlpha = ka;
-      poly(flat(-146, -56, 146, 52), '#1B1F27');
-      for (var row = 0; row < 5; row++) {
-        var y = -53 + row * 21, n = row === 4 ? 9 : 14, x = -143;
-        for (var i = 0; i < n; i++) {
-          var kw = row === 4 && i === 4 ? 118.5 : 20.4;
-          if (row === 4 && i > 4 && i === 8) kw = 143 - x;
-          poly(flat(x + 1.2, y + 1.2, x + kw - 1.2, y + 19.6), '#323945');
-          x += kw;
-        }
-      }
-      poly(flat(-55, 66, 55, 144), '#8B929E', '#6B727E');
+      poly(rounded(D0, -140, -61.5, 140, 55, 5), '#0C0D10');
+      KEYS.forEach(function (k) { poly(rounded(D0, k.x + 1.1, k.y + 0.9, k.x + k.w - 1.1, k.y + k.h - 0.9, 2), '#23252B', 'rgba(255,255,255,.10)', 0.6); });
+      if (mm > 0.75) KEYS.forEach(function (k) { // legends, only when they are big enough to read
+        if (!k.c) return;
+        g.save(); onPlane(D0(k.x + k.w / 2, k.y + k.h / 2), D0(k.x + k.w / 2 + 1, k.y + k.h / 2), D0(k.x + k.w / 2, k.y + k.h / 2 + 1));
+        if ('direction' in g) g.direction = 'ltr';
+        g.fillStyle = '#DDE1E8'; g.font = '500 7px ' + C.font; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(k.c, 0, 0.5); g.restore();
+      });
+      [-1, 1].forEach(function (side) { // speaker holes beside the keyboard
+        var x0 = side < 0 ? -152 : 143;
+        if (mm < 0.75) { poly(rounded(D0, x0, -60, x0 + 9, 54, 1), 'rgba(40,43,50,.28)'); return; }
+        g.fillStyle = 'rgba(30,33,40,.75)';
+        for (var q = 0; q < 4; q++) for (var w = 0; w < 46; w++) { var h = P(x0 + 1 + q * 2.4, -59 + w * 2.5, 0), d = 1.1 * mm; g.fillRect(h[0] - d / 2, h[1] - d / 2 * Math.sin(pitch), d, d * Math.sin(pitch)); }
+      });
+      poly(rounded(D0, -65, 61, 65, 141, 5), '#B4B9C0', 'rgba(70,75,84,.75)', Math.max(0.7, 0.6 * mm));
+      poly(rounded(D0, -24, 144.6, 24, 147, 1), 'rgba(60,64,72,.55)'); // the notch for the finger that lifts the lid
     }
-    // lid with a lit screen
+    // the hinge and the lid
     g.globalAlpha = a * (1 - smooth(v, 0.72, 0.95));
-    function L(x, l) { return P(x, Y0 + l * Math.cos(lid), l * Math.sin(lid)); }
-    var inside = Math.sin(lid - pitch) > 0;
-    poly([L(X0, 0), L(X1, 0), L(X1, 222), L(X0, 222)], inside ? '#14171D' : '#8A919D', '#6B727E');
+    poly([D0(-128, Y0 + 0.5), D0(128, Y0 + 0.5), D0(128, Y0 + 6), D0(-128, Y0 + 6)], '#15171B');
+    var inside = Math.sin(lid - pitch) > 0, plate = rounded(L, X0, 0, X1, 219, 11);
+    poly(plate, inside ? '#050608' : '#B3B8C0', '#C3C8CF', Math.max(1, 1.6 * mm));
     if (inside) {
-      wallpaper(L, [L(X0 + 8, 10), L(X1 - 8, 10), L(X1 - 8, 214), L(X0 + 8, 214)]);
+      wallpaper(L, rounded(L, X0 + 5, 11, X1 - 5, 214, 7));
+      poly(rounded(L, -16, 207.5, 16, 216, 2.5), '#050608'); // camera notch
+      var cam = L(0, 211.5); g.fillStyle = '#1E3A5C'; g.beginPath(); g.arc(cam[0], cam[1], Math.max(0.6, 1.3 * mm), 0, TAU); g.fill();
     }
     g.globalAlpha = 1;
   }
