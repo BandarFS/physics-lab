@@ -46,7 +46,7 @@
   function near(stop, half) { return clamp(1.6 - Math.abs(v - STOPS[stop]) / half * 1.6, 0, 1); } // labels appear around their stop
 
   /* ---------- stops: v = -log10(width of the view in metres) ---------- */
-  var STOPS = [0.18, 1.0, 1.7, 2.52, 3.8, 5.7, 6.3, 6.77, 8.7];
+  var STOPS = [0.18, 1.0, 1.7, 2.52, 3.8, 5.7, 6.3, 6.9, 8.7];
   var LESSONS = ['08', '06', '05 · 06', '06', '03 · 04', '03', '02', '02', null]; // which lesson explains it
   var V_MIN = 0, V_MAX = 8.8;
 
@@ -114,60 +114,144 @@
     return [W / 2 - camX * s + x1 * k, H / 2 - camY * s + sy * k];
   }
   function flat(x0, y0, x1, y1) { return [P(x0, y0, 0), P(x1, y0, 0), P(x1, y1, 0), P(x0, y1, 0)]; }
-  function laptop() {
+  // The nucleus on the screen: barium-138, 56 protons and 82 neutrons, in shells of 2, 14, 38 and 84.
+  var NUCLEONS = (function () {
+    var list = [], golden = Math.PI * (3 - Math.sqrt(5));
+    [[2, 5], [14, 13], [38, 22], [84, 31]].forEach(function (shell) {
+      for (var m = 0; m < shell[0]; m++) {
+        var z = 1 - 2 * (m + 0.5) / shell[0], q = Math.sqrt(1 - z * z), th = m * golden;
+        list.push({ x: shell[1] * q * Math.cos(th), y: shell[1] * q * Math.sin(th), z: shell[1] * z, mix: hash(list.length, 5, 2) });
+      }
+    });
+    list.slice().sort(function (p, q) { return p.mix - q.mix; }).forEach(function (p, n) { p.proton = n < 56; });
+    return list.sort(function (p, q) { return p.z - q.z; });
+  })();
+  function ball(light, mid, dark) { // one nucleon, drawn once and then copied
+    var c = document.createElement('canvas'); c.width = c.height = 48;
+    var x = c.getContext('2d'), gr = x.createRadialGradient(16, 15, 2, 24, 24, 23);
+    gr.addColorStop(0, light); gr.addColorStop(0.4, mid); gr.addColorStop(1, dark);
+    x.fillStyle = gr; x.beginPath(); x.arc(24, 24, 23, 0, TAU); x.fill();
+    return c;
+  }
+  var PROTON = ball('#FFE3D6', '#FF8A66', '#B8432A'), NEUTRON = ball('#F4FAFF', '#A9C6EA', '#456A9C');
+
+  function onPlane(o, ex, ey) { // draw in millimetres on a tilted plane: o = origin, ex and ey = one millimetre right and down
+    g.transform(ex[0] - o[0], ex[1] - o[1], ey[0] - o[0], ey[1] - o[1], o[0], o[1]);
+  }
+  function rounded(at, x0, y0, x1, y1, r) { // corner points of a rounded rectangle, projected with at(x, y)
+    var pts = [], k = 6;
+    [[x1 - r, y0 + r, -0.25], [x1 - r, y1 - r, 0], [x0 + r, y1 - r, 0.25], [x0 + r, y0 + r, 0.5]].forEach(function (c) {
+      for (var i = 0; i <= k; i++) { var th = (c[2] + i / k * 0.25) * TAU; pts.push(at(c[0] + r * Math.cos(th), c[1] + r * Math.sin(th))); }
+    });
+    return pts;
+  }
+  function wallpaper(L, q) { // a frosted-glass wallpaper, drawn on the plane of the screen
+    var k, gr, glass = document.documentElement.getAttribute('data-glass') !== 'basic';
+    poly(q, '#0B1B3A');
+    g.save();
+    g.beginPath(); q.forEach(function (p, n) { if (n) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); }); g.closePath(); g.clip();
+    onPlane(L(0, 110), L(1, 110), L(0, 109));
+    [[-110, -70, 150, '88,196,221'], [115, 60, 160, '122,92,220'], [70, -95, 110, '47,111,216'], [-80, 90, 120, '32,120,190']].forEach(function (b) {
+      gr = g.createRadialGradient(b[0], b[1], 0, b[0], b[1], b[2]);
+      gr.addColorStop(0, 'rgba(' + b[3] + ',.75)'); gr.addColorStop(1, 'rgba(' + b[3] + ',0)');
+      g.fillStyle = gr; g.fillRect(-220, -160, 440, 320);
+    });
+    // the glass plate: a pale sheet with a bright edge
+    g.beginPath(); if (g.roundRect) g.roundRect(-118, -80, 236, 160, 26); else g.rect(-118, -80, 236, 160);
+    gr = g.createLinearGradient(-118, -80, 118, 80);
+    gr.addColorStop(0, 'rgba(255,255,255,.34)'); gr.addColorStop(0.45, 'rgba(255,255,255,.10)'); gr.addColorStop(1, 'rgba(255,255,255,.20)');
+    g.fillStyle = gr; if (glass) g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 1.3; g.stroke();
+    for (k = 0; k < 3; k++) { g.beginPath(); g.ellipse(22, 0, 74, 26, k * Math.PI / 3, 0, TAU); g.stroke(); }
+    NUCLEONS.forEach(function (p) { g.drawImage(p.proton ? PROTON : NEUTRON, 22 + p.x - 6.4, p.y - 6.4, 12.8, 12.8); });
+    // the symbol, written the way nuclear physics writes it: mass number above, atomic number below
+    if ('direction' in g) g.direction = 'ltr';
+    g.fillStyle = '#FFFFFF'; g.textBaseline = 'alphabetic';
+    g.textAlign = 'left'; g.font = '700 38px ' + C.font; g.fillText('Ba', -80, -34);
+    g.textAlign = 'right'; g.font = '600 15px ' + C.font; g.fillText('138', -82, -52); g.fillText('56', -82, -29);
+    // a soft reflection across the glass of the screen
+    gr = g.createLinearGradient(-60, -110, 60, 110);
+    gr.addColorStop(0, 'rgba(255,255,255,.13)'); gr.addColorStop(0.42, 'rgba(255,255,255,.04)'); gr.addColorStop(0.43, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.fillRect(-220, -160, 440, 320);
+    g.restore();
+  }
+
+  // The keys, row by row: [legend, width]. One unit is 19 mm; every row is 14.5 units wide.
+  var KEYS = (function () {
+    function ones(str) { return str.split('').map(function (c) { return [c, 1]; }); }
+    var rows = [
+      [['', 1.5]].concat(ones('            '), [['', 1]]),
+      ones('`1234567890-=').concat([['', 1.5]]),
+      [['', 1.5]].concat(ones('QWERTYUIOP[]\\')),
+      [['', 1.75]].concat(ones("ASDFGHJKL;'"), [['', 1.75]]),
+      [['', 2.25]].concat(ones('ZXCVBNM,./'), [['', 2.25]]),
+      [['', 1], ['', 1], ['', 1], ['', 1.25], ['', 5], ['', 1.25], ['', 1]]
+    ], U = 19, x0 = -14.5 * U / 2, list = [];
+    rows.forEach(function (row, r) {
+      var x = x0;
+      row.forEach(function (k) { list.push({ x: x, y: -59 + r * 18.6, w: k[1] * U, h: 18.6, c: k[0].trim() }); x += k[1] * U; });
+    });
+    var ax = x0 + 11.5 * U, ay = -59 + 5 * 18.6; // the four arrow keys, half height
+    [[0, 1], [1, 0], [1, 1], [2, 1]].forEach(function (k) { list.push({ x: ax + k[0] * U, y: ay + k[1] * 9.3, w: U, h: 9.3, c: '' }); });
+    return list;
+  })();
+
+  function laptop() { // a 14-inch aluminium laptop
     var a = 1 - smooth(v, 0.95, 1.12);
     if (a <= 0) return;
     yaw = table(v, [[0, -0.95], [0.18, -0.42], [0.72, 0]]);
     pitch = table(v, [[0, 0.30], [0.18, 0.62], [0.72, Math.PI / 2]]);
     var lid = table(v, [[0, 0.85], [0.18, 1.88]]); // half open, then open
-    var X0 = -165, X1 = 165, Y0 = -75, Y1 = 155, T = -14;
+    var X0 = -156, X1 = 156, Y0 = -75, Y1 = 146, T = -11, i, gr, mm = MM * s;
+    function D0(x, y) { return P(x, y, 0); }
+    function L(x, l) { return P(x, Y0 + l * Math.cos(lid), l * Math.sin(lid)); }
     g.globalAlpha = a;
-    // soft shadow on the desk
-    var c = P(0, 40, T), r = 260 * MM * s, sh = g.createRadialGradient(c[0], c[1], r * 0.2, c[0], c[1], r);
+    // light from the screen on the desk, then the shadow right under the body
+    var c = P(0, 40, T), r = 260 * mm, sh = g.createRadialGradient(c[0], c[1], r * 0.2, c[0], c[1], r);
     sh.addColorStop(0, 'rgba(88,196,221,.16)'); sh.addColorStop(1, 'rgba(88,196,221,0)');
     g.fillStyle = sh; g.fillRect(0, 0, W, H);
-    // body: front and the side that faces us
-    poly([P(X0, Y1, 0), P(X1, Y1, 0), P(X1, Y1, T), P(X0, Y1, T)], '#5D6470');
-    var sx = yaw < 0 ? X0 : X1;
-    poly([P(sx, Y0, 0), P(sx, Y1, 0), P(sx, Y1, T), P(sx, Y0, T)], '#474D58');
-    var top = flat(X0, Y0, X1, Y1), gr = g.createLinearGradient(top[0][0], top[0][1], top[2][0], top[2][1]);
-    gr.addColorStop(0, '#A3AAB6'); gr.addColorStop(1, '#7C8390');
-    poly(top, gr);
-    // keyboard and trackpad, they turn see-through as we go in
+    poly(rounded(function (x, y) { return P(x, y, T - 5); }, X0 + 2, Y0 + 2, X1 + 3, Y1 + 5, 14), 'rgba(0,0,0,.55)');
+    // body: the side wall follows the rounded corners, and each piece is lit by the way it faces
+    var up = rounded(D0, X0, Y0, X1, Y1, 12), down = rounded(function (x, y) { return P(x, y, T); }, X0, Y0, X1, Y1, 12), n = up.length;
+    for (i = 0; i < n; i++) {
+      var m = (i + 1) % n, face = Math.floor(i / 7) + (i % 7) / 6, lit = Math.round(104 + 46 * Math.cos((face - 1.75) * Math.PI / 2)); // 0 = right wall, 1 = front wall
+      var wall = 'rgb(' + lit + ',' + (lit + 3) + ',' + (lit + 9) + ')';
+      poly([up[i], up[m], down[m], down[i]], wall, wall, 0.6);
+    }
+    var p0 = D0(X0, Y0), p1 = D0(X1, Y1);
+    gr = g.createLinearGradient(p0[0], p0[1], p1[0], p1[1]);
+    gr.addColorStop(0, '#9BA0A8'); gr.addColorStop(0.5, '#C6CAD0'); gr.addColorStop(1, '#AEB3BA');
+    poly(up, gr, 'rgba(255,255,255,.55)', Math.max(0.6, 0.7 * mm));
+    // keyboard, speakers and trackpad: they turn see-through as we go in
     var ka = a * (1 - smooth(v, 0.62, 0.9));
     if (ka > 0.01) {
       g.globalAlpha = ka;
-      poly(flat(-146, -56, 146, 52), '#1B1F27');
-      for (var row = 0; row < 5; row++) {
-        var y = -53 + row * 21, n = row === 4 ? 9 : 14, x = -143;
-        for (var i = 0; i < n; i++) {
-          var kw = row === 4 && i === 4 ? 118.5 : 20.4;
-          if (row === 4 && i > 4 && i === 8) kw = 143 - x;
-          poly(flat(x + 1.2, y + 1.2, x + kw - 1.2, y + 19.6), '#323945');
-          x += kw;
-        }
-      }
-      poly(flat(-55, 66, 55, 144), '#8B929E', '#6B727E');
+      poly(rounded(D0, -140, -61.5, 140, 55, 5), '#0C0D10');
+      KEYS.forEach(function (k) { poly(rounded(D0, k.x + 1.1, k.y + 0.9, k.x + k.w - 1.1, k.y + k.h - 0.9, 2), '#23252B', 'rgba(255,255,255,.10)', 0.6); });
+      if (mm > 0.75) KEYS.forEach(function (k) { // legends, only when they are big enough to read
+        if (!k.c) return;
+        g.save(); onPlane(D0(k.x + k.w / 2, k.y + k.h / 2), D0(k.x + k.w / 2 + 1, k.y + k.h / 2), D0(k.x + k.w / 2, k.y + k.h / 2 + 1));
+        if ('direction' in g) g.direction = 'ltr';
+        g.fillStyle = '#DDE1E8'; g.font = '500 7px ' + C.font; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(k.c, 0, 0.5); g.restore();
+      });
+      [-1, 1].forEach(function (side) { // speaker holes beside the keyboard
+        var x0 = side < 0 ? -152 : 143;
+        if (mm < 0.75) { poly(rounded(D0, x0, -60, x0 + 9, 54, 1), 'rgba(40,43,50,.28)'); return; }
+        g.fillStyle = 'rgba(30,33,40,.75)';
+        for (var q = 0; q < 4; q++) for (var w = 0; w < 46; w++) { var h = P(x0 + 1 + q * 2.4, -59 + w * 2.5, 0), d = 1.1 * mm; g.fillRect(h[0] - d / 2, h[1] - d / 2 * Math.sin(pitch), d, d * Math.sin(pitch)); }
+      });
+      poly(rounded(D0, -65, 61, 65, 141, 5), '#B4B9C0', 'rgba(70,75,84,.75)', Math.max(0.7, 0.6 * mm));
+      poly(rounded(D0, -24, 144.6, 24, 147, 1), 'rgba(60,64,72,.55)'); // the notch for the finger that lifts the lid
     }
-    // lid with a lit screen
+    // the hinge and the lid
     g.globalAlpha = a * (1 - smooth(v, 0.72, 0.95));
-    function L(x, l) { return P(x, Y0 + l * Math.cos(lid), l * Math.sin(lid)); }
-    var inside = Math.sin(lid - pitch) > 0;
-    poly([L(X0, 0), L(X1, 0), L(X1, 222), L(X0, 222)], inside ? '#14171D' : '#8A919D', '#6B727E');
+    poly([D0(-128, Y0 + 0.5), D0(128, Y0 + 0.5), D0(128, Y0 + 6), D0(-128, Y0 + 6)], '#15171B');
+    var inside = Math.sin(lid - pitch) > 0, plate = rounded(L, X0, 0, X1, 219, 11);
+    poly(plate, inside ? '#050608' : '#B3B8C0', '#C3C8CF', Math.max(1, 1.6 * mm));
     if (inside) {
-      var q = [L(X0 + 8, 10), L(X1 - 8, 10), L(X1 - 8, 214), L(X0 + 8, 214)], sg = g.createLinearGradient(q[0][0], q[0][1], q[2][0], q[2][1]);
-      sg.addColorStop(0, '#0E2A52'); sg.addColorStop(1, '#2F6FD8');
-      poly(q, sg);
-      g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = Math.max(1, 2.2 * MM * s);
-      for (var k = 0; k < 3; k++) { // the site's atom
-        g.beginPath();
-        for (var m = 0; m <= 40; m++) {
-          var th = m / 40 * TAU, ex = 62 * Math.cos(th), ey = 22 * Math.sin(th), ro = k * Math.PI / 3;
-          var p = L(ex * Math.cos(ro) - ey * Math.sin(ro), 112 + ex * Math.sin(ro) + ey * Math.cos(ro));
-          if (m) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]);
-        }
-        g.stroke();
-      }
+      wallpaper(L, rounded(L, X0 + 5, 11, X1 - 5, 214, 7));
+      poly(rounded(L, -16, 207.5, 16, 216, 2.5), '#050608'); // camera notch
+      var cam = L(0, 211.5); g.fillStyle = '#1E3A5C'; g.beginPath(); g.arc(cam[0], cam[1], Math.max(0.6, 1.3 * mm), 0, TAU); g.fill();
     }
     g.globalAlpha = 1;
   }
@@ -390,7 +474,7 @@
   function transistors() {
     var px = D.gatePitch * s;
     if (px < 1.2) return;
-    var ex = smooth(v, 5.9, 6.3), ROWS = 3;
+    var ex = smooth(v, 5.9, 6.3) * (1 - smooth(v, 6.38, 6.72)), ROWS = 3; // the corner view turns flat before stop 8
     var a = 1 - smooth(v, 7.5, 7.9), hl = D.gateLength / 2;
     function Q(x, y, d) { return [X(x) + d * 0.5 * s * ex, FY(y) - d * 0.36 * s * ex]; } // d = depth, away from us
     var i0 = Math.floor((camX - W / 2 / s) / D.gatePitch) - 2, i1 = Math.ceil((camX + W / 2 / s) / D.gatePitch) + 1, back = (ROWS - 0.5) * D.finPitch, hw = D.finWidth / 2;
@@ -427,6 +511,23 @@
       g.globalAlpha = 1;
     }
     return a;
+  }
+
+  /* Stop 8: one transistor alone, cut flat, with the same parts, colours and shape as the drawing in switch.js */
+  function alone() {
+    var a = smooth(v, 6.5, 6.8);
+    if (a <= 0.01) return;
+    var hl = D.gateLength / 2, side = D.gatePitch - D.gateLength, x0 = X(-hl - side), x1 = X(hl + side), l = X(-hl), r = X(hl);
+    var top = FY(FIN_TOP), deep = FY(FIN_TOP + 26 * NM), low = FY(FLOOR), rad = 3 * NM * s, gr;
+    function rr(x, y, w, h, fill) { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, Math.min(rad, w / 2, h / 2)); else g.rect(x, y, w, h); g.fillStyle = fill; g.fill(); }
+    g.globalAlpha = a;
+    g.fillStyle = C['sim-panel']; g.fillRect(0, 0, W, H);
+    gr = g.createLinearGradient(0, top, 0, low); gr.addColorStop(0, '#255A73'); gr.addColorStop(1, '#143444');
+    rr(x0, top, x1 - x0, low - top, gr);
+    rr(x0, top, l - x0, deep - top, '#4FA3C2'); rr(r, top, x1 - r, deep - top, '#4FA3C2');
+    g.fillStyle = '#F0E3BE'; g.fillRect(l, top - 2 * NM * s, r - l, 2 * NM * s);
+    rr(l, FY(GATE_TOP), r - l, top - 2 * NM * s - FY(GATE_TOP), '#8C94A3');
+    g.globalAlpha = 1;
   }
 
   /* The silicon crystal: diamond structure, seen along a row of atoms ([110]), 3 layers deep. */
@@ -531,6 +632,7 @@
     }
     if (D.gatePitch * s < 6) { g.fillStyle = '#A9D8E6'; g.fillRect(0, FY(GATE_TOP), W, Math.max(1.5, 78 * NM * s)); }
     transistors();
+    alone();
     planes();
     crystal();
   }
@@ -580,9 +682,12 @@
     }
     a = near(7, 0.3);
     if (a > 0) {
-      pointer(br(t('c00.gGate'), 'gate'), X(1 * NM), FY(-34 * NM), X(-26 * NM), H * 0.1, a, C['sim-yellow']);
-      pointer(br(t('c00.gFin'), 'fin'), X(27 * NM), FY(12 * NM), X(36 * NM), H * 0.9, a, '#9ADDEE');
-      pointer(t('c00.gChan'), X(0), FY(2 * NM), X(-34 * NM), H * 0.9, a);
+      var fs = small ? 12 : 14, mid = FY(FIN_TOP + 13 * NM), sideX = (D.gateLength / 2 + (D.gatePitch - D.gateLength) / 2);
+      pointer(br(t('c00.gGate'), 'gate'), X(0), FY(-36 * NM), X(0), FY(GATE_TOP) - 34, a, C['sim-yellow']);
+      g.globalAlpha = a;
+      text(t('c00.swSrc'), X(-sideX), mid, { size: fs }); text(t('c00.swDrn'), X(sideX), mid, { size: fs });
+      g.globalAlpha = 1;
+      pointer(br(t('c00.gChan'), 'channel'), X(0), FY(FIN_TOP + 3 * NM), X(0), FY(FIN_TOP + 35 * NM), a);
     }
   }
 
@@ -609,7 +714,7 @@
     tilt = smooth(v, 4.4, 5.0) * Math.PI / 2; cosT = Math.cos(tilt);
     // the laptop starts on the left; later the view shifts so the interesting part stays in the middle
     camX = w * table(v, [[0, 0.16], [0.18, 0.02], [0.7, 0]]) + 1 * MM * smooth(v, 0.7, 1.0) * (1 - smooth(v, 1.75, 2.5));
-    camY = (H / s) * table(v, [[0, -0.10], [0.18, -0.15], [0.72, 0], [4.4, 0], [5.4, -0.30], [5.75, -0.30], [6.3, -0.08], [6.77, -0.17], [7.5, 0]]) + 1 * MM * smooth(v, 0.7, 1.0) * (1 - smooth(v, 1.75, 2.5));
+    camY = (H / s) * table(v, [[0, -0.10], [0.18, -0.15], [0.72, 0], [4.4, 0], [5.4, -0.30], [5.75, -0.30], [6.3, -0.08], [6.9, -0.10], [7.5, 0]]) + 1 * MM * smooth(v, 0.7, 1.0) * (1 - smooth(v, 1.75, 2.5));
     baseY = FY(-TOP);
     g.globalAlpha = 1; g.fillStyle = C['sim-panel']; g.fillRect(0, 0, W, H);
     laptop();
@@ -714,6 +819,6 @@
   }
   readColours(); buildStops(); updateText(true);
   requestAnimationFrame(frame);
-  // for testing in the browser console: C00_dive.set(6.77)
+  // for testing in the browser console: C00_dive.set(6.9)
   window.C00_dive = { stops: STOPS, set: function (x) { halt(); v = clamp(x, V_MIN, V_MAX); dirty = true; }, get: function () { return v; } };
 })();

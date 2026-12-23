@@ -1,7 +1,7 @@
 /* 09.1.00 Computer lesson 00 data: every size used in this lesson, in metres, with its source.
    "VERIFY" = a typical value that Bandar should check. */
 window.C00_DATA = {
-  laptopW: 0.33, laptopD: 0.23,     // a 14-inch class laptop, typical outside size. VERIFY (typical).
+  laptopW: 0.312, laptopD: 0.221,   // a 14-inch class laptop, typical outside size. VERIFY (typical).
   packageSide: 40e-3,               // Wikipedia "Socket AM5": processor 40 mm x 40 mm.
   dieSide: 10e-3,                   // drawn as 1 cm. Real example: the AMD Zen 2 chiplet is about 74 mm^2 (8.6 mm square), Wikipedia "Zen 2".
   coreSide: 2e-3,                   // one core, drawn as 2 mm. VERIFY (74 mm^2 shared by 8 cores and their cache gives at most 3 mm).
