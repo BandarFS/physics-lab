@@ -46,8 +46,8 @@
 
     // Stops
     'l01.s1n': 'كوب ماء', 'l01.s1d': 'كوب ماء عادي ارتفاعه نحو 10 سم، وقطرة تسقط فيه. هذا عالمنا اليومي: نقيسه بالسنتيمتر.',
-    'l01.s2n': 'قطرة ماء', 'l01.s2d': 'قطرة قطرها نحو 4 ملم، سقطت فيها قطعة شعرة صغيرة. تبدو ماءً متصلًا بلا فراغات. هل هي كذلك فعلًا؟ لنكبّر.',
-    'l01.s3n': 'بعرض شعرة', 'l01.s3d': 'هذه الشعرة نفسها بعد التكبير: عرضها نحو 0.07 ملم، وسطحها حراشف متراكبة ⁦(cuticle)⁩. أما الماء حولها فما زال يبدو أملس تمامًا.',
+    'l01.s2n': 'قطرة ماء', 'l01.s2d': 'قطرة قطرها نحو 4 ملم. تبدو ماءً متصلًا بلا فراغات. هل هي كذلك فعلًا؟ لنكبّر.',
+    'l01.s3n': 'بعرض شعرة', 'l01.s3d': 'دخلنا القطرة، وفيها قطعة شعرة صغيرة: عرضها نحو 0.07 ملم، وسطحها حراشف متراكبة ⁦(cuticle)⁩. أما الماء حولها فما زال يبدو أملس تمامًا.',
     'l01.s4n': 'بحجم خلية دم', 'l01.s4d': 'وضعنا بجانب الشعرة خلية دم حمراء للمقارنة، قطرها نحو 7.5 ميكرومتر ⁦(micrometre)⁩. حتى هنا لا نرى أي حبيبات في الماء.',
     'l01.s5n': 'بحجم فيروس', 'l01.s5d': 'ووضعنا هنا فيروس إنفلونزا للمقارنة، قطره نحو 100 نانومتر ⁦(nanometre)⁩. كبّرنا عشرات الآلاف من المرات، والماء ما زال متصلًا في عيوننا.',
     'l01.s6n': 'الجزيئات تظهر', 'l01.s6d': 'أخيرًا! الماء ليس متصلًا: إنه جزيئات (molecules) متلاصقة، المسافة بين كل جزيء وجاره نحو 0.3 نانومتر، وكلها تهتز بلا توقف.',
@@ -185,8 +185,8 @@
     'l01.pointLike': 'a point: no measured size',
 
     'l01.s1n': 'A glass of water', 'l01.s1d': 'An ordinary glass about 10 cm tall, with a drop falling into it. This is our everyday world: we measure it in centimetres.',
-    'l01.s2n': 'A drop of water', 'l01.s2d': 'A drop about 4 mm across, with a small piece of hair in it. It looks like smooth, continuous water. Is it really? Let us zoom in.',
-    'l01.s3n': 'The width of a hair', 'l01.s3d': 'The same hair, zoomed in: about 0.07 mm wide, its surface covered in overlapping scales (the cuticle). The water around it still looks perfectly smooth.',
+    'l01.s2n': 'A drop of water', 'l01.s2d': 'A drop about 4 mm across. It looks like smooth, continuous water. Is it really? Let us zoom in.',
+    'l01.s3n': 'The width of a hair', 'l01.s3d': 'We are inside the drop now, and there is a small piece of hair in it: about 0.07 mm wide, its surface covered in overlapping scales (the cuticle). The water around it still looks perfectly smooth.',
     'l01.s4n': 'A blood cell', 'l01.s4d': 'Beside the hair we placed a red blood cell for comparison, about 7.5 micrometres across. Even here we see no grains in the water.',
     'l01.s5n': 'A virus', 'l01.s5d': 'Here we placed an influenza virus for comparison, about 100 nanometres across. We have zoomed tens of thousands of times, and the water still looks continuous.',
     'l01.s6n': 'Molecules appear', 'l01.s6d': 'At last! Water is not continuous: it is packed molecules, about 0.3 nm apart, all jiggling without stop.',
