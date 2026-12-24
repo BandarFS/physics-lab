@@ -15,3 +15,28 @@ a.nuc-item.is-open:hover { transform: translateY(-2px); box-shadow: var(--shadow
 .nuc-lab { font-size: var(--fs-small); color: var(--c-faint); }
 .nuc-item .badge { margin-inline-start: auto; align-self: center; }
 @media (prefers-reduced-motion: reduce) { .nuc-item.is-open { transition: none; } }
+
+/* «Try before you start» cards */
+.try { padding-top: 0; }
+.try-title { font-size: var(--fs-h3); font-weight: 700; text-align: center; }
+.try-sub { color: var(--c-muted); text-align: center; margin: 6px 0 24px; }
+.try-card { border: 1px solid var(--c-line-strong); border-radius: var(--radius-card); padding: 26px 22px; text-align: center; }
+.try-card + .try-card { margin-top: 16px; }
+.try-card .kicker { margin-bottom: 8px; }
+.try-card h3 { font-size: var(--fs-lead); font-weight: 700; }
+.try-options { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+.try-options .btn[aria-pressed="true"] { border: 2px solid var(--c-accent); font-weight: 700; }
+.try-options .btn.is-answer { background: var(--c-good-bg); color: var(--c-good); border: 2px solid var(--c-good); }
+.try-reveal { margin-top: 20px; }
+.try-reveal > * + * { margin-top: 12px; }
+.try-verdict { font-weight: 700; }
+.try-note, .try-where { font-size: var(--fs-small); color: var(--c-faint); }
+.try-stadium { display: block; width: 100%; max-width: 420px; margin-inline: auto; }
+.st-stand { fill: var(--c-band); stroke: var(--c-line-strong); stroke-width: 2; }
+.st-pitch { fill: var(--c-good-bg); stroke: var(--c-good); stroke-width: 1.5; }
+.st-line { fill: none; stroke: var(--c-good); stroke-width: 1.5; }
+.st-nucleus { fill: var(--c-bad); }
+.try-sim { border-radius: var(--radius-card); padding: 12px; text-align: start; }
+.try-sim .sim-box { margin-top: 0; }
+.try .nuc-wrap { max-width: 960px; }   /* room for the simulation graph on a laptop */
+@media (max-width: 960px) { .try .sim-box { height: 640px; } }   /* grid above graph on phone and iPad portrait */

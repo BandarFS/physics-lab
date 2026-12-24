@@ -73,7 +73,7 @@
 
     // layout: nuclei grid (A) and graph (B); stacked on narrow screens
     var A, B;
-    if (W < 640) {
+    if (W < 800) {
       var side = Math.min(W - 40, H * 0.48);
       A = { x: (W - side) / 2, y: 20, w: side, h: side };
       B = { x: 20, y: A.y + side + 24, w: W - 40, h: H - side - 64 };
@@ -129,7 +129,7 @@
     g.fillStyle = C['sim-yellow']; g.fillRect(px + pw - 150, B.y + 20, 18, 3);
     g.fillStyle = C['sim-muted']; g.fillText(t('home.gTh'), px + pw - 126, B.y + 26);
     g.font = '600 15px ' + font; g.fillStyle = C['sim-text'];
-    g.fillText('N = ' + sim.N + '    t = ' + sim.t.toFixed(1) + ' s', px, W < 640 ? B.y - 4 : B.y + 8);
+    g.fillText('N = ' + sim.N + '    t = ' + sim.t.toFixed(1) + ' s', px, W < 800 ? B.y - 4 : B.y + 8);
   }
 
   // controls
