@@ -161,7 +161,7 @@
         s2.appendChild(img);
         if (fit) {
           lines(s2, [[PL.t('lab.gSlope'), 'm = ' + PL.fmtU(fit.m, fit.um) + (o.graph.slopeUnit ? ' ' + o.graph.slopeUnit : '')]]
-            .concat(fit.origin ? [] : [[PL.t('lab.gIntercept'), 'c = ' + PL.fmtU(fit.c, fit.uc)]])
+            .concat(fit.origin ? [] : [[PL.t('lab.gIntercept'), 'b = ' + PL.fmtU(fit.c, fit.uc)]])
             .concat([fit.weighted ? [PL.t('lab.gChi'), 'χ²/dof = ' + PL.fmt(fit.chi2r, 3)] : [PL.t('lab.gR2'), 'R² = ' + PL.fmt(fit.r2, 4)]]));
         }
       }
@@ -242,7 +242,7 @@
         var f = it.graph.result();
         if (f && it.fitLines !== false) {
           lines(box, [[PL.t('lab.gSlope'), 'm = ' + PL.fmtU(f.m, f.um) + (it.graph.slopeUnit ? ' ' + it.graph.slopeUnit : '')]]
-            .concat(f.origin ? [] : [[PL.t('lab.gIntercept'), 'c = ' + PL.fmtU(f.c, f.uc)]])
+            .concat(f.origin ? [] : [[PL.t('lab.gIntercept'), 'b = ' + PL.fmtU(f.c, f.uc)]])
             .concat([f.weighted ? [PL.t('lab.gChi'), 'χ²/dof = ' + PL.fmt(f.chi2r, 3)] : [PL.t('lab.gR2'), 'R² = ' + PL.fmt(f.r2, 4)]]));
         }
       }

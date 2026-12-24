@@ -109,7 +109,7 @@
 
     /* 8 */
     'g01.intH': 'ماذا يقول لك المقطع؟',
-    'g01.int': '<p>المقطع (intercept) \\( c \\) هو قيمة y عندما \\( x = 0 \\). له معنى فيزيائي أحيانًا: في رسم \\( v \\) مقابل \\( t \\) هو السرعة الابتدائية.</p><p>وإذا قالت النظرية إن الخط يمر بالأصل، ثم وجدت مقطعًا بعيدًا عن الصفر، فهذه علامة على <strong>خطأ منهجي</strong> (systematic error): مسطرة تبدأ من ⁦1 cm⁩، أو مؤقّت يبدأ متأخرًا. لا تُجبر الخط على المرور بالأصل لتخفي ذلك. ارسمه حرًا أولًا، ثم اسأل: لماذا لم يمر بالأصل؟ هذا السؤال ستقابله في تجربة السقوط الحر.</p>',
+    'g01.int': '<p>المقطع (intercept) \\( b \\) هو قيمة y عندما \\( x = 0 \\). له معنى فيزيائي أحيانًا: في رسم \\( v \\) مقابل \\( t \\) هو السرعة الابتدائية.</p><p>وإذا قالت النظرية إن الخط يمر بالأصل، ثم وجدت مقطعًا بعيدًا عن الصفر، فهذه علامة على <strong>خطأ منهجي</strong> (systematic error): مسطرة تبدأ من ⁦1 cm⁩، أو مؤقّت يبدأ متأخرًا. لا تُجبر الخط على المرور بالأصل لتخفي ذلك. ارسمه حرًا أولًا، ثم اسأل: لماذا لم يمر بالأصل؟ هذا السؤال ستقابله في تجربة السقوط الحر.</p>',
 
     /* quiz */
     'g01.quizH': 'اختبر نفسك',
@@ -132,7 +132,7 @@
     'g01.barH': 'ما هو شريط الخطأ؟',
     'g01.bar': '<p>كل نقطة قياس لها عدم يقين \\( \\sigma \\) (سيغما). نرسمه شريطًا رأسيًا من \\( y - \\sigma \\) إلى \\( y + \\sigma \\). المعنى: القيمة الحقيقية على الأغلب داخل الشريط.</p><p>إذا كانت الأشرطة صحيحة، يمر الخط الجيد داخل نحو <strong>ثلثي</strong> الأشرطة. لو مرّ داخلها كلها دائمًا، فالأشرطة غالبًا أكبر من اللازم. ولو لم يمر داخل أغلبها، فإما أن الخط خطأ، أو أن الأشرطة أصغر من الحقيقة.</p>',
     'g01.lsqH': 'كيف يختار الحاسوب «أفضل» خط؟ المربعات الصغرى',
-    'g01.lsq': '<p>طريقة المربعات الصغرى (least squares): لكل نقطة نحسب بُعدها الرأسي عن الخط، ويسمّى المتبقّي (residual)، ونقسمه على عدم يقين النقطة \\( \\sigma_i \\)، ثم نربّعه ونجمع:</p>\\[ \\chi^2 = \\sum_i \\left( \\frac{y_i - (m x_i + c)}{\\sigma_i} \\right)^2 \\]<p>أفضل خط هو الذي يجعل هذا المجموع أصغر ما يمكن. وإذا كان الخط جيدًا والأشرطة صحيحة، يكون \\( \\chi^2 \\) قريبًا من عدد النقاط ناقص 2. النقطة ذات الشريط القصير «تشدّ» الخط أكثر، كما تثق أنت بالقياس الأدق أكثر.</p><p>هذه قيمته لخطّك في القسم 5. حرّك الخط وراقبه:</p>',
+    'g01.lsq': '<p>طريقة المربعات الصغرى (least squares): لكل نقطة نحسب بُعدها الرأسي عن الخط، ويسمّى المتبقّي (residual)، ونقسمه على عدم يقين النقطة \\( \\sigma_i \\)، ثم نربّعه ونجمع:</p>\\[ \\chi^2 = \\sum_i \\left( \\frac{y_i - (m x_i + b)}{\\sigma_i} \\right)^2 \\]<p>أفضل خط هو الذي يجعل هذا المجموع أصغر ما يمكن. وإذا كان الخط جيدًا والأشرطة صحيحة، يكون \\( \\chi^2 \\) قريبًا من عدد النقاط ناقص 2. النقطة ذات الشريط القصير «تشدّ» الخط أكثر، كما تثق أنت بالقياس الأدق أكثر.</p><p>هذه قيمته لخطّك في القسم 5. حرّك الخط وراقبه:</p>',
     'g01.chiYou': 'χ² لخطّك:',
     'g01.chiMin': 'أقل قيمة ممكنة (أفضل خط):',
     'g01.chiDof': 'المتوقّع تقريبًا (عدد النقاط − 2):',
@@ -252,7 +252,7 @@
     'g01.linLine': 'A straight line through (almost) the origin! Because \\( y = \\left(\\tfrac{g}{2}\\right) t^2 \\) looks like \\( y = m\\,x \\): the slope is \\( m = g/2 \\), so \\( g = 2m \\):',
 
     'g01.intH': 'What does the intercept tell you?',
-    'g01.int': '<p>The intercept \\( c \\) is the value of y when \\( x = 0 \\). Sometimes it has a physical meaning: for \\( v \\) against \\( t \\) it is the starting speed.</p><p>If theory says the line goes through the origin and your intercept is far from zero, that is a sign of a <strong>systematic error</strong>: a ruler that starts at 1 cm, or a timer that starts late. Do not force the line through the origin to hide it. Draw it free first, then ask: why did it miss the origin? You will meet this question in the free-fall lab.</p>',
+    'g01.int': '<p>The intercept \\( b \\) is the value of y when \\( x = 0 \\). Sometimes it has a physical meaning: for \\( v \\) against \\( t \\) it is the starting speed.</p><p>If theory says the line goes through the origin and your intercept is far from zero, that is a sign of a <strong>systematic error</strong>: a ruler that starts at 1 cm, or a timer that starts late. Do not force the line through the origin to hide it. Draw it free first, then ask: why did it miss the origin? You will meet this question in the free-fall lab.</p>',
 
     'g01.quizH': 'Test yourself',
     'g01.quizHelp': 'Four quick questions to check you got the idea.',
@@ -273,7 +273,7 @@
     'g01.barH': 'What is an error bar?',
     'g01.bar': '<p>Every measured point has an uncertainty \\( \\sigma \\) (sigma). We draw it as a vertical bar from \\( y - \\sigma \\) to \\( y + \\sigma \\). It means the true value is most likely inside the bar.</p><p>If the bars are right, a good line crosses about <strong>two thirds</strong> of them. If it always crosses all of them, the bars are probably too big. If it misses most of them, either the line is wrong or the bars are smaller than the truth.</p>',
     'g01.lsqH': 'How does the computer choose the “best” line? Least squares',
-    'g01.lsq': '<p>Least squares: for each point we take its vertical distance from the line, the residual, divide it by the point’s uncertainty \\( \\sigma_i \\), square it and add them up:</p>\\[ \\chi^2 = \\sum_i \\left( \\frac{y_i - (m x_i + c)}{\\sigma_i} \\right)^2 \\]<p>The best line makes this sum as small as possible. If the line is good and the error bars are right, \\( \\chi^2 \\) is close to the number of points minus 2. A point with a short error bar “pulls” the line harder, just as you trust a more precise reading more.</p><p>Here is its value for your line in section 5. Move the line and watch it:</p>',
+    'g01.lsq': '<p>Least squares: for each point we take its vertical distance from the line, the residual, divide it by the point’s uncertainty \\( \\sigma_i \\), square it and add them up:</p>\\[ \\chi^2 = \\sum_i \\left( \\frac{y_i - (m x_i + b)}{\\sigma_i} \\right)^2 \\]<p>The best line makes this sum as small as possible. If the line is good and the error bars are right, \\( \\chi^2 \\) is close to the number of points minus 2. A point with a short error bar “pulls” the line harder, just as you trust a more precise reading more.</p><p>Here is its value for your line in section 5. Move the line and watch it:</p>',
     'g01.chiYou': 'χ² of your line:',
     'g01.chiMin': 'Smallest possible (best line):',
     'g01.chiDof': 'Expected, roughly (points − 2):',
