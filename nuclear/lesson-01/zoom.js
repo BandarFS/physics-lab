@@ -161,7 +161,7 @@
     }
 
     /* 3. real things in the drop: a piece of hair, and (for comparison) a red blood cell and a virus */
-    hair(cam, X, Y, s);
+    hair(cam, X, Y, s, smooth(dropPx, diag * 0.5, diag * 0.9));   // only once the view is inside the drop
     redCell(X, Y, s);
     virus(X, Y, s);
 
@@ -439,9 +439,9 @@
   /* ---------- a piece of human hair in the drop, with its cuticle scales ---------- */
   // The hair lies just beside the point we zoom into, so we pass it on the way in.
   var HAIR = { ang: 78 * Math.PI / 180, gap: 8e-6, len: 3.0e-3 };
-  function hair(cam, X, Y, s) {
+  function hair(cam, X, Y, s, alpha) {
     var hw = D.hairWidth / 2, wpx = hw * s;
-    if (wpx < 0.35 || v > 5.6) return;
+    if (alpha <= 0.01 || wpx < 0.35 || v > 5.6) return;
     var ax = Math.cos(HAIR.ang), ay = Math.sin(HAIR.ang), nx = ay, ny = -ax;   // along the hair, and across it
     var off = HAIR.gap + hw, px0 = nx * off, py0 = ny * off;                     // a point on the hair's axis
     var diag = Math.sqrt(W * W + H * H) / s;
@@ -449,7 +449,7 @@
     var c = (cam.cx - px0) * ax + (cam.cy - py0) * ay;                           // view centre, along the hair
     var a0 = Math.max(-HAIR.len / 2, c - diag), a1 = Math.min(HAIR.len / 2, c + diag);
     if (a1 <= a0) return;
-    g.save();
+    g.save(); g.globalAlpha = alpha;
     g.translate(X(px0), Y(py0)); g.rotate(HAIR.ang);
     var x0 = a0 * s, x1 = a1 * s;
     var gr = g.createLinearGradient(0, -wpx, 0, wpx);
@@ -479,7 +479,7 @@
     g.restore();
     var la = clamp(1 - Math.abs(v - STOPS[2]) / 0.9, 0, 1);
     if (la > 0) {
-      g.globalAlpha = la;
+      g.globalAlpha = la * alpha;
       var lx = clamp(X(px0 + ax * c) , 90, W - 90), ly = 22;
       label(t('l01.gHair'), lx, ly, C['sim-yellow'], 13, 'center', 600);
       g.globalAlpha = 1;

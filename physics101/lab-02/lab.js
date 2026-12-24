@@ -82,11 +82,9 @@
     id: V + '-der1',
     steps: [
       { say: 'f02.d0', tex: 'y = \\tfrac{1}{2}\\, g\\, t^{2}' },
-      { say: 'f02.d1', tex: OP('2\\times') + '\\, y = ' + OP('2\\times') + '\\, \\tfrac{1}{2}\\, g\\, t^{2}' },
-      { say: 'f02.d2', tex: '2y = \\cancel{2}\\times\\cancel{\\tfrac{1}{2}}\\, g\\, t^{2} \\;\\Rightarrow\\; 2y = g\\, t^{2}' },
-      { say: 'f02.d3', tex: '\\dfrac{2y}{' + OP('t^{2}') + '} = \\dfrac{g\\, \\cancel{t^{2}}}{\\cancel{' + OP('t^{2}') + '}} \\;\\Rightarrow\\; g = \\dfrac{2y}{t^{2}}' },
-      { say: 'f02.d4', tex: '\\underbrace{y}_{Y} = \\underbrace{\\tfrac{g}{2}}_{\\text{slope}}\\; \\underbrace{t^{2}}_{X} \\qquad Y = m\\,X' },
-      { say: 'f02.d5', tex: '\\text{slope} = \\tfrac{g}{2} \\;\\Rightarrow\\; \\boxed{g_{\\text{exp}} = 2 \\times \\text{slope}}' }
+      { say: 'f02.d1', tex: '\\begin{aligned} Y &= m\\,X + b \\\\ y &= \\left(\\tfrac{1}{2}\\, g\\right) t^{2} + 0 \\end{aligned}' },
+      { say: 'f02.d2', tex: '\\begin{aligned} Y &= y & \\qquad X &= t^{2} \\\\ ' + OP('m') + ' &' + OP('= \\tfrac{1}{2}\\, g') + ' & b &= 0 \\end{aligned}' },
+      { say: 'f02.d3', tex: '\\text{slope} = m = \\tfrac{1}{2}\\, g \\;\\Rightarrow\\; \\boxed{g_{\\text{exp}} = 2 \\times \\text{slope}}' }
     ],
     onDone: function () { refresh(); }
   });
@@ -157,8 +155,8 @@
     steps: [
       { say: 'f02.e0', tex: 't = \\sqrt{\\dfrac{2y}{g}} + \\delta' },
       { say: 'f02.e1', tex: 't = \\sqrt{\\dfrac{2}{g}}\\; \\sqrt{y} + \\delta' },
-      { say: 'f02.e2', tex: '\\underbrace{t}_{Y} = \\underbrace{\\sqrt{2/g}}_{b}\\; \\underbrace{\\sqrt{y}}_{X} + \\underbrace{\\delta}_{\\text{intercept}}' },
-      { say: 'f02.e3', tex: '\\delta = \\text{intercept}, \\qquad g = \\dfrac{2}{b^{2}}' }
+      { say: 'f02.e2', tex: '\\underbrace{t}_{Y} = \\underbrace{\\sqrt{2/g}}_{m}\\; \\underbrace{\\sqrt{y}}_{X} + \\underbrace{\\delta}_{\\text{intercept}}' },
+      { say: 'f02.e3', tex: '\\delta = \\text{intercept}, \\qquad g = \\dfrac{2}{m^{2}}' }
     ]
   });
   var g2 = PL.Graph($('g2'), {
@@ -263,7 +261,7 @@
     if (q3ok()) out.push([PL.t('f02.resPd'), PL.fmt(cPr.value(), 3) + ' %']);
     if (advOk()) {
       out.push([PL.t('f02.resDelay'), 'δ = ' + PL.fmt(cD.value(), 3) + ' ms']);
-      out.push([PL.t('f02.resGB'), 'g = 2/b² = ' + cGB.value().toFixed(2) + ' m/s²']);
+      out.push([PL.t('f02.resGB'), 'g = 2/m² = ' + cGB.value().toFixed(2) + ' m/s²']);
     }
     if (q2ok() && L && cT.ok()) out.push([PL.t('f02.resChi'), 'χ² = ' + PL.fmt(chiOf(L), 3) + '  (n − 2 = ' + (t1.rows().length - 2) + ')']);
     return out;

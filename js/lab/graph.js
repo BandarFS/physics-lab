@@ -262,7 +262,7 @@
         out.appendChild(p);
       }
       line('lab.gSlope', 'm = ' + PL.fmtU(fit.m, fit.um) + su);
-      if (!fit.origin) line('lab.gIntercept', 'c = ' + PL.fmtU(fit.c, fit.uc) + (o.yUnit ? ' ' + o.yUnit : ''));
+      if (!fit.origin) line('lab.gIntercept', 'b = ' + PL.fmtU(fit.c, fit.uc) + (o.yUnit ? ' ' + o.yUnit : ''));
       if (fit.weighted) line('lab.gChi', 'χ²/dof = ' + PL.fmt(fit.chi2r, 3) + '  (n = ' + fit.n + ')');
       else line('lab.gR2', 'R² = ' + PL.fmt(fit.r2, 4) + '  (n = ' + fit.n + ')');
       if (state.triangle && triangle.pts && P.length >= 2) {
