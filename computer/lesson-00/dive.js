@@ -652,6 +652,7 @@
       text(small ? t('c00.gCore') : br(t('c00.gCore'), 'core'), X(0), Y(0), { colour: C['sim-yellow'], size: small ? 11 : 13 });
       text(br(t('c00.gCache'), 'cache'), X(1 * MM), Y(1.7 * MM), { size: small ? 11 : 13 });
       text(br(t('c00.gGpu'), 'GPU'), X(1 * MM), Y(-2.1 * MM), { size: small ? 11 : 13 });
+      if (!small) text(br(t('c00.gIo'), 'I/O'), X(1 * MM), Y(5.1 * MM), { size: small ? 11 : 13 });
       g.globalAlpha = 1;
       measure(X(-4 * MM), X(6 * MM), Math.min(H - 52, Y(6 * MM) + 16), t('c00.g1cm'), a * (Y(6 * MM) + 60 < H ? 1 : 0));
     }
@@ -724,9 +725,55 @@
       if (cut > 0) { g.globalAlpha = cut; g.fillStyle = C['sim-panel']; g.fillRect(0, baseY, W, H - baseY); g.globalAlpha = 1; } // the front half is taken away
     }
     side();
+    outline();
     labels();
     scaleBar();
   }
+
+  /* ---------- the names on the chip (stops 3 and 4): one line each, press one to outline it ---------- */
+  // [which block, the lesson that explains it]
+  var NAMES = { 2: [['core', '06'], ['cache', '05'], ['gpu', '06 · 09'], ['io', null]], 3: [['alu', '04'], ['ctrl', '06'], ['reg', '05 · 06'], ['l1', '05'], ['l2', '05']] };
+  var picked = null;
+  function blocksOf(k) { return k === 2 ? BLOCKS : k === 3 ? UNITS : []; }
+  function outline() {
+    var k = currentStop(), a = near(k, 0.42);
+    if (!picked || a <= 0) return;
+    g.globalAlpha = a;
+    blocksOf(k).forEach(function (q) { if (q.k === picked) box(q.x * MM, q.y * MM, (q.x + q.w) * MM, (q.y + q.h) * MM, null, C['sim-text'], 3); });
+    g.globalAlpha = 1;
+  }
+  function pick(name) {
+    var hud = stage.querySelector('.l01-hud');
+    hud.style.minHeight = hud.offsetHeight + 'px'; // a shorter text must not move the drawing under the finger
+    picked = picked === name ? null : name;
+    Array.prototype.forEach.call($('d-names-list').querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-k') === picked)); });
+    $('d-desc').textContent = picked ? t('c00.n_' + picked) + ': ' + t('c00.d_' + picked) : t('c00.s' + (currentStop() + 1) + 'd');
+    dirty = true;
+  }
+  function buildNames(k) {
+    var list = $('d-names-list'), names = NAMES[k];
+    picked = null; list.innerHTML = '';
+    stage.querySelector('.l01-hud').style.minHeight = '';
+    $('d-names').hidden = !names; $('d-names-ex').hidden = k !== 3; $('d-wires').hidden = k !== 5;
+    (names || []).forEach(function (n) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('data-k', n[0]); b.setAttribute('aria-pressed', 'false');
+      [['b', t('c00.n_' + n[0])], ['small', n[1] ? t('c00.lesson', { n: n[1] }) : ''], ['span', t('c00.d_' + n[0])]].forEach(function (e) {
+        if (!e[1]) return;
+        var el = document.createElement(e[0]); el.textContent = e[1]; b.appendChild(el); b.appendChild(document.createTextNode(' '));
+      });
+      b.addEventListener('click', function () { pick(n[0]); });
+      li.appendChild(b); list.appendChild(li);
+    });
+  }
+  function hit(e) { // which named block is under the pointer?
+    var r = canvas.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, k = currentStop(), found = null;
+    if (tween || !NAMES[k] || near(k, 0.42) <= 0) return null;
+    blocksOf(k).forEach(function (q) { if (x >= X(q.x * MM) && x <= X((q.x + q.w) * MM) && y >= Y(q.y * MM) && y <= Y((q.y + q.h) * MM)) found = q.k; });
+    return found;
+  }
+  canvas.addEventListener('click', function (e) { var k = hit(e); if (k) { halt(); pick(k); } });
+  canvas.addEventListener('mousemove', function (e) { canvas.style.cursor = hit(e) ? 'pointer' : ''; });
 
   /* ---------- the text around the canvas ---------- */
   function currentStop() { var k = 0; for (var i = 0; i < STOPS.length; i++) if (v >= STOPS[i] - 0.18) k = i; return k; }
@@ -738,6 +785,7 @@
       lastStop = k;
       $('d-name').textContent = t('c00.s' + (k + 1) + 'n');
       $('d-desc').textContent = t('c00.s' + (k + 1) + 'd');
+      buildNames(k);
       $('d-badge').textContent = LESSONS[k] ? t('c00.inLesson', { n: LESSONS[k] }) : t('c00.inNuclear');
       canvas.setAttribute('aria-label', t('c00.canvasAria') + ': ' + t('c00.s' + (k + 1) + 'n'));
       Array.prototype.forEach.call(stopsBox.children, function (b, i) { if (i === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });

@@ -32,3 +32,27 @@
 /* questions under the switch */
 .c00-faq { margin-bottom: 6px; font-size: 20px; }
 .c00-why ul { padding-inline-start: 24px; margin: 10px 0; }
+
+/* the names on the chip, under the journey */
+.c00-names { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--c-sim-grid); }
+.c00-names h3 { font-size: 19px; }
+.c00-names p { margin-top: 4px; color: var(--c-sim-muted); font-size: 15px; line-height: 1.8; }
+.c00-names p b { color: var(--c-sim-text); }
+.c00-names ul { list-style: none; margin: 12px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 8px; }
+.c00-names li { display: flex; }
+.c00-names button { flex: 1; min-height: var(--tap); padding: 10px 14px; text-align: start; font: inherit; font-size: 15px; line-height: 1.7; color: var(--c-sim-muted); background: transparent; border: 1px solid var(--c-sim-grid); border-radius: 12px; cursor: pointer; }
+.c00-names button[aria-pressed="true"] { border-color: var(--c-sim-text); background: var(--c-sim-dead); color: var(--c-sim-text); }
+.c00-names button b { font-size: 17px; color: var(--c-sim-text); }
+.c00-names button small { font-size: 13px; color: var(--c-sim-yellow); margin-inline-start: 6px; }
+.c00-names button span { display: block; }
+.c00-see { display: inline-block; margin-top: 16px; padding: 8px 0; color: var(--c-sim-blue); font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
+.c00-see[hidden] { display: none; }
+
+/* the wire city, floor by floor */
+.c00-w-hud { min-height: 112px; }
+.c00-w-box { height: 470px; margin-top: 12px; }
+.c00-turn { flex: 1 1 300px; display: flex; align-items: center; gap: 12px; font-size: var(--fs-small); color: var(--c-sim-muted); }
+.c00-turn[hidden] { display: none; }
+.c00-turn input { flex: 1; min-width: 0; min-height: var(--tap); accent-color: var(--c-sim-blue); }
+.c00-w-note { margin-bottom: 28px; }
+@media (max-width: 760px) { .c00-w-hud { min-height: 208px; } .c00-w-box { height: 380px; } }
