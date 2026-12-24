@@ -1,0 +1,54 @@
+/* 09.1.01 Computer lesson 01: small pieces used only here.
+   The dark stage (l01-*) comes from nuclear/lesson-01, the fold-out questions (c00-*) from lesson-00. */
+[hidden] { display: none !important; }
+
+/* section 1: the wire */
+.c01-box { height: 440px; margin-top: 14px; }
+.c01-say { min-height: 142px; }
+@media (max-width: 560px) { .c01-say { min-height: 236px; } .c01-box { height: 400px; } }
+.c01-say b { color: var(--c-sim-text); font-size: 20px; }
+.c01-say .c01-step-n { display: block; font-size: var(--fs-small); color: var(--c-sim-blue); }
+.c01-say p { margin: 4px 0 0; line-height: 1.75; color: var(--c-sim-muted); }
+.c01-mode { display: flex; gap: 8px; }
+.c01-mode button[aria-pressed="true"] { background: var(--c-sim-text); color: var(--c-sim-bg); border-color: var(--c-sim-text); }
+.c01-out { flex: 1 1 100%; margin: 0; min-height: 1.7em; color: var(--c-sim-text); line-height: 1.7; }
+
+/* section 2: the lamps */
+.c01-lamps { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; direction: ltr; max-width: 640px; margin: 6px auto 0; }
+.c01-lamp-col { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; }
+.c01-place { font-size: var(--fs-small); color: var(--c-sim-muted); font-weight: 600; }
+.c01-lamp { width: 100%; max-width: 62px; height: 62px; padding: 0; border-radius: 18px; border: 1px solid var(--c-sim-grid); background: var(--c-sim-dead); color: var(--c-sim-muted); font: inherit; font-size: 24px; font-weight: 700; cursor: pointer; }
+.c01-lamp.is-on { background: var(--c-sim-yellow); color: #1A1A1A; border-color: var(--c-sim-yellow); box-shadow: 0 0 22px var(--c-sim-yellow); }
+@media (max-width: 560px) { .c01-lamps { gap: 5px; } .c01-lamp { height: 54px; border-radius: 12px; font-size: 20px; } }
+.c01-sum { margin: 20px 0 4px; text-align: center; font-size: 24px; font-weight: 700; color: var(--c-sim-yellow); min-height: 1.5em; }
+.c01-msg { margin: 0; text-align: center; color: var(--c-sim-text); line-height: 1.7; min-height: 3.4em; }
+.c01-msg.is-ok { color: var(--c-sim-yellow); }
+.c01-centre { justify-content: center; }
+
+/* section 3: letters */
+.c01-field { display: block; font-weight: 600; margin-top: 18px; }
+.c01-field input { display: block; width: 100%; max-width: 420px; min-height: 48px; margin-top: 8px; padding: 0 16px; border: 1px solid var(--c-line-strong); border-radius: 12px; background: var(--c-bg); color: var(--c-ink); font: inherit; font-size: 18px; }
+.c01-cards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.c01-card { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 14px 12px; border-radius: 16px; background: var(--c-sim-bg); color: var(--c-sim-text); border: 1px solid var(--c-sim-line); }
+.c01-ch { font-size: 34px; line-height: 1.35; font-weight: 600; }
+.c01-ch-n { font-size: var(--fs-tiny); color: var(--c-sim-muted); }
+.c01-num { font-size: 18px; font-weight: 700; color: var(--c-sim-blue); }
+.c01-bits { display: flex; gap: 2px; margin-top: auto; }
+.c01-num + .c01-bits { margin-top: auto; }
+.c01-bits i { width: 15px; height: 20px; display: grid; place-items: center; border-radius: 4px; font-style: normal; font-size: 12px; font-weight: 600; background: var(--c-sim-dead); color: var(--c-sim-muted); }
+.c01-bits i.is-on { background: var(--c-sim-yellow); color: #1A1A1A; }
+.c01-bits i.is-num { background: var(--c-sim-blue); color: #0E1117; }
+.c01-total { margin-top: 12px; font-weight: 600; }
+
+/* sums, history, advanced */
+.c01-given { font-size: 22px; font-weight: 700; letter-spacing: 2px; white-space: pre; }
+.c01-hist { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .c01-hist { grid-template-columns: minmax(0, 1fr); } }
+.c01-zone { max-width: 320px; margin: 16px auto; border-radius: 14px; overflow: hidden; text-align: center; font-weight: 600; background: var(--c-sim-bg); }
+.c01-zone div { padding: 14px; }
+.c01-zone .hi { background: var(--c-sim-yellow); color: #1A1A1A; }
+.c01-zone .mid { padding: 24px 14px; color: var(--c-sim-text); background: repeating-linear-gradient(45deg, var(--c-sim-dead) 0 8px, var(--c-sim-bg) 8px 16px); }
+.c01-zone .mid span { background: var(--c-sim-bg); padding: 3px 12px; border-radius: 8px; }
+.c01-zone .lo { background: var(--c-sim-dead); color: var(--c-sim-text); }
+.c01-utf { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; direction: ltr; margin: 14px 0; }
+.c01-utf .c01-bits i { width: 24px; height: 32px; font-size: 16px; }

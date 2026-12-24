@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="c01.title">الدرس 01: الصفر والواحد · مختبر الفيزياء</title>
+<meta name="description" content="كيف يحمل سلك ليس فيه إلا جهد كهربائي عددًا أو حرفًا؟" data-i18n-attr="content:c01.simple">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../icons/icon-180.png">
+<link rel="preload" href="../../fonts/plex-arabic-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../nuclear/lesson-01/lesson.css"><!-- the journey frame (l01-*) is shared with nuclear lesson 01 -->
+<link rel="stylesheet" href="../lesson-00/lesson.css"><!-- the fold-out questions (c00-why) are shared with lesson 00 -->
+<link rel="stylesheet" href="lesson.css">
+<script>try{if(localStorage.getItem('physicslab.lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script>
+<script>try{var m=localStorage.getItem('physicslab.theme');if(['light','dark','black'].indexOf(m)<0)m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',m);}catch(e){}</script>
+<script>try{var g=localStorage.getItem('physicslab.glass');if(['glass','basic','auto-basic'].indexOf(g)<0)g=window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches?'basic':'glass';document.documentElement.setAttribute('data-glass',g==='glass'?'glass':'basic');}catch(e){document.documentElement.setAttribute('data-glass','glass');}</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="common.skip">تخطَّ إلى المحتوى</a>
+
+<header class="topbar">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="../../">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="1.8" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
+      <span data-i18n="common.brand">مختبر الفيزياء</span>
+    </a>
+    <div class="navlinks">
+      <a href="../../" data-i18n="common.navHome">الرئيسية</a>
+      <a href="../../#courses" data-i18n="common.navCourses">المقررات</a>
+      <a href="../../about.html" data-i18n="common.navAbout">عن الموقع</a>
+    </div>
+    <button class="lang-btn" type="button" data-lang-toggle data-i18n="common.toggle" data-i18n-attr="aria-label:common.toggleAria" aria-label="Switch to English">EN</button>
+  </nav>
+</header>
+
+<main id="main">
+  <article class="wrap lab-clean">
+    <header class="lab-head">
+      <p class="kicker"><a href="../" data-i18n="c01.crumb">كيف يعمل الكمبيوتر؟ · الدرس 01</a></p>
+      <h1 data-i18n="c01.h1">الصفر والواحد</h1>
+    </header>
+
+    <section aria-labelledby="h-goal">
+      <h2 class="lab-h" id="h-goal" data-i18n="c01.goalH">الهدف</h2>
+      <p class="lab-goal" data-i18n="c01.goal">تفسير استخدام مستويين فقط من الجهد ⁦(voltage)⁩ في الكمبيوتر، وقراءة عدد ثنائي ⁦(binary)⁩ من 8 خانات، ومعرفة كيف يصبح الحرف رقمًا.</p>
+      <p class="lab-simple"><b data-i18n="c01.simpleK">الهدف ببساطة:</b> <span data-i18n="c01.simple">كيف يحمل سلك ليس فيه إلا جهد كهربائي عددًا أو حرفًا؟</span></p>
+    </section>
+
+    <hr class="lab-sep">
+    <!-- 1. Reading a wire (signal.js) -->
+    <section aria-labelledby="h-sig">
+      <h2 class="lab-h" id="h-sig"><span class="n ltr">1</span><span data-i18n="c01.sH">كيف نقرأ سلكًا؟</span></h2>
+      <p class="lab-text" data-i18n="c01.sLead">وصلت رسالة عبر سلك واحد. الرسم يبيّن الجهد في السلك مع مرور الزمن، من اليسار إلى اليمين. نضيف في كل خطوة شيئًا واحدًا حتى نستطيع قراءتها.</p>
+      <div class="l01-stage">
+        <div class="c01-say" aria-live="polite">
+          <span class="c01-step-n" id="sg-n"></span>
+          <b id="sg-name"></b>
+          <p id="sg-text"></p>
+        </div>
+        <div class="sim-box c01-box"><canvas id="sg-canvas" role="img"></canvas></div>
+        <div class="sim-controls">
+          <button id="sg-next" class="btn btn-sim" type="button" data-i18n="c01.next">التالي</button>
+          <button id="sg-prev" class="btn btn-sim-ghost" type="button" data-i18n="c01.prev">السابق</button>
+          <div id="sg-mode" class="c01-mode" role="group" data-i18n-attr="aria-label:c01.modeL" hidden>
+            <button id="sg-two" class="btn btn-sim-ghost" type="button" data-i18n="c01.two">مستويان</button>
+            <button id="sg-ten" class="btn btn-sim-ghost" type="button" data-i18n="c01.ten">عشرة مستويات</button>
+          </div>
+          <label class="sim-slider" id="sg-noise" hidden>
+            <span><span data-i18n="c01.noiseL">التشويش</span> <span class="ltr sim-value" id="sg-val"></span></span>
+            <input id="sg-slider" type="range" min="0" max="0.4" step="0.01" value="0.1">
+          </label>
+          <button id="sg-resend" class="btn btn-sim-ghost" type="button" data-i18n="c01.resend" hidden>أعد الإرسال</button>
+          <button id="sg-many" class="btn btn-sim-ghost" type="button" data-i18n="c01.many" hidden>أرسل 1000 رقم</button>
+          <p class="c01-out" id="sg-out" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="lab-text lab-gap" data-i18n-html="c01.sAha"><p><strong>هذه هي الفكرة كلها:</strong> مستويان متباعدان يتحمّلان التشويش، وعشرة مستويات متقاربة لا تتحمّله. لذلك اختار المهندسون الصفر والواحد، مع أنهما يحتاجان إلى خانات أكثر لكتابة العدد نفسه.</p></div>
+      <h3 class="lab-gap c00-faq" data-i18n="c01.fH">أسئلة تخطر على البال</h3>
+      <details class="lab-adv c00-why"><summary data-i18n="c01.f1H">من أين يأتي التشويش؟</summary><div class="lab-text" data-i18n-html="c01.f1"><ul><li><strong>من الأسلاك المجاورة:</strong> عندما يتغير جهد سلك، يؤثر مجاله الكهربائي في السلك القريب منه.</li><li><strong>من مصدر الطاقة:</strong> ملايين المفاتيح تعمل معًا، فيتذبذب جهد التغذية قليلًا.</li><li><strong>من الحرارة:</strong> الإلكترونات تتحرك عشوائيًا في أي مادة، ويظهر ذلك جهدًا صغيرًا متغيرًا.</li></ul></div></details>
+      <details class="lab-adv c00-why"><summary data-i18n="c01.f2H">من يدقّ الساعة؟</summary><div class="lab-text" data-i18n-html="c01.f2"><p>بلورة كوارتز ⁦(quartz)⁩ صغيرة على اللوحة الأم، تهتز بانتظام ملايين المرات في الثانية، مثل بلورة ساعة اليد لكنها أسرع. ثم تضاعف دائرة داخل المعالج هذا العدد إلى مليارات. عند ⁦3 GHz⁩ تفصل بين التكّة والتي تليها ⁦0.33 ns⁩ تقريبًا.</p></div></details>
+      <p class="l01-note"><span class="lab-tag" data-i18n="c01.simpl">تبسيط</span> <span data-i18n="c01.sSimple">جعلنا المستوى المنخفض ⁦0 V⁩ والمرتفع ⁦1 V⁩، والتشويش عشوائيًا يتبع توزيع غاوس ⁦(Gaussian)⁩، وقيمة الشريط هي انحرافه المعياري. في الدوائر الحقيقية تختلف القيم، ويأتي بعض التشويش من الأسلاك المجاورة فلا يكون عشوائيًا تمامًا.</span></p>
+    </section>
+
+    <hr class="lab-sep">
+    <!-- 2. Eight lamps (lamps.js) -->
+    <section aria-labelledby="h-lamp">
+      <h2 class="lab-h" id="h-lamp"><span class="n ltr">2</span><span data-i18n="c01.lH">ثمانية مصابيح تكتب أي عدد</span><span class="pl-dot" data-done="lamps"></span></h2>
+      <p class="lab-text" data-i18n="c01.lLead">كل قراءة، 0 أو 1، اسمها بت ⁦(bit)⁩. وكل ثمانية بتات اسمها بايت ⁦(byte)⁩. المصباح المضيء هنا 1 والمطفأ 0، وفوق كل مصباح قيمة خانته.</p>
+      <p class="lab-text lab-gap" data-i18n="c01.lPlace">في العدد 305 تزيد قيمة كل خانة 10 مرات عن الخانة التي على يمينها: 1 ثم 10 ثم 100. وفي النظام الثنائي تزيد مرتين فقط: 1 ثم 2 ثم 4 ثم 8.</p>
+      <div class="l01-stage">
+        <p class="c01-msg" id="lp-msg" aria-live="polite"></p>
+        <div class="c01-lamps" id="lp-row"></div>
+        <p class="c01-sum"><span class="ltr" id="lp-sum" aria-live="polite"></span></p>
+        <div class="sim-controls c01-centre">
+          <button id="lp-plus" class="btn btn-sim-ghost" type="button" data-i18n="c01.lPlus">أضف 1</button>
+          <button id="lp-off" class="btn btn-sim-ghost" type="button" data-i18n="c01.lOff">أطفئ الكل</button>
+        </div>
+      </div>
+      <details class="lab-adv c00-why"><summary data-i18n="c01.w8H">لماذا ثمانية بالذات؟</summary><div class="lab-text" data-i18n-html="c01.w8"><p>ليس في الفيزياء ما يفرض ذلك. كانت في الستينيات أجهزة تستخدم بايتًا من 6 بتات أو 9. لكن ثمانية بتات تعطي 256 قيمة، فتتسع لكل الحروف الإنجليزية والأرقام والرموز، وكانت تحتاج إلى 7 بتات فقط. ثم أعلنت ⁦IBM⁩ سنة 1964 أجهزة ⁦System/360⁩ ببايت من 8 بتات، وانتشرت كثيرًا فصار هذا هو المعيار.</p></div></details>
+      <details class="lab-adv c00-why"><summary data-i18n="c01.wxH">لماذا يكتب المبرمجون ⁦42⁩ بدل ⁦01000010⁩؟</summary><div class="lab-text" data-i18n-html="c01.wx"><p>للاختصار. نقسم البايت إلى نصفين، في كل نصف 4 بتات قيمتها من 0 إلى 15، ثم نكتب كل نصف برمز واحد: من 0 إلى 9، ثم ⁦A⁩ إلى ⁦F⁩ للقيم من 10 إلى 15. النصف ⁦0100⁩ هو 4، والنصف ⁦0010⁩ هو 2، فنكتب ⁦42⁩. هذا هو النظام الست عشري ⁦(hexadecimal)⁩، وستراه في رموز الألوان مثل ⁦#FFD866⁩.</p></div></details>
+    </section>
+
+    <hr class="lab-sep">
+    <!-- 3. A letter is a number (lamps.js) -->
+    <section aria-labelledby="h-name">
+      <h2 class="lab-h" id="h-name"><span class="n ltr">3</span><span data-i18n="c01.nH">الحرف رقم</span></h2>
+      <p class="lab-text" data-i18n="c01.nLead">الأسلاك لا تعرف الحروف، لذلك اتفق الناس على جدول يعطي كل حرف رقمًا، واسمه اليوم يونيكود ⁦(Unicode)⁩. في هذا الجدول 66 هو الحرف ⁦B⁩. هذه هي الرسالة التي مرّت في السلك.</p>
+      <label class="c01-field"><span data-i18n="c01.nL">اكتب اسمك، أو أي كلمة</span><input id="nm-in" type="text" maxlength="20" dir="auto" value="B ب" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <p class="l01-note" data-i18n="c01.nPriv">ما تكتبه يبقى على جهازك، ولا يُحفظ ولا يُرسل.</p>
+      <div class="c01-cards" id="nm-cards"></div>
+      <p class="c01-total" id="nm-total" aria-live="polite"></p>
+      <div class="lab-text lab-gap" data-i18n-html="c01.nText"><ul><li>الحرف الإنجليزي رقمه صغير، فيكفيه بايت واحد.</li><li>الحرف العربي رقمه أكبر من 255، فيحتاج إلى بايتين. رقم «ب» مثلًا 1576.</li><li>المسافة رمز أيضًا، ورقمها 32.</li></ul></div>
+      <p class="lab-text" data-i18n="c01.nShape">الرقم لا يقول شيئًا عن شكل الحرف. فمن يرسمه على الشاشة؟ نجيب عن ذلك في الدرس 05.</p>
+      <p class="l01-note"><span class="lab-tag" data-i18n="c01.simpl">تبسيط</span> <span data-i18n="c01.nSimple">نعرض رقم الحرف مكتوبًا بالثنائي مباشرة. أما في الملفات وصفحات الإنترنت فتُرتّب البتات بطريقة مختلفة قليلًا، والتفصيل في القسم المتقدم.</span></p>
+    </section>
+
+    <hr class="lab-sep">
+    <!-- 4. The student's own sums (D39) -->
+    <section aria-labelledby="h-calc">
+      <h2 class="lab-h" id="h-calc"><span class="n ltr">4</span><span data-i18n="c01.calcH">احسبها بنفسك</span></h2>
+      <div class="lab-q">
+        <h3 class="lab-qh"><span class="pl-dot" data-done="q1"></span><span data-i18n="c01.q1H">كم يتحمّل كل نظام؟</span></h3>
+        <p data-i18n="c01.q1">هامش التشويش ⁦(noise margin)⁩ هو المسافة من المستوى إلى أقرب عتبة. لدينا مستويان، ⁦0 V⁩ و ⁦1 V⁩، والعتبة في منتصف المسافة بينهما. ما الهامش؟</p>
+        <div class="lab-line"><span>1 V ÷ 2 =</span><input class="pl-box" id="q1a" aria-label="1 / 2"><span>V</span></div>
+        <p data-i18n="c01.q1b">نوزّع الآن عشرة مستويات بين ⁦0 V⁩ و ⁦1 V⁩. بينها 9 مسافات متساوية، والعتبة في منتصف كل مسافة. ما الهامش؟</p>
+        <div class="lab-line"><span>(1 V ÷ 9) ÷ 2 =</span><input class="pl-box" id="q1b" aria-label="1 / 9 / 2"><span>V</span></div>
+        <p data-i18n="c01.q1c">كم مرة هامش المستويين أكبر من هامش العشرة؟</p>
+        <div class="lab-line"><input class="pl-box" id="q1c" aria-label="ratio"><span>×</span></div>
+        <p class="pl-fb" id="fb1" aria-live="polite"></p>
+      </div>
+      <div class="lab-q">
+        <h3 class="lab-qh"><span class="pl-dot" data-done="q2"></span><span data-i18n="c01.q2H">من الثنائي إلى العشري</span></h3>
+        <p data-i18n="c01.q2">ما العدد المكتوب بهذه البتات؟</p>
+        <div class="lab-line"><span class="c01-given">01001000</span><span>=</span><input class="pl-box" id="q2a" aria-label="01001000"></div>
+        <p class="pl-fb" id="fb2" aria-live="polite"></p>
+      </div>
+      <div class="lab-q">
+        <h3 class="lab-qh"><span class="pl-dot" data-done="q3"></span><span data-i18n="c01.q3H">كم بايتًا؟</span></h3>
+        <p data-i18n="c01.q3">كم بايتًا يحتاج هذا النص الإنجليزي؟</p>
+        <div class="lab-line"><span class="c01-given">Lab 101</span><span>=</span><input class="pl-box" id="q3a" aria-label="bytes in Lab 101"></div>
+        <p class="pl-fb" id="fb3" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <hr class="lab-sep">
+    <!-- 5. History -->
+    <section aria-labelledby="h-hist">
+      <h2 class="lab-h" id="h-hist"><span class="n ltr">5</span><span data-i18n="c01.hH">من أين جاءت الفكرة؟</span></h2>
+      <dl class="lab-terms c01-hist">
+        <div><dt data-i18n="c01.h1t">لايبنتز (Leibniz)، 1703</dt><dd data-i18n="c01.h1d">قدّم إلى أكاديمية العلوم في باريس بحثًا يكتب كل الأعداد بالصفر والواحد فقط. كانت لديه مخطوطة عن ذلك منذ 1679.</dd></div>
+        <div><dt data-i18n="c01.h2t">بول (Boole)، 1854</dt><dd data-i18n="c01.h2d">حوّل المنطق إلى حساب بقيمتين: 1 للصحيح و 0 للخطأ.</dd></div>
+        <div><dt data-i18n="c01.h3t">شانون (Shannon)، 1937 و 1948</dt><dd data-i18n="c01.h3d">بيّن وهو طالب ماجستير أن دوائر المفاتيح الكهربائية تنفّذ منطق بول. ثم نشر سنة 1948 كلمة «بت»، وقد اقترحها زميله توكي ⁦(Tukey)⁩.</dd></div>
+      </dl>
+      <p class="lab-text lab-gap" data-i18n="c01.hEnd">استخدم شانون مفاتيح لها أجزاء متحركة. فكيف نصنع مفتاحًا بلا حركة، تتحكم فيه الكهرباء نفسها؟ هذا موضوع الدرس 02.</p>
+    </section>
+
+    <hr class="lab-sep">
+    <section aria-labelledby="h-quiz">
+      <h2 class="lab-h" id="h-quiz"><span data-i18n="c01.quizH">اختبر نفسك</span> <span class="lab-tag" data-i18n="c01.tag">اختياري</span></h2>
+      <div id="quiz" class="lab-gap"></div>
+    </section>
+
+    <hr class="lab-sep lab-sep-big">
+    <details class="lab-adv" id="adv">
+      <summary><span><span data-i18n="c01.advH">للمستوى المتقدم</span> <span class="lab-tag" data-i18n="c01.tag">اختياري</span></span><span class="lab-arr" aria-hidden="true">▾</span></summary>
+      <div class="lab-adv-in">
+        <h3 class="lab-sub" data-i18n="c01.a1H">عتبتان لا عتبة واحدة</h3>
+        <div class="lab-text" data-i18n-html="c01.a1"><p>إذا وقع الجهد على العتبة تمامًا، فهل هو 0 أم 1؟ لتجنّب ذلك تحدد الدوائر الحقيقية عتبتين، وبينهما منطقة ممنوعة ⁦(forbidden zone)⁩ لا يُضمن معناها. يمر الجهد فيها أثناء التغيّر، ثم تنتظر الساعة حتى يستقر خارجها قبل القراءة.</p></div>
+        <div class="c01-zone"><div class="hi" data-i18n="c01.a1hi">يُقرأ 1</div><div class="mid"><span data-i18n="c01.a1mid">منطقة ممنوعة</span></div><div class="lo" data-i18n="c01.a1lo">يُقرأ 0</div></div>
+        <h3 class="lab-sub" data-i18n="c01.a2H">أجهزة تستخدم 16 مستوى</h3>
+        <div class="lab-text" data-i18n-html="c01.a2"><p>المستويات الكثيرة ليست مستحيلة. أقراص ⁦SSD⁩ من نوع ⁦QLC⁩ تخزن في كل خلية واحدًا من 16 مستوى من الشحنة، أي 4 بتات. الفائدة سعة أكبر بسعر أقل. والثمن قراءة أبطأ، وعمر أقصر، وحاجة مستمرة إلى دوائر تصحيح الأخطاء ⁦(error correction)⁩.</p></div>
+        <h3 class="lab-sub" data-i18n="c01.a3H">كيف يُخزَّن حرف «ب» في صفحة إنترنت؟</h3>
+        <div class="lab-text" data-i18n-html="c01.a3"><p>الترميز الشائع اسمه ⁦UTF-8⁩. يضع في أول كل بايت علامة تبيّن هل بدأ حرف جديد أم أن الحرف مستمر، ثم يوزّع بتات الرقم على ما بقي. رقم «ب» هو 1576، ويُكتب بأحد عشر بتًّا: ⁦11000 101000⁩.</p></div>
+        <div class="c01-utf" role="img" aria-label="11011000 10101000"><span class="c01-bits"><i class="is-on">1</i><i class="is-on">1</i><i class="is-on">0</i><i class="is-num">1</i><i class="is-num">1</i><i class="is-num">0</i><i class="is-num">0</i><i class="is-num">0</i></span><span class="c01-bits"><i class="is-on">1</i><i class="is-on">0</i><i class="is-num">1</i><i class="is-num">0</i><i class="is-num">1</i><i class="is-num">0</i><i class="is-num">0</i><i class="is-num">0</i></span></div>
+        <p class="l01-note" data-i18n="c01.a3b">الأصفر علامات الترميز، والأزرق بتات الرقم 1576. الرقم لم يتغير، وتغيّر ترتيب البتات فقط.</p>
+      </div>
+    </details>
+
+    <hr class="lab-sep">
+    <section aria-labelledby="h-sum">
+      <h2 class="lab-h" id="h-sum" data-i18n="c01.sumH">ماذا تعلّمنا؟</h2>
+      <ol class="l01-sum">
+        <li data-i18n="c01.sum1">الساعة تحدد متى نقرأ الجهد، والعتبة تحدد هل نقرأ 0 أو 1.</li>
+        <li data-i18n="c01.sum2">مستويان متباعدان يتحمّلان من التشويش أكثر مما تتحمّله عشرة مستويات متقاربة.</li>
+        <li data-i18n="c01.sum3">البايت 8 بتات، وقيمه 256، من 0 إلى 255.</li>
+        <li data-i18n="c01.sum4">الحرف رقم في جدول متفق عليه، والكمبيوتر يخزن الرقم لا الشكل.</li>
+      </ol>
+      <p class="l01-next c00-next">
+        <a class="btn btn-ghost" href="../" data-i18n="c01.back">كل دروس الكورس</a>
+        <span class="btn btn-ghost l01-soon" aria-disabled="true"><span><span data-i18n="c01.nextL">الدرس 02: الترانزستور</span> · <span data-i18n="c01.soon">قريبًا</span></span></span>
+      </p>
+      <p class="l01-note" data-i18n="c01.sources">المصادر: هامش التشويش والمنطقة الممنوعة: مقرر ⁦MIT 6.111⁩. تواريخ لايبنتز: ⁦historyofinformation.com⁩. بول وشانون وتوكي وتاريخ البايت و ⁦System/360⁩ ومضاعفة التردد: ويكيبيديا. مستويات ⁦QLC⁩: موقع ⁦The Register (2016)⁩. أرقام الحروف: جدول يونيكود.</p>
+    </section>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span class="credit" data-i18n-html="common.credit">صمّم هذا الموقع: <a href="https://www.linkedin.com/in/bandar-alsaleh-8a0957123" target="_blank" rel="noopener">بندر بن فهد الصالح</a></span>
+    <span data-i18n="common.indep">مشروع شخصي مستقل، وليس موقعًا رسميًا لأي جامعة.</span>
+    <a href="../../about.html" data-i18n="common.aboutLink">عن الموقع</a>
+  </div>
+</footer>
+
+<script src="../../js/strings.js"></script>
+<script src="../../js/lab/strings.js"></script>
+<script src="strings.js"></script>
+<script src="../../js/i18n.js"></script>
+<script src="../../js/theme.js"></script>
+<script src="../../js/glass.js"></script>
+<script src="../../js/motion.js"></script>
+<script src="../../js/lab/core.js"></script>
+<script src="../../js/lab/check.js"></script>
+<script src="../../js/lab/quiz.js"></script>
+<script src="data.js"></script>
+<script src="signal.js"></script>
+<script src="lamps.js"></script>
+<script src="lesson.js"></script>
+<script src="../../js/pwa.js"></script>
+</body>
+</html>
