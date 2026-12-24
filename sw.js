@@ -3,7 +3,7 @@
    IMPORTANT: when you change any file listed below, raise VERSION
    by one (v1 -> v2). That tells every device to fetch the new copy.
    ============================================================ */
-var VERSION = 'v37';
+var VERSION = 'v38';
 var CACHE = 'physics-lab-' + VERSION;
 
 var PRECACHE = [
@@ -105,6 +105,7 @@ var PRECACHE = [
   'computer/lesson-00/strings.js',
   'computer/lesson-00/data.js',
   'computer/lesson-00/dive.js',
+  'computer/lesson-00/wires.js',
   'computer/lesson-00/switch.js',
   'computer/lesson-00/lesson.js',
   'computer/lesson-00/img/zen2-die.jpg',
