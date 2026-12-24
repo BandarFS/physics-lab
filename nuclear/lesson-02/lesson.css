@@ -67,6 +67,7 @@
 .l02-tbl { border-collapse: collapse; width: 100%; font-size: 15px; }
 .l02-tbl caption { caption-side: bottom; font-size: var(--fs-tiny, 12px); color: var(--c-faint); text-align: start; padding-top: 6px; line-height: 1.6; }
 .l02-tbl th, .l02-tbl td { padding: 6px 10px; border-bottom: 1px solid var(--c-line); text-align: center; }
+.l02-tbl td { display: table-cell; }   /* .ltr makes them inline-block, which breaks the columns */
 .l02-tbl th { font-weight: 600; color: var(--c-muted); font-size: var(--fs-small); }
 .l02-tbl tr.is-mark td { background: var(--c-badge-2-bg); font-weight: 600; }
 .l02-plot svg { max-width: 520px; }

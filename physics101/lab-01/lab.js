@@ -259,6 +259,7 @@
     tol: function (w) { return Math.max(0.02, Math.abs(w) * 0.02); }, onChange: on });
   function q4ok() { return q3ok() && cMetal.ok() && cPm.ok() && cPr.ok(); }
   function q4feedback() {
+    $('q4b').hidden = !cMetal.ok();        // this part names the metal, so it waits for the student's choice
     if (cMetal.filled() && !cMetal.ok()) return fb('fb4', 'm01.fbMetal');
     if (cPm.filled() && !cPm.ok()) return fb('fb4', 'm01.fbPm');
     if (cPr.filled() && !cPr.ok()) return fb('fb4', 'm01.fbPr');
