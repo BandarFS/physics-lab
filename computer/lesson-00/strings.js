@@ -154,7 +154,6 @@
     'c00.sum4': "الجهد المرتفع نسمّيه 1 والمنخفض نسمّيه 0، ومنهما يُبنى كل ما يفعله الكمبيوتر.",
     'c00.back': "كل دروس الكورس",
     'c00.nextL': "الدرس 01: الصفر والواحد",
-    'c00.soon': "قريبًا",
     'c00.sources': "المصادر: ثابت شبكة السيليكون ⁦0.54309 nm⁩ من WebElements، ومنه المسافة بين أقرب ذرتين. المسافة بين أطراف التحكم ⁦50 nm⁩ وعدد طبقات الأسلاك: عملية ⁦Intel 4⁩، موقع Real World Tech ⁦(2022)⁩. غلاف المعالج ورقاقة ⁦Zen 2⁩: ويكيبيديا. مراحل التصنيع والنقاوة: IEEE Spectrum. حجم اللابتوب والنواة والشعرة قيم نموذجية تقريبية."
   });
   Object.assign(S.en, {
@@ -309,7 +308,6 @@
     'c00.sum4': "We call the high voltage 1 and the low voltage 0. Everything a computer does is built from these two.",
     'c00.back': "All lessons",
     'c00.nextL': "Lesson 01: Zero and one",
-    'c00.soon': "Soon",
     'c00.sources': "Sources: silicon lattice constant 0.54309 nm from WebElements, from which the distance between nearest atoms follows. Gate spacing of 50 nm and number of wiring layers: Intel 4 process, Real World Tech (2022). Processor package and Zen 2 die: Wikipedia. Manufacturing steps and purity: IEEE Spectrum. The sizes of the laptop, core and hair are typical, approximate values."
   });
 })();
