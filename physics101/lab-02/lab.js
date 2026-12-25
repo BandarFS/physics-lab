@@ -182,10 +182,37 @@
     tol: function () { return 0.006; }, onChange: function () { checkAll(); } });
   var cWd = PL.Check($('wd'), { id: V + '-wd', want: function () { var t = well.time(); return 0.5 * G_ACC * t * t; },
     tol: function (w) { return w * 0.012; }, onChange: function () { checkAll(); } });
+  // No formula beside the boxes: two tries, then the steps, then a new try (Bandar 2026-12-25)
+  var LAW = 'y = \\tfrac{1}{2}\\,g\\,t^{2}';
+  function wellT() { return well.time().toFixed(2); }
+  var coachT = PL.Coach($('ftSteps'), { id: V + '-ft', input: $('ft'), box: cFt, onChange: function () { checkAll(); }, steps: function () {
+    return [
+      { say: 'f02.h0', tex: LAW },
+      { say: 'f02.h1a', tex: OP('2 \\times') + ' y = ' + OP('\\cancel{2} \\times') + ' \\tfrac{1}{\\cancel{2}}\\,g\\,t^{2} \\;\\Rightarrow\\; 2y = g\\,t^{2}' },
+      { say: 'f02.h2', tex: '\\dfrac{2y}{' + OP('g') + '} = \\dfrac{\\cancel{g}\\,t^{2}}{' + OP('\\cancel{g}') + '} \\;\\Rightarrow\\; t^{2} = \\dfrac{2y}{g}' },
+      { say: 'f02.h3', tex: '\\boxed{t = \\sqrt{\\dfrac{2y}{g}}}' },
+      { say: 'f02.h4', tex: 'y = 0.90\\ \\mathrm{m} \\;\\Rightarrow\\; t = \\sqrt{\\dfrac{2 \\times 0.90}{9.81}} = \\;?' }
+    ];
+  } });
+  var coachY = PL.Coach($('wdSteps'), { id: V + '-wd', input: $('wd'), box: cWd, onChange: function () { checkAll(); },
+    ready: function () { return PL.isNum(well.time()); }, steps: function () {
+      return [
+        { say: 'f02.h0', tex: LAW },
+        { say: 'f02.wd1', tex: 'g = 9.81\\ \\mathrm{m/s^2}, \\qquad t = ' + wellT() + '\\ \\mathrm{s}' },
+        { say: 'f02.wd2', tex: 'y = \\tfrac{1}{2} \\times 9.81 \\times (' + wellT() + ')^{2} = \\;?' }
+      ];
+    } });
+  function hint(id, coach, first) {
+    fb(id, !coach.open() ? first : coach.done() ? 'f02.fbAfter' : 'f02.fbSteps', false);
+  }
   function q6ok() { return cFt.ok() && cWd.ok(); }
   function q6feedback() {
-    if (cFt.filled()) fb('fbT', cFt.ok() ? 'f02.fbFtOk' : 'f02.fbFt', cFt.ok()); else fb('fbT', null);
-    if (cWd.filled()) fb('fbW', cWd.ok() ? 'f02.fbWdOk' : PL.isNum(well.time()) ? 'f02.fbWd' : 'f02.fbWdNeed', cWd.ok()); else fb('fbW', null);
+    coachT.update(); coachY.update();
+    if (cFt.ok()) fb('fbT', 'f02.fbFtOk', true); else if (cFt.filled()) hint('fbT', coachT, 'f02.fbFt'); else fb('fbT', null);
+    if (cWd.ok()) fb('fbW', 'f02.fbWdOk', true);
+    else if (!cWd.filled()) fb('fbW', null);
+    else if (!PL.isNum(well.time())) fb('fbW', 'f02.fbWdNeed');
+    else hint('fbW', coachY, 'f02.fbWd');
   }
 
   /* ---------- Test yourself: optional, no circle, does not hold back the report ---------- */
@@ -349,10 +376,15 @@
           } }] }] },
         { title: 'lab.rDiscuss', marks: 2, items: [{ ask: disc }] },
         { title: 'lab.rApply', marks: 1, items: [
-          { text: 'f02.fallQ' },
-          { eq: function () { return ['t = \\sqrt{\\dfrac{2y}{g}} = \\sqrt{\\dfrac{2 \\times 0.90}{9.81}} = ' + $('ft').value.trim() + '\\ \\mathrm{s}']; } },
-          { text: function () { return PL.t('f02.wellR', { t: PL.iso(well.time().toFixed(2) + ' s') }); } },
-          { eq: function () { return ['y = \\tfrac{1}{2}\\,g\\,t^2 = \\tfrac{1}{2} \\times 9.81 \\times (' + well.time().toFixed(2) + ')^2 = ' + $('wd').value.trim() + '\\ \\mathrm{m}']; } }] },
+          { block: 'f02.fallH', items: [{ text: 'f02.fallQ' },
+          { text: 'f02.rLaw' }, { eq: function () { return [LAW]; } },
+          { text: 'f02.rSolveT' },
+          { eq: function () { return ['2y = g\\,t^{2} \\;\\Rightarrow\\; t^{2} = \\dfrac{2y}{g} \\;\\Rightarrow\\; t = \\sqrt{\\dfrac{2y}{g}}']; } },
+          { text: 'f02.rPut' },
+          { eq: function () { return ['t = \\sqrt{\\dfrac{2 \\times 0.90}{9.81}} = ' + $('ft').value.trim() + '\\ \\mathrm{s}']; } }] },
+          { block: 'f02.wellH', items: [{ text: function () { return PL.t('f02.wellR', { t: PL.iso(well.time().toFixed(2) + ' s') }); } },
+          { text: 'f02.rLaw' }, { eq: function () { return [LAW]; } }, { text: 'f02.rSolveY' },
+          { eq: function () { return ['y = \\tfrac{1}{2}\\,g\\,t^2 = \\tfrac{1}{2} \\times 9.81 \\times (' + well.time().toFixed(2) + ')^2 = ' + $('wd').value.trim() + '\\ \\mathrm{m}']; } }] }] },
         { title: 'lab.rConclusion', marks: 1, items: [{ ask: conc }] },
         { title: 'lab.rAdvanced', marks: '+1', advanced: true, items: [
           { block: 'f02.ugH', items: [{ eq: function () {
@@ -375,7 +407,7 @@
   // A new ID means new data: clear the readings and every answer box, open the prediction again
   function startOver() {
     t1.clear(); pred.unlock(); g1.resetLine(); g2.resetLine();
-    disc.clear(); conc.clear(); askB.clear(); well.reset();
+    disc.clear(); conc.clear(); askB.clear(); well.reset(); coachT.reset(); coachY.reset();
     [cSl, cSl2, cG, cU, cPm, cPr, cFt, cWd, cUg, cD, cB, cGB, cT].forEach(function (c) { c.clear(); });
     checkAll();
   }

@@ -16,6 +16,15 @@
      });
      steps.done()   steps.reset()
    say is a key in the strings files; tex is LaTeX drawn by KaTeX (D28).
+
+   TRY FIRST, THEN THE STEPS: the student answers a box with no formula beside it.
+   After two wrong answers the steps open, and after «فهمت» the box is empty for a new try.
+     var coach = PL.Coach(document.getElementById('ftSteps'), {
+       id: 'p101lab02-ft', input: inputElement, box: checkedBox,     // box: from PL.Check
+       ready: function () { return true; },  // optional: false = this answer does not count as a try
+       steps: function () { return [ … ]; }  // as above; made when they open
+     });
+     coach.update()  after every change    coach.open()    coach.done()  «فهمت» was pressed    coach.reset()
    ============================================================ */
 (function () {
   'use strict';
@@ -64,4 +73,31 @@
   };
   // The operation applied to both sides, in the step colour (same orange in every display mode)
   PL.Steps.op = function (s) { return '\\textcolor{#E0702A}{' + s + '}'; };
+
+  PL.Coach = function (host, o) {
+    var KEY = 'physicslab.steps.' + o.id + '-tries', LIMIT = 2, n = 0, last = '', st = null;
+    try { n = +localStorage.getItem(KEY) || 0; } catch (e) {}
+    function save() { try { if (n) localStorage.setItem(KEY, String(n)); else localStorage.removeItem(KEY); } catch (e) {} }
+    function open() { return n >= LIMIT; }
+    function ready() { return !o.ready || o.ready(); }
+    function update() {
+      var show = open() && ready();
+      host.hidden = !show;
+      if (show && !st) st = PL.Steps(host, {
+        id: o.id, steps: o.steps(),
+        onDone: function () { if (!o.box.ok()) { o.box.clear(); o.input.focus(); } last = ''; if (o.onChange) o.onChange(); }
+      });
+    }
+    // a try is an answer the student finished: Enter, or leaving the box
+    o.input.addEventListener('change', function () {
+      var v = o.input.value.trim();
+      if (!v || v === last || !ready() || o.box.ok()) return;
+      last = v; n++; save(); update(); if (o.onChange) o.onChange();
+    });
+    update();
+    return {
+      update: update, open: open, done: function () { return !!st && st.done(); },
+      reset: function () { n = 0; last = ''; save(); if (st) { st.reset(); st = null; } host.innerHTML = ''; host.hidden = true; }
+    };
+  };
 })();
