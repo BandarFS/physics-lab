@@ -262,9 +262,29 @@
   var cAn = check('an', function () { return 10000; }, function () { return 0.5; });
   var cAt = check('at', function () { return q4ok() && cAn.ok() ? 10000 / cRs.value() : NaN; }, rel([0.06, 0.02]));
   function q7ok() { return cAn.ok() && cAt.ok(); }
+  // No formula beside the boxes: two tries, then the steps, then a new try
+  var LAW_R = 'R_s = \\dfrac{N}{t}';
+  var coachN = PL.Coach($('anSteps'), { id: V + '-an', input: $('an'), box: cAn, onChange: function () { checkAll(); }, steps: function () {
+    return [
+      { say: 'lab02.n0', tex: '\\dfrac{\\sqrt{N}}{N} = 0.01' },
+      { say: 'lab02.n1', tex: '\\dfrac{\\cancel{\\sqrt{N}}}{\\cancel{\\sqrt{N}}\\,\\sqrt{N}} = \\dfrac{1}{\\sqrt{N}} = 0.01' },
+      { say: 'lab02.n2', tex: '\\sqrt{N} = \\dfrac{1}{0.01} = 100' },
+      { say: 'lab02.n3', tex: 'N = (100)^{2} = \\;?' }
+    ];
+  } });
+  var coachS = PL.Coach($('atSteps'), { id: V + '-at', input: $('at'), box: cAt, onChange: function () { checkAll(); },
+    ready: function () { return q4ok() && cAn.ok(); }, steps: function () {
+      return [
+        { say: 'lab02.n4', tex: LAW_R },
+        { say: 'lab02.n5', tex: OP('t \\times') + ' R_s = ' + OP('\\cancel{t} \\times') + ' \\dfrac{N}{\\cancel{t}} \\;\\Rightarrow\\; R_s\\,t = N' },
+        { say: 'lab02.n6', tex: '\\dfrac{\\cancel{R_s}\\,t}{' + OP('\\cancel{R_s}') + '} = \\dfrac{N}{' + OP('R_s') + '} \\;\\Rightarrow\\; \\boxed{t = \\dfrac{N}{R_s}}' },
+        { say: 'lab02.n7', tex: 't = \\dfrac{10000}{' + typedText('rs') + '} = \\;?' }
+      ];
+    } });
   function q7feedback() {
-    if (cAn.filled() && !cAn.ok()) return fb('fb7', 'lab02.fbAn');
-    if (cAt.filled() && !cAt.ok()) return fb('fb7', q4ok() ? 'lab02.fbAt' : 'lab02.fbAtNeed');
+    coachN.update(); coachS.update();
+    fb('fb7n', cAn.ok() ? 'lab02.fbAnOk' : cAn.filled() ? coachN.say('lab02.fbAn') : null, cAn.ok());
+    if (cAt.filled() && !cAt.ok()) return fb('fb7', !q4ok() ? 'lab02.fbAtNeed' : cAn.ok() ? coachS.say('lab02.fbAt') : null);
     fb('fb7', q7ok() ? 'lab02.fbAppOk' : null, true, { t: PL.iso(PL.fmt(cAt.value(), 2) + ' s') });
   }
 
@@ -453,7 +473,10 @@
         { title: 'lab.rDiscuss', marks: 2, items: [{ ask: disc }] },
         { title: 'lab.rApply', marks: 1, items: [
           { text: 'lab02.app' },
-          { eq: function () { return ['N = (100)^2 = 10000 \\qquad t = \\dfrac{N}{R_s} = \\dfrac{10000}{' + typedText('rs') + '} = ' + typedText('at') + '\\ \\mathrm{s}']; } }] },
+          { text: 'lab02.rLawN' },
+          { eq: function () { return ['\\dfrac{\\sqrt{N}}{N} = \\dfrac{1}{\\sqrt{N}} = 0.01 \\;\\Rightarrow\\; \\sqrt{N} = 100 \\;\\Rightarrow\\; N = (100)^2 = 10000']; } },
+          { text: 'lab02.rLawT' },
+          { eq: function () { return [LAW_R + ' \\;\\Rightarrow\\; R_s\\,t = N \\;\\Rightarrow\\; t = \\dfrac{N}{R_s}', 't = \\dfrac{10000}{' + typedText('rs') + '} = ' + typedText('at') + '\\ \\mathrm{s}']; } }] },
         { title: 'lab.rConclusion', marks: 1, items: [{ ask: conc }] },
         { title: 'lab.rAdvanced', marks: '+1', advanced: true, items: [
           { block: 'lab02.advTau', items: [{ table: t3, below: 'lab02.tab3' },
@@ -481,7 +504,7 @@
     filled = false; try { localStorage.removeItem(FILL); } catch (e) {}
     quiet = true; t1.clear(); t3.clear(); t4.clear(); quiet = false;
     h1.clear(); h2.clear(); pred.unlock(); disc.clear(); conc.clear(); lastOp = null;
-    ALL.forEach(function (c) { c.clear(); });
+    ALL.forEach(function (c) { c.clear(); }); coachN.reset(); coachS.reset();
     refresh();
   }
   ready = true;

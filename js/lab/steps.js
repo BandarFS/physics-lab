@@ -26,6 +26,7 @@
        steps: function () { return [ … ]; }  // as above; made when they open
      });
      coach.update()  after every change    coach.open()    coach.done()  «فهمت» was pressed    coach.reset()
+     coach.say(key)  the words for a wrong answer: your first hint (key), then "follow the steps", then "check the sum"
    ============================================================ */
 (function () {
   'use strict';
@@ -103,6 +104,7 @@
     update();
     return {
       update: update, open: open, done: function () { return !!st && st.done(); },
+      say: function (first) { return !(open() && ready()) ? first : st && st.done() ? 'lab.cAfter' : 'lab.cSteps'; },
       reset: function () { n = 0; last = ''; save(); if (st) { st.reset(); st = null; } host.innerHTML = ''; host.hidden = true; }
     };
   };

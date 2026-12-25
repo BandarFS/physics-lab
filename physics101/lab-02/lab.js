@@ -202,9 +202,7 @@
         { say: 'f02.wd2', tex: 'y = \\tfrac{1}{2} \\times 9.81 \\times (' + wellT() + ')^{2} = \\;?' }
       ];
     } });
-  function hint(id, coach, first) {
-    fb(id, !coach.open() ? first : coach.done() ? 'f02.fbAfter' : 'f02.fbSteps', false);
-  }
+  function hint(id, coach, first) { fb(id, coach.say(first), false); }
   function q6ok() { return cFt.ok() && cWd.ok(); }
   function q6feedback() {
     coachT.update(); coachY.update();
