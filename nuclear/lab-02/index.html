@@ -304,9 +304,28 @@
       </div>
 
       <div class="lab-q" aria-labelledby="h-q6">
-        <h3 class="lab-qh" id="h-q6"><span class="pl-dot" data-done="q6"></span><span data-i18n="lab02.q6H">6. الاستنتاج</span></h3>
-        <div id="cer"></div>
-        <p class="pl-hint" id="q6Msg" data-i18n="lab02.q6Need"></p>
+        <h3 class="lab-qh" id="h-q6"><span class="pl-dot" data-done="q6"></span><span data-i18n="lab02.q6H">6. المناقشة</span></h3>
+        <p class="pl-hint" id="q6Lock" data-i18n="lab02.q6Lock"></p>
+        <div id="q6b" hidden>
+          <p data-i18n-html="lab02.uText"></p>
+          <p class="lab-line"><b id="uVal"></b></p>
+          <div id="disc" class="lab-gap"></div>
+          <p class="pl-hint" id="q6Msg" data-i18n="lab02.q6Need"></p>
+        </div>
+      </div>
+
+      <div class="lab-q" aria-labelledby="h-q7">
+        <h3 class="lab-qh" id="h-q7"><span class="pl-dot" data-done="q7"></span><span data-i18n="lab02.q7H">7. تطبيق: كم نعدّ؟</span></h3>
+        <p data-i18n-html="lab02.app"></p>
+        <div class="lab-line"><span>N =</span><input class="pl-box" id="an" aria-label="counts needed"></div>
+        <div class="lab-line"><span>t = N ÷ R<sub>s</sub> =</span><input class="pl-box" id="at" aria-label="time needed"><span>s</span></div>
+        <p class="pl-fb" id="fb7" aria-live="polite"></p>
+      </div>
+
+      <div class="lab-q" aria-labelledby="h-q8">
+        <h3 class="lab-qh" id="h-q8"><span class="pl-dot" data-done="q8"></span><span data-i18n="lab02.q8H">8. الاستنتاج</span></h3>
+        <div id="conc"></div>
+        <p class="pl-hint" id="q8Msg" data-i18n="lab02.q8Need"></p>
       </div>
     </section>
 
@@ -315,6 +334,13 @@
       <h2 class="lab-h" id="h-quiz"><span data-i18n="lab02.quizH">اختبر نفسك</span> <span class="lab-tag" data-i18n="lab02.advTag">اختياري</span></h2>
       <p class="pl-hint" data-i18n="lab02.quizHelp"></p>
       <div id="quiz" class="lab-gap"></div>
+    </section>
+
+    <hr class="lab-sep">
+    <section aria-labelledby="h-rep">
+      <h2 class="lab-h" id="h-rep" data-i18n="lab02.repH">التقرير</h2>
+      <p class="pl-hint" id="repLock" data-i18n="lab02.repLock"></p>
+      <div id="report" hidden></div>
     </section>
 
     <hr class="lab-sep lab-sep-big">
@@ -360,15 +386,13 @@
           <div class="lab-line"><span>u(R<sub>net</sub>) =</span><input class="pl-box" id="un" aria-label="uncertainty of net rate"><span>s⁻¹</span></div>
           <p class="pl-fb" id="fbU" aria-live="polite"></p>
         </div>
+
+        <h3 class="lab-sub" data-i18n="lab02.repAdvH">التقرير مع المستوى المتقدم</h3>
+        <p class="pl-hint" id="repAdvLock" data-i18n="lab02.repAdvLock"></p>
+        <div id="reportAdv" hidden></div>
       </div>
     </details>
 
-    <hr class="lab-sep">
-    <section aria-labelledby="h-rep">
-      <h2 class="lab-h" id="h-rep" data-i18n="lab02.repH">التقرير</h2>
-      <p class="pl-hint" id="repLock" data-i18n="lab02.repLock"></p>
-      <div id="report" hidden></div>
-    </section>
   </article>
 </main>
 

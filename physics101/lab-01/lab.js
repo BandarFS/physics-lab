@@ -1,7 +1,7 @@
 /* ============================================================
    03.1.01 Physics 101, Lab 01: Is this gold? (Measurement and uncertainty)
    The clean lab template (D35–D39), short version (2026-12-25): one question
-   leads the page, 5 readings, 3 checked questions. The instruments only
+   leads the page, 5 readings, 6 short questions. The instruments only
    measure; the STUDENT works out every number, and the page checks it.
      1. PL.Identity      start with the student ID (D15) → seed
      2. the piece        a gold-coloured cylinder made from the seed: its metal, size, zero errors, mass
@@ -11,7 +11,8 @@
      6. PL.Check/PL.Done answer boxes and the circle beside each question
      7. PL.Steps         the density derivation with «التالي» (D36)
      8. PL.RampPanel     advanced: hand stopwatch against the digital timer (js/engines/ramp.js)
-     9. PL.Ask / PL.Quiz / PL.Report   conclusion, test yourself (optional), report (D25)
+     9. PL.Ask / PL.Quiz / PL.Report   discussion, conclusion, test yourself (optional), report (D60),
+        made twice: without and with the advanced part
    Basic level: uncertainty = least count. s, s/√n and propagation are advanced only.
    ⚠️ VERIFY: accepted densities and the size of the piece. See 03.1.01.
    ============================================================ */
@@ -195,9 +196,26 @@
     }
     fb('fb3', null);
   }
+
+  /* ---------- Question (d): discussion. (e): a gold bar. (f): conclusion ---------- */
+  // Relative uncertainty of the density from the least counts; D counts twice because it is squared
+  function relU() { return Math.sqrt(Math.pow(0.01 / obj.m, 2) + Math.pow(2 * LC.Dm / corr('Dm'), 2) + Math.pow(LC.L / corr('L'), 2)); }
+  function rhoU() { return Math.max(0.01, cRho.value() * relU()); }
+  function wrote(ask) { return ask.items().every(function (x) { return x.a.length >= 10; }); }
+  var disc = PL.Ask($('disc'), { id: V + '-disc', items: [{ q: 'm01.e1' }, { q: 'm01.e2' }] });
   var cer = PL.Ask($('cer'), { id: V + '-cer', items: [{ q: 'm01.c1', rows: 3 }] });
+  $('disc').addEventListener('input', on);
   $('cer').addEventListener('input', on);
-  function q3ok() { return solved() && cer.items()[0].a.length >= 10; }
+  var cBar = PL.Check($('bv'), { id: V + '-bar', want: function () { return 1000 / RHO.Au; }, tol: near(0.6), onChange: on });
+  function q4ok() { return solved() && wrote(disc); }
+  function showU() {
+    var open = solved(); $('q4b').hidden = !open; $('q4Lock').hidden = open;
+    if (!open) return;
+    var r = cRho.value(), u = +rhoU().toFixed(2);
+    $('uVal').textContent = 'ρ = ' + r.toFixed(2) + ' ± ' + u.toFixed(2) + ' g/cm³';
+    $('uRange').textContent = PL.t('m01.uRange', { a: PL.iso((r - u).toFixed(2)), b: PL.iso((r + u).toFixed(2) + ' g/cm³') });
+  }
+  function q5feedback() { fb('fb5', cBar.filled() ? (cBar.ok() ? 'm01.fbBarOk' : 'm01.fbBar') : null, cBar.ok()); }
 
   /* ---------- Test yourself: optional, no circle, does not hold back the report ---------- */
   var quiz = PL.Quiz($('quiz'), {
@@ -208,7 +226,7 @@
 
   /* ---------- Advanced (a): propagation; can the density separate gold from tungsten? ---------- */
   var cRel = PL.Check($('rel'), { id: V + '-rel', want: function () {
-    return q2ok() ? Math.sqrt(Math.pow(0.01 / obj.m, 2) + Math.pow(2 * LC.Dm / corr('Dm'), 2) + Math.pow(LC.L / corr('L'), 2)) : NaN; }, tol: rel(0.05), onChange: on });
+    return q2ok() ? relU() : NaN; }, tol: rel(0.05), onChange: on });
   var cUg = PL.Check($('ug'), { id: V + '-ug', want: function () { return cRel.ok() ? RHO.Au * cRel.value() : NaN; }, tol: rel(0.05), onChange: on });
   var cSep = PL.Check($('sep'), { id: V + '-sep', want: function () { return cUg.ok() ? (cUg.value() < RHO.Au - RHO_W ? 'yes' : 'no') : NaN; }, onChange: on });
   function a1ok() { return cRel.ok() && cUg.ok() && cSep.ok(); }
@@ -227,11 +245,12 @@
   var cSE = PL.Check($('se5'), { id: V + '-se5', want: function () { return cS.ok() ? cS.value() / Math.sqrt(5) : NaN; },
     tol: function (w) { return Math.max(0.0005, Math.abs(w) * 0.02); }, onChange: on });
   var cU5 = PL.Check($('u5'), { id: V + '-u5', want: function () { return cSE.ok() ? Math.max(cSE.value(), LC.Dm) : NaN; }, tol: near(0.0005), onChange: on });
+  function a2ok() { return cS.ok() && cSE.ok() && cU5.ok(); }
   function a2feedback() {
     if (cS.filled() && !cS.ok()) return fb('fbA2', 'm01.fbS');
     if (cSE.filled() && !cSE.ok()) return fb('fbA2', 'm01.fbSE');
     if (cU5.filled() && !cU5.ok()) return fb('fbA2', 'm01.fbU5');
-    fb('fbA2', cS.ok() && cSE.ok() && cU5.ok() ? 'm01.fbA2Ok' : null, true);
+    fb('fbA2', a2ok() ? 'm01.fbA2Ok' : null, true);
   }
 
   /* ---------- Advanced (c): hand stopwatch against the digital timer, on a slow ramp ---------- */
@@ -284,14 +303,15 @@
   function allBoxes() {
     var list = [];
     QTY.forEach(function (q) { list.push(q1[q.k].x, q1[q.k].u); });
-    return list.concat([cDcm, cLcm, cVol, cRho, cUn, cMetal, cPm, cPr, cRel, cUg, cSep, cS, cSE, cU5]);
+    return list.concat([cDcm, cLcm, cVol, cRho, cUn, cMetal, cPm, cPr, cBar, cRel, cUg, cSep, cS, cSE, cU5]);
   }
   function checkAll() {
     if (!ready) return;
     allBoxes().forEach(function (c) { c.test(); });
-    q1feedback(); q2feedback(); q3feedback(); a1feedback(); a2feedback();
-    var read = allRead(), d1 = q1ok(), d2 = q2ok(), d3 = q3ok();
-    PL.Done('q1', d1); PL.Done('q2', d2); PL.Done('q3', d3);
+    q1feedback(); q2feedback(); q3feedback(); showU(); q5feedback(); a1feedback(); a2feedback();
+    var read = allRead(), d1 = q1ok(), d2 = q2ok(), ok = [d1, d2, solved(), q4ok(), cBar.ok(), wrote(cer)];
+    ok.forEach(function (d, i) { PL.Done('q' + (i + 1), d); });
+    $('q4Msg').hidden = ok[3]; $('q6Msg').hidden = ok[5];
     $('q1Msg').hidden = read; $('q1Box').hidden = !read;
     QTY.forEach(function (q) { q1[q.k].xt.textContent = read ? q.x().toFixed(2) : ''; q1[q.k].zt.textContent = read ? q.z().toFixed(2) : ''; });
     var open2 = d1 && der.done();
@@ -301,47 +321,70 @@
     var named = d2 && cMetal.ok(); $('pdBox').hidden = !named;
     if (named) { var a = RHO[obj.metal].toFixed(2); $('pdA').textContent = 'PD = | ' + a + ' −'; $('pdB').textContent = '| ÷ ' + a + ' × 100 ='; }
     $('a1Box').hidden = !d2; $('a1Lock').hidden = d2;
-    var all = d1 && d2 && d3;
+    var all = ok.every(Boolean), adv = all && a1ok() && a2ok();
     $('report').hidden = !all; $('repLock').hidden = all;
+    $('reportAdv').hidden = !adv; $('repAdvLock').hidden = adv;
   }
 
-  /* ---------- The report (D25 order) ---------- */
-  function resultLines() {
-    var out = [];
-    if (q1ok()) QTY.forEach(function (q) { out.push([PL.t('m01.res' + q.k), corr(q.k).toFixed(2) + ' ± ' + LC[q.k].toFixed(2) + ' mm']); });
-    out.push([PL.t('m01.resM'), obj.m.toFixed(2) + ' ± 0.01 g']);
-    if (q2ok()) {
-      out.push([PL.t('m01.resV'), PL.fmt(cVol.value(), 4) + ' cm³']);
-      out.push([PL.t('m01.resRho'), PL.fmt(cRho.value(), 4) + ' g/cm³']);
-    }
-    if (solved()) {
-      out.push([PL.t('m01.resMetal'), PL.t('m01.m' + obj.metal)]);
-      out.push([PL.t('m01.resAcc'), RHO[obj.metal].toFixed(2) + ' g/cm³']);
-      out.push([PL.t('m01.resPd'), PL.fmt(cPr.value(), 2) + ' %']);
-    }
-    if (a1ok()) out.push([PL.t('m01.resU'), 'ρ = ' + PL.fmtU(cRho.value(), cRho.value() * cRel.value()) + ' g/cm³']);
-    return out.concat(handLines());
+  /* ---------- The report: the scientific template (D60) ---------- */
+  var GCC = '\\ \\mathrm{g/cm^3}';
+  function piece() {
+    return '<svg viewBox="0 0 250 120" font-size="13" font-family="IBM Plex Sans Arabic, sans-serif"><path d="M60 30H190A11 26 0 0 1 190 82H60" fill="#EBC761" stroke="#8A6116"/><ellipse cx="60" cy="56" rx="11" ry="26" fill="#F7DE8C" stroke="#8A6116"/>' +
+      '<path d="M60 100H190M60 95v10M190 95v10M30 30V82M25 30h10M25 82h10" stroke="#2457D6" fill="none"/><g fill="#2457D6" font-style="italic" text-anchor="middle"><text x="125" y="116">L</text><text x="16" y="61">D</text></g><text x="125" y="61" fill="#222" font-style="italic" text-anchor="middle">m</text></svg>';
   }
-  PL.Report($('report'), {
-    labId: LAB,
-    title: 'm01.reportTitle',
-    practice: function (exportId) { return who.practice(exportId); },
-    sections: [
-      { title: 'lab.rAim', items: [{ text: 'm01.goal' }] },
-      { title: 'lab.rPred', items: [{ lines: function () { return [[null, PL.t('m01.rGuess') + ': ' + guessText()]]; } }] },
-      { title: 'lab.rTheory', items: [{ text: 'm01.rTh' }] },
-      { title: 'lab.rProc', items: [{ text: 'm01.equip' }, { list: ['m01.s1', 'm01.s2', 'm01.s3'] }] },
-      { title: 'lab.rData', items: [{ table: t1, caption: 'm01.t1' }, { table: t2, caption: 'm01.t2' }, { table: t3, caption: 'm01.t3' }] },
-      { title: 'lab.rAnalysis', items: [{ ask: askB, caption: 'm01.a3H' }] },
-      { title: 'lab.rResult', items: [{ lines: resultLines }] },
-      { title: 'lab.rCER', items: [{ ask: cer }] },
-      { title: 'lab.rQuiz', items: [{ quiz: quiz }] }
-    ]
-  });
+  function val(k) { return corr(k).toFixed(2) + ' ± ' + LC[k].toFixed(2) + ' mm'; }
+  function report(host, advanced) {
+    PL.Report($(host), {
+      labId: LAB, brand: 'm01.brand', title: 'm01.h1', marks: 10, advanced: advanced, make: advanced ? 'lab.rMakeAdv' : null,
+      practice: function (exportId) { return who.practice(exportId); },
+      sections: [
+        { title: 'lab.rIntro', items: [
+          { label: 'm01.wAim', text: 'm01.rAim' }, { label: 'm01.wTheory', text: 'm01.rTh' }, { label: 'm01.wPred', text: guessText }] },
+        { title: 'lab.rMethod', items: [{ two: [[{ text: 'm01.rMethod' }], [{ fig: piece, below: 'm01.fig' }]] }] },
+        { title: 'lab.rFindings', items: [
+          { block: 'm01.b1', marks: 2, items: [{ table: t1, below: 'm01.tab1' }, { table: t2, below: 'm01.tab2' }] },
+          { block: 'm01.b2', marks: 1, items: [{ lines: function () {
+            return [[PL.t('m01.rL'), val('L')], [PL.t('m01.rDv'), val('Dv')], [PL.t('m01.rDm'), val('Dm')], [PL.t('m01.rM'), obj.m.toFixed(2) + ' ± 0.01 g']];
+          } }] },
+          { block: 'm01.b3', marks: 2, items: [
+            { eq: function () {
+              return ['V = \\dfrac{\\pi D^2 L}{4} = \\dfrac{\\pi \\times (' + $('dcm').value.trim() + ')^2 \\times ' + $('lcm').value.trim() + '}{4} = ' + $('vol').value.trim() + '\\ \\mathrm{cm^3}',
+                '\\rho = \\dfrac{m}{V} = \\dfrac{' + obj.m.toFixed(2) + '}{' + $('vol').value.trim() + '} = ' + $('rho').value.trim() + GCC];
+            } },
+            { key: function () { return '\\rho = ' + cRho.value().toFixed(2) + ' \\pm ' + rhoU().toFixed(2) + GCC; }, note: 'm01.uNote' }] },
+          { block: 'm01.b4', marks: 1, items: [
+            { text: function () { return PL.t('m01.rMetal', { m: PL.t('m01.m' + obj.metal), a: PL.iso(RHO[obj.metal].toFixed(2) + ' g/cm³') }); } },
+            { eq: function () {
+              var a = RHO[obj.metal].toFixed(2);
+              return ['\\dfrac{|\\,' + a + ' - ' + $('pm').value.trim() + '\\,|}{' + a + '} \\times 100\\% = ' + $('pr').value.trim() + '\\%'];
+            } }] }] },
+        { title: 'lab.rDiscuss', marks: 2, items: [{ ask: disc }] },
+        { title: 'lab.rApply', marks: 1, items: [
+          { text: 'm01.bar' },
+          { eq: function () { return ['V = \\dfrac{m}{\\rho} = \\dfrac{1000}{19.32} = ' + $('bv').value.trim() + '\\ \\mathrm{cm^3}']; } }] },
+        { title: 'lab.rConclusion', marks: 1, items: [{ ask: cer }] },
+        { title: 'lab.rAdvanced', marks: '+1', advanced: true, items: [
+          { block: 'm01.a1H', items: [
+            { eq: function () {
+              return ['\\dfrac{u(\\rho)}{\\rho} = \\sqrt{\\left(\\tfrac{0.01}{' + obj.m.toFixed(2) + '}\\right)^2 + \\left(2 \\times \\tfrac{0.01}{' + corr('Dm').toFixed(2) + '}\\right)^2 + \\left(\\tfrac{0.02}{' + corr('L').toFixed(2) + '}\\right)^2} = ' + $('rel').value.trim(),
+                'u(\\rho_{\\mathrm{Au}}) = 19.32 \\times ' + $('rel').value.trim() + ' = ' + $('ug').value.trim() + GCC];
+            } },
+            { text: function () { return PL.t(cSep.value() === 'yes' ? 'm01.rSepYes' : 'm01.rSepNo'); } }] },
+          { block: 'm01.a2H', items: [
+            { text: function () { return PL.t('m01.a2Do') + ' ' + PL.iso(obj.five.map(function (x) { return x.toFixed(2); }).join(', ')); } },
+            { eq: function () {
+              return ['s = ' + $('s5').value.trim() + '\\ \\mathrm{mm} \\qquad \\dfrac{s}{\\sqrt{5}} = ' + $('se5').value.trim() + '\\ \\mathrm{mm} \\qquad u = ' + $('u5').value.trim() + '\\ \\mathrm{mm}'];
+            } }] },
+          { block: 'm01.a3H', when: handStats, items: [{ table: t3, below: 'm01.tab3' }, { lines: handLines }, { ask: askB }] }] }
+      ]
+    });
+  }
+  report('report', false);
+  report('reportAdv', true);
 
   // A new ID means a new piece: clear the readings, the guess and every answer
   function startOver() {
-    t1.clear(); t2.clear(); t3.clear(); setGuess(''); cer.clear(); askB.clear();
+    t1.clear(); t2.clear(); t3.clear(); setGuess(''); disc.clear(); cer.clear(); askB.clear();
     try { localStorage.removeItem('physicslab.' + V + '.locked'); } catch (e) {}
     vern.reset(); mic.reset(); showGuess();
     allBoxes().forEach(function (c) { c.clear(); });

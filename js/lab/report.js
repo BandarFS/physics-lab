@@ -32,10 +32,12 @@
        { block: 'f02.w31', marks: 1, items: [ … ] } a titled part with a box for the marks, kept on one page
        { fig: function () { return '<svg …>'; }, below: 'f02.fig1' }   a drawing, caption under it
        { graph: g1, below: 'f02.fig2' }            caption under the graph
+       { hist: h1, stats: false }                  the histogram without its lines of statistics
        { two: [ [items], [items] ] }               two columns
        { eq: function () { return ['g = 2m = …']; } }   lines of LaTeX, one box each
        { key: function () { return 'g = …'; }, note: '…' }   the main result, framed
        { ask: cer, only: [0, 1] }                  some of the written answers
+       when: function () { return …; }             on any item: leave it out unless this is true
      A section may have marks: 2, and advanced: true (printed only when the
      report was made with { advanced: true }, the button inside the advanced part).
      o.marks: 10 adds the total box and lines for the supervisor's notes.
@@ -266,6 +268,7 @@
 
     /* ---------- one item of a D25 report part ---------- */
     function item(box, it) {
+      if (it.when && !it.when()) return;
       if (it.block) {
         var b = PL.el('div', 'pr-block');
         b.appendChild(titled('h3', PL.t(it.block), it.marks));
@@ -327,8 +330,10 @@
         else {
           var hi = PL.el('img', 'pr-graph pr-hist'); hi.src = it.hist.image(); hi.alt = PL.t('lab.hAria');
           box.appendChild(hi);
-          var v = it.hist.verdict();
-          lines(box, it.hist.lines().concat([[null, PL.t(v.key, { k: PL.iso(PL.fmt(v.k, 2)) })]]));
+          if (it.stats !== false) {
+            var v = it.hist.verdict();
+            lines(box, it.hist.lines().concat([[null, PL.t(v.key, { k: PL.iso(PL.fmt(v.k, 2)) })]]));
+          }
         }
       }
       if (it.lines) { var L = it.lines(); if (L.length) lines(box, L); }
