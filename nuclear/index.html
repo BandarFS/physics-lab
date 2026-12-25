@@ -41,24 +41,65 @@
     <p class="lead fx2" data-i18n="nuc.lead">17 درسًا و10 تجارب، من بنية النواة إلى الإشعاع في بيئتنا. نبدأ بمستوى Halliday وSerway، ثم نتبع ترتيب كتاب Krane.</p>
     <div class="actions fx2"><a class="btn btn-primary" href="lesson-01/" data-i18n="nuc.start">ابدأ الدرس الأول</a></div>
   </section>
-  <!-- Try it yourself: radioactive decay demo (moved here from the home page, D22) -->
-  <section id="sim" class="sec sim-band">
-    <div class="wrap">
-      <p class="kicker" data-i18n="home.simKicker">جرّب بنفسك</p>
-      <h2 data-i18n="home.simTitle">كل نواة تتحلّل وحدها بلا موعد، لكن المجموع منتظم.</h2>
-      <p class="lead" data-i18n="home.simLead">لا أحد يعرف متى تتحلّل نواة بعينها، لكن عدد الأنوية الباقية يتبع قانونًا أسّيًا. غيّر عمر النصف وشاهد.</p>
-      <p class="sim-eq"><span class="ltr math">N(t) = N₀ e<sup>−λt</sup> ,&nbsp; λ = ln2 / T½</span></p>
-      <div class="sim-box">
-        <canvas id="decay-canvas" role="img" data-i18n-attr="aria-label:home.canvasAria" aria-label="محاكاة تحلّل 400 نواة مع منحنى عددها مع الزمن"></canvas>
-      </div>
-      <div class="sim-controls">
-        <button id="decay-play" class="btn btn-sim" type="button">ابدأ</button>
-        <button id="decay-reset" class="btn btn-sim-ghost" type="button" data-i18n="home.reset">من جديد</button>
-        <label class="sim-slider">
-          <span><span data-i18n="home.halfLabel">عمر النصف T½</span>: <span class="ltr sim-value"><span id="decay-half-out">3</span> s</span></span>
-          <input id="decay-half" type="range" min="1" max="8" step="0.5" value="3">
-        </label>
-      </div>
+  <!-- «Try before you start»: one question per part of the course; each card names the lesson that explains it -->
+  <section id="try" class="sec try">
+    <div class="wrap nuc-wrap">
+      <h2 class="try-title" data-i18n="nuc.tryTitle">جرّب قبل أن تبدأ</h2>
+      <p class="try-sub" data-i18n="nuc.trySub">سؤالان قصيران. خمّن أولًا ثم شاهد الجواب.</p>
+
+      <!-- Card 1: nuclear structure -->
+      <article class="try-card">
+        <p class="kicker" data-i18n="nuc.g0">أ. بنية النواة</p>
+        <h3 data-i18n="nuc.try1q">لو كبّرنا الذرة حتى صارت بحجم ملعب كرة قدم كامل، فكم يصير حجم النواة؟</h3>
+        <div class="try-options" data-try="try1" data-answer="2">
+          <button type="button" class="btn btn-ghost" aria-pressed="false" data-i18n="nuc.try1a">كرة قدم</button>
+          <button type="button" class="btn btn-ghost" aria-pressed="false" data-i18n="nuc.try1b">كرة تنس</button>
+          <button type="button" class="btn btn-ghost" aria-pressed="false" data-i18n="nuc.try1c">حبة بازلاء أو أصغر</button>
+        </div>
+        <div id="try1" class="try-reveal" hidden>
+          <p class="try-verdict" role="status"></p>
+          <svg class="try-stadium" viewBox="0 0 400 260" role="img" data-i18n-attr="aria-label:nuc.try1aria" aria-label="ملعب كرة قدم ينوب عن الذرة، وفي وسطه نقطة صغيرة هي النواة">
+            <rect x="4" y="4" width="392" height="252" rx="120" class="st-stand"/>
+            <rect x="80" y="54" width="240" height="152" class="st-pitch"/>
+            <path d="M200 54V206M80 95h36v70H80M320 95h-36v70h36" class="st-line"/>
+            <circle cx="200" cy="130" r="30" class="st-line"/>
+            <circle cx="200" cy="130" r="3" class="st-nucleus"/>
+          </svg>
+          <p class="try-note" data-i18n="nuc.try1note">النقطة مكبّرة حتى تراها.</p>
+          <p data-i18n="nuc.try1ans">إذا كان عرض الملعب بمدرجاته نحو 200 m، فالنواة في وسطه لا تزيد على 1 cm تقريبًا. ومع ذلك تحمل أكثر من 99.9% من كتلة الذرة.</p>
+          <p class="try-where" data-i18n="nuc.try1where">تتعلمها في الدرس 01.</p>
+          <a class="btn btn-primary" href="lesson-01/" data-i18n="nuc.try1go">ادخل الذرة وشاهد بنفسك</a>
+        </div>
+      </article>
+
+      <!-- Card 2: decay (the simulation is js/demo-decay.js) -->
+      <article class="try-card">
+        <p class="kicker" data-i18n="nuc.g1">ب. التحلّل والإشعاع</p>
+        <h3 data-i18n="nuc.try2q">أمامك 400 نواة مشعّة متماثلة. أيّها ستتحلّل الآن؟</h3>
+        <div class="try-options" data-try="try2" data-answer="2">
+          <button type="button" class="btn btn-ghost" aria-pressed="false" data-i18n="nuc.try2a">التي في الزاوية</button>
+          <button type="button" class="btn btn-ghost" aria-pressed="false" data-i18n="nuc.try2b">التي في الوسط</button>
+          <button type="button" class="btn btn-ghost" aria-pressed="false" data-i18n="nuc.try2c">لا يمكن أن نعرف</button>
+        </div>
+        <div id="try2" class="try-reveal" hidden>
+          <p class="try-verdict" role="status"></p>
+          <p data-i18n="nuc.try2ans">لا أحد يعرف أيّ نواة ستتحلّل، فلكل نواة باقية الاحتمال نفسه في كل ثانية. لكن عددها الكلي ينقص بانتظام. شغّل المحاكاة وشاهد.</p>
+          <div class="try-sim sim-band">
+            <div class="sim-box">
+              <canvas id="decay-canvas" role="img" data-i18n-attr="aria-label:home.canvasAria" aria-label="محاكاة تحلّل 400 نواة مع منحنى عددها مع الزمن"></canvas>
+            </div>
+            <div class="sim-controls">
+              <button id="decay-play" class="btn btn-sim" type="button">ابدأ</button>
+              <button id="decay-reset" class="btn btn-sim-ghost" type="button" data-i18n="home.reset">من جديد</button>
+              <label class="sim-slider">
+                <span><span data-i18n="home.halfLabel">عمر النصف T½</span>: <span class="ltr sim-value"><span id="decay-half-out">3</span> s</span></span>
+                <input id="decay-half" type="range" min="1" max="8" step="0.5" value="3">
+              </label>
+            </div>
+          </div>
+          <p class="try-where" data-i18n="nuc.try2where">تتعلمها في الدرس 07 (قريبًا).</p>
+        </div>
+      </article>
     </div>
   </section>
   <section class="sec band">
@@ -111,6 +152,7 @@
 <script src="../js/glass.js"></script>
 <script src="../js/motion.js"></script>
 <script src="../js/demo-decay.js"></script>
+<script src="try.js"></script>
 <script src="../js/pwa.js"></script>
 </body>
 </html>
