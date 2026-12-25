@@ -139,6 +139,10 @@
 
     'f02.advH': 'للمستوى المتقدم',
     'f02.advTag': 'اختياري',
+    'f02.ugH': 'من أين جاء عدم اليقين في g؟',
+    'f02.ug': '<p>في السؤال 5 أعطاك الموقع الرقم بعد ±. وهذه طريقته: يحسب أولًا عدم اليقين في <strong>الميل</strong> \\( u(m) \\) من بُعد نقاطك عن خطّك. وبما أن \\( g = 2m \\)، فإن \\( u(g) = 2\\,u(m) \\).</p><p>في <a href="../lesson-01/#adv">درس الرسم البياني</a> وجدت \\( u(m) \\) بأكثر خط ميلًا وأقل خط ميلًا. هنا يعطيك الموقع الرقم، لأن نقاطك قريبة جدًا من الخط، ويصعب أن ترى الخطين بالعين.</p>',
+    'f02.fbUg': 'اضرب عدم اليقين في الميل في 2.',
+    'f02.fbUgOk': 'صحيح، وهو الرقم الذي رأيته في السؤال 5 بعد التقريب: {r}.',
     'f02.dH1': 'ما هو تأخّر الإفلات δ؟',
     'f02.dIntro': '<p>المغناطيس الكهربائي لا يترك الكرة فورًا عند قطع التيار: بقايا المغنطة (residual magnetism) في الحديد تمسكها بضعة ملّي ثوانٍ. المؤقت بدأ العدّ، والكرة ما زالت معلّقة. لذلك كل زمن تقيسه أطول قليلًا من زمن السقوط الحقيقي:</p>\\[ t_{\\text{measured}} = t_{\\text{fall}} + \\delta \\]<p><strong>تشبيه:</strong> عدّاء يسمع صفارة البداية فيتأخر لحظة قبل أن يتحرك، وساعة الحكم تحسب هذه اللحظة من زمن السباق.</p><p>هذا التأخير يطيل كل الأزمنة، فيصغر الميل في رسم 1، وتخرج g أصغر قليلًا من الحقيقية.</p>',
     'f02.dH2': 'كيف نجد δ؟',
@@ -324,6 +328,10 @@
 
     'f02.advH': 'Advanced level',
     'f02.advTag': 'optional',
+    'f02.ugH': 'Where does the uncertainty of g come from?',
+    'f02.ug': '<p>In question 5 the site gave you the number after ±. This is how: it first works out the uncertainty of the <strong>slope</strong>, \\( u(m) \\), from how far your points lie from your line. Since \\( g = 2m \\), it follows that \\( u(g) = 2\\,u(m) \\).</p><p>In the <a href="../lesson-01/#adv">graphs lesson</a> you found \\( u(m) \\) from the steepest and the shallowest line. Here the site gives you the number, because your points lie so close to the line that the two lines are hard to tell apart by eye.</p>',
+    'f02.fbUg': 'Multiply the uncertainty of the slope by 2.',
+    'f02.fbUgOk': 'Correct, and it is the number you saw in question 5 after rounding: {r}.',
     'f02.dH1': 'What is the release delay δ?',
     'f02.dIntro': '<p>The electromagnet does not let go the instant the current is cut: residual magnetism in the iron holds the ball for a few milliseconds. The timer is already running while the ball still hangs. So every time you measure is a little longer than the true fall time:</p>\\[ t_{\\text{measured}} = t_{\\text{fall}} + \\delta \\]<p><strong>Analogy:</strong> a runner hears the starting whistle and hesitates a moment before moving; the referee’s clock counts that moment as part of the race.</p><p>The delay lengthens every time, so the slope of Graph 1 shrinks and g comes out a little too small.</p>',
     'f02.dH2': 'How do we find δ?',
