@@ -14,6 +14,9 @@
        // { key: 'tm', label: 'f02.colTm', input: true, check: function (r) { return mean; }, tol: function (w) { return 0.001; } }
        //   is a column the STUDENT works out (D39): the box turns green when right, red when wrong
        noAdd: true,                      // hide "add a row" (rows come from the apparatus)
+       // a measured column with redo: true gets a ↻ «أعد هذا القياس» button in every filled cell.
+       // It empties that cell (redoRow: true → removes the whole row), then calls onRedo(key, rowAsItWas).
+       noDel: true,                      // hide the × column
        rows: [],                         // starting rows (optional)
        minRows: 5,                       // empty rows shown so the student can type
        onChange: function (rows) { ... } // e.g. redraw the graph
@@ -60,7 +63,8 @@
     var tbl = PL.el('table', 'pl-table');
     var foot = PL.el('div', 'pl-tools');
     host.innerHTML = '';
-    host.appendChild(wrap); wrap.appendChild(tbl); host.appendChild(foot);
+    var hint = PL.el('p', 'pl-hint pl-redo-hint');
+    host.appendChild(wrap); wrap.appendChild(tbl); host.appendChild(hint); host.appendChild(foot);
 
     function show(c, v) {
       if (c.text) return v === undefined || v === null ? '' : String(v);
@@ -79,7 +83,7 @@
         if (c.unit) { th.appendChild(document.createElement('br')); th.appendChild(PL.el('span', 'ltr pl-unit', '(' + c.unit + ')')); }
         tr.appendChild(th);
       });
-      tr.appendChild(PL.el('th', 'pl-del-h'));
+      if (!opts.noDel) tr.appendChild(PL.el('th', 'pl-del-h'));
       head.appendChild(tr); tbl.appendChild(head);
 
       var body = PL.el('tbody');
@@ -92,6 +96,7 @@
           if (c.compute || !c.input) {
             td.className = 'is-calc';
             td.appendChild(PL.el('span', 'ltr', c.compute ? show(c, r[c.key]) : show(c, c.text ? raw[c.key] : PL.parse(raw[c.key]))));
+            if (c.redo && raw[c.key] !== undefined && raw[c.key] !== '') td.appendChild(redoButton(ri, c, raw));
           } else {
             var inp = PL.el('input');
             inp.type = 'text'; inp.inputMode = c.text ? 'text' : 'decimal'; inp.dir = 'ltr'; inp.autocomplete = 'off';
@@ -113,6 +118,7 @@
           }
           row.appendChild(td);
         });
+        if (opts.noDel) { body.appendChild(row); return; }
         var del = PL.el('td', 'pl-del'), b = PL.el('button', null, '×');
         b.type = 'button'; b.setAttribute('aria-label', PL.t('lab.tDelRow', { n: ri + 1 }));
         b.addEventListener('click', function () { data.splice(ri, 1); render(); changed(); });
@@ -120,7 +126,27 @@
         body.appendChild(row);
       });
       tbl.appendChild(body);
+      hint.textContent = PL.t('lab.redoHint');
+      hint.hidden = !tbl.querySelector('.pl-redo');
       renderTools();
+    }
+
+    // ↻ beside one reading: press twice, so a slip of the finger loses nothing
+    function redoButton(ri, c, raw) {
+      var b = PL.el('button', 'pl-redo', '↻'), sure = false, t = 0; b.type = 'button';
+      b.setAttribute('aria-label', PL.t('lab.redoOne') + ' ' + (ri + 1) + ' · ' + PL.t(c.label));
+      b.addEventListener('click', function () {
+        if (!sure) {
+          sure = true; b.textContent = PL.t('lab.redoOneSure'); b.classList.add('is-sure');
+          t = setTimeout(function () { sure = false; b.textContent = '↻'; b.classList.remove('is-sure'); }, 4000); return;
+        }
+        clearTimeout(t);
+        var was = Object.assign({}, raw);
+        if (opts.redoRow) data.splice(ri, 1); else raw[c.key] = '';
+        render(); changed();
+        if (opts.onRedo) opts.onRedo(c.key, was);
+      });
+      return b;
     }
 
     function mark(inp) {

@@ -42,6 +42,7 @@
     obj = { metal: metal, L: L0, D: D0, zv: zv, zm: zm, m: m, five: five };
     rp = PL.Ramp(PL.Rand(LAB + '|ramp|' + seed));
   }
+  PL.Redo($('redo'), { labId: LAB });
   var who = PL.Identity($('start'), {
     labId: LAB,
     onStart: function (seed, restart) {
@@ -58,7 +59,12 @@
   /* ---------- 3. The guess: one tap, locked at the first reading ---------- */
   var GKEY = 'physicslab.guess.' + V, guess = '';
   try { guess = localStorage.getItem(GKEY) || ''; } catch (e) {}
-  function started() { return t1.rows().length > 0 || t2.rows().length > 0; }
+  // the guess stays locked after the first reading, even if that reading is measured again
+  function started() {
+    var on = t1.rows().length > 0 || t2.rows().length > 0;
+    try { if (on) localStorage.setItem('physicslab.' + V + '.locked', '1'); else on = localStorage.getItem('physicslab.' + V + '.locked') === '1'; } catch (e) {}
+    return on;
+  }
   function setGuess(g) { guess = g; try { if (g) localStorage.setItem(GKEY, g); else localStorage.removeItem(GKEY); } catch (e) {} }
   function showGuess() {
     var box = $('guess'), lock = started(); box.innerHTML = '';
@@ -73,15 +79,16 @@
   function guessText() { return PL.t(guess === 'yes' ? 'm01.gYes' : guess === 'no' ? 'm01.gNo' : 'm01.gNone'); }
 
   /* ---------- 5. The tables: one row each, filled by the instruments ---------- */
-  function table(id, name, cols) {
+  function table(id, name, cols, again) {
     return PL.Table($(id), {
       id: V + '-' + name, noAdd: true,
-      columns: cols.map(function (c) { return { key: c[0], label: c[1], unit: 'mm', decimals: 2 }; }),
+      columns: cols.map(function (c) { return { key: c[0], label: c[1], unit: 'mm', decimals: 2, redo: true }; }),
+      onRedo: again,
       onChange: function () { if (ready) { showGuess(); checkAll(); } }
     });
   }
-  var t1 = table('t1', 'vernier', [['zero', 'm01.colZV'], ['L', 'm01.colL'], ['D', 'm01.colDv']]);
-  var t2 = table('t2', 'micrometer', [['zero', 'm01.colZM'], ['D', 'm01.colDm']]);
+  var t1 = table('t1', 'vernier', [['zero', 'm01.colZV'], ['L', 'm01.colL'], ['D', 'm01.colDv']], function (k) { vern.redo(k); PL.Redo.back($('vern')); });
+  var t2 = table('t2', 'micrometer', [['zero', 'm01.colZM'], ['D', 'm01.colDm']], function (k) { mic.redo(k); PL.Redo.back($('mic')); });
   function got(t, key) { var r = t.rows()[0]; return r ? r[key] : NaN; }
   function put(t, key, mm) { var r = t.raw()[0] || {}; r[key] = mm.toFixed(2); t.setRows([r]); }
   function allRead() { return ['zero', 'L', 'D'].every(function (k) { return PL.isNum(got(t1, k)); }) && PL.isNum(got(t2, 'zero')) && PL.isNum(got(t2, 'D')); }
@@ -229,10 +236,11 @@
 
   /* ---------- Advanced (c): hand stopwatch against the digital timer, on a slow ramp ---------- */
   var t3 = PL.Table($('t3'), {
-    id: V + '-hand', noAdd: true,
+    id: V + '-hand', noAdd: true, noDel: true, redoRow: true,
+    onRedo: function () { PL.Redo.back($('ramp')); },
     columns: [
       { key: 'n', label: 'm01.colN' },
-      { key: 'h', label: 'm01.colHand', unit: 's', decimals: 2 },
+      { key: 'h', label: 'm01.colHand', unit: 's', decimals: 2, redo: true },
       { key: 'e', label: 'm01.colDig', unit: 's', decimals: 3 },
       { key: 'd', label: 'm01.colDiff', unit: 's', compute: function (r) { return r.h - r.e; }, decimals: 2 }
     ],
@@ -241,7 +249,7 @@
   PL.RampPanel($('ramp'), {
     engine: { time: function (k) { return rp.time(k); }, get len() { return rp.len; }, get theta() { return rp.theta; } },
     onReading: function (r) {
-      t3.addRow({ n: t3.rows().length + 1, h: r.hand.toFixed(2), e: r.t.toFixed(3) });
+      t3.addRow({ n: t3.rows().reduce(function (a, x) { return Math.max(a, x.n || 0); }, 0) + 1, h: r.hand.toFixed(2), e: r.t.toFixed(3) });
     }
   });
   function handStats() {
@@ -333,7 +341,8 @@
 
   // A new ID means a new piece: clear the readings, the guess and every answer
   function startOver() {
-    t1.clear(); t2.clear(); t3.clear(); setGuess(''); cer.clear();
+    t1.clear(); t2.clear(); t3.clear(); setGuess(''); cer.clear(); askB.clear();
+    try { localStorage.removeItem('physicslab.' + V + '.locked'); } catch (e) {}
     vern.reset(); mic.reset(); showGuess();
     allBoxes().forEach(function (c) { c.clear(); });
   }

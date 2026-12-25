@@ -7,6 +7,14 @@
 
   Object.assign(S.ar, {
     // Data table
+    'lab.redoSaved': 'أكملنا من حيث توقفت: قراءاتك وإجاباتك السابقة محفوظة في هذا الجهاز.',
+    'lab.redoFresh': 'بدأنا من جديد. قِس بنفسك.',
+    'lab.redoAll': 'ابدأ من جديد',
+    'lab.redoAllSure': 'اضغط مرة أخرى: ستُمسح كل قراءاتك وإجاباتك هنا',
+    'lab.redoOne': 'أعد هذا القياس',
+    'lab.redoOneSure': 'أعد؟',
+    'lab.redoHint': '↻ = أعد هذا القياس (اضغط مرتين).',
+    'lab.redoNow': 'مُسحت القراءة. قِسها من جديد من الجهاز.',
     'lab.tAdd': 'أضف صفًا',
     'lab.tClear': 'امسح الجدول',
     'lab.tClearSure': 'اضغط مرة أخرى للمسح',
@@ -161,6 +169,14 @@
   });
 
   Object.assign(S.en, {
+    'lab.redoSaved': 'Picked up where you left off: your earlier readings and answers are saved on this device.',
+    'lab.redoFresh': 'Started again. Take your own readings.',
+    'lab.redoAll': 'Start again',
+    'lab.redoAllSure': 'Press again: all your readings and answers here will be cleared',
+    'lab.redoOne': 'Measure this again',
+    'lab.redoOneSure': 'Redo?',
+    'lab.redoHint': '↻ = measure this again (press twice).',
+    'lab.redoNow': 'Reading cleared. Measure it again on the apparatus.',
     'lab.tAdd': 'Add a row',
     'lab.tClear': 'Clear table',
     'lab.tClearSure': 'Press again to clear',
