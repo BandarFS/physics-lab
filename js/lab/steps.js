@@ -3,6 +3,7 @@
    The student presses «التالي» to see the next step, at their own pace:
    the operation on both sides in colour, what cancels struck through,
    then the new form. The last step's button is «فهمت» (Got it).
+   «↻ أعد الشرح» goes back to the first step; what the student answered stays.
 
    How a lab uses it:
      var steps = PL.Steps(document.getElementById('der'), {
@@ -25,6 +26,7 @@
        steps: function () { return [ … ]; }  // as above; made when they open
      });
      coach.update()  after every change    coach.open()    coach.done()  «فهمت» was pressed    coach.reset()
+     coach.say(key)  the words for a wrong answer: your first hint (key), then "follow the steps", then "check the sum"
    ============================================================ */
 (function () {
   'use strict';
@@ -60,6 +62,11 @@
       pv.type = 'button'; pv.disabled = !k;
       pv.addEventListener('click', function () { if (k) { k--; render(true); } });
       bar.appendChild(nx); bar.appendChild(pv);
+      if (k) {
+        var again = PL.el('button', 'btn btn-ghost pl-btn', '↻ ' + PL.t('lab.sAgain')); again.type = 'button';
+        again.addEventListener('click', function () { k = 0; render(true); });
+        bar.appendChild(again);
+      }
       bar.appendChild(PL.el('span', 'pl-hint pl-step-n', PL.t('lab.sCount', { i: PL.iso(String(k + 1)), n: PL.iso(String(n)) })));
       host.appendChild(bar);
       if (focus) { var b = host.querySelector('.btn-primary'); if (b && !b.disabled) b.focus(); }
@@ -97,6 +104,7 @@
     update();
     return {
       update: update, open: open, done: function () { return !!st && st.done(); },
+      say: function (first) { return !(open() && ready()) ? first : st && st.done() ? 'lab.cAfter' : 'lab.cSteps'; },
       reset: function () { n = 0; last = ''; save(); if (st) { st.reset(); st = null; } host.innerHTML = ''; host.hidden = true; }
     };
   };

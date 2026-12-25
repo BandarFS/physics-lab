@@ -82,7 +82,7 @@
   /* ---------- 5. The tables: one row each, filled by the instruments ---------- */
   function table(id, name, cols, again) {
     return PL.Table($(id), {
-      id: V + '-' + name, noAdd: true,
+      id: V + '-' + name, noAdd: true, noDel: true,
       columns: cols.map(function (c) { return { key: c[0], label: c[1], unit: 'mm', decimals: 2, redo: true }; }),
       onRedo: again,
       onChange: function () { if (ready) { showGuess(); checkAll(); } }
@@ -215,7 +215,21 @@
     $('uVal').textContent = 'ρ = ' + r.toFixed(2) + ' ± ' + u.toFixed(2) + ' g/cm³';
     $('uRange').textContent = PL.t('m01.uRange', { a: PL.iso((r - u).toFixed(2)), b: PL.iso((r + u).toFixed(2) + ' g/cm³') });
   }
-  function q5feedback() { fb('fb5', cBar.filled() ? (cBar.ok() ? 'm01.fbBarOk' : 'm01.fbBar') : null, cBar.ok()); }
+  // No formula beside the box: two tries, then the steps, then a new try
+  var LAW = '\\rho = \\dfrac{m}{V}';
+  var STEP_V = OP('V \\times') + ' \\rho = ' + OP('\\cancel{V} \\times') + ' \\dfrac{m}{\\cancel{V}} \\;\\Rightarrow\\; \\rho V = m';
+  var coachV = PL.Coach($('barSteps'), { id: V + '-bar', input: $('bv'), box: cBar, onChange: on, steps: function () {
+    return [
+      { say: 'm01.v0', tex: LAW },
+      { say: 'm01.v1', tex: STEP_V },
+      { say: 'm01.v2', tex: '\\dfrac{\\cancel{\\rho}\\,V}{' + OP('\\cancel{\\rho}') + '} = \\dfrac{m}{' + OP('\\rho') + '} \\;\\Rightarrow\\; \\boxed{V = \\dfrac{m}{\\rho}}' },
+      { say: 'm01.v3', tex: 'm = 1000\\ \\mathrm{g} \\;\\Rightarrow\\; V = \\dfrac{1000}{19.32} = \\;?' }
+    ];
+  } });
+  function q5feedback() {
+    coachV.update();
+    fb('fb5', cBar.ok() ? 'm01.fbBarOk' : cBar.filled() ? coachV.say('m01.fbBar') : null, cBar.ok());
+  }
 
   /* ---------- Test yourself: optional, no circle, does not hold back the report ---------- */
   var quiz = PL.Quiz($('quiz'), {
@@ -361,7 +375,8 @@
         { title: 'lab.rDiscuss', marks: 2, items: [{ ask: disc }] },
         { title: 'lab.rApply', marks: 1, items: [
           { text: 'm01.bar' },
-          { eq: function () { return ['V = \\dfrac{m}{\\rho} = \\dfrac{1000}{19.32} = ' + $('bv').value.trim() + '\\ \\mathrm{cm^3}']; } }] },
+          { text: 'm01.rLaw' }, { eq: function () { return [LAW]; } }, { text: 'm01.rSolveV' },
+          { eq: function () { return ['\\rho V = m \\;\\Rightarrow\\; V = \\dfrac{m}{\\rho}', 'V = \\dfrac{1000}{19.32} = ' + $('bv').value.trim() + '\\ \\mathrm{cm^3}']; } }] },
         { title: 'lab.rConclusion', marks: 1, items: [{ ask: cer }] },
         { title: 'lab.rAdvanced', marks: '+1', advanced: true, items: [
           { block: 'm01.a1H', items: [
@@ -386,7 +401,7 @@
   function startOver() {
     t1.clear(); t2.clear(); t3.clear(); setGuess(''); disc.clear(); cer.clear(); askB.clear();
     try { localStorage.removeItem('physicslab.' + V + '.locked'); } catch (e) {}
-    vern.reset(); mic.reset(); showGuess();
+    vern.reset(); mic.reset(); showGuess(); coachV.reset();
     allBoxes().forEach(function (c) { c.clear(); });
   }
   function words() { q1words(); showPiece(); showGuess(); handResults(); checkAll(); }

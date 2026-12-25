@@ -16,7 +16,7 @@
        noAdd: true,                      // hide "add a row" (rows come from the apparatus)
        // a measured column with redo: true gets a ↻ «أعد هذا القياس» button in every filled cell.
        // It empties that cell (redoRow: true → removes the whole row), then calls onRedo(key, rowAsItWas).
-       noDel: true,                      // hide the × column
+       noDel: true,                      // hide the × column (× removes a whole row, press twice)
        rows: [],                         // starting rows (optional)
        minRows: 5,                       // empty rows shown so the student can type
        onChange: function (rows) { ... } // e.g. redraw the graph
@@ -121,7 +121,7 @@
         if (opts.noDel) { body.appendChild(row); return; }
         var del = PL.el('td', 'pl-del'), b = PL.el('button', null, '×');
         b.type = 'button'; b.setAttribute('aria-label', PL.t('lab.tDelRow', { n: ri + 1 }));
-        b.addEventListener('click', function () { data.splice(ri, 1); render(); changed(); });
+        twice(b, '×', 'lab.tDelSure', function () { data.splice(ri, 1); render(); changed(); });
         del.appendChild(b); row.appendChild(del);
         body.appendChild(row);
       });
@@ -131,16 +131,23 @@
       renderTools();
     }
 
-    // ↻ beside one reading: press twice, so a slip of the finger loses nothing
-    function redoButton(ri, c, raw) {
-      var b = PL.el('button', 'pl-redo', '↻'), sure = false, t = 0; b.type = 'button';
-      b.setAttribute('aria-label', PL.t('lab.redoOne') + ' ' + (ri + 1) + ' · ' + PL.t(c.label));
+    // Press twice, so a slip of the finger loses nothing
+    function twice(b, sign, ask, act) {
+      var sure = false, t = 0;
       b.addEventListener('click', function () {
         if (!sure) {
-          sure = true; b.textContent = PL.t('lab.redoOneSure'); b.classList.add('is-sure');
-          t = setTimeout(function () { sure = false; b.textContent = '↻'; b.classList.remove('is-sure'); }, 4000); return;
+          sure = true; b.textContent = PL.t(ask); b.classList.add('is-sure');
+          b.scrollIntoView({ block: 'nearest', inline: 'nearest' });   // on a phone the word can fall outside the table
+          t = setTimeout(function () { sure = false; b.textContent = sign; b.classList.remove('is-sure'); }, 4000); return;
         }
-        clearTimeout(t);
+        clearTimeout(t); act();
+      });
+    }
+    // ↻ beside one reading
+    function redoButton(ri, c, raw) {
+      var b = PL.el('button', 'pl-redo', '↻'); b.type = 'button';
+      b.setAttribute('aria-label', PL.t('lab.redoOne') + ' ' + (ri + 1) + ' · ' + PL.t(c.label));
+      twice(b, '↻', 'lab.redoOneSure', function () {
         var was = Object.assign({}, raw);
         if (opts.redoRow) data.splice(ri, 1); else raw[c.key] = '';
         render(); changed();
@@ -191,7 +198,7 @@
       var add = PL.el('button', 'btn btn-ghost pl-btn', PL.t('lab.tAdd'));
       add.type = 'button';
       add.addEventListener('click', function () { data.push({}); render(); });
-      var clr = PL.el('button', 'btn btn-ghost pl-btn', PL.t(confirmClear ? 'lab.tClearSure' : 'lab.tClear'));
+      var clr = PL.el('button', 'btn btn-ghost pl-btn', '↻ ' + PL.t(confirmClear ? 'lab.tClearSure' : 'lab.tClear'));
       clr.type = 'button';
       clr.addEventListener('click', function () {
         if (!confirmClear) { confirmClear = true; renderTools(); setTimeout(function () { confirmClear = false; renderTools(); }, 4000); return; }

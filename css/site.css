@@ -366,6 +366,7 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
 .pl-del, .pl-del-h { width: 44px; }
 .pl-del button { width: 36px; height: 36px; border-radius: 50%; border: none; background: transparent; color: var(--c-faint); font-size: 20px; cursor: pointer; }
 .pl-del button:hover { background: var(--c-band); color: var(--c-ink); }
+.pl-del button.is-sure { width: auto; padding: 0 10px; border-radius: 18px; background: var(--c-band); color: var(--c-accent); font: inherit; font-size: var(--fs-small); font-weight: 700; }
 
 /* graph */
 .pl-graph-bar { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -657,7 +658,7 @@ body.pl-noscroll { overflow: hidden; }
 @media (max-width: 420px) { .gg-tabs { gap: 5px; padding-inline: 12px; } .gg-tabs .pl-chip { padding-inline: 9px; font-size: 13px; } .gg-eq { gap: 4px; } }
 @media (min-width: 700px) { .gg-cap { font-size: 16px; min-height: 3.4em; } }
 /* measurement lab (101 lab 01): one-row reading tables without the table tools */
-.m01-read .pl-tools, .m01-read .pl-num, .m01-read .pl-del, .m01-read .pl-del-h { display: none; }
+.m01-read .pl-tools .pl-btn + .pl-btn, .m01-read .pl-num { display: none; }
 .m01-guess { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 .m01-guess .pl-chip:disabled { cursor: default; }
 .m01-hero { max-width: 420px; margin: 18px auto 0; }
