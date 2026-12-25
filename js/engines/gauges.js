@@ -22,8 +22,8 @@
    «Practice» is always added: random sizes, nothing goes to the tables.
    Vernier: 0.02 mm (50 divisions over 49 mm), up to about 30 mm here.
    Micrometer: 0.01 mm (0.5 mm pitch, 50 divisions), up to 10.6 mm here.
-   In the yellow magnifier the mismatch between the lines is drawn larger than it
-   is (0.02 mm cannot be seen on a phone); the whole tool is drawn to scale.
+   In the yellow magnifier a small mismatch between the lines is drawn larger than
+   it is (0.02 mm cannot be seen on a phone); the whole tool is drawn to scale.
    Colours: --c-sim-* from css/site.css; blue = main scale, yellow = small part.
    ============================================================ */
 (function () {
@@ -151,9 +151,9 @@
         return;
       }
       st.tries++;
-      var lcT = { u: PL.iso(lc.toFixed(2)) }, k;
+      var lcT = { u: PL.iso(lc.toFixed(2)), v: PL.iso(String(v[1])), f: PL.iso(p.f.toFixed(2) + '\u00a0mm') }, k;
       if (!ok[0]) k = !isV && Math.abs(p.M - v[0] - 0.5) < 0.004 ? 'gg.xHalf' : isV ? 'gg.xMainV' : 'gg.xMainM';
-      else if (!ok[1]) k = p.n > 0 && Math.abs(v[1] - p.n) < 0.004 ? 'gg.xLine' : isV && Math.abs(v[1] - p.n / 100) < 0.004 ? 'gg.xHundred' : isV ? 'gg.xSmallV' : 'gg.xSmallM';
+      else if (!ok[1]) k = p.n > 0 && Math.abs(v[1] - p.n) < 0.004 ? 'gg.xLine' : isV && Math.abs(v[1] - p.n / 100) < 0.004 ? 'gg.xHundred' : isV && p.n > 0 && (Math.abs(v[1] - p.f * 100) < 0.004 || Math.abs(v[1] - p.f * 10) < 0.004) ? 'gg.xUnit' : isV ? 'gg.xSmallV' : 'gg.xSmallM';
       else k = 'gg.xSum';
       if (st.tries >= 3 && !st.shown) { st.shown = true; st.lens = p.n; if (slider) slider.value = p.n; draw(); }
       say(PL.t(k, lcT) + (st.tries >= 3 ? ' ' + PL.t('gg.arrowsOn') : ''), 'pl-bad');
@@ -258,6 +258,11 @@
     }
 
     /* ---------- the vernier caliper ---------- */
+    // units of 0.02 mm → part of a gap: a small mismatch is drawn larger, a large one is true, so both magnifiers show the same zero
+    function mismatch(d) {
+      var a = Math.abs(d);
+      return 0.02 * d + (d < 0 ? -1 : 1) * 0.11 * Math.min(1, a) * Math.exp(-Math.max(0, a - 1) / 8);
+    }
     function lensR() { return Math.min(W * 0.235, 100); }
     function drawVernier() {
       var r = now(), p = parts(r), wide = W > 600, k = W / Math.max(80, r + 65), x0 = 14 * k;
@@ -304,16 +309,16 @@
           line = i0 + j; x = xb + (j - c) * z; tick(x, ly - 26, ly, 2);
           if (line < 0 || line > 50) continue;
           d = (((n - line + 25) % 50) + 50) % 50 - 25;                               // true mismatch in units of 0.02 mm
-          d = z * 0.47 * Math.tanh(d * 0.34);                                        // drawn larger, but never past half a gap
+          d = z * mismatch(d);
           tick(x + d, ly, ly + (line % 5 ? 22 : 30), 2);
           if (line % 5 === 0) text(String(line / 5), x + d, ly + 41, 15, INK);
         }
         if (st.shown && Math.abs(n - at) < 0.5) text(PL.t('gg.lineN', { n: p.n }), xb, ly - R * 0.62, 15, '#5C4300', 700, true);
       });
-      under(p, xa, xb, ly + R, 'gg.lMainV', 'gg.lSmallV', PL.t('gg.fMainV'));
+      under(p, xa, xb, ly + R, PL.t('gg.lMainV'), st.shown && Math.abs(n - at) < 0.5 ? PL.t('gg.lSmallV') : PL.t('gg.lAskV', { n: i0 }), PL.t('gg.fMainV'));
     }
-    function under(p, xa, xb, y, ka, kb, subA) {
-      text(PL.t(ka), xa, y + 14, 13, C.blue, 600, true); text(PL.t(kb), xb, y + 14, 13, C.yel, 600, true);
+    function under(p, xa, xb, y, la, lb, subA) {
+      text(la, xa, y + 14, 13, C.blue, 600, true); text(lb, xb, y + 14, 13, C.yel, 600, true);
       if (st.shown) { arrow(xa, y + 26, y + 48, C.blue); arrow(xb, y + 26, y + 48, C.yel); }
       sum(p, xa, xb, y + 68, subA);
     }
@@ -373,7 +378,7 @@
       thimble(e, W, m, 76, r, true);
       ctx.restore();
       ctx.strokeStyle = C.line; ctx.lineWidth = 1; rounded(6, wy, W - 12, wh, 18); ctx.stroke();
-      under(p, W * (wide ? 0.34 : 0.25), W * (wide ? 0.66 : 0.75), wy + wh + 2, 'gg.lMainM', 'gg.lSmallM', half ? PL.t('gg.withHalf', { a: mm }) : PL.t('gg.noHalf'));
+      under(p, W * (wide ? 0.34 : 0.25), W * (wide ? 0.66 : 0.75), wy + wh + 2, PL.t('gg.lMainM'), PL.t('gg.lSmallM'), half ? PL.t('gg.withHalf', { a: mm }) : PL.t('gg.noHalf'));
     }
 
     function draw() {

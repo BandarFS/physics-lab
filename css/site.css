@@ -598,7 +598,12 @@ body.pl-noscroll { overflow: hidden; }
 .gg-cap { padding: 0 18px; font-size: 15px; line-height: 1.65; min-height: 6.6em; }
 .gg-cap b { color: var(--c-sim-yellow); font-weight: 600; }
 .gg-ctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; padding: 0 18px 6px; }
-.gg-slider { flex: 1 0 100%; height: var(--tap); margin: 0; accent-color: var(--c-sim-blue); cursor: grab; }
+/* own track and thumb: the browser's own track disappears on the jet-black panel */
+.gg-slider { flex: 1 0 100%; height: var(--tap); margin: 0; background: transparent; cursor: grab; -webkit-appearance: none; appearance: none; }
+.gg-slider::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: #5B6577; }
+.gg-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -10px; border: 0; border-radius: 50%; background: var(--c-sim-blue); }
+.gg-slider::-moz-range-track { height: 8px; border-radius: 4px; background: #5B6577; }
+.gg-slider::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--c-sim-blue); }
 .gg-nav { flex: 1 0 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 /* on the dark panel the glass gloss would hide the words */
 .gg .btn-ghost { background: transparent; box-shadow: none; color: var(--c-sim-text); }

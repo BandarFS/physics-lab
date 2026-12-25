@@ -24,7 +24,7 @@
 
     'm01.vernH': 'قِس بالورنية',
     'm01.vernHelp': 'القدمة ذات الورنية (vernier caliper) تقرأ إلى ⁦0.02 mm⁩. اضغط «شغّل» أو اسحب الشريط لترى كيف تُقرأ، ثم اقرأ بنفسك: الصفر، ثم الطول L، ثم القطر D.',
-    'm01.vernNote': 'العدسة الصفراء تُظهر الفرق بين الخطوط أكبر من الواقع حتى تراه. والأداة الكاملة مرسومة بمقياسها الصحيح.',
+    'm01.vernNote': 'العدسة الصفراء تُظهر الفروق الصغيرة بين الخطوط أكبر من الواقع حتى تراها. والأداة الكاملة مرسومة بمقياسها الصحيح.',
     'm01.t1': 'جدول 1: قراءات الورنية',
     'm01.micH': 'قِس بالميكرومتر',
     'm01.micHelp': 'الميكرومتر (micrometer) يقرأ إلى ⁦0.01 mm⁩، أي أدق مرتين. الورنية تنزلق، والميكرومتر <strong>يدور</strong>. اقرأ صفره، ثم القطر D مرة أخرى.',
@@ -184,7 +184,7 @@
 
     'm01.vernH': 'Measure with the vernier',
     'm01.vernHelp': 'A vernier caliper reads to 0.02 mm. Press “Play” or drag the slider to see how it is read, then read it yourself: the zero, the length L, then the diameter D.',
-    'm01.vernNote': 'The yellow magnifier shows the mismatch between the lines larger than it is, so you can see it. The whole tool is drawn to scale.',
+    'm01.vernNote': 'The yellow magnifier shows small mismatches between the lines larger than they are, so you can see them. The whole tool is drawn to scale.',
     'm01.t1': 'Table 1: vernier readings',
     'm01.micH': 'Measure with the micrometer',
     'm01.micHelp': 'A micrometer reads to 0.01 mm, twice as fine. The vernier slides; the micrometer <strong>turns</strong>. Read its zero, then the diameter D again.',
