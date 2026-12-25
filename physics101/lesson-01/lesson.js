@@ -384,6 +384,92 @@
     all();
   })();
 
+  /* ---------- Advanced: uncertainty of the slope, from the steepest and shallowest lines (D60) ---------- */
+  (function slopeU() {
+    var host = $('umFig'), S = 0.04, XM = 0.4;               // the lines turn about the middle of the data
+    var P = CART.map(function (p) { return { x: p[0], y: p[1], ey: S }; }), best = PL.fit(P);
+    // v = height at XM. It is the height that lets each line tilt furthest and still cross every bar,
+    // so the limits are the true ones: 1.55 and 1.41 m/s².
+    var L = {
+      max: { m: 1.46, v: 0.710, edge: 1.55, to: 1.70, from: 1.46, color: '--c-warm', key: 'g01.umMax', dir: 1 },
+      min: { m: 1.46, v: 0.702, edge: 1.41, to: 1.46, from: 1.25, color: '--c-accent', key: 'g01.umMin', dir: -1 }
+    };
+    var box = PL.el('div', 'g01-fit-box'), cv = PL.el('canvas'), ctl = PL.el('div', 'g01-um');
+    cv.setAttribute('role', 'img'); box.appendChild(cv); host.appendChild(box); host.appendChild(ctl);
+    function at(l, x) { return l.v + l.m * (x - XM); }
+    function misses(l) { return P.filter(function (p) { return Math.abs(p.y - at(l, p.x)) > S + 5e-4; }); }
+    function atEdge(l) { return !misses(l).length && Math.abs(l.m - l.edge) < 0.015; }
+
+    var W = 0, H = 0, dpr = 1;
+    function size() {
+      var w = box.getBoundingClientRect().width; if (!w) return;      // the advanced part is still folded
+      dpr = Math.min(window.devicePixelRatio || 1, 3); W = Math.max(280, w); H = Math.round(Math.min(420, Math.max(270, W * 0.58)));
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px';
+      draw();
+    }
+    function draw() {
+      if (!W) return;
+      var c = cv.getContext('2d'), l0 = W < 420 ? 48 : 58, r0 = 18, t0 = 16, b0 = 46;
+      function X(x) { return l0 + x / 0.8 * (W - l0 - r0); }
+      function Y(y) { return H - b0 - y / 1.4 * (H - t0 - b0); }
+      var ink = col('--c-ink', '#16181D'), mut = col('--c-muted', '#5E6472'), bad = col('--c-bad', '#C0362C'), font = col('--font-main', 'sans-serif');
+      c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+      c.lineWidth = 1; c.strokeStyle = col('--c-line', '#E6E8EC'); c.fillStyle = mut; c.font = '12px ' + font;
+      c.textAlign = 'center'; c.textBaseline = 'top';
+      for (var i = 0; i <= 8; i++) { c.beginPath(); c.moveTo(X(i / 10), Y(0)); c.lineTo(X(i / 10), Y(1.4)); c.stroke(); c.fillText((i / 10).toFixed(1), X(i / 10), Y(0) + 6); }
+      c.textAlign = 'right'; c.textBaseline = 'middle';
+      for (i = 0; i <= 7; i++) { c.beginPath(); c.moveTo(X(0), Y(i / 5)); c.lineTo(X(0.8), Y(i / 5)); c.stroke(); c.fillText((i / 5).toFixed(1), X(0) - 6, Y(i / 5)); }
+      c.strokeStyle = ink; c.beginPath(); c.moveTo(X(0), Y(1.4)); c.lineTo(X(0), Y(0)); c.lineTo(X(0.8), Y(0)); c.stroke();
+      c.fillStyle = ink; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+      c.fillText(PL.t('g01.fitAxX'), (X(0) + X(0.8)) / 2, H - 6);
+      c.save(); c.translate(14, (Y(0) + Y(1.4)) / 2); c.rotate(-Math.PI / 2); c.fillText(PL.t('g01.fitAxY'), 0, 0); c.restore();
+      c.save(); c.beginPath(); c.rect(X(0), Y(1.4), X(0.8) - X(0), Y(0) - Y(1.4)); c.clip();
+      [L.max, L.min].forEach(function (l) {
+        c.strokeStyle = col(l.color, '#2457D6'); c.lineWidth = 2.5;
+        c.beginPath(); c.moveTo(X(0), Y(at(l, 0))); c.lineTo(X(0.8), Y(at(l, 0.8))); c.stroke();
+      });
+      var out = misses(L.max).concat(misses(L.min));
+      P.forEach(function (p) {
+        var a = Y(p.y - S), b = Y(p.y + S), x = X(p.x), miss = out.indexOf(p) >= 0;
+        c.strokeStyle = c.fillStyle = miss ? bad : ink; c.lineWidth = miss ? 3 : 1.6;
+        c.beginPath(); c.moveTo(x, a); c.lineTo(x, b); c.moveTo(x - 5, a); c.lineTo(x + 5, a); c.moveTo(x - 5, b); c.lineTo(x + 5, b); c.stroke();
+        c.beginPath(); c.arc(x, Y(p.y), 3.2, 0, 2 * Math.PI); c.fill();
+      });
+      c.restore();
+      cv.setAttribute('aria-label', PL.t('g01.umAria'));
+    }
+
+    var cU = PL.Check($('umU'), { want: function () { return atEdge(L.max) && atEdge(L.min) ? (L.max.m - L.min.m) / 2 : NaN; }, tol: function () { return 0.0051; }, onChange: check });
+    function check() {
+      var fb = $('umFb'), ready = atEdge(L.max) && atEdge(L.min), ok = cU.ok();
+      fb.className = 'pl-fb' + (cU.filled() ? (ok ? ' is-ok' : ' is-wrong') : '');
+      fb.textContent = !cU.filled() ? '' : !ready ? PL.t('g01.umFbLines') : !ok ? PL.t('g01.umFbNo')
+        : PL.t('g01.umFbOk', { r: PL.iso('m = ' + best.m.toFixed(2) + ' ± ' + cU.value().toFixed(2) + ' m/s²'), c: PL.iso(best.um.toFixed(2)) });
+      PL.Done('um', ok);
+    }
+    function controls() {
+      ctl.innerHTML = '';
+      [L.max, L.min].forEach(function (l) {
+        var w = PL.el('label', 'g01-um-row'), head = PL.el('span', 'g01-um-head'), sw = PL.el('i'), val = PL.el('b', 'ltr'), s = PL.el('input'), say = PL.el('span', 'pl-hint');
+        sw.style.background = 'var(' + l.color + ')';
+        head.appendChild(sw); head.appendChild(PL.el('span', null, PL.t(l.key))); head.appendChild(val);
+        s.type = 'range'; s.dir = 'ltr'; s.min = l.from; s.max = l.to; s.step = 0.01; s.value = l.m; s.setAttribute('aria-label', PL.t(l.key));
+        function show() {
+          var n = misses(l).length;
+          val.textContent = 'm = ' + l.m.toFixed(2) + ' m/s²';
+          say.textContent = n ? PL.t('g01.umOut', { n: n }) : PL.t(Math.abs(l.m - l.edge) < 0.005 ? 'g01.umEdge' : l.dir > 0 ? 'g01.umMore' : 'g01.umLess');
+          say.className = 'pl-hint' + (n ? ' pl-bad' : '');
+        }
+        s.addEventListener('input', function () { l.m = Math.round(s.value * 100) / 100; show(); draw(); check(); });
+        w.appendChild(head); w.appendChild(s); w.appendChild(say); ctl.appendChild(w); show();
+      });
+    }
+    if (window.ResizeObserver) new ResizeObserver(size).observe(box); else { window.addEventListener('resize', size); $('adv').addEventListener('toggle', size); }
+    document.addEventListener('langchange', function () { controls(); draw(); check(); });
+    document.addEventListener('themechange', draw);
+    controls(); size(); check();
+  })();
+
   /* ---------- Advanced: χ² of the student's own line ---------- */
   (function chiBox() {
     var out = $('chiOut');

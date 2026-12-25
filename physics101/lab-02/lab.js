@@ -193,6 +193,15 @@
     })
   });
 
+  /* ---------- Advanced: uncertainty of g from the uncertainty of the slope ---------- */
+  function uM() { return +(gU() / 2).toFixed(4); }               // as shown on the page
+  var cUg = PL.Check($('ugx'), { id: V + '-ug', want: function () { return q3ok() ? 2 * uM() : NaN; },
+    tol: function (w) { return w * 0.03; }, onChange: function () { checkAll(); } });
+  function uFeedback() {
+    if (!cUg.filled()) return fb('fbU', null);
+    fb('fbU', cUg.ok() ? 'f02.fbUgOk' : 'f02.fbUg', cUg.ok(), { r: PL.iso('± ' + gU().toFixed(2) + ' m/s²') });
+  }
+
   /* ---------- Advanced: release delay δ from t̄ against √y ---------- */
   PL.Steps($('der2'), {
     id: V + '-der2',
@@ -271,8 +280,8 @@
 
   /* ---------- Opening steps in order, circles, report ---------- */
   function checkAll() {
-    [cSl, cSl2, cG, cU, cPm, cPr, cFt, cWd, cD, cB, cGB, cT].forEach(function (c) { c.test(); });
-    q2feedback(); q3feedback(); q4feedback(); q6feedback(); dFeedback(); showU();
+    [cSl, cSl2, cG, cU, cPm, cPr, cFt, cWd, cUg, cD, cB, cGB, cT].forEach(function (c) { c.test(); });
+    q2feedback(); q3feedback(); q4feedback(); q6feedback(); uFeedback(); dFeedback(); showU();
     var ok = [q1ok(), q2ok(), q3ok(), q4ok(), q5ok(), q6ok(), q7ok()];
     ok.forEach(function (d, i) { PL.Done('q' + (i + 1), d); });
     $('q1Msg').hidden = ok[0];
@@ -280,6 +289,8 @@
     $('q3b').hidden = !(ok[1] && der1.done()); $('q3Lock').hidden = !$('q3b').hidden;
     $('q3Lock').textContent = PL.t(ok[1] ? 'f02.q3Lock2' : 'f02.q3Lock1');
     $('q5Msg').hidden = ok[4]; $('q7Msg').hidden = ok[6];
+    $('ugBox').hidden = !ok[2]; $('ugLock').hidden = ok[2];
+    if (ok[2]) $('ugM').textContent = 'u(m) = ' + uM().toFixed(4) + ' m/s²';
     $('dBox').hidden = !ok[2]; $('dLock').hidden = ok[2];
     $('cBox').hidden = !ok[2]; $('cLock').hidden = ok[2];
     if (ok[2]) chiTable();
@@ -342,6 +353,9 @@
           { eq: function () { return ['y = \\tfrac{1}{2}\\,g\\,t^2 = \\tfrac{1}{2} \\times 9.81 \\times (' + well.time().toFixed(2) + ')^2 = ' + $('wd').value.trim() + '\\ \\mathrm{m}']; } }] },
         { title: 'lab.rConclusion', marks: 1, items: [{ ask: conc }] },
         { title: 'lab.rAdvanced', marks: '+1', advanced: true, items: [
+          { block: 'f02.ugH', items: [{ eq: function () {
+            return ['u(g) = 2\\,u(m) = 2 \\times ' + uM().toFixed(4) + ' = ' + (cUg.ok() ? $('ugx').value.trim() : '\\ldots') + MS2];
+          } }] },
           { block: 'f02.dH1', items: [
             { graph: g2, fitLines: false, below: 'f02.fig3' },
             { eq: function () {
@@ -360,7 +374,7 @@
   function startOver() {
     t1.clear(); pred.unlock(); g1.resetLine(); g2.resetLine();
     disc.clear(); conc.clear(); askB.clear(); well.reset();
-    [cSl, cSl2, cG, cU, cPm, cPr, cFt, cWd, cD, cB, cGB, cT].forEach(function (c) { c.clear(); });
+    [cSl, cSl2, cG, cU, cPm, cPr, cFt, cWd, cUg, cD, cB, cGB, cT].forEach(function (c) { c.clear(); });
     checkAll();
   }
   ready = true;
