@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title data-i18n="m01.title">التجربة 01: القياس وعدم اليقين · مختبر الفيزياء</title>
-<meta name="description" content="تقرأ الورنية والميكرومتر، وتصحّح خطأ الصفر، وتكتب كل قياس بعدم يقينه، ثم تحسب كثافة أسطوانة وتعرف معدنها." data-i18n-attr="content:m01.lead">
+<title data-i18n="m01.title">هل هذا ذهب؟ التجربة 01: القياس وعدم اليقين · مختبر الفيزياء</title>
+<meta name="description" content="قطعة لونها ذهبي. تقيسها بالورنية والميكرومتر، وتحسب كثافتها، ثم تحكم: ذهب أم لا؟" data-i18n-attr="content:m01.lead">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
@@ -37,143 +37,106 @@
 <main id="main">
   <article class="wrap lab-clean">
     <header class="lab-head">
-      <p class="kicker"><a href="../" data-i18n="m01.kicker">مختبر فيزياء 101 · التجربة 01</a></p>
-      <h1 data-i18n="m01.h1">القياس وعدم اليقين: من أي معدن هذه الأسطوانة؟</h1>
+      <p class="kicker"><a href="../" data-i18n="m01.kicker">مختبر فيزياء 101 · التجربة 01: القياس وعدم اليقين</a></p>
+      <h1 id="h-goal" data-i18n="m01.h1">هل هذا ذهب؟</h1>
     </header>
 
     <section aria-labelledby="h-goal">
-      <h2 class="lab-h" id="h-goal" data-i18n="m01.goalH">الهدف</h2>
       <p class="lab-goal" data-i18n-html="m01.goal"></p>
-      <p class="lab-simple"><b data-i18n="m01.simpleK">الهدف ببساطة:</b> <span data-i18n="m01.simple"></span></p>
-      <h3 class="lab-sub" data-i18n="m01.startH">قبل أن تبدأ</h3>
+      <figure class="lab-fig m01-hero">
+        <svg viewBox="0 0 420 190" direction="ltr" role="img" data-i18n-attr="aria-label:m01.heroAria">
+          <defs>
+            <linearGradient id="gBar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7DE8C"/><stop offset=".45" stop-color="#DDAF3E"/><stop offset=".55" stop-color="#EBC761"/><stop offset="1" stop-color="#A3741B"/></linearGradient>
+            <linearGradient id="gPan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6EAF0"/><stop offset="1" stop-color="#98A1AF"/></linearGradient>
+            <linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4B5465"/><stop offset="1" stop-color="#2A303C"/></linearGradient>
+          </defs>
+          <rect x="140" y="34" width="140" height="58" fill="url(#gBar)"/><ellipse cx="140" cy="63" rx="13" ry="29" fill="#EBC761" stroke="#8A6116"/><ellipse cx="280" cy="63" rx="13" ry="29" fill="url(#gBar)"/>
+          <rect x="86" y="92" width="248" height="10" rx="5" fill="url(#gPan)"/><rect x="196" y="102" width="28" height="12" fill="#98A1AF"/>
+          <path d="M84 114h252l22 62a8 8 0 0 1-8 10H70a8 8 0 0 1-8-10z" fill="url(#gBody)"/>
+          <rect x="138" y="128" width="144" height="42" rx="8" fill="#0E1117"/>
+          <text id="massT" x="210" y="156" style="fill:#FFD866;font-size:24px;font-weight:700"></text>
+        </svg>
+        <figcaption data-i18n="m01.heroCap"></figcaption>
+      </figure>
+      <h3 class="lab-sub" data-i18n="m01.guessH">خمّن قبل أن تقيس</h3>
+      <div class="m01-guess" id="guess"></div>
+      <p class="pl-hint" id="guessMsg"></p>
+      <h3 class="lab-sub" data-i18n="m01.startH">رقمك الجامعي</h3>
       <div id="start"></div>
     </section>
 
     <hr class="lab-sep">
-    <section aria-labelledby="h-pred">
-      <h2 class="lab-h" id="h-pred"><span class="n ltr">1</span><span data-i18n="m01.predH">توقّعك قبل القياس</span></h2>
-      <div id="pred"></div>
+    <section aria-labelledby="h-vern">
+      <h2 class="lab-h" id="h-vern"><span class="n ltr">1</span><span data-i18n="m01.vernH">قِس بالورنية</span></h2>
+      <p class="lab-text" data-i18n-html="m01.vernHelp"></p>
+      <div id="vern" class="lab-gap"></div>
+      <p class="pl-hint" data-i18n="m01.vernNote"></p>
+      <h3 class="lab-cap" data-i18n="m01.t1"></h3>
+      <div id="t1" class="m01-read"></div>
     </section>
 
     <hr class="lab-sep">
-    <section aria-labelledby="h-idea">
-      <h2 class="lab-h" id="h-idea"><span class="n ltr">2</span><span data-i18n="m01.ideaH">الفكرة</span></h2>
-      <div class="lab-text" data-i18n-html="m01.idea"></div>
-      <h3 class="lab-sub" data-i18n="m01.termsH">المصطلحات في سطر واحد</h3>
-      <dl class="lab-terms">
-        <div data-i18n-html="m01.tLC"></div>
-        <div data-i18n-html="m01.tZero"></div>
-        <div data-i18n-html="m01.tRand"></div>
-        <div data-i18n-html="m01.tSys"></div>
-        <div data-i18n-html="m01.tPrec"></div>
-        <div data-i18n-html="m01.tAcc"></div>
-      </dl>
-      <figure class="lab-fig lab-gap m01-fig">
-        <svg viewBox="0 0 440 150" direction="ltr" role="img" data-i18n-attr="aria-label:m01.fig1"><g><circle class="f-ring" cx="55" cy="52" r="40"/><circle class="f-ring" cx="55" cy="52" r="26"/><circle class="f-ring" cx="55" cy="52" r="12"/><circle class="f-fill-acc" cx="55" cy="52" r="2.5"/><circle class="f-hit" cx="57" cy="49" r="3.2"/><circle class="f-hit" cx="52" cy="53" r="3.2"/><circle class="f-hit" cx="58" cy="55" r="3.2"/><circle class="f-hit" cx="54" cy="50" r="3.2"/><circle class="f-hit" cx="56" cy="53" r="3.2"/></g><g><circle class="f-ring" cx="165" cy="52" r="40"/><circle class="f-ring" cx="165" cy="52" r="26"/><circle class="f-ring" cx="165" cy="52" r="12"/><circle class="f-fill-acc" cx="165" cy="52" r="2.5"/><circle class="f-hit" cx="185" cy="35" r="3.2"/><circle class="f-hit" cx="188" cy="38" r="3.2"/><circle class="f-hit" cx="183" cy="39" r="3.2"/><circle class="f-hit" cx="186" cy="33" r="3.2"/><circle class="f-hit" cx="189" cy="36" r="3.2"/></g><g><circle class="f-ring" cx="275" cy="52" r="40"/><circle class="f-ring" cx="275" cy="52" r="26"/><circle class="f-ring" cx="275" cy="52" r="12"/><circle class="f-fill-acc" cx="275" cy="52" r="2.5"/><circle class="f-hit" cx="290" cy="40" r="3.2"/><circle class="f-hit" cx="261" cy="60" r="3.2"/><circle class="f-hit" cx="281" cy="70" r="3.2"/><circle class="f-hit" cx="258" cy="43" r="3.2"/><circle class="f-hit" cx="284" cy="55" r="3.2"/><circle class="f-hit" cx="271" cy="36" r="3.2"/></g><g><circle class="f-ring" cx="385" cy="52" r="40"/><circle class="f-ring" cx="385" cy="52" r="26"/><circle class="f-ring" cx="385" cy="52" r="12"/><circle class="f-fill-acc" cx="385" cy="52" r="2.5"/><circle class="f-hit" cx="407" cy="62" r="3.2"/><circle class="f-hit" cx="379" cy="30" r="3.2"/><circle class="f-hit" cx="415" cy="46" r="3.2"/><circle class="f-hit" cx="389" cy="76" r="3.2"/><circle class="f-hit" cx="397" cy="32" r="3.2"/></g><text x="55" y="112" data-i18n="m01.fA"></text><text x="165" y="112" data-i18n="m01.fB"></text><text x="275" y="112" data-i18n="m01.fC"></text><text x="385" y="112" data-i18n="m01.fD"></text><text class="f-tw" x="165" y="132" data-i18n="m01.fBnote"></text><text class="f-tw" x="275" y="132" data-i18n="m01.fCnote"></text></svg>
-        <figcaption data-i18n="m01.fig1"></figcaption>
-      </figure>
-    </section>
-
-    <hr class="lab-sep">
-    <section aria-labelledby="h-proc">
-      <h2 class="lab-h" id="h-proc"><span class="n ltr">3</span><span data-i18n="m01.procH">الأدوات وخطوات العمل</span></h2>
-      <div class="lab-text" data-i18n-html="m01.equip"></div>
-      <ol class="lab-steps">
-        <li><span data-i18n="m01.s1"></span> <span class="lab-why"><b data-i18n="m01.why">لماذا؟</b> <span data-i18n-html="m01.s1w"></span></span></li>
-        <li><span data-i18n="m01.s2"></span> <span class="lab-why"><b data-i18n="m01.why">لماذا؟</b> <span data-i18n-html="m01.s2w"></span></span></li>
-        <li><span data-i18n="m01.s3"></span> <span class="lab-why"><b data-i18n="m01.why">لماذا؟</b> <span data-i18n-html="m01.s3w"></span></span></li>
-        <li><span data-i18n="m01.s4"></span> <span class="lab-why"><b data-i18n="m01.why">لماذا؟</b> <span data-i18n-html="m01.s4w"></span></span></li>
-      </ol>
-    </section>
-
-    <hr class="lab-sep">
-    <section aria-labelledby="h-meas">
-      <h2 class="lab-h" id="h-meas"><span class="n ltr">4</span><span data-i18n="m01.measH">القياس</span></h2>
-      <h3 class="lab-sub" data-i18n="m01.vernH">الورنية</h3>
-      <p class="pl-hint" data-i18n="m01.vernHelp"></p>
-      <div id="vern"></div>
-      <h3 class="lab-sub" data-i18n="m01.micH">الميكرومتر</h3>
-      <p class="pl-hint" data-i18n="m01.micHelp"></p>
-      <div id="mic"></div>
-      <h4 class="lab-cap" data-i18n="m01.t0"></h4>
-      <div id="t0"></div>
-      <h4 class="lab-cap" data-i18n="m01.t1"></h4>
-      <div id="t1"></div>
-      <h4 class="lab-cap" data-i18n="m01.t2"></h4>
-      <div id="t2"></div>
-      <p class="lab-simple" id="mass"></p>
+    <section aria-labelledby="h-mic">
+      <h2 class="lab-h" id="h-mic"><span class="n ltr">2</span><span data-i18n="m01.micH">قِس بالميكرومتر</span></h2>
+      <p class="lab-text" data-i18n-html="m01.micHelp"></p>
+      <div id="mic" class="lab-gap"></div>
+      <h3 class="lab-cap" data-i18n="m01.t2"></h3>
+      <div id="t2" class="m01-read"></div>
     </section>
 
     <hr class="lab-sep">
     <section aria-labelledby="h-q">
-      <h2 class="lab-h" id="h-q"><span class="n ltr">5</span><span data-i18n="m01.qH">الأسئلة</span></h2>
+      <h2 class="lab-h" id="h-q"><span class="n ltr">3</span><span data-i18n="m01.qH">الأسئلة</span></h2>
 
       <div class="lab-q" aria-labelledby="h-q1">
-        <h3 class="lab-qh" id="h-q1"><span class="pl-dot" data-done="q1"></span><span data-i18n="m01.q1H">1. صحّح خطأ الصفر</span></h3>
-        <p data-i18n-html="m01.q1"></p>
+        <h3 class="lab-qh" id="h-q1"><span class="pl-dot" data-done="q1"></span><span data-i18n="m01.q1H">أ. صحّح القراءة واكتبها ± عدم اليقين</span></h3>
+        <div class="lab-text" data-i18n-html="m01.q1"></div>
         <p class="pl-hint" id="q1Msg" data-i18n="m01.needAll"></p>
         <div class="pl-table-wrap m01-q" id="q1Box"><table class="pl-table" id="q1T"></table></div>
         <p class="pl-fb" id="fb1" aria-live="polite"></p>
       </div>
 
       <div class="lab-q" aria-labelledby="h-q2">
-        <h3 class="lab-qh" id="h-q2"><span class="pl-dot" data-done="q2"></span><span data-i18n="m01.q2H">2. اكتب كل نتيجة ± عدم اليقين</span></h3>
+        <h3 class="lab-qh" id="h-q2"><span class="pl-dot" data-done="q2"></span><span data-i18n="m01.q2H">ب. احسب الكثافة</span></h3>
         <p data-i18n="m01.q2"></p>
-        <div class="pl-table-wrap m01-q"><table class="pl-table" id="q2T"></table></div>
-        <div class="lab-line m01-which">
-          <span data-i18n="m01.q2Which">أي الأداتين أدق لقياس القطر؟</span>
-          <select class="pl-box" id="which" aria-label="instrument"><option value="" data-i18n="m01.pick">اختر</option><option value="v" data-i18n="m01.oV">الورنية</option><option value="m" data-i18n="m01.oM">الميكرومتر</option></select>
-        </div>
-        <p class="pl-fb" id="fb2" aria-live="polite"></p>
-      </div>
-
-      <div class="lab-q" aria-labelledby="h-q3">
-        <h3 class="lab-qh" id="h-q3"><span class="pl-dot" data-done="q3"></span><span data-i18n="m01.q3H">3. احسب الكثافة</span></h3>
-        <p data-i18n="m01.q3"></p>
         <div id="der"></div>
-        <p class="pl-hint" id="q3Lock" data-i18n="m01.q3Lock"></p>
-        <div id="q3b" hidden>
-          <p class="lab-gap" data-i18n-html="m01.q3Use"></p>
+        <p class="pl-hint" id="q2Lock" data-i18n="m01.q2Lock"></p>
+        <div id="q2b" hidden>
+          <p class="lab-gap" data-i18n-html="m01.q2Use"></p>
           <div class="lab-line"><span>D =</span><input class="pl-box" id="dcm" aria-label="D in cm"><span>cm</span></div>
           <div class="lab-line"><span>L =</span><input class="pl-box" id="lcm" aria-label="L in cm"><span>cm</span></div>
           <div class="lab-line"><span>V = π × D² × L ÷ 4 =</span><input class="pl-box" id="vol" aria-label="volume"><span>cm³</span></div>
           <div class="lab-line"><span id="rhoM">ρ = m ÷ V =</span><input class="pl-box" id="rho" aria-label="density">
             <select class="pl-box pl-unit" id="un" aria-label="unit"><option value="" data-i18n="m01.unit">الوحدة</option><option>g/cm</option><option>g/cm²</option><option>g/cm³</option><option>cm³/g</option></select></div>
-          <p class="pl-fb" id="fb3" aria-live="polite"></p>
+          <p class="pl-fb" id="fb2" aria-live="polite"></p>
         </div>
       </div>
 
-      <div class="lab-q" aria-labelledby="h-q4">
-        <h3 class="lab-qh" id="h-q4"><span class="pl-dot" data-done="q4"></span><span data-i18n="m01.q4H">4. من أي معدن هي؟</span></h3>
-        <p data-i18n="m01.q4"></p>
+      <div class="lab-q" aria-labelledby="h-q3">
+        <h3 class="lab-qh" id="h-q3"><span class="pl-dot" data-done="q3"></span><span data-i18n="m01.q3H">ج. هل هذا ذهب؟</span></h3>
+        <p data-i18n="m01.q3"></p>
         <div class="pl-table-wrap m01-metals"><table class="pl-table">
           <thead><tr><th data-i18n="m01.mT">المعدن</th><th data-i18n="m01.mRho">الكثافة</th></tr></thead>
           <tbody>
-            <tr><td data-i18n="m01.mAl">ألومنيوم</td><td><span class="ltr">2.70</span></td></tr>
-            <tr><td data-i18n="m01.mFe">حديد</td><td><span class="ltr">7.87</span></td></tr>
+            <tr><td data-i18n="m01.mAu">ذهب</td><td><span class="ltr">19.32</span></td></tr>
+            <tr><td data-i18n="m01.mPb">رصاص</td><td><span class="ltr">11.35</span></td></tr>
             <tr><td data-i18n="m01.mCu">نحاس</td><td><span class="ltr">8.96</span></td></tr>
-            <tr><td data-i18n="m01.mPb">رصاص</td><td><span class="ltr">11.3</span></td></tr>
+            <tr><td data-i18n="m01.mBr">نحاس أصفر</td><td><span class="ltr">8.53</span></td></tr>
           </tbody>
         </table></div>
         <div class="lab-line m01-which">
-          <span data-i18n="m01.metal">المعدن الأقرب:</span>
-          <select class="pl-box" id="metal" aria-label="metal"><option value="" data-i18n="m01.pick">اختر</option><option value="Al" data-i18n="m01.mAl">ألومنيوم</option><option value="Fe" data-i18n="m01.mFe">حديد</option><option value="Cu" data-i18n="m01.mCu">نحاس</option><option value="Pb" data-i18n="m01.mPb">رصاص</option></select>
+          <span dir="auto" data-i18n="m01.metal">المعدن الأقرب:</span>
+          <select class="pl-box" id="metal" aria-label="metal"><option value="" data-i18n="m01.pick">اختر</option><option value="Au" data-i18n="m01.mAu">ذهب</option><option value="Pb" data-i18n="m01.mPb">رصاص</option><option value="Cu" data-i18n="m01.mCu">نحاس</option><option value="Br" data-i18n="m01.mBr">نحاس أصفر</option></select>
         </div>
-        <div id="q4b" hidden>
-        <p class="lab-gap" data-i18n="m01.q4b"></p>
-        <div class="lab-eq">\[ \text{PD} = \frac{|\,\text{accepted} - \text{measured}\,|}{\text{accepted}} \times 100\% \]</div>
-        <div class="lab-line">
-          <span>PD = | 2.70 −</span><input class="pl-box" id="pm" aria-label="measured density">
-          <span>| ÷ 2.70 × 100 =</span><input class="pl-box" id="pr" aria-label="percent error"><span>%</span>
+        <div id="pdBox" hidden>
+          <p class="lab-gap" data-i18n="m01.pdDo"></p>
+          <div class="lab-line">
+            <span id="pdA"></span><input class="pl-box" id="pm" aria-label="measured density">
+            <span id="pdB"></span><input class="pl-box" id="pr" aria-label="percent error"><span>%</span>
+          </div>
         </div>
-        </div>
-        <p class="pl-fb" id="fb4" aria-live="polite"></p>
-      </div>
-
-      <div class="lab-q" aria-labelledby="h-q5">
-        <h3 class="lab-qh" id="h-q5"><span class="pl-dot" data-done="q5"></span><span data-i18n="m01.q5H">5. الاستنتاج</span></h3>
-        <div id="cer"></div>
-        <p class="pl-hint" id="q5Msg" data-i18n="m01.q5Need"></p>
+        <p class="pl-fb" id="fb3" aria-live="polite"></p>
+        <div id="cer" class="lab-gap"></div>
       </div>
     </section>
 
@@ -188,26 +151,32 @@
     <details class="lab-adv" id="adv">
       <summary><span><span data-i18n="m01.advH">للمستوى المتقدم</span> <span class="lab-tag" data-i18n="m01.tag">اختياري</span></span><span class="lab-arr" aria-hidden="true">▾</span></summary>
       <div class="lab-adv-in">
-        <h3 class="lab-sub" data-i18n="m01.a1H">القراءات المكررة</h3>
+        <h3 class="lab-sub" data-i18n="m01.a1H">الذهب والتنغستن: هل يكفي قياسك؟</h3>
         <div class="lab-text" data-i18n-html="m01.a1"></div>
-        <p class="pl-hint" id="a1Lock" data-i18n="m01.aLock"></p>
+        <p class="pl-hint" id="a1Lock" data-i18n="m01.a1Lock"></p>
         <div id="a1Box" hidden>
           <p class="lab-gap" data-i18n="m01.a1Do"></p>
-          <div class="lab-line"><span>s =</span><input class="pl-box" id="sL" aria-label="s"><span>mm</span></div>
-          <div class="lab-line"><span>s / √5 =</span><input class="pl-box" id="seL" aria-label="s over root n"><span>mm</span></div>
-          <div class="lab-line"><span>u = max( s/√5 , 0.02 ) =</span><input class="pl-box" id="uL" aria-label="u"><span>mm</span></div>
+          <div class="lab-line"><span>u(ρ) / ρ =</span><input class="pl-box" id="rel" aria-label="relative uncertainty"></div>
+          <p data-i18n="m01.a1Gold"></p>
+          <div class="lab-line"><span>u = 19.32 × u(ρ)/ρ =</span><input class="pl-box" id="ug" aria-label="u for gold"><span>g/cm³</span></div>
+          <div class="lab-line m01-which"><span dir="auto" data-i18n="m01.a1Ask"></span>
+            <select class="pl-box" id="sep" aria-label="can it separate them"><option value="" data-i18n="m01.pick">اختر</option><option value="yes" data-i18n="m01.a1Yes">نعم</option><option value="no" data-i18n="m01.a1No">لا</option></select></div>
           <p class="pl-fb" id="fbA1" aria-live="polite"></p>
         </div>
 
-        <h3 class="lab-sub" data-i18n="m01.a2H">انتشار عدم اليقين</h3>
+        <h3 class="lab-sub" data-i18n="m01.a2H">لماذا نكرّر القياس؟</h3>
         <div class="lab-text" data-i18n-html="m01.a2"></div>
-        <p class="pl-hint" id="a2Lock" data-i18n="m01.a2Lock"></p>
-        <div id="a2Box" hidden>
-          <p class="lab-gap" data-i18n="m01.a2Do"></p>
-          <div class="lab-line"><span>u(ρ) / ρ =</span><input class="pl-box" id="rel" aria-label="relative uncertainty"></div>
-          <div class="lab-line"><span>u(ρ) = ρ × u(ρ)/ρ =</span><input class="pl-box" id="ur" aria-label="u rho"><span>g/cm³</span></div>
-          <p class="pl-fb" id="fbA2" aria-live="polite"></p>
-        </div>
+      <figure class="lab-fig lab-gap m01-fig">
+        <svg viewBox="0 0 440 150" direction="ltr" role="img" data-i18n-attr="aria-label:m01.fig1"><g><circle class="f-ring" cx="55" cy="52" r="40"/><circle class="f-ring" cx="55" cy="52" r="26"/><circle class="f-ring" cx="55" cy="52" r="12"/><circle class="f-fill-acc" cx="55" cy="52" r="2.5"/><circle class="f-hit" cx="57" cy="49" r="3.2"/><circle class="f-hit" cx="52" cy="53" r="3.2"/><circle class="f-hit" cx="58" cy="55" r="3.2"/><circle class="f-hit" cx="54" cy="50" r="3.2"/><circle class="f-hit" cx="56" cy="53" r="3.2"/></g><g><circle class="f-ring" cx="165" cy="52" r="40"/><circle class="f-ring" cx="165" cy="52" r="26"/><circle class="f-ring" cx="165" cy="52" r="12"/><circle class="f-fill-acc" cx="165" cy="52" r="2.5"/><circle class="f-hit" cx="185" cy="35" r="3.2"/><circle class="f-hit" cx="188" cy="38" r="3.2"/><circle class="f-hit" cx="183" cy="39" r="3.2"/><circle class="f-hit" cx="186" cy="33" r="3.2"/><circle class="f-hit" cx="189" cy="36" r="3.2"/></g><g><circle class="f-ring" cx="275" cy="52" r="40"/><circle class="f-ring" cx="275" cy="52" r="26"/><circle class="f-ring" cx="275" cy="52" r="12"/><circle class="f-fill-acc" cx="275" cy="52" r="2.5"/><circle class="f-hit" cx="290" cy="40" r="3.2"/><circle class="f-hit" cx="261" cy="60" r="3.2"/><circle class="f-hit" cx="281" cy="70" r="3.2"/><circle class="f-hit" cx="258" cy="43" r="3.2"/><circle class="f-hit" cx="284" cy="55" r="3.2"/><circle class="f-hit" cx="271" cy="36" r="3.2"/></g><g><circle class="f-ring" cx="385" cy="52" r="40"/><circle class="f-ring" cx="385" cy="52" r="26"/><circle class="f-ring" cx="385" cy="52" r="12"/><circle class="f-fill-acc" cx="385" cy="52" r="2.5"/><circle class="f-hit" cx="407" cy="62" r="3.2"/><circle class="f-hit" cx="379" cy="30" r="3.2"/><circle class="f-hit" cx="415" cy="46" r="3.2"/><circle class="f-hit" cx="389" cy="76" r="3.2"/><circle class="f-hit" cx="397" cy="32" r="3.2"/></g><text x="55" y="112" data-i18n="m01.fA"></text><text x="165" y="112" data-i18n="m01.fB"></text><text x="275" y="112" data-i18n="m01.fC"></text><text x="385" y="112" data-i18n="m01.fD"></text><text class="f-tw" x="165" y="132" data-i18n="m01.fBnote"></text><text class="f-tw" x="275" y="132" data-i18n="m01.fCnote"></text></svg>
+        <figcaption data-i18n="m01.fig1"></figcaption>
+      </figure>
+        <div class="lab-text" data-i18n-html="m01.a2s"></div>
+        <p class="lab-gap" data-i18n="m01.a2Do"></p>
+        <p class="lab-line" id="five"></p>
+        <div class="lab-line"><span>s =</span><input class="pl-box" id="s5" aria-label="s"><span>mm</span></div>
+        <div class="lab-line"><span>s / √5 =</span><input class="pl-box" id="se5" aria-label="s over root n"><span>mm</span></div>
+        <div class="lab-line"><span>u = max( s/√5 , 0.01 ) =</span><input class="pl-box" id="u5" aria-label="u"><span>mm</span></div>
+        <p class="pl-fb" id="fbA2" aria-live="polite"></p>
 
         <h3 class="lab-sub" data-i18n="m01.a3H">ساعة يدك أمام المؤقّت</h3>
         <div class="lab-text" data-i18n-html="m01.a3"></div>
