@@ -27,20 +27,37 @@
        { title: 'lab.rResult', items: [ { calc: calc } ] },
        { title: 'lab.rTest',  items: [ { quiz: quiz } ] }
      ]
+   The scientific-report template (D60), used by physics101/lab-02. More items:
+       { label: 'f02.wAim', text: 'f02.goal' }     a paragraph that starts with a bold word; text may be a function
+       { block: 'f02.w31', marks: 1, items: [ … ] } a titled part with a box for the marks, kept on one page
+       { fig: function () { return '<svg …>'; }, below: 'f02.fig1' }   a drawing, caption under it
+       { graph: g1, below: 'f02.fig2' }            caption under the graph
+       { two: [ [items], [items] ] }               two columns
+       { eq: function () { return ['g = 2m = …']; } }   lines of LaTeX, one box each
+       { key: function () { return 'g = …'; }, note: '…' }   the main result, framed
+       { ask: cer, only: [0, 1] }                  some of the written answers
+     A section may have marks: 2, and advanced: true (printed only when the
+     report was made with { advanced: true }, the button inside the advanced part).
+     o.marks: 10 adds the total box and lines for the supervisor's notes.
+     o.make: 'key' gives the button another label.
    lines: fn returns [[label, value], …] (label already in words; null label = a sentence).
    practice(exportId) receives the ID typed at export, to compare with the start (D15).
    Answers to the conclusion questions are kept in this browser only.
    Name and university ID are never saved: they are typed at export time.
+   Two reports of one lab (without / with the advanced part) share them.
+   o.code: true prints the check code of D15. Hidden until the checker page exists (D46, D60).
    ============================================================ */
 (function () {
   'use strict';
   var PL = window.PL;
 
+  var WHO = {};      // name and ID typed on this page, by lab: in memory only
+
   PL.Report = function (host, o) {
     var KEY = 'physicslab.report.' + o.labId;
     var ans = {};
     try { ans = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
-    var who = { name: '', id: '' };
+    var who = WHO[o.labId] = WHO[o.labId] || { name: '', id: '' };
     function save() { try { localStorage.setItem(KEY, JSON.stringify(ans)); } catch (e) {} }
 
     host.innerHTML = '';
@@ -66,9 +83,10 @@
       var idF = input(PL.t('lab.rId'), who.id, function (v) { who.id = v; }, true);
       row.appendChild(nameF); row.appendChild(idF);
       host.appendChild(row);
+      [nameF, idF].forEach(function (f, i) { f.querySelector('input').setAttribute('data-who', o.labId + (i ? '-id' : '-name')); });
       host.appendChild(PL.el('p', 'pl-hint', PL.t('lab.rPrivacy')));
       var msg = PL.el('p', 'pl-hint pl-bad'); msg.setAttribute('aria-live', 'polite');
-      var go = PL.el('button', 'btn btn-primary', PL.t('lab.rMake')); go.type = 'button';
+      var go = PL.el('button', 'btn btn-primary', PL.t(o.make || 'lab.rMake')); go.type = 'button';
       go.addEventListener('click', function () {
         if (!who.name.trim() || !who.id.trim()) {
           msg.textContent = PL.t('lab.rNeedWho');
@@ -87,7 +105,10 @@
       w.appendChild(PL.el('span', null, label));
       var i = PL.el('input'); i.type = 'text'; i.value = value; i.autocomplete = 'off';
       if (ltr) i.dir = 'ltr';
-      i.addEventListener('input', function () { onInput(i.value); });
+      i.addEventListener('input', function () {
+        onInput(i.value);
+        document.querySelectorAll('[data-who="' + i.getAttribute('data-who') + '"]').forEach(function (x) { if (x !== i) x.value = i.value; });
+      });
       w.appendChild(i); return w;
     }
 
@@ -97,6 +118,10 @@
       if (old) old.remove();
       var P = PL.el('div', 'pl-print theme-light'); P.id = 'pl-print';
       P.dir = PL.lang() === 'ar' ? 'rtl' : 'ltr';
+      // One table with a tfoot: browsers repeat the footer line on every printed page
+      var page = PL.el('table', 'pr-page'), body = PL.el('td');
+      page.appendChild(PL.el('tbody')).appendChild(PL.el('tr')).appendChild(body);
+      P.appendChild(page);
 
       var tableSnap = o.table ? o.table.snapshot() : null;
       var fit = o.graph ? o.graph.result() : null;
@@ -116,23 +141,37 @@
 
       // Head
       var head = PL.el('header', 'pr-head');
-      head.appendChild(PL.el('p', 'pr-brand', PL.t('common.brand')));
-      head.appendChild(PL.el('h1', null, PL.t(o.title)));
+      var top = PL.el('div', 'pr-top'), name = PL.el('div');
+      name.appendChild(PL.el('p', 'pr-brand', PL.t(o.brand || 'common.brand')));
+      name.appendChild(PL.el('h1', null, PL.t(o.title)));
+      top.appendChild(name);
+      if (o.marks) {
+        var tot = PL.el('div', 'pr-total');
+        tot.appendChild(PL.el('span', null, PL.t('lab.rMark'))); tot.appendChild(PL.el('b', 'ltr', '/ ' + o.marks));
+        top.appendChild(tot);
+      }
+      head.appendChild(top);
       if (practice) head.appendChild(PL.el('p', 'pr-practice', PL.t('lab.rPractice')));
       var meta = PL.el('dl', 'pr-meta');
       [[PL.t('lab.rName'), who.name.trim(), false], [PL.t('lab.rId'), who.id.trim(), true],
-       [PL.t('lab.rDate'), date, true], [PL.t('lab.rCode'), code, true]].forEach(function (m) {
-        meta.appendChild(PL.el('dt', null, m[0]));
-        var dd = PL.el('dd'); dd.appendChild(PL.el('span', m[2] ? 'ltr' : null, m[1])); meta.appendChild(dd);
+       [PL.t('lab.rDate'), date, true]].concat(o.code ? [[PL.t('lab.rCode'), code, true]] : []).forEach(function (m) {
+        var one = PL.el('div'); one.appendChild(PL.el('dt', null, m[0]));
+        var dd = PL.el('dd'); dd.appendChild(PL.el('span', m[2] ? 'ltr' : null, m[1])); one.appendChild(dd); meta.appendChild(one);
       });
       head.appendChild(meta);
-      P.appendChild(head);
+      body.appendChild(head);
 
       var n = 0;
-      function section(titleKey) { n++; var s = PL.el('section', 'pr-sec'); s.appendChild(PL.el('h2', null, n + '. ' + PL.t(titleKey))); P.appendChild(s); return s; }
+      function section(titleKey, marks) {
+        n++; var s = PL.el('section', 'pr-sec');
+        s.appendChild(titled('h2', n + '. ' + PL.t(titleKey), marks));
+        body.appendChild(s); return s;
+      }
 
       if (o.sections) o.sections.forEach(function (sec) {
-        var box = section(sec.title);
+        if (sec.advanced && !o.advanced) return;
+        var box = section(sec.title, sec.marks);
+        if (sec.items.some(function (it) { return it.block; })) box.classList.add('pr-long');
         sec.items.forEach(function (it) { item(box, it); });
       });
 
@@ -181,10 +220,21 @@
 
       if (!o.sections && o.quiz) lines(section('lab.rQuiz'), [[null, quizLine(o.quiz)]]);
 
-      var foot = PL.el('footer', 'pr-foot');
-      foot.appendChild(PL.el('p', null, PL.t('lab.rFoot')));
-      foot.appendChild(PL.el('p', 'ltr', 'bandarfs.github.io/physics-lab · ' + code));
-      P.appendChild(foot);
+      if (o.marks) {
+        var notes = PL.el('section', 'pr-sec pr-notes');
+        notes.appendChild(PL.el('h3', 'pr-cap', PL.t('lab.rNotes'))); notes.appendChild(PL.el('p')); notes.appendChild(PL.el('p'));
+        body.appendChild(notes);
+      }
+
+      var foot = PL.el('div', 'pr-foot'), site = PL.el('span', null, PL.t('common.brand') + ' · ');
+      site.appendChild(PL.el('span', 'ltr', 'bandarfs.github.io/physics-lab' + (o.code ? ' · ' + code : '')));
+      foot.appendChild(site);
+      foot.appendChild(PL.el('span', null, PL.t('lab.rCopy')));
+      foot.appendChild(PL.el('span'));                    // the page number is drawn here by the browser (@page below)
+      page.appendChild(PL.el('tfoot')).appendChild(PL.el('tr')).appendChild(PL.el('td')).appendChild(foot);
+      var num = PL.el('style'), W = PL.t('lab.rPage').split(/\{\w\}/);
+      num.textContent = '@media print { @page { @bottom-' + (P.dir === 'rtl' ? 'left' : 'right') + ' { content: "' + W[0] + '" counter(page) "' + W[1] + '" counter(pages); } } }';
+      P.appendChild(num);
 
       document.body.appendChild(P);
       if (window.PL_math) window.PL_math.render(P);      // equations (D28)
@@ -206,10 +256,36 @@
       return PL.t('lab.qScore', { s: sc.right, n: sc.total }) + (sc.done < sc.total ? ' · ' + PL.t('lab.rQuizPart', { d: sc.done }) : '');
     }
 
+    // A heading, with an empty box for the marks at the other end
+    function titled(tag, text, marks) {
+      var h = PL.el(tag, marks ? 'pr-marked' : null);
+      h.appendChild(PL.el('span', null, text));
+      if (marks) { var m = PL.el('span', 'pr-mark ltr'); m.appendChild(PL.el('i')); m.appendChild(document.createTextNode(' / ' + marks)); h.appendChild(m); }
+      return h;
+    }
+
     /* ---------- one item of a D25 report part ---------- */
     function item(box, it) {
+      if (it.block) {
+        var b = PL.el('div', 'pr-block');
+        b.appendChild(titled('h3', PL.t(it.block), it.marks));
+        it.items.forEach(function (x) { item(b, x); });
+        box.appendChild(b); return;
+      }
+      if (it.two) {
+        var tw = PL.el('div', 'pr-two');
+        it.two.forEach(function (list) { var c = PL.el('div'); list.forEach(function (x) { item(c, x); }); tw.appendChild(c); });
+        box.appendChild(tw); return;
+      }
       if (it.caption) box.appendChild(PL.el('h3', 'pr-cap', PL.t(it.caption)));
-      if (it.text) { var p = PL.el('div', 'pr-text'); p.innerHTML = PL.t(it.text); box.appendChild(p); }   // our own strings
+      if (it.text) {                                       // our own strings
+        var p = PL.el('div', 'pr-text');
+        p.innerHTML = (it.label ? '<b>' + PL.t(it.label) + '</b> ' : '') + (typeof it.text === 'function' ? it.text() : PL.t(it.text));
+        box.appendChild(p);
+      }
+      if (it.eq) it.eq().forEach(function (tex) { box.appendChild(PL.el('p', 'pr-eq', '\\(' + tex + '\\)')); });
+      if (it.key) box.appendChild(PL.el('p', 'pr-key', '\\(' + it.key() + '\\)'));
+      if (it.fig) { var fg = PL.el('div', 'pr-fig'); fg.innerHTML = it.fig(); box.appendChild(fg); }
       if (it.list) {
         var ol = PL.el(it.ordered === false ? 'ul' : 'ol', 'pr-list');
         it.list.forEach(function (k) { var li = PL.el('li'); li.innerHTML = PL.t(k); ol.appendChild(li); });
@@ -237,7 +313,7 @@
         }
       }
       if (it.graph) {
-        var img = PL.el('img', 'pr-graph'); img.src = it.graph.image(); img.alt = it.caption ? PL.t(it.caption) : PL.t('lab.rGraph');
+        var img = PL.el('img', 'pr-graph'); img.src = it.graph.image(); img.alt = PL.t(it.caption || it.below || 'lab.rGraph');
         box.appendChild(img);
         var f = it.graph.result();
         if (f && it.fitLines !== false) {
@@ -258,13 +334,15 @@
       if (it.lines) { var L = it.lines(); if (L.length) lines(box, L); }
       if (it.calc) { var cs = it.calc.summary(); if (cs.length) lines(box, cs.map(function (x) { return [null, x]; })); }
       if (it.ask) {
-        it.ask.items().forEach(function (x) {
+        it.ask.items().forEach(function (x, i) {
+          if (it.only && it.only.indexOf(i) < 0) return;
           var q = PL.el('p', 'pr-q'); q.innerHTML = x.q; box.appendChild(q);
           box.appendChild(PL.el('p', 'pr-a', x.a || '—'));
         });
         if (it.pred) box.appendChild(PL.el('p', 'pr-note', PL.t(it.ask.locked() ? 'lab.rPredLocked' : 'lab.rPredOpen')));
       }
       if (it.quiz) lines(box, [[null, quizLine(it.quiz)]]);
+      if (it.below) { var cp = PL.el('p', 'pr-below'); cp.innerHTML = PL.t(it.below); box.appendChild(cp); }
       if (it.note) box.appendChild(PL.el('p', 'pr-note', PL.t(it.note)));
     }
 

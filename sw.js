@@ -3,7 +3,7 @@
    IMPORTANT: when you change any file listed below, raise VERSION
    by one (v1 -> v2). That tells every device to fetch the new copy.
    ============================================================ */
-var VERSION = 'v43';
+var VERSION = 'v44';
 var CACHE = 'physics-lab-' + VERSION;
 
 var PRECACHE = [
@@ -138,6 +138,7 @@ var PRECACHE = [
   'physics101/lab-02/index.html',
   'physics101/lab-02/strings.js',
   'physics101/lab-02/lab.js',
+  'physics101/lab-02/well.js',
   'fonts/plex-arabic-arabic-400.woff2',
   'fonts/plex-arabic-arabic-500.woff2',
   'fonts/plex-arabic-arabic-600.woff2',

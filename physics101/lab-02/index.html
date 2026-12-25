@@ -99,14 +99,22 @@
       </div>
 
       <div class="lab-q" aria-labelledby="h-q2">
-        <h3 class="lab-qh" id="h-q2"><span class="pl-dot" data-done="q2"></span><span data-i18n="f02.q2H">2. احسب الميل وتسارع الجاذبية</span></h3>
-        <p data-i18n="f02.q2a"></p>
-        <div id="der1"></div>
-        <p class="pl-hint" id="q2Lock"></p>
+        <h3 class="lab-qh" id="h-q2"><span class="pl-dot" data-done="q2"></span><span data-i18n="f02.q2H">2. ارسم y مقابل t̄²</span></h3>
+        <p class="pl-hint" id="q2Lock" data-i18n="f02.q2Lock1"></p>
         <div id="q2b" hidden>
-          <p class="lab-gap" data-i18n-html="f02.q2b"></p>
+          <p data-i18n-html="f02.q2b"></p>
           <div id="g1"></div>
-          <p class="lab-gap" data-i18n="f02.q2c"></p>
+          <p class="pl-fb" id="fb1" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="lab-q" aria-labelledby="h-q3">
+        <h3 class="lab-qh" id="h-q3"><span class="pl-dot" data-done="q3"></span><span data-i18n="f02.q3H">3. احسب الميل وتسارع الجاذبية</span></h3>
+        <p data-i18n="f02.q3a"></p>
+        <div id="der1"></div>
+        <p class="pl-hint" id="q3Lock"></p>
+        <div id="q3b" hidden>
+          <p class="lab-gap" data-i18n="f02.q3c"></p>
           <div class="lab-line">
             <span>slope = Δy / Δ(t̄²) =</span><input class="pl-box" id="sl" aria-label="slope">
           </div>
@@ -119,8 +127,8 @@
         </div>
       </div>
 
-      <div class="lab-q" aria-labelledby="h-q3">
-        <h3 class="lab-qh" id="h-q3"><span class="pl-dot" data-done="q3"></span><span data-i18n="f02.q3H">3. احسب نسبة الخطأ (percent error)</span></h3>
+      <div class="lab-q" aria-labelledby="h-q4">
+        <h3 class="lab-qh" id="h-q4"><span class="pl-dot" data-done="q4"></span><span data-i18n="f02.q4H">4. احسب نسبة الخطأ (percent error)</span></h3>
         <div class="lab-eq">\[ \text{PD} = \frac{|\,\text{accepted} - \text{measured}\,|}{\text{accepted}} \times 100\% \]</div>
         <div class="lab-line">
           <span>PD = | 9.81 −</span><input class="pl-box" id="pm" aria-label="measured g">
@@ -129,10 +137,37 @@
         <p class="pl-fb" id="fb3" aria-live="polite"></p>
       </div>
 
-      <div class="lab-q" aria-labelledby="h-q4">
-        <h3 class="lab-qh" id="h-q4"><span class="pl-dot" data-done="q4"></span><span data-i18n="f02.q4H">4. الاستنتاج</span></h3>
-        <div id="cer"></div>
-        <p class="pl-hint" id="q4Msg" data-i18n="f02.q4Need"></p>
+      <div class="lab-q" aria-labelledby="h-q5">
+        <h3 class="lab-qh" id="h-q5"><span class="pl-dot" data-done="q5"></span><span data-i18n="f02.q5H">5. المناقشة</span></h3>
+        <p id="uLock" class="pl-hint" data-i18n="f02.uLock"></p>
+        <div id="uBox" hidden>
+          <p data-i18n-html="f02.uText"></p>
+          <p class="lab-line"><b id="uVal"></b></p>
+          <p class="pl-hint" id="uRange"></p>
+          <p class="pl-hint" data-i18n="f02.uHint"></p>
+        </div>
+        <div id="disc" class="lab-gap"></div>
+        <p class="pl-hint" id="q5Msg" data-i18n="f02.q5Need"></p>
+      </div>
+
+      <div class="lab-q" aria-labelledby="h-q6">
+        <h3 class="lab-qh" id="h-q6"><span class="pl-dot" data-done="q6"></span><span data-i18n="f02.q6H">6. تطبيقات</span></h3>
+        <h4 class="lab-sub" data-i18n="f02.fallH">كم يستغرق السقوط؟</h4>
+        <p data-i18n-html="f02.fallQ"></p>
+        <div class="lab-line"><span>t = √(2y / g) =</span><input class="pl-box" id="ft" aria-label="t"><span>s</span></div>
+        <p class="pl-fb" id="fbT" aria-live="polite"></p>
+        <h4 class="lab-sub" data-i18n="f02.wellH">كم عمق البئر؟</h4>
+        <p data-i18n="f02.wellQ"></p>
+        <div id="well"></div>
+        <div class="lab-line"><span>y = ½ g t² =</span><input class="pl-box" id="wd" aria-label="y"><span>m</span></div>
+        <p class="pl-fb" id="fbW" aria-live="polite"></p>
+        <p class="pl-hint" data-i18n="f02.wellNote"></p>
+      </div>
+
+      <div class="lab-q" aria-labelledby="h-q7">
+        <h3 class="lab-qh" id="h-q7"><span class="pl-dot" data-done="q7"></span><span data-i18n="f02.q7H">7. الاستنتاج</span></h3>
+        <div id="conc"></div>
+        <p class="pl-hint" id="q7Msg" data-i18n="f02.q7Need"></p>
       </div>
     </section>
 
@@ -141,6 +176,13 @@
       <h2 class="lab-h" id="h-quiz"><span data-i18n="f02.quizH">اختبر نفسك</span> <span class="lab-tag" data-i18n="f02.advTag">اختياري</span></h2>
       <p class="pl-hint" data-i18n="f02.quizHelp"></p>
       <div id="quiz" class="lab-gap"></div>
+    </section>
+
+    <hr class="lab-sep">
+    <section aria-labelledby="h-rep">
+      <h2 class="lab-h" id="h-rep" data-i18n="f02.repH">التقرير</h2>
+      <p class="pl-hint" id="repLock" data-i18n="f02.repLock"></p>
+      <div id="report" hidden></div>
     </section>
 
     <hr class="lab-sep lab-sep-big">
@@ -174,21 +216,19 @@
           <p class="pl-fb" id="fbC" aria-live="polite"></p>
         </div>
         <div id="askB" class="lab-gap"></div>
+
+        <h3 class="lab-sub" data-i18n="f02.repAdvH">التقرير مع المستوى المتقدم</h3>
+        <p class="pl-hint" id="repAdvLock" data-i18n="f02.repAdvLock"></p>
+        <div id="reportAdv" hidden></div>
       </div>
     </details>
 
-    <hr class="lab-sep">
-    <section aria-labelledby="h-rep">
-      <h2 class="lab-h" id="h-rep" data-i18n="f02.repH">التقرير</h2>
-      <p class="pl-hint" id="repLock" data-i18n="f02.repLock"></p>
-      <div id="report" hidden></div>
-    </section>
   </article>
 </main>
 
 <footer class="footer">
   <div class="wrap">
-    <span class="credit" data-i18n-html="common.credit">صمّم هذا الموقع: <a href="https://www.linkedin.com/in/bandar-alsaleh-8a0957123" target="_blank" rel="noopener">بندر بن فهد الصالح</a></span>
+    <span class="credit" data-i18n-html="common.credit">© ⁦2026⁩ · صمّم هذا الموقع: <a href="https://www.linkedin.com/in/bandar-alsaleh-8a0957123" target="_blank" rel="noopener">بندر بن فهد الصالح</a></span>
     <span data-i18n="common.indep">هذا المشروع شخصي.</span>
     <a href="../../about.html" data-i18n="common.aboutLink">عن الموقع</a>
   </div>
@@ -216,6 +256,7 @@
 <script src="../../js/lab/steps.js"></script>
 <script src="../../js/lab/report.js"></script>
 <script src="../../js/engines/freefall.js"></script>
+<script src="well.js"></script>
 <script src="lab.js"></script>
 <script src="../../js/pwa.js"></script>
 </body>

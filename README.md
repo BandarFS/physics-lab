@@ -6,10 +6,10 @@ Live site: https://bandarfs.github.io/physics-lab/
 
 ## Who made it | من صنعه
 - **Bandar Fahad S. Alsaleh (بندر بن فهد الصالح)**: idea, design, course content and physics review. A personal, independent project.
-- **Programming** was done with the help of Claude (Anthropic), an AI assistant, under Bandar's direction. Every change is reviewed and merged by Bandar, and commits list Claude as co-author.
-- **Inspired by** Omar Al-Tamimi (عمر التميمي), a student who built a general physics website with 7 experiments.
+- **Programming and wording** were done with the help of Claude (Anthropic), an AI assistant, under Bandar's direction. Every change is reviewed and merged by Bandar, and commits list Claude as co-author.
+- **Thanks to** Omar Al-Tamimi (عمر التميمي), one of Bandar's students: his general physics website gave Bandar the idea of turning his plan for teaching nuclear physics into a website.
 
-أنا صاحب الفكرة والتصميم والمحتوى، وراجعت الفيزياء بنفسي، واستعنت بالذكاء الاصطناعي (Claude) في البرمجة.
+أنا صاحب الفكرة والتصميم والمحتوى، وراجعت الفيزياء بنفسي، واستعنت بالذكاء الاصطناعي (Claude) في البرمجة وصياغة النصوص.
 
 ## Structure
 | Path | What it is |
@@ -28,3 +28,6 @@ Live site: https://bandarfs.github.io/physics-lab/
 | `icons/` | App icons |
 
 Plain HTML, CSS and JavaScript. No build step.
+
+## Rights | الحقوق
+© 2026 Bandar Fahad Alsaleh. All rights reserved. You may use the site for learning and teaching. Copying, republishing or selling it needs permission. Third-party images, fonts and libraries keep their own licences.
