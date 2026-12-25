@@ -9,7 +9,9 @@
      5. PL.Steps          derivations with «التالي» and «فهمت» (D36)
      6. PL.Graph own:true the student's own line (D39)
      7. PL.Check/PL.Done  answer boxes and the circle beside each question
-     8. PL.Ask / PL.Quiz / PL.Report  written answers, test yourself (optional), report (D25)
+     8. PL.Well           the well and the stopwatch (question 6)
+     9. PL.Ask / PL.Quiz / PL.Report  written answers, test yourself (optional), report (D60),
+        without and with the advanced part
    This file only wires them together.
    ⚠️ VERIFY: the release delay range (3–9 ms), the timer scatter (0.3 ms),
    and the 1 mm height uncertainty used for χ² (03.1.02).
@@ -29,10 +31,12 @@
     fallTime: function (y) { return ff.fallTime(y); },
     get g() { return ff.g; }
   };
+  var well = PL.Well($('well'), { id: V, onDone: function () { checkAll(); } });
   var who = PL.Identity($('start'), {
     labId: LAB,
     onStart: function (seed, restart) {
       ff = PL.FreeFall(PL.Rand(LAB + '|' + seed));
+      well.setTime(+PL.Rand(LAB + '|well|' + seed).range(1.40, 2.30).toFixed(2));   // 9.6 to 25.9 m
       if (ready && restart) startOver();
     }
   });
@@ -77,7 +81,7 @@
     onReading: function (r) { pred.lock(); addDrop(r); }
   });
 
-  /* ---------- Question 2: derivation, own line, slope, g, unit ---------- */
+  /* ---------- Question 2: the student's own line. Question 3: derivation, slope, g, unit ---------- */
   var der1 = PL.Steps($('der1'), {
     id: V + '-der1',
     steps: [
@@ -102,34 +106,51 @@
     tol: function (w) { return Math.max(0.02, Math.abs(w) * 0.003); }, onChange: function () { checkAll(); } });
   var cU = PL.Check($('un'), { id: V + '-unit', want: function () { return 'm/s²'; }, onChange: function () { checkAll(); } });
   function bestG() { var f = g1.bestFit(); return f ? 2 * f.m : NaN; }
-  function q2ok() { return q1ok() && der1.done() && cSl.ok() && cSl2.ok() && cG.ok() && cU.ok(); }
+  // The line is good when its slope is within 5% of the best fit and it passes through the middle of the points
+  function q2ok() {
+    var L = g1.result(), f = g1.bestFit(), P = g1rows();
+    if (!q1ok() || !L || !f) return false;
+    var mx = P.reduce(function (a, p) { return a + p.x; }, 0) / P.length;
+    return Math.abs(L.m - f.m) <= 0.05 * f.m && Math.abs(L.at(mx) - f.at(mx)) <= 0.04 * f.at(mx);
+  }
+  function q3ok() { return q2ok() && der1.done() && cSl.ok() && cSl2.ok() && cG.ok() && cU.ok(); }
+  // Uncertainty of g, worked out by the page (D60): scatter of the points about the STUDENT's line,
+  // u(m) = √(Σr²/(n−2)) / √Σ(x−x̄)², then u(g) = 2 u(m). Never shown below 0.01.
+  function gU() {
+    var L = g1.result(), P = g1rows(), n = P.length; if (!L || n < 3) return NaN;
+    var mx = P.reduce(function (a, p) { return a + p.x; }, 0) / n, sxx = 0, rr = 0;
+    P.forEach(function (p) { sxx += Math.pow(p.x - mx, 2); rr += Math.pow(p.y - L.at(p.x), 2); });
+    return Math.max(0.01, 2 * Math.sqrt(rr / (n - 2) / sxx));
+  }
   function fb(id, key, good, vals) {
     var p = $(id); p.textContent = key ? PL.t(key, vals) : ''; p.className = 'pl-fb' + (key ? (good ? ' is-ok' : ' is-wrong') : '');
     if (key && window.PL_math) PL_math.render(p);
   }
   function gs(v) { return PL.iso(v.toFixed(2) + ' m/s²'); }
   function q2feedback() {
+    var L = g1.result(), f = g1.bestFit();
+    if (!q1ok() || !L || !f) return fb('fb1', null);
+    fb('fb1', q2ok() ? 'f02.fbLineOk' : 'f02.fbLine', q2ok());
+  }
+  function q3feedback() {
     if (cSl.filled() && !cSl.ok()) return fb('fb2', 'f02.fbSlope');
     if (cSl2.filled() && !cSl2.ok()) return fb('fb2', 'f02.fbSame');
     if (cG.filled() && !cG.ok()) return fb('fb2', 'f02.fbG');
     if (cU.filled() && !cU.ok()) return fb('fb2', 'f02.fbUnit');
-    if (q2ok()) {
-      var g = cG.value(), bf = bestG();
-      return fb('fb2', Math.abs(g - bf) / bf > 0.05 ? 'f02.fbFar' : 'f02.fbGood', true, { g: gs(g), bf: gs(bf) });
-    }
+    if (q3ok()) return fb('fb2', 'f02.fbGood', true, { g: gs(cG.value()), bf: gs(bestG()) });
     fb('fb2', null);
   }
 
-  /* ---------- Question 3: percent error, with the student's own numbers ---------- */
-  var cPm = PL.Check($('pm'), { id: V + '-pm', want: function () { return q2ok() ? cG.value() : NaN; },
+  /* ---------- Question 4: percent error, with the student's own numbers ---------- */
+  var cPm = PL.Check($('pm'), { id: V + '-pm', want: function () { return q3ok() ? cG.value() : NaN; },
     tol: function () { return 0.005; }, onChange: function () { checkAll(); } });
   var cPr = PL.Check($('pr'), { id: V + '-pr', want: function () { return cPm.ok() ? Math.abs(G_ACC - cPm.value()) / G_ACC * 100 : NaN; },
     tol: function () { return 0.06; }, onChange: function () { checkAll(); } });
-  function q3ok() { return q2ok() && cPm.ok() && cPr.ok(); }
-  function q3feedback() {
-    if (cPm.filled() && !cPm.ok()) return fb('fb3', q2ok() ? 'f02.fbPm' : 'f02.fbPmNeed');
+  function q4ok() { return q3ok() && cPm.ok() && cPr.ok(); }
+  function q4feedback() {
+    if (cPm.filled() && !cPm.ok()) return fb('fb3', q3ok() ? 'f02.fbPm' : 'f02.fbPmNeed');
     if (cPr.filled() && !cPr.ok()) return fb('fb3', 'f02.fbPr');
-    if (q3ok()) {
+    if (q4ok()) {
       var p = cPr.value();
       var near = Math.abs(cG.value() - bestG()) / bestG() < 0.03;   // the line is fine: what is left is the hidden delay
       return fb('fb3', 'f02.fbPrOk', true, { p: PL.iso(PL.fmt(p, 3) + '%'), more: PL.t(p < 2 ? 'f02.fbPrSmall' : near ? 'f02.fbPrSys' : 'f02.fbPrBig') });
@@ -137,10 +158,33 @@
     fb('fb3', null);
   }
 
-  /* ---------- Question 4: conclusion ---------- */
-  var cer = PL.Ask($('cer'), { id: V + '-cer', items: [{ q: 'f02.c1' }, { q: 'f02.c2' }, { q: 'f02.c3', rows: 2 }] });
-  $('cer').addEventListener('input', function () { checkAll(); });
-  function q4ok() { return cer.items().every(function (x) { return x.a.length >= 10; }); }
+  /* ---------- Question 5: discussion. Question 7: conclusion ---------- */
+  function wrote(ask) { return ask.items().every(function (x) { return x.a.length >= 10; }); }
+  var disc = PL.Ask($('disc'), { id: V + '-disc', items: [{ q: 'f02.w1' }, { q: 'f02.w2' }] });
+  var conc = PL.Ask($('conc'), { id: V + '-conc', items: [{ q: 'f02.w3', rows: 4 }] });
+  $('disc').addEventListener('input', function () { checkAll(); });
+  $('conc').addEventListener('input', function () { checkAll(); });
+  function q5ok() { return q3ok() && wrote(disc); }
+  function q7ok() { return wrote(conc); }
+  function showU() {
+    var on = q3ok(); $('uBox').hidden = !on; $('uLock').hidden = on;
+    if (!on) return;
+    var g = cG.value(), u = +gU().toFixed(2);
+    $('uVal').textContent = 'g = ' + g.toFixed(2) + ' ± ' + u.toFixed(2) + ' m/s²';
+    $('uRange').textContent = PL.t('f02.uRange', { a: PL.iso((g - u).toFixed(2)), b: PL.iso((g + u).toFixed(2) + ' m/s²') });
+  }
+
+  /* ---------- Question 6: applications: fall time from 90 cm, depth of a well ---------- */
+  var Y_FALL = 0.90;
+  var cFt = PL.Check($('ft'), { id: V + '-ft', want: function () { return Math.sqrt(2 * Y_FALL / G_ACC); },
+    tol: function () { return 0.006; }, onChange: function () { checkAll(); } });
+  var cWd = PL.Check($('wd'), { id: V + '-wd', want: function () { var t = well.time(); return 0.5 * G_ACC * t * t; },
+    tol: function (w) { return w * 0.012; }, onChange: function () { checkAll(); } });
+  function q6ok() { return cFt.ok() && cWd.ok(); }
+  function q6feedback() {
+    if (cFt.filled()) fb('fbT', cFt.ok() ? 'f02.fbFtOk' : 'f02.fbFt', cFt.ok()); else fb('fbT', null);
+    if (cWd.filled()) fb('fbW', cWd.ok() ? 'f02.fbWdOk' : PL.isNum(well.time()) ? 'f02.fbWd' : 'f02.fbWdNeed', cWd.ok()); else fb('fbW', null);
+  }
 
   /* ---------- Test yourself: optional, no circle, does not hold back the report ---------- */
   var quiz = PL.Quiz($('quiz'), {
@@ -227,21 +271,21 @@
 
   /* ---------- Opening steps in order, circles, report ---------- */
   function checkAll() {
-    [cSl, cSl2, cG, cU, cPm, cPr, cD, cB, cGB, cT].forEach(function (c) { c.test(); });
-    q2feedback(); q3feedback(); dFeedback();
-    var d1 = q1ok(), d2 = q2ok(), d3 = q3ok(), d4 = q4ok();
-    PL.Done('q1', d1); PL.Done('q2', d2); PL.Done('q3', d3); PL.Done('q4', d4);
-    $('q1Msg').hidden = d1;
-    $('q4Msg').hidden = d4;
-    var open2 = d1 && der1.done();
-    $('q2b').hidden = !open2;
-    $('q2Lock').hidden = open2;
-    $('q2Lock').textContent = PL.t(d1 ? 'f02.q2Lock2' : 'f02.q2Lock1');
-    $('dBox').hidden = !d2; $('dLock').hidden = d2;
-    $('cBox').hidden = !d2; $('cLock').hidden = d2;
-    if (d2) chiTable();
-    var all = d1 && d2 && d3 && d4;
+    [cSl, cSl2, cG, cU, cPm, cPr, cFt, cWd, cD, cB, cGB, cT].forEach(function (c) { c.test(); });
+    q2feedback(); q3feedback(); q4feedback(); q6feedback(); dFeedback(); showU();
+    var ok = [q1ok(), q2ok(), q3ok(), q4ok(), q5ok(), q6ok(), q7ok()];
+    ok.forEach(function (d, i) { PL.Done('q' + (i + 1), d); });
+    $('q1Msg').hidden = ok[0];
+    $('q2b').hidden = !ok[0]; $('q2Lock').hidden = ok[0];
+    $('q3b').hidden = !(ok[1] && der1.done()); $('q3Lock').hidden = !$('q3b').hidden;
+    $('q3Lock').textContent = PL.t(ok[1] ? 'f02.q3Lock2' : 'f02.q3Lock1');
+    $('q5Msg').hidden = ok[4]; $('q7Msg').hidden = ok[6];
+    $('dBox').hidden = !ok[2]; $('dLock').hidden = ok[2];
+    $('cBox').hidden = !ok[2]; $('cLock').hidden = ok[2];
+    if (ok[2]) chiTable();
+    var all = ok.every(Boolean), adv = all && advOk();
     $('report').hidden = !all; $('repLock').hidden = all;
+    $('reportAdv').hidden = !adv; $('repAdvLock').hidden = adv;
   }
   function refresh() {
     var rows = t1.rows();
@@ -250,46 +294,73 @@
     checkAll();
   }
 
-  /* ---------- The report (D25 order) ---------- */
-  function resultLines() {
-    var out = [[PL.t('f02.resAcc'), G_ACC.toFixed(2) + ' m/s²']], L = g1.result();
-    if (q2ok() && L) {
-      out.push([PL.t('f02.resOwn'), 'm = ' + PL.fmt(L.m, 4) + ' m/s²']);
-      out.push([PL.t('f02.resG'), 'g = 2m = ' + cG.value().toFixed(2) + ' ' + cU.value()]);
-      out.push([PL.t('f02.resBest'), 'g = ' + bestG().toFixed(2) + ' m/s²']);
-    }
-    if (q3ok()) out.push([PL.t('f02.resPd'), PL.fmt(cPr.value(), 3) + ' %']);
-    if (advOk()) {
-      out.push([PL.t('f02.resDelay'), 'δ = ' + PL.fmt(cD.value(), 3) + ' ms']);
-      out.push([PL.t('f02.resGB'), 'g = 2/m² = ' + cGB.value().toFixed(2) + ' m/s²']);
-    }
-    if (q2ok() && L && cT.ok()) out.push([PL.t('f02.resChi'), 'χ² = ' + PL.fmt(chiOf(L), 3) + '  (n − 2 = ' + (t1.rows().length - 2) + ')']);
-    return out;
+  /* ---------- The report: the scientific template (D60) ---------- */
+  function f3(v) { return v.toFixed(3); }
+  function slopeTex(L) { return '(' + f3(L.y2) + ' - ' + f3(L.y1) + ') \\div (' + f3(L.x2) + ' - ' + f3(L.x1) + ')'; }
+  var MS2 = '\\ \\mathrm{m/s^2}';
+  function apparatus() {
+    var ticks = ''; for (var i = 0; i < 11; i++) ticks += 'M86 ' + (48 + i * 11.2) + 'h6';
+    function word(x, y, k) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" fill="#222">' + PL.t(k) + '</text>'; }
+    return '<svg viewBox="0 0 250 192" font-size="10.5" font-family="IBM Plex Sans Arabic, sans-serif"><path d="M92 14V172M70 172H190" stroke="#333" stroke-width="3"/><path d="M92 30H124" stroke="#333" stroke-width="2"/><path d="' + ticks + '" stroke="#888"/>' +
+      '<path d="M56 98C78 90 70 32 122 32M56 112C74 126 70 164 112 164" stroke="#999" fill="none"/><rect x="122" y="24" width="24" height="16" rx="2" fill="#2457D6"/><circle cx="134" cy="47" r="6.5" fill="#555"/>' +
+      '<path d="M134 60V146m-4-7 4 8 4-8" stroke="#888" fill="none" stroke-dasharray="4 3"/><rect x="112" y="160" width="44" height="7" rx="2" fill="#777"/>' +
+      '<path d="M168 47V160M164 47h8M164 160h8" stroke="#2457D6"/><text x="180" y="107" fill="#2457D6" font-style="italic" font-size="13" text-anchor="middle">y</text>' +
+      '<rect x="8" y="92" width="48" height="26" rx="4" fill="#1b1f27"/><text x="32" y="109" fill="#7CF29A" text-anchor="middle">0.4116</text>' +
+      word(180, 35, 'f02.figMag') + word(32, 86, 'f02.figTimer') + word(134, 186, 'f02.figPad') + '</svg>';
   }
-  PL.Report($('report'), {
-    labId: LAB,
-    title: 'f02.reportTitle',
-    practice: function (exportId) { return who.practice(exportId); },
-    sections: [
-      { title: 'lab.rAim', items: [{ text: 'f02.goal' }] },
-      { title: 'lab.rPred', items: [{ ask: pred, pred: true }] },
-      { title: 'lab.rTheory', items: [{ text: 'f02.rTh' }] },
-      { title: 'lab.rProc', items: [{ text: 'f02.equip' }, { list: ['f02.s1', 'f02.s2', 'f02.s3'] }] },
-      { title: 'lab.rData', items: [{ table: t1, caption: 'f02.t1' }] },
-      { title: 'lab.rAnalysis', items: [
-        { graph: g1, caption: 'f02.g1', fitLines: false },
-        { graph: g2, caption: 'f02.g2', fitLines: false },
-        { ask: askB, caption: 'f02.advH' }] },
-      { title: 'lab.rResult', items: [{ lines: resultLines }] },
-      { title: 'lab.rCER', items: [{ ask: cer }] },
-      { title: 'lab.rQuiz', items: [{ quiz: quiz }] }
-    ]
-  });
+  function report(host, advanced) {
+    PL.Report($(host), {
+      labId: LAB, brand: 'f02.brand', title: 'f02.h1', marks: 10, advanced: advanced, make: advanced ? 'lab.rMakeAdv' : null,
+      practice: function (exportId) { return who.practice(exportId); },
+      sections: [
+        { title: 'lab.rIntro', items: [
+          { label: 'f02.wAim', text: 'f02.goal' }, { label: 'f02.wTheory', text: 'f02.rTh' },
+          { label: 'f02.wPred', text: function () { return PL.t(pred.locked() ? 'lab.rPredLocked' : 'lab.rPredOpen'); } }, { ask: pred }] },
+        { title: 'lab.rMethod', items: [{ two: [
+          [{ text: function () {
+            var y = t1.rows().map(function (r) { return r.y; });
+            return PL.t('f02.rMethod', { a: PL.iso(f3(Math.min.apply(null, y)) + ' m'), b: PL.iso(f3(Math.max.apply(null, y)) + ' m') });
+          } }],
+          [{ fig: apparatus, below: 'f02.fig1' }]] }] },
+        { title: 'lab.rFindings', items: [
+          { block: 'f02.b1', marks: 1, items: [{ table: t1, below: 'f02.tab1' }] },
+          { block: 'f02.b2', marks: 2, items: [{ graph: g1, fitLines: false, below: 'f02.fig2' }] },
+          { block: 'f02.b3', marks: 2, items: [
+            { eq: function () {
+              return ['m = \\dfrac{\\Delta y}{\\Delta(\\bar{t}^2)} = ' + slopeTex(g1.result()) + ' = ' + $('sl').value.trim() + MS2,
+                'g = 2m = 2 \\times ' + $('sl2').value.trim() + ' = ' + cG.value().toFixed(2) + MS2];
+            } },
+            { key: function () { return 'g = ' + cG.value().toFixed(2) + ' \\pm ' + gU().toFixed(2) + MS2; }, note: 'f02.uNote' }] },
+          { block: 'f02.b4', marks: 1, items: [{ eq: function () {
+            return ['\\dfrac{|\\,' + G_ACC.toFixed(2) + ' - ' + cPm.value().toFixed(2) + '\\,|}{' + G_ACC.toFixed(2) + '} \\times 100\\% = ' + PL.fmt(cPr.value(), 3) + '\\%'];
+          } }] }] },
+        { title: 'lab.rDiscuss', marks: 2, items: [{ ask: disc }] },
+        { title: 'lab.rApply', marks: 1, items: [
+          { text: 'f02.fallQ' },
+          { eq: function () { return ['t = \\sqrt{\\dfrac{2y}{g}} = \\sqrt{\\dfrac{2 \\times 0.90}{9.81}} = ' + $('ft').value.trim() + '\\ \\mathrm{s}']; } },
+          { text: function () { return PL.t('f02.wellR', { t: PL.iso(well.time().toFixed(2) + ' s') }); } },
+          { eq: function () { return ['y = \\tfrac{1}{2}\\,g\\,t^2 = \\tfrac{1}{2} \\times 9.81 \\times (' + well.time().toFixed(2) + ')^2 = ' + $('wd').value.trim() + '\\ \\mathrm{m}']; } }] },
+        { title: 'lab.rConclusion', marks: 1, items: [{ ask: conc }] },
+        { title: 'lab.rAdvanced', marks: '+1', advanced: true, items: [
+          { block: 'f02.dH1', items: [
+            { graph: g2, fitLines: false, below: 'f02.fig3' },
+            { eq: function () {
+              return ['m = ' + $('bb').value.trim() + '\\ \\mathrm{s/m^{1/2}} \\qquad \\delta = Y_1 - m X_1 = ' + $('dd').value.trim() + '\\ \\mathrm{ms}',
+                'g = \\dfrac{2}{m^2} = ' + cGB.value().toFixed(2) + MS2];
+            } }] },
+          { lines: function () { return cT.ok() ? [[PL.t('f02.resChi'), 'χ² = ' + PL.fmt(chiOf(g1.result()), 3) + '  (n − 2 = ' + (t1.rows().length - 2) + ')']] : []; } },
+          { ask: askB }] }
+      ]
+    });
+  }
+  report('report', false);
+  report('reportAdv', true);
 
   // A new ID means new data: clear the readings and every answer box, open the prediction again
   function startOver() {
     t1.clear(); pred.unlock(); g1.resetLine(); g2.resetLine();
-    [cSl, cSl2, cG, cU, cPm, cPr, cD, cB, cGB, cT].forEach(function (c) { c.clear(); });
+    disc.clear(); conc.clear(); askB.clear(); well.reset();
+    [cSl, cSl2, cG, cU, cPm, cPr, cFt, cWd, cD, cB, cGB, cT].forEach(function (c) { c.clear(); });
     checkAll();
   }
   ready = true;

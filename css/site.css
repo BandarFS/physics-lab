@@ -443,33 +443,63 @@ body.pl-noscroll { overflow: hidden; }
 .pl-score { font-weight: 600; }
 
 /* ---------- 13. The report (printed to PDF on the student's device) ---------- */
+/* The side margins are padding inside the report, not @page margins: some browsers
+   drop the @page margins, and the numbers at the edge were cut off (D60). */
 .pl-print { display: none; }
 @media print {
-  @page { size: A4; margin: 16mm 14mm; }
+  @page { size: A4; margin: 14mm 0 13mm;
+    @bottom-left { font: 8.5pt "IBM Plex Sans Arabic", sans-serif; color: #555; padding-left: 17mm; vertical-align: top; }
+    @bottom-right { font: 8.5pt "IBM Plex Sans Arabic", sans-serif; color: #555; padding-right: 17mm; vertical-align: top; } }
   body.pl-printing > *:not(.pl-print) { display: none !important; }
   body.pl-printing .pl-print { display: block; }
-  body.pl-printing { background: #fff; font-size: 11pt; line-height: 1.6; }
+  body.pl-printing { background: #fff; font-size: 10.5pt; line-height: 1.65; margin: 0; padding: 0; }
+  body.pl-printing * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
-.pl-print { color: #000; background: #fff; }
-.pl-print .pr-head { border-bottom: 2px solid var(--c-accent); padding-bottom: 10px; margin-bottom: 14px; }
+.pl-print { color: #000; background: #fff; padding: 0 17mm; }
+.pl-print p { margin: 0; }
+.pl-print .pr-page { border-collapse: collapse; width: 100%; table-layout: fixed; }
+.pl-print .pr-page > * > tr > td { padding: 0; vertical-align: top; }
+.pl-print .pr-head { border-bottom: 0; margin-bottom: 6px; }
+.pl-print .pr-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 10mm; border-bottom: 2px solid var(--c-accent); padding-bottom: 6px; }
 .pl-print .pr-brand { color: var(--c-accent); font-weight: 600; font-size: 10pt; }
-.pl-print h1 { font-size: 18pt; margin: 2px 0 8px; }
-.pl-print .pr-practice { display: inline-block; border: 1.5px solid #000; padding: 2px 10px; font-weight: 700; margin-bottom: 8px; }
-.pl-print .pr-meta { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 2px 12px; margin: 0; font-size: 10pt; }
+.pl-print h1 { font-size: 18pt; line-height: 1.35; margin: 0; }
+.pl-print .pr-total { flex: none; border: 1.5px solid #000; border-radius: 8px; padding: 2px 12px; text-align: center; min-width: 25mm; }
+.pl-print .pr-total span { display: block; font-size: 8.5pt; line-height: 1.4; }
+.pl-print .pr-total b { font-size: 14pt; line-height: 1.4; padding-inline-start: 9mm; }
+.pl-print .pr-practice { display: inline-block; border: 1.5px solid #000; padding: 1px 10px; font-weight: 700; margin-top: 8px; }
+.pl-print .pr-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8mm; margin: 8px 0 0; padding: 5px 12px; background: #f3f5fa; border-radius: 7px; font-size: 10pt; }
+.pl-print .pr-meta > div { display: flex; gap: 6px; }
 .pl-print .pr-meta dt { color: #555; }
 .pl-print .pr-meta dd { margin: 0; font-weight: 600; }
-.pl-print .pr-sec { margin-top: 14px; break-inside: avoid-page; }
-.pl-print h2 { font-size: 13pt; margin: 0 0 6px; }
-.pl-print .pr-table { border-collapse: collapse; width: 100%; font-size: 9.5pt; }
-.pl-print .pr-table th, .pl-print .pr-table td { border: 1px solid #999; padding: 3px 6px; text-align: center; }
-.pl-print .pr-table th { background: #f0f0f0; }
+.pl-print .pr-sec { margin-top: 10px; break-inside: avoid; }
+.pl-print .pr-sec.pr-long { break-inside: auto; }
+.pl-print h2 { font-size: 13pt; margin: 0 0 3px; color: #1b47c9; break-after: avoid; }
+.pl-print h3 { font-size: 10.5pt; margin: 0 0 4px; break-after: avoid; }
+.pl-print .pr-block { margin-top: 8px; break-inside: avoid; }
+.pl-print .pr-block > h3 { border-bottom: 1px solid #d5dae6; padding-bottom: 3px; }
+.pl-print .pr-marked { display: flex; justify-content: space-between; align-items: center; gap: 8mm; }
+.pl-print .pr-mark { flex: none; color: #000; font-size: 10.5pt; font-weight: 700; }
+.pl-print .pr-mark i { display: inline-block; width: 8mm; height: 5mm; border: 1.3px solid #555; border-radius: 4px; vertical-align: middle; }
+.pl-print .pr-text .katex { white-space: nowrap; }
+.pl-print .pr-two { display: flex; gap: 8mm; align-items: center; }
+.pl-print .pr-two > div { flex: 1; min-width: 0; }
+.pl-print .pr-fig { text-align: center; }
+.pl-print .pr-fig svg { width: 62mm; max-width: 100%; height: auto; }
+.pl-print .pr-below { font-size: 9pt; color: #444; text-align: center; margin: 3px 0 0; }
+.pl-print .pr-eq { direction: ltr; text-align: center; background: #f6f7fb; border-radius: 7px; padding: 5px 8px; margin: 5px 0; }
+.pl-print .pr-key { direction: ltr; text-align: center; border: 1.5px solid var(--c-accent); border-radius: 8px; padding: 6px 8px; margin: 7px 0 0; font-size: 11.5pt; }
+.pl-print .pr-table { border-collapse: collapse; width: 100%; font-size: 9.5pt; line-height: 1.5; }
+.pl-print .pr-table th, .pl-print .pr-table td { border: 1px solid #999; padding: 3px 5px; text-align: center; }
+.pl-print .pr-table th { background: #eef2fc; }
 .pl-print .pr-table tr { break-inside: avoid; }
-.pl-print .pr-graph { width: 100%; max-width: 165mm; margin: 0 auto; border: 1px solid #ccc; }
+.pl-print .pr-graph { display: block; width: 100%; max-width: 125mm; margin: 4px auto 0; }
 .pl-print .pr-lines p { margin: 3px 0; }
 .pl-print .pr-k { color: #555; }
-.pl-print .pr-q { font-weight: 600; margin-top: 8px; }
-.pl-print .pr-a { white-space: pre-wrap; margin: 2px 0 0; padding-inline-start: 14px; }
-.pl-print .pr-foot { margin-top: 18px; padding-top: 8px; border-top: 1px solid #ccc; font-size: 8.5pt; color: #555; }
+.pl-print .pr-q { font-weight: 600; margin-top: 6px; }
+.pl-print .pr-a { white-space: pre-wrap; margin: 2px 0 0; padding-inline-start: 12px; border-inline-start: 3px solid var(--c-accent); }
+.pl-print .pr-notes p { height: 8mm; border-bottom: 1px dotted #888; }
+.pl-print .pr-foot { display: grid; grid-template-columns: 1.3fr 1fr 1.3fr; margin-top: 5mm; padding-top: 5px; border-top: 1px solid #ccc; font-size: 8.5pt; line-height: 1.5; color: #555; }
+.pl-print .pr-foot > :nth-child(2) { text-align: center; }
 
 /* ---------- 14. Lab pages (nuclear/lab-NN/), counting panel, histogram, written answers ---------- */
 .lab-flow { display: flex; flex-direction: column; gap: 28px; padding-bottom: var(--sec-y); }
@@ -502,6 +532,9 @@ body.pl-noscroll { overflow: hidden; }
 .cnt-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex-basis: 100%; }
 .cnt .btn-ghost { color: var(--c-sim-blue); border-color: var(--c-sim-grid); }
 .cnt-sound { margin-inline-start: auto; }
+.well-pic { background: #0e1117; border-radius: 18px; padding: 12px; max-width: 460px; margin: 12px auto 0; }
+.well-pic svg { display: block; width: 100%; height: auto; }
+.well-bar { max-width: 460px; margin: 12px auto 0; }
 .cnt button:disabled { opacity: .45; cursor: default; }
 .cnt-status { padding: 6px 18px 16px; font-size: var(--fs-small); color: var(--c-sim-muted); min-height: 1.6em; }
 .cnt-status.pl-bad { color: var(--c-sim-yellow); font-weight: 600; }
