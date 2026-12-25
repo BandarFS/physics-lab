@@ -402,7 +402,8 @@
 
     return {
       setZero: function (z) { o.zero = z; draw(); },
-      reset: function () { go('how'); }
+      reset: function () { go('how'); },
+      redo: function (key) { go(key); }          // «أعد هذا القياس»: back to that reading
     };
   };
 })();

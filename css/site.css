@@ -896,3 +896,11 @@ select.pl-box { width: auto; padding: 0 10px; cursor: pointer; }
 
 /* ---------- 18. Computer course page (computer/) ---------- */
 .cmp-sub { font-size: var(--fs-h3); font-weight: 700; margin-top: 14px; }
+
+/* Start again / measure again (js/lab/redo.js, table.js) */
+.pl-redo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 14px; margin: 12px 0; }
+.pl-redo-bar.is-saved { justify-content: space-between; padding: 10px 14px; border-radius: 14px; background: var(--c-band); }
+.pl-redo-say { flex: 1 1 14em; font-weight: 600; font-size: 15px; line-height: 1.7; }
+.pl-redo { min-width: 36px; height: 36px; margin-inline-start: 4px; padding: 0 6px; border: 1px solid var(--c-line-strong); border-radius: 18px; background: transparent; color: var(--c-accent); font: inherit; font-size: 18px; line-height: 1; vertical-align: middle; cursor: pointer; }
+.pl-redo.is-sure { font-size: var(--fs-small); font-weight: 700; background: var(--c-band); }
+.pl-redo-note { margin: 12px 0; padding: 10px 14px; border-radius: 12px; background: var(--c-band); font-weight: 600; scroll-margin-top: 90px; }

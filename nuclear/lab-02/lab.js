@@ -28,6 +28,7 @@
     series: function (o, n) { return gm.series(o, n); },
     limits: function () { return gm.limits(); }
   };
+  PL.Redo($('redo'), { labId: LAB });
   var who = PL.Identity($('start'), {
     labId: LAB,
     onStart: function (seed, restart) {
@@ -60,11 +61,12 @@
   var FILL = 'physicslab.' + V + '.fill', filled = false, quiet = false, later = 0;
   try { filled = localStorage.getItem(FILL) === '1'; } catch (e) {}
   var t1 = PL.Table($('t1'), {
-    id: V + '-plateau', noAdd: true,
+    id: V + '-plateau', noAdd: true, noDel: true, redoRow: true,
+    onRedo: function (key, row) { panel1.setV(PL.parse(row.V)); PL.Redo.back($('panel1')); },
     columns: [
       { key: 'V', label: 'lab02.colV', unit: 'V', decimals: 0 },
       { key: 't', label: 'lab02.colT', unit: 's', decimals: 0 },
-      { key: 'N', label: 'lab02.colN', decimals: 0 },
+      { key: 'N', label: 'lab02.colN', decimals: 0, redo: true },
       { key: 'R', label: 'lab02.colR', unit: 's⁻¹', input: true, decimals: 2,
         check: function (r) { return r.N / r.t; }, tol: tolR }
     ],
@@ -176,12 +178,13 @@
 
   /* ---------- Question 4: background and net rate, at V_op ---------- */
   var t4 = PL.Table($('t4'), {
-    id: V + '-bg', noAdd: true,
+    id: V + '-bg', noAdd: true, noDel: true, redoRow: true,
+    onRedo: function (key, row) { panel2.setV(PL.parse(row.V)); PL.Redo.back($('panel2')); },
     columns: [
       { key: 'src', label: 'lab02.colSrc', text: true },
       { key: 'V', label: 'lab02.colV', unit: 'V', decimals: 0 },
       { key: 't', label: 'lab02.colT', unit: 's', decimals: 0 },
-      { key: 'N', label: 'lab02.colN', decimals: 0 }
+      { key: 'N', label: 'lab02.colN', decimals: 0, redo: true }
     ],
     onChange: function () { checkAll(); }
   });
@@ -274,12 +277,13 @@
     { key: 'B', label: 'lab02.srcB', src: ['B'], code: 'B' }
   ];
   var t3 = PL.Table($('t3'), {
-    id: V + '-dead', noAdd: true,
+    id: V + '-dead', noAdd: true, noDel: true, redoRow: true,
+    onRedo: function (key, row) { panel3.setV(PL.parse(row.V)); PL.Redo.back($('panel3')); },
     columns: [
       { key: 'src', label: 'lab02.colSrc', text: true },
       { key: 'V', label: 'lab02.colV', unit: 'V', decimals: 0 },
       { key: 't', label: 'lab02.colT', unit: 's', decimals: 0 },
-      { key: 'N', label: 'lab02.colN', decimals: 0 },
+      { key: 'N', label: 'lab02.colN', decimals: 0, redo: true },
       { key: 'm', label: 'lab02.colM', unit: 's⁻¹', compute: function (r) { return r.N / r.t; }, decimals: 1 }
     ],
     onChange: function () { checkAll(); }

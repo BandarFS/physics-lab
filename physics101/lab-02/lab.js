@@ -32,6 +32,7 @@
     get g() { return ff.g; }
   };
   var well = PL.Well($('well'), { id: V, onDone: function () { checkAll(); } });
+  PL.Redo($('redo'), { labId: LAB });
   var who = PL.Identity($('start'), {
     labId: LAB,
     onStart: function (seed, restart) {
@@ -48,11 +49,12 @@
   function mean(r) { var t = times(r); return t.length === 3 ? (t[0] + t[1] + t[2]) / 3 : NaN; }
   var t1 = PL.Table($('t1'), {
     id: V + '-drops', noAdd: true,
+    onRedo: function (key, row) { fall.setY(PL.parse(row.y)); PL.Redo.back($('fall')); },   // one drop again
     columns: [
       { key: 'y', label: 'f02.colY', unit: 'm', decimals: 3 },
-      { key: 't1', label: 'f02.colT1', unit: 's', decimals: 4 },
-      { key: 't2', label: 'f02.colT2', unit: 's', decimals: 4 },
-      { key: 't3', label: 'f02.colT3', unit: 's', decimals: 4 },
+      { key: 't1', label: 'f02.colT1', unit: 's', decimals: 4, redo: true },
+      { key: 't2', label: 'f02.colT2', unit: 's', decimals: 4, redo: true },
+      { key: 't3', label: 'f02.colT3', unit: 's', decimals: 4, redo: true },
       { key: 'tm', label: 'f02.colTm', unit: 's', input: true, decimals: 3,
         check: mean, tol: function () { return 0.0006; } },                 // 3 decimals: half a unit in the last place, and a little
       { key: 't2s', label: 'f02.colT2s', unit: 's²', input: true, decimals: 4,
@@ -75,7 +77,7 @@
     rows.sort(function (a, b) { return PL.parse(a.y) - PL.parse(b.y); });
     t1.setRows(rows);
   }
-  PL.FreeFallPanel($('fall'), {
+  var fall = PL.FreeFallPanel($('fall'), {
     engine: engine, mode: 'timer',
     y: 0.20, ymin: 0.10, ymax: 1.50, ystep: 0.10,
     onReading: function (r) { pred.lock(); addDrop(r); }
