@@ -11,6 +11,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var V = 'l02', DATA = window.L02_DATA, OP = PL.Steps.op;
 
+  window.PL.Redo($('redo'), { labId: 'l02', lesson: true });   // before the boxes: it looks for saved answers
   function fb(id, key, good) {
     var p = $(id); p.textContent = key ? PL.t(key) : ''; p.className = 'pl-fb' + (key ? (good ? ' is-ok' : ' is-wrong') : '');
   }

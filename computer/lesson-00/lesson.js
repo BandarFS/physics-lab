@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); }, D = window.C00_DATA;
+  window.PL.Redo($('redo'), { labId: 'c00', lesson: true });   // before the boxes: it looks for saved answers
   function rel(p) { return function (w) { return Math.abs(w) * p; }; }
   function box(id, want, tol) { return window.PL.Check($(id), { id: 'c00-' + id, want: function () { return want; }, tol: tol, onChange: update }); }
   function fb(id, key) { var p = $(id); p.textContent = key ? window.PL.t(key) : ''; p.className = 'pl-fb' + (key ? ' is-ok' : ''); }

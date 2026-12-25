@@ -3,6 +3,7 @@
    The student presses «التالي» to see the next step, at their own pace:
    the operation on both sides in colour, what cancels struck through,
    then the new form. The last step's button is «فهمت» (Got it).
+   «↻ أعد الشرح» goes back to the first step; what the student answered stays.
 
    How a lab uses it:
      var steps = PL.Steps(document.getElementById('der'), {
@@ -60,6 +61,11 @@
       pv.type = 'button'; pv.disabled = !k;
       pv.addEventListener('click', function () { if (k) { k--; render(true); } });
       bar.appendChild(nx); bar.appendChild(pv);
+      if (k) {
+        var again = PL.el('button', 'btn btn-ghost pl-btn', '↻ ' + PL.t('lab.sAgain')); again.type = 'button';
+        again.addEventListener('click', function () { k = 0; render(true); });
+        bar.appendChild(again);
+      }
       bar.appendChild(PL.el('span', 'pl-hint pl-step-n', PL.t('lab.sCount', { i: PL.iso(String(k + 1)), n: PL.iso(String(n)) })));
       host.appendChild(bar);
       if (focus) { var b = host.querySelector('.btn-primary'); if (b && !b.disabled) b.focus(); }

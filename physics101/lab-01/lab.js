@@ -82,7 +82,7 @@
   /* ---------- 5. The tables: one row each, filled by the instruments ---------- */
   function table(id, name, cols, again) {
     return PL.Table($(id), {
-      id: V + '-' + name, noAdd: true,
+      id: V + '-' + name, noAdd: true, noDel: true,
       columns: cols.map(function (c) { return { key: c[0], label: c[1], unit: 'mm', decimals: 2, redo: true }; }),
       onRedo: again,
       onChange: function () { if (ready) { showGuess(); checkAll(); } }

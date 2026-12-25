@@ -7,6 +7,7 @@
       for ready-made ones.
         PL.Redo(document.getElementById('redo'), { labId: 'p101lab02' });
       Call it BEFORE the other tools, so it sees what was saved last time.
+      lesson: true   words for a page with answers but no readings
       Every saved name in the lab must start with labId.
    2. After «أعد» on one reading (table.js), send the student back to the apparatus:
         PL.Redo.back(document.getElementById('fall'));
@@ -33,12 +34,13 @@
   PL.Redo = function (host, o) {
     var saved = false, fresh = false, sure = false, timer = 0, FRESH = 'physicslab.fresh.' + o.labId;
     try { saved = keys(o.labId).some(real); } catch (e) {}
+    function word(k) { return PL.t('lab.' + k + (o.lesson ? 'L' : '')); }
     try { fresh = sessionStorage.getItem(FRESH) === '1'; sessionStorage.removeItem(FRESH); } catch (e) {}
     function render() {
       host.innerHTML = '';
       host.className = 'pl-redo-bar' + (saved ? ' is-saved' : '');
-      if (saved || fresh) host.appendChild(PL.el('p', 'pl-redo-say', PL.t(saved ? 'lab.redoSaved' : 'lab.redoFresh')));
-      var b = PL.el('button', 'btn btn-ghost pl-btn', PL.t(sure ? 'lab.redoAllSure' : 'lab.redoAll')); b.type = 'button';
+      if (saved || fresh) host.appendChild(PL.el('p', 'pl-redo-say', word(saved ? 'redoSaved' : 'redoFresh')));
+      var b = PL.el('button', 'btn btn-ghost pl-btn', '↻ ' + (sure ? word('redoAllSure') : PL.t('lab.redoAll'))); b.type = 'button';
       b.addEventListener('click', function () {
         clearTimeout(timer);
         if (!sure) { sure = true; render(); host.querySelector('button').focus(); timer = setTimeout(function () { sure = false; render(); }, 5000); return; }
