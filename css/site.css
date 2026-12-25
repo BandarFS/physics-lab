@@ -512,6 +512,12 @@ body.pl-noscroll { overflow: hidden; }
 .lab-text ul, .lab-steps { margin: 8px 0; padding-inline-start: 22px; line-height: 1.85; }
 .lab-cap { font-size: 16px; font-weight: 600; margin: 26px 0 10px; }
 .lab-gap { margin-top: 16px; }
+.g01-um { display: grid; gap: 14px; margin-top: 14px; }
+.g01-um-row { display: grid; gap: 4px; }
+.g01-um-head { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.g01-um-head i { width: 22px; height: 4px; border-radius: 2px; }
+.g01-um-head b { margin-inline-start: auto; }
+.g01-um-row input { width: 100%; min-height: 36px; accent-color: var(--c-accent); }
 .lab-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 @media (max-width: 900px) { .lab-two { grid-template-columns: minmax(0, 1fr); } }
 .kicker a { color: inherit; }
