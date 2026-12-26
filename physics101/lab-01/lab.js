@@ -1,5 +1,5 @@
 /* ============================================================
-   03.1.01 Physics 101, Lab 01: Is this gold? (Measurement and uncertainty)
+   03.1.01 Physics 101, Lab 01: Measurement and uncertainty (the application: is this gold?)
    The clean lab template (D35–D39), short version (2026-12-25): one question
    leads the page, 5 readings, 6 short questions. The instruments only
    measure; the STUDENT works out every number, and the page checks it.
@@ -166,8 +166,9 @@
   var cDcm = PL.Check($('dcm'), { id: V + '-dcm', want: function () { return q1ok() ? corr('Dm') / 10 : NaN; }, tol: near(0.0006), onChange: on });
   var cLcm = PL.Check($('lcm'), { id: V + '-lcm', want: function () { return q1ok() ? corr('L') / 10 : NaN; }, tol: near(0.0006), onChange: on });
   var cVol = PL.Check($('vol'), { id: V + '-vol', want: function () {
-    return cDcm.ok() && cLcm.ok() ? Math.PI * Math.pow(cDcm.value(), 2) * cLcm.value() / 4 : NaN; }, tol: rel(0.005), onChange: on });
-  var cRho = PL.Check($('rho'), { id: V + '-rho', want: function () { return cVol.ok() ? obj.m / cVol.value() : NaN; }, tol: rel(0.005), onChange: on });
+    return cDcm.ok() && cLcm.ok() ? Math.PI * Math.pow(cDcm.value(), 2) * cLcm.value() / 4 : NaN; }, tol: rel(0.0012), onChange: on });          // 4 significant figures; π = 3.14 still passes
+  var cRho = PL.Check($('rho'), { id: V + '-rho', want: function () { return cVol.ok() ? obj.m / cVol.value() : NaN; },
+    tol: function (w) { return 0.0055 + 0.0004 * w; }, onChange: on });     // the second decimal place must be right: the uncertainty is there
   var cUn = PL.Check($('un'), { id: V + '-unit', want: function () { return 'g/cm³'; }, onChange: on });
   function q2ok() { return q1ok() && der.done() && cDcm.ok() && cLcm.ok() && cVol.ok() && cRho.ok() && cUn.ok(); }
   function q2feedback() {
@@ -203,7 +204,7 @@
   function rhoU() { return Math.max(0.01, cRho.value() * relU()); }
   function wrote(ask) { return ask.items().every(function (x) { return x.a.length >= 10; }); }
   var disc = PL.Ask($('disc'), { id: V + '-disc', items: [{ q: 'm01.e1' }, { q: 'm01.e2' }] });
-  var cer = PL.Ask($('cer'), { id: V + '-cer', items: [{ q: 'm01.c1', rows: 3 }] });
+  var cer = PL.Ask($('cer'), { id: V + '-cer', items: [{ q: 'm01.c2', rows: 3 }] });
   $('disc').addEventListener('input', on);
   $('cer').addEventListener('input', on);
   var cBar = PL.Check($('bv'), { id: V + '-bar', want: function () { return 1000 / RHO.Au; }, tol: near(0.6), onChange: on });
@@ -347,48 +348,55 @@
       '<path d="M60 100H190M60 95v10M190 95v10M30 30V82M25 30h10M25 82h10" stroke="#2457D6" fill="none"/><g fill="#2457D6" font-style="italic" text-anchor="middle"><text x="125" y="116">L</text><text x="16" y="61">D</text></g><text x="125" y="61" fill="#222" font-style="italic" text-anchor="middle">m</text></svg>';
   }
   function val(k) { return corr(k).toFixed(2) + ' ± ' + LC[k].toFixed(2) + ' mm'; }
+  function typed(id) { return PL.tidy($(id).value); }
+  var ADD = PL.Report.add, CUT = PL.Report.cut, CUTADD = PL.Report.cutAdd, SO = PL.Report.SO;
   function report(host, advanced) {
     PL.Report($(host), {
-      labId: LAB, brand: 'm01.brand', title: 'm01.h1', marks: 10, advanced: advanced, make: advanced ? 'lab.rMakeAdv' : null,
+      labId: LAB, brand: 'm01.brand', title: 'm01.rTitle', sub: 'm01.rSub', marks: 10, advanced: advanced, make: advanced ? 'lab.rMakeAdv' : null,
       practice: function (exportId) { return who.practice(exportId); },
       sections: [
         { title: 'lab.rIntro', items: [
-          { label: 'm01.wAim', text: 'm01.rAim' }, { label: 'm01.wTheory', text: 'm01.rTh' }, { label: 'm01.wPred', text: guessText }] },
-        { title: 'lab.rMethod', items: [{ two: [[{ text: 'm01.rMethod' }], [{ fig: piece, below: 'm01.fig' }]] }] },
+          { label: 'm01.wAim', text: 'm01.rAim' }, { label: 'm01.wApp', text: 'm01.rApp' },
+          { head: 'lab.rTheoryH' }, { text: 'm01.rT1' }, { text: 'm01.rT2' }, { text: 'm01.rT3' }, { label: 'm01.wPred', text: guessText }] },
+        { title: 'lab.rMethod', items: [{ two: [[{ list: ['m01.rM1', 'm01.rM2', 'm01.rM3', 'm01.rM4'] }], [{ fig: piece, below: 'm01.fig' }]] }] },
         { title: 'lab.rFindings', items: [
           { block: 'm01.b1', marks: 2, items: [{ table: t1, below: 'm01.tab1' }, { table: t2, below: 'm01.tab2' }] },
-          { block: 'm01.b2', marks: 1, items: [{ lines: function () {
+          { block: 'm01.b2', marks: 1, items: [{ ink: true, note: 'm01.uIs', lines: function () {
             return [[PL.t('m01.rL'), val('L')], [PL.t('m01.rDv'), val('Dv')], [PL.t('m01.rDm'), val('Dm')], [PL.t('m01.rM'), obj.m.toFixed(2) + ' ± 0.01 g']];
           } }] },
           { block: 'm01.b3', marks: 2, items: [
             { eq: function () {
-              return ['V = \\dfrac{\\pi D^2 L}{4} = \\dfrac{\\pi \\times (' + $('dcm').value.trim() + ')^2 \\times ' + $('lcm').value.trim() + '}{4} = ' + $('vol').value.trim() + '\\ \\mathrm{cm^3}',
-                '\\rho = \\dfrac{m}{V} = \\dfrac{' + obj.m.toFixed(2) + '}{' + $('vol').value.trim() + '} = ' + $('rho').value.trim() + GCC];
+              return ['V = \\dfrac{\\pi D^2 L}{4} = \\dfrac{\\pi \\times (' + typed('dcm') + ')^2 \\times ' + typed('lcm') + '}{4} = ' + typed('vol') + '\\ \\mathrm{cm^3}',
+                '\\rho = \\dfrac{m}{V} = \\dfrac{' + obj.m.toFixed(2) + '}{' + typed('vol') + '} = ' + typed('rho') + GCC];
             } },
             { key: function () { return '\\rho = ' + cRho.value().toFixed(2) + ' \\pm ' + rhoU().toFixed(2) + GCC; }, note: 'm01.uNote' }] },
           { block: 'm01.b4', marks: 1, items: [
-            { text: function () { return PL.t('m01.rMetal', { m: PL.t('m01.m' + obj.metal), a: PL.iso(RHO[obj.metal].toFixed(2) + ' g/cm³') }); } },
-            { eq: function () {
+            { sol: function () {
               var a = RHO[obj.metal].toFixed(2);
-              return ['\\dfrac{|\\,' + a + ' - ' + $('pm').value.trim() + '\\,|}{' + a + '} \\times 100\\% = ' + $('pr').value.trim() + '\\%'];
+              return [{ say: function () { return PL.t('m01.rMetal', { m: PL.t('m01.m' + obj.metal), a: PL.iso(a + ' g/cm³') }); } },
+                { tex: '\\dfrac{|\\,' + a + ' - ' + typed('pm') + '\\,|}{' + a + '} \\times 100\\% =', fin: typed('pr') + '\\%' }];
             } }] }] },
         { title: 'lab.rDiscuss', marks: 2, items: [{ ask: disc }] },
         { title: 'lab.rApply', marks: 1, items: [
-          { text: 'm01.bar' },
-          { text: 'm01.rLaw' }, { eq: function () { return [LAW]; } }, { text: 'm01.rSolveV' },
-          { eq: function () { return ['\\rho V = m \\;\\Rightarrow\\; V = \\dfrac{m}{\\rho}', 'V = \\dfrac{1000}{19.32} = ' + $('bv').value.trim() + '\\ \\mathrm{cm^3}']; } }] },
+          { question: 'm01.bar' },
+          { sol: function () {
+            return [{ say: 'm01.rLaw' }, { tex: LAW }, { say: 'm01.rSolveV' },
+              { note: 'm01.v1', tex: ADD('V \\times') + ' \\rho = ' + CUTADD('V') + ADD(' \\times') + ' \\dfrac{m}{' + CUT('V') + '} ' + SO + ' \\rho V = m' },
+              { note: 'm01.v2', tex: '\\dfrac{' + CUT('\\rho') + '\\,V}{' + CUTADD('\\rho') + '} = \\dfrac{m}{' + ADD('\\rho') + '} ' + SO + ' V = \\dfrac{m}{\\rho}' },
+              { tex: 'V = \\dfrac{1000}{19.32} =', fin: typed('bv') + '\\ \\mathrm{cm^3}' }];
+          } }] },
         { title: 'lab.rConclusion', marks: 1, items: [{ ask: cer }] },
         { title: 'lab.rAdvanced', marks: '+1', advanced: true, items: [
           { block: 'm01.a1H', items: [
             { eq: function () {
-              return ['\\dfrac{u(\\rho)}{\\rho} = \\sqrt{\\left(\\tfrac{0.01}{' + obj.m.toFixed(2) + '}\\right)^2 + \\left(2 \\times \\tfrac{0.01}{' + corr('Dm').toFixed(2) + '}\\right)^2 + \\left(\\tfrac{0.02}{' + corr('L').toFixed(2) + '}\\right)^2} = ' + $('rel').value.trim(),
-                'u(\\rho_{\\mathrm{Au}}) = 19.32 \\times ' + $('rel').value.trim() + ' = ' + $('ug').value.trim() + GCC];
+              return ['\\dfrac{u(\\rho)}{\\rho} = \\sqrt{\\left(\\tfrac{0.01}{' + obj.m.toFixed(2) + '}\\right)^2 + \\left(2 \\times \\tfrac{0.01}{' + corr('Dm').toFixed(2) + '}\\right)^2 + \\left(\\tfrac{0.02}{' + corr('L').toFixed(2) + '}\\right)^2} = ' + typed('rel'),
+                'u(\\rho_{\\mathrm{Au}}) = 19.32 \\times ' + typed('rel') + ' = ' + typed('ug') + GCC];
             } },
             { text: function () { return PL.t(cSep.value() === 'yes' ? 'm01.rSepYes' : 'm01.rSepNo'); } }] },
           { block: 'm01.a2H', items: [
             { text: function () { return PL.t('m01.a2Do') + ' ' + PL.iso(obj.five.map(function (x) { return x.toFixed(2); }).join(', ')); } },
             { eq: function () {
-              return ['s = ' + $('s5').value.trim() + '\\ \\mathrm{mm} \\qquad \\dfrac{s}{\\sqrt{5}} = ' + $('se5').value.trim() + '\\ \\mathrm{mm} \\qquad u = ' + $('u5').value.trim() + '\\ \\mathrm{mm}'];
+              return ['s = ' + typed('s5') + '\\ \\mathrm{mm} \\qquad \\dfrac{s}{\\sqrt{5}} = ' + typed('se5') + '\\ \\mathrm{mm} \\qquad u = ' + typed('u5') + '\\ \\mathrm{mm}'];
             } }] },
           { block: 'm01.a3H', when: handStats, items: [{ table: t3, below: 'm01.tab3' }, { lines: handLines }, { ask: askB }] }] }
       ]

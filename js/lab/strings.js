@@ -105,6 +105,9 @@
     'lab.rNeedWho': 'اكتب اسمك ورقمك الجامعي أولًا.',
     'lab.rHow': 'ستفتح نافذة الطباعة. في الحاسوب اختر «حفظ بصيغة PDF». في الآيفون اضغط زر المشاركة ثم «حفظ في الملفات».',
     'lab.rPractice': 'تدريب: ليس تقريرًا للتسليم',
+    'lab.rWarnNoId': 'بدأت هذه التجربة بلا رقم جامعي، لذلك سيُعلَّم تقريرك «تدريب: ليس تقريرًا للتسليم». لتقرير تسلّمه: اكتب رقمك في أعلى الصفحة واضغط «ابدأ برقمي»، ثم أعد القياس.',
+    'lab.rWarnOther': 'هذا الرقم يختلف عن الرقم الذي بدأت به التجربة، لذلك سيُعلَّم تقريرك «تدريب». اكتب الرقم نفسه.',
+    'lab.rTheoryH': 'النظرية',
     'lab.rDate': 'التاريخ',
     'lab.rCode': 'رمز التحقق',
     'lab.rData': 'جدول البيانات',
@@ -148,7 +151,7 @@
     'lab.idSure': 'اضغط مرة أخرى: ستُمسح بياناتك في هذه التجربة',
     'lab.idToPractice': 'تدريب بلا رقم',
     'lab.idWithId': 'بياناتك مولّدة من رقمك الجامعي: خاصة بك، وتتكرر كما هي إذا أعدت القياس.',
-    'lab.idPractice': 'وضع التدريب: البيانات عشوائية، والتقرير سيُعلَّم «تدريب».',
+    'lab.idPractice': 'وضع التدريب: البيانات عشوائية، والتقرير سيُعلَّم «تدريب». لتقرير تسلّمه لمشرفك، اكتب رقمك الآن، قبل القياس.',
     'lab.idHelp': 'الرقم لا يُحفظ ولا يُرسل. نحفظ في متصفحك رمزًا مشتقًا منه فقط، لتبقى بياناتك كما هي إذا أعدت فتح الصفحة. عند التصدير اكتب الرقم نفسه.',
 
     // Histogram
@@ -272,6 +275,9 @@
     'lab.rNeedWho': 'Type your name and university ID first.',
     'lab.rHow': 'The print window will open. On a laptop choose “Save as PDF”. On an iPhone tap Share, then “Save to Files”.',
     'lab.rPractice': 'Practice: not a report for submission',
+    'lab.rWarnNoId': 'You started this lab without a university ID, so your report will be marked “Practice: not a report for submission”. For a report to hand in: type your ID at the top of the page, press “Start with my ID”, then measure again.',
+    'lab.rWarnOther': 'This ID is not the one you started the lab with, so your report will be marked “Practice”. Type the same ID.',
+    'lab.rTheoryH': 'Theory',
     'lab.rDate': 'Date',
     'lab.rCode': 'Check code',
     'lab.rData': 'Data table',
@@ -312,7 +318,7 @@
     'lab.idSure': 'Press again: your data in this lab will be cleared',
     'lab.idToPractice': 'Practice without an ID',
     'lab.idWithId': 'Your data comes from your university ID: it is yours alone, and comes out the same if you measure again.',
-    'lab.idPractice': 'Practice mode: the data is random, and the report will be marked “Practice”.',
+    'lab.idPractice': 'Practice mode: the data is random, and the report will be marked “Practice”. For a report to hand in, type your ID now, before you measure.',
     'lab.idHelp': 'The ID is never saved or sent. Only a code made from it is kept in your browser, so your data stays the same if you reopen the page. Type the same ID when you export.',
 
     'lab.hAria': 'Histogram of the repeated readings with the Poisson and Gauss curves',

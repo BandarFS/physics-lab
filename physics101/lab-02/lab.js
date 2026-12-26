@@ -346,18 +346,20 @@
       '<rect x="8" y="92" width="48" height="26" rx="4" fill="#1b1f27"/><text x="32" y="109" fill="#7CF29A" text-anchor="middle">0.4116</text>' +
       word(180, 35, 'f02.figMag') + word(32, 86, 'f02.figTimer') + word(134, 186, 'f02.figPad') + '</svg>';
   }
+  function typed(id) { return PL.tidy($(id).value); }
+  var ADD = PL.Report.add, CUT = PL.Report.cut, CUTADD = PL.Report.cutAdd, SO = PL.Report.SO;
   function report(host, advanced) {
     PL.Report($(host), {
-      labId: LAB, brand: 'f02.brand', title: 'f02.h1', marks: 10, advanced: advanced, make: advanced ? 'lab.rMakeAdv' : null,
+      labId: LAB, brand: 'f02.brand', title: 'f02.rTitle', marks: 10, advanced: advanced, make: advanced ? 'lab.rMakeAdv' : null,
       practice: function (exportId) { return who.practice(exportId); },
       sections: [
         { title: 'lab.rIntro', items: [
           { label: 'f02.wAim', text: 'f02.goal' }, { label: 'f02.wTheory', text: 'f02.rTh' },
           { label: 'f02.wPred', text: function () { return PL.t(pred.locked() ? 'lab.rPredLocked' : 'lab.rPredOpen'); } }, { ask: pred }] },
         { title: 'lab.rMethod', items: [{ two: [
-          [{ text: function () {
-            var y = t1.rows().map(function (r) { return r.y; });
-            return PL.t('f02.rMethod', { a: PL.iso(f3(Math.min.apply(null, y)) + ' m'), b: PL.iso(f3(Math.max.apply(null, y)) + ' m') });
+          [{ list: function () {
+            var y = t1.rows().map(function (r) { return r.y; }), v = { a: PL.iso(f3(Math.min.apply(null, y)) + ' m'), b: PL.iso(f3(Math.max.apply(null, y)) + ' m') };
+            return [1, 2, 3, 4].map(function (i) { return PL.t('f02.rM' + i, v); });
           } }],
           [{ fig: apparatus, below: 'f02.fig1' }]] }] },
         { title: 'lab.rFindings', items: [
@@ -365,33 +367,35 @@
           { block: 'f02.b2', marks: 2, items: [{ graph: g1, fitLines: false, below: 'f02.fig2' }] },
           { block: 'f02.b3', marks: 2, items: [
             { eq: function () {
-              return ['m = \\dfrac{\\Delta y}{\\Delta(\\bar{t}^2)} = ' + slopeTex(g1.result()) + ' = ' + $('sl').value.trim() + MS2,
-                'g = 2m = 2 \\times ' + $('sl2').value.trim() + ' = ' + cG.value().toFixed(2) + MS2];
+              return ['m = \\dfrac{\\Delta y}{\\Delta(\\bar{t}^2)} = ' + slopeTex(g1.result()) + ' = ' + typed('sl') + MS2,
+                'g = 2m = 2 \\times ' + typed('sl2') + ' = ' + cG.value().toFixed(2) + MS2];
             } },
             { key: function () { return 'g = ' + cG.value().toFixed(2) + ' \\pm ' + gU().toFixed(2) + MS2; }, note: 'f02.uNote' }] },
-          { block: 'f02.b4', marks: 1, items: [{ eq: function () {
-            return ['\\dfrac{|\\,' + G_ACC.toFixed(2) + ' - ' + cPm.value().toFixed(2) + '\\,|}{' + G_ACC.toFixed(2) + '} \\times 100\\% = ' + PL.fmt(cPr.value(), 3) + '\\%'];
+          { block: 'f02.b4', marks: 1, items: [{ sol: function () {
+            return [{ tex: '\\dfrac{|\\,' + G_ACC.toFixed(2) + ' - ' + cPm.value().toFixed(2) + '\\,|}{' + G_ACC.toFixed(2) + '} \\times 100\\% =', fin: PL.fmt(cPr.value(), 3) + '\\%' }];
           } }] }] },
         { title: 'lab.rDiscuss', marks: 2, items: [{ ask: disc }] },
         { title: 'lab.rApply', marks: 1, items: [
-          { block: 'f02.fallH', items: [{ text: 'f02.fallQ' },
-          { text: 'f02.rLaw' }, { eq: function () { return [LAW]; } },
-          { text: 'f02.rSolveT' },
-          { eq: function () { return ['2y = g\\,t^{2} \\;\\Rightarrow\\; t^{2} = \\dfrac{2y}{g} \\;\\Rightarrow\\; t = \\sqrt{\\dfrac{2y}{g}}']; } },
-          { text: 'f02.rPut' },
-          { eq: function () { return ['t = \\sqrt{\\dfrac{2 \\times 0.90}{9.81}} = ' + $('ft').value.trim() + '\\ \\mathrm{s}']; } }] },
-          { block: 'f02.wellH', items: [{ text: function () { return PL.t('f02.wellR', { t: PL.iso(well.time().toFixed(2) + ' s') }); } },
-          { text: 'f02.rLaw' }, { eq: function () { return [LAW]; } }, { text: 'f02.rSolveY' },
-          { eq: function () { return ['y = \\tfrac{1}{2}\\,g\\,t^2 = \\tfrac{1}{2} \\times 9.81 \\times (' + well.time().toFixed(2) + ')^2 = ' + $('wd').value.trim() + '\\ \\mathrm{m}']; } }] }] },
+          { block: 'f02.fallH', items: [{ question: 'f02.fallQ' }, { sol: function () {
+            return [{ say: 'f02.rLaw' }, { tex: LAW }, { say: 'f02.rSolveT' },
+              { note: 'f02.h1a', tex: ADD('2 \\times') + ' y = ' + CUTADD('2') + ADD(' \\times') + ' \\tfrac{1}{' + CUT('2') + '}\\,g\\,t^{2} ' + SO + ' 2y = g\\,t^{2}' },
+              { note: 'f02.h2', tex: '\\dfrac{2y}{' + ADD('g') + '} = \\dfrac{' + CUT('g') + '\\,t^{2}}{' + CUTADD('g') + '} ' + SO + ' t^{2} = \\dfrac{2y}{g}' },
+              { note: 'f02.h3', tex: 't = \\sqrt{\\dfrac{2y}{g}}' },
+              { tex: 't = \\sqrt{\\dfrac{2 \\times 0.90}{9.81}} =', fin: typed('ft') + '\\ \\mathrm{s}' }];
+          } }] },
+          { block: 'f02.wellH', items: [{ question: function () { return PL.t('f02.wellR', { t: PL.iso(well.time().toFixed(2) + ' s') }); } }, { sol: function () {
+            return [{ say: 'f02.rLaw' }, { tex: LAW }, { say: 'f02.rSolveY' },
+              { tex: 'y = \\tfrac{1}{2} \\times 9.81 \\times (' + well.time().toFixed(2) + ')^2 =', fin: typed('wd') + '\\ \\mathrm{m}' }];
+          } }] }] },
         { title: 'lab.rConclusion', marks: 1, items: [{ ask: conc }] },
         { title: 'lab.rAdvanced', marks: '+1', advanced: true, items: [
           { block: 'f02.ugH', items: [{ eq: function () {
-            return ['u(g) = 2\\,u(m) = 2 \\times ' + uM().toFixed(4) + ' = ' + (cUg.ok() ? $('ugx').value.trim() : '\\ldots') + MS2];
+            return ['u(g) = 2\\,u(m) = 2 \\times ' + uM().toFixed(4) + ' = ' + (cUg.ok() ? typed('ugx') : '\\ldots') + MS2];
           } }] },
           { block: 'f02.dH1', items: [
             { graph: g2, fitLines: false, below: 'f02.fig3' },
             { eq: function () {
-              return ['m = ' + $('bb').value.trim() + '\\ \\mathrm{s/m^{1/2}} \\qquad \\delta = Y_1 - m X_1 = ' + $('dd').value.trim() + '\\ \\mathrm{ms}',
+              return ['m = ' + typed('bb') + '\\ \\mathrm{s/m^{1/2}} \\qquad \\delta = Y_1 - m X_1 = ' + typed('dd') + '\\ \\mathrm{ms}',
                 'g = \\dfrac{2}{m^2} = ' + cGB.value().toFixed(2) + MS2];
             } }] },
           { lines: function () { return cT.ok() ? [[PL.t('f02.resChi'), 'χ² = ' + PL.fmt(chiOf(g1.result()), 3) + '  (n − 2 = ' + (t1.rows().length - 2) + ')']] : []; } },
