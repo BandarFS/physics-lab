@@ -36,4 +36,4 @@
 .gm-hear { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
 .gm-gap { display: inline-block; width: 18px; }
 .gm-verdict { min-width: 170px; }
-.gm-nums, .gm-m12 { font-weight: 600; text-align: left; margin: 6px 0 10px; }
+.gm-nums { font-weight: 600; text-align: left; margin: 6px 0 10px; }
