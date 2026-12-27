@@ -9,28 +9,29 @@
   Object.assign(S.ar, {
     'f02.title': 'التجربة 02: السقوط الحر · مختبر الفيزياء',
     'f02.kicker': 'مختبر فيزياء 101 · التجربة 02',
-    'f02.h1': 'السقوط الحر: قياس تسارع الجاذبية g',
+    'f02.h1': 'السقوط الحر: قياس ⁦g⁩',
     'f02.lead': 'تُسقط كرة فولاذية من ارتفاعات مختلفة، وترسم خطّك بنفسك، وتحسب منه تسارع الجاذبية.',
 
-    'f02.goalH': 'الهدف',
-    'f02.goal': 'قياس تسارع الجاذبية الأرضية \\( g \\) من زمن سقوط كرة من ارتفاعات مختلفة، باستخدام الرسم البياني بين الارتفاع \\( y \\) ومربع الزمن \\( t^2 \\).',
-    'f02.simpleK': 'الهدف ببساطة:',
-    'f02.simple': 'نُسقط كرة ونقيس كم تأخذ من الوقت حتى تصل إلى الأرض. من هذه الأزمنة نعرف «قوة شدّ» الأرض للأشياء.',
-    'f02.startH': 'قبل أن تبدأ',
+    'f02.aim': '<b>الهدف:</b> قياس تسارع الجاذبية <span class="ltr">g</span> من زمن سقوط كرة، برسم الارتفاع <span class="ltr">y</span> مقابل <span class="ltr">t²</span>.',
+    'f02.need': 'أسقطها 3 مرات من كل ارتفاع، ومن 5 ارتفاعات على الأقل، منها ⁦40 cm⁩ و⁦80 cm⁩.',
+    'f02.down': 'اكتملت القراءات: أكمل الجدول ↓',
+    'f02.stepsF': 'خطوات العمل، ولماذا كل خطوة', 'f02.termsF': 'المصطلحات', 'f02.quizF': 'اختبر نفسك: ثلاثة أسئلة سريعة',
+    'f02.qCount': 'سبعة أسئلة، وكل سؤال يفتح ما بعده. اكتمل منها {n}.',
 
-    'f02.predH': 'توقّعك قبل القياس',
+    'f02.goal': 'قياس تسارع الجاذبية الأرضية \\( g \\) من زمن سقوط كرة من ارتفاعات مختلفة، باستخدام الرسم البياني بين الارتفاع \\( y \\) ومربع الزمن \\( t^2 \\).',
+    'f02.simple': 'نُسقط كرة ونقيس كم تأخذ من الوقت حتى تصل إلى الأرض. من هذه الأزمنة نعرف «قوة شدّ» الأرض للأشياء.',
+
     'f02.p1': 'إذا رفعنا الكرة من ⁦40⁩ إلى ⁦80 cm⁩، كم يصير الزمن؟',
+    'f02.pa': 'ضعفه', 'f02.pb': 'أقل من ضعفه', 'f02.pc': 'أكثر من ضعفه',
 
     'f02.ideaH': 'الفكرة',
     'f02.idea': '<p>الكرة تبدأ من السكون وتتسارع بانتظام، فالمسافة التي تقطعها في زمن \\( t \\) هي:</p>\\[ y = \\tfrac{1}{2}\\, g\\, t^2 \\]<p>إذًا الارتفاع يتناسب مع <strong>مربع</strong> الزمن، لا مع الزمن نفسه: لتضاعف الزمن تحتاج أربعة أضعاف الارتفاع. لذلك نرسم \\( y \\) مقابل \\( t^2 \\) فنحصل على خط مستقيم، ومن ميله نعرف \\( g \\).</p>',
-    'f02.termsH': 'المصطلحات في سطر واحد',
     'f02.tFree': '<dt>السقوط الحر (free fall)</dt><dd>حركة جسم تحت تأثير الجاذبية وحدها. الكرة الفولاذية الثقيلة قريبة جدًا من ذلك، فمقاومة الهواء عليها صغيرة.</dd>',
     'f02.tG': '<dt>تسارع الجاذبية \\( g \\) (gravitational acceleration)</dt><dd>كم تزيد سرعة الجسم الساقط كل ثانية: نحو ⁦9.8 m/s²⁩.</dd>',
     'f02.tMag': '<dt>المغناطيس الكهربائي (electromagnet)</dt><dd>ملف يصير مغناطيسًا حين يمر فيه تيار. يمسك الكرة، ويبدأ المؤقّت لحظة تركها.</dd>',
     'f02.tPad': '<dt>الصحن الحساس (impact pad)</dt><dd>صحن تحته مفتاح: حين تضربه الكرة يُرسل إشارة توقف المؤقّت.</dd>',
     'f02.tSlope': '<dt>الميل (slope)</dt><dd>كم يرتفع الخط حين تتقدم خطوة إلى اليمين: \\( \\Delta y / \\Delta x \\). راجع الدرس 01.</dd>',
 
-    'f02.procH': 'الأدوات وخطوات العمل',
     'f02.equip': '<p><strong>الأدوات:</strong> حامل بمسطرة مترية، ومغناطيس كهربائي يمسك كرة فولاذية، وصحن حساس، ومؤقّت رقمي (يقرأ ⁦0.1 ms⁩).</p>',
     'f02.why': 'لماذا؟',
     'f02.s1': 'اختر الارتفاع y بالزرين أو اكتبه، ثم اضغط «أفلت الكرة».',
@@ -119,7 +120,6 @@
     'f02.wd1': 'المجهول y وحده في طرف: اكتب ما تعرفه',
     'f02.wd2': 'عوّض، والتربيع للزمن وحده',
     'f02.rLaw': 'القانون الأساسي لجسم يسقط من السكون:',
-    'f02.rPut': 'نعوّض بالأرقام:',
     'f02.rSolveY': 'المجهول هو العمق y، وهو وحده في طرف، فنعوّض مباشرة:',
     'f02.wellH': 'كم عمق البئر؟',
     'f02.wellQ': 'أفلتّ حجرًا في بئر، وساعة الإيقاف تتوقف لحظة وصوله إلى الماء. من الزمن وحده: كم عمق البئر حتى الماء؟',
@@ -136,7 +136,6 @@
     'f02.q7Need': 'اكتب استنتاجك لتكتمل الدائرة.',
 
 
-    'f02.quizH': 'اختبر نفسك',
     'f02.quizHelp': 'ثلاثة أسئلة سريعة لتتأكد أنك فهمت الفكرة، لا الحساب فقط. لا تمنع فتح التقرير.',
     'f02.k1': 'لو ضاعفنا الارتفاع y، ماذا يحدث لزمن السقوط t؟',
     'f02.k1a': 'يتضاعف',
@@ -226,25 +225,26 @@
     'f02.h1': 'Free fall: measuring g',
     'f02.lead': 'Drop a steel ball from several heights, draw your own line, and work out the acceleration due to gravity from it.',
 
-    'f02.goalH': 'Aim',
-    'f02.goal': 'Measure the acceleration due to gravity \\( g \\) from the fall time of a ball dropped from several heights, using a graph of the height \\( y \\) against the time squared \\( t^2 \\).',
-    'f02.simpleK': 'In simple words:',
-    'f02.simple': 'We drop a ball and time how long it takes to reach the ground. From these times we learn how hard the Earth pulls on things.',
-    'f02.startH': 'Before you start',
+    'f02.aim': '<b>Aim:</b> measure the acceleration due to gravity g from the fall time of a ball, by plotting the height y against t².',
+    'f02.need': 'Drop it 3 times at each height, from at least 5 heights, including 40 cm and 80 cm.',
+    'f02.down': 'Readings complete: finish the table ↓',
+    'f02.stepsF': 'The steps, and why each one', 'f02.termsF': 'Key terms', 'f02.quizF': 'Test yourself: three quick questions',
+    'f02.qCount': 'Seven questions; each one opens the next. {n} done.',
 
-    'f02.predH': 'Your prediction',
+    'f02.goal': 'Measure the acceleration due to gravity \\( g \\) from the fall time of a ball dropped from several heights, using a graph of the height \\( y \\) against the time squared \\( t^2 \\).',
+    'f02.simple': 'We drop a ball and time how long it takes to reach the ground. From these times we learn how hard the Earth pulls on things.',
+
     'f02.p1': 'We raise the ball from 40 to 80 cm. The time becomes?',
+    'f02.pa': 'Twice as long', 'f02.pb': 'Less than twice', 'f02.pc': 'More than twice',
 
     'f02.ideaH': 'The idea',
     'f02.idea': '<p>The ball starts at rest and speeds up steadily, so the distance it falls in a time \\( t \\) is:</p>\\[ y = \\tfrac{1}{2}\\, g\\, t^2 \\]<p>So the height goes with the <strong>square</strong> of the time, not the time itself: to double the time you need four times the height. That is why we plot \\( y \\) against \\( t^2 \\): we get a straight line, and its slope gives \\( g \\).</p>',
-    'f02.termsH': 'Key terms in one line',
     'f02.tFree': '<dt>Free fall</dt><dd>Motion under gravity alone. A heavy steel ball is very close to this: air resistance on it is small.</dd>',
     'f02.tG': '<dt>Acceleration due to gravity \\( g \\)</dt><dd>How much a falling object’s speed grows each second: about 9.8 m/s².</dd>',
     'f02.tMag': '<dt>Electromagnet</dt><dd>A coil that becomes a magnet when current flows. It holds the ball, and the timer starts the moment the ball leaves it.</dd>',
     'f02.tPad': '<dt>Impact pad</dt><dd>A plate with a switch under it: when the ball hits it, it sends the signal that stops the timer.</dd>',
     'f02.tSlope': '<dt>Slope</dt><dd>How much the line rises for each step to the right: \\( \\Delta y / \\Delta x \\). See Lesson 01.</dd>',
 
-    'f02.procH': 'Equipment and procedure',
     'f02.equip': '<p><strong>Equipment:</strong> a stand with a metre scale, an electromagnet holding a steel ball, an impact pad, and a digital timer (reads 0.1 ms).</p>',
     'f02.why': 'Why?',
     'f02.s1': 'Set the height y with the buttons or type it, then press “Release the ball”.',
@@ -333,7 +333,6 @@
     'f02.wd1': 'The unknown y is already alone: write what you know',
     'f02.wd2': 'Substitute; only the time is squared',
     'f02.rLaw': 'The basic law for an object falling from rest:',
-    'f02.rPut': 'Substituting the numbers:',
     'f02.rSolveY': 'The unknown is the depth y, already alone on one side, so we substitute directly:',
     'f02.wellH': 'How deep is the well?',
     'f02.wellQ': 'You drop a stone into a well, and the stopwatch stops the moment it reaches the water. From the time alone: how far down is the water?',
@@ -350,7 +349,6 @@
     'f02.q7Need': 'Write your conclusion to finish this question.',
 
 
-    'f02.quizH': 'Test yourself',
     'f02.quizHelp': 'Three quick questions to check you understood the idea, not only the working. They do not hold back the report.',
     'f02.k1': 'If we double the height y, what happens to the fall time t?',
     'f02.k1a': 'It doubles',

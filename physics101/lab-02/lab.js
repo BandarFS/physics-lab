@@ -12,6 +12,8 @@
      8. PL.Well           the well and the stopwatch (question 6)
      9. PL.Ask / PL.Quiz / PL.Report  written answers, test yourself (optional), report (D60),
         without and with the advanced part
+    10. PL.Tap / PL.QList the one-tap prediction, and the questions as a list (D67)
+   Order of the page (D67): apparatus first, then the idea, then the questions one after another.
    The timer of the basic part is an ideal one: it starts when the ball leaves the magnet, so there is
    no release delay (Bandar, 2026-12-27). The delay δ is studied in the advanced part, on ready times
    from a second device whose timer starts when the current is cut (03.1.02).
@@ -21,7 +23,8 @@
    ============================================================ */
 (function () {
   'use strict';
-  var LAB = 'p101lab02', V = LAB + '-v4';   // v4: no release delay in the basic part, starts with fresh saved data
+  var TEACH = !!window.F02_TEACH, SEED = 'p101lab02';     // teaching view: a worked example under its own saved names (teach.js)
+  var LAB = TEACH ? 'p101lab02demo' : SEED, V = LAB + '-v4';   // v4: no release delay in the basic part, starts with fresh saved data
   var $ = function (id) { return document.getElementById(id); };
   var G_ACC = PL.FreeFall.G_HAIL;          // 9.81 m/s² (D33)
   var RES = 0.0001, UY = 0.001;            // timer reads 0.1 ms; height read to 1 mm
@@ -35,19 +38,23 @@
     get g() { return ff.g; }
   };
   var well = PL.Well($('well'), { id: V, onDone: function () { checkAll(); } });
+  // Work saved by an older version of this page no longer fits: drop it, so the bar does not call it saved work
+  try { Object.keys(localStorage).forEach(function (k) { if (/\.p101lab02-(v[1-3]-|v[1-3]$|pred$)/.test(k)) localStorage.removeItem(k); }); } catch (e) {}
   PL.Redo($('redo'), { labId: LAB });
   var who = PL.Identity($('start'), {
     labId: LAB,
     onStart: function (seed, restart) {
-      ff = PL.FreeFall(PL.Rand(LAB + '|' + seed), { delay: 0 });
-      var f2 = PL.FreeFall(PL.Rand(LAB + '|second|' + seed));                        // the second device, with a delay
+      ff = PL.FreeFall(PL.Rand(SEED + '|' + seed), { delay: 0 });
+      var f2 = PL.FreeFall(PL.Rand(SEED + '|second|' + seed));                        // the second device, with a delay
       old = [0.20, 0.50, 0.80, 1.10, 1.40].map(function (y) { return { y: y, tm: +((f2.time(y, 1) + f2.time(y, 2) + f2.time(y, 3)) / 3).toFixed(4) }; });
-      well.setTime(+PL.Rand(LAB + '|well|' + seed).range(1.40, 2.30).toFixed(2));   // 9.6 to 25.9 m
+      well.setTime(+PL.Rand(SEED + '|well|' + seed).range(1.40, 2.30).toFixed(2));   // 9.6 to 25.9 m
       if (ready && restart) startOver();
     }
   });
 
-  var pred = PL.Ask($('pred'), { id: LAB + '-pred', lockable: true, items: [{ q: 'f02.p1' }] });
+  // The release button appears with the prediction (.is-gated), so nobody measures before predicting
+  var pred = PL.Tap($('pred'), { id: V + '-pred', q: 'f02.p1', opts: ['f02.pb', 'f02.pa', 'f02.pc'],
+    onPick: function (yes) { $('fall').classList.toggle('is-gated', !yes); } });
 
   /* ---------- Question 1: the table ---------- */
   function times(r) { return [r.t1, r.t2, r.t3].filter(PL.isNum); }
@@ -71,6 +78,20 @@
   function q1ok() { var f = fullRows(); return f.length >= 5 && f.length === t1.rows().length && t1.allChecked() && !!mine(0.40) && !!mine(0.80); }
   // 40 cm and 80 cm are asked for: the prediction is about them, and question 5 compares their times
   function mine(y) { return t1.rows().filter(function (r) { return Math.abs(r.y - y) < 1e-6; })[0]; }
+
+  // Under the apparatus: the heights measured so far, always with the two that are asked for
+  function tally() {
+    var ul = $('tally'), n = 0, list = t1.raw().map(function (r) {
+      return { cm: Math.round(PL.parse(r.y) * 100), k: ['t1', 't2', 't3'].filter(function (c) { return r[c]; }).length };
+    });
+    ul.innerHTML = '';
+    if (list.length) [40, 80].forEach(function (cm) { if (!list.some(function (x) { return x.cm === cm; })) list.push({ cm: cm, k: 0 }); });
+    list.sort(function (a, b) { return a.cm - b.cm; }).forEach(function (x) {
+      if (x.k === 3) n++;
+      ul.appendChild(PL.el('li', x.k === 3 ? 'is-ok' : null, x.cm + ' cm · ' + x.k + '/3'));
+    });
+    $('down').hidden = TEACH || n < 5 || n < list.length;
+  }
 
   /* ---------- Advanced: the release delay δ of the second device ----------
      Four times the height takes twice the time, so  δ = 2 t̄(20 cm) − t̄(80 cm).
@@ -371,6 +392,7 @@
     $('reportAdv').hidden = !adv; $('repAdvLock').hidden = adv;
   }
   function refresh() {
+    tally();
     g1.update(g1rows());
     oldTable();
     g2.update(old.map(function (r) { return { x: Math.sqrt(r.y), y: r.tm }; }));
@@ -463,5 +485,17 @@
   }
   ready = true;
   refresh();
+
+  /* ---------- The questions as a list, and the way between the apparatus and question 1 ---------- */
+  var qs = document.querySelectorAll('details.lab-q');
+  PL.QList(qs, { count: $('qCount'), countKey: 'f02.qCount', end: $('h-rep') });
+  $('up').addEventListener('click', function () { PL.goTo($('fall')); });
+  $('down').addEventListener('click', function () { qs[0].open = true; PL.goTo(qs[0]); });
+  if (TEACH) {
+    $('teachBar').hidden = false;
+    ['idFold', 'redo', 'repSec'].forEach(function (id) { $(id).hidden = true; });
+    qs[qs.length - 1].querySelector('.lab-q-next').remove();      // it leads to the report
+    $('reportAdv').style.display = $('repAdvLock').style.display = 'none';
+  }
   document.addEventListener('langchange', function () { setTimeout(checkAll, 0); });
 })();
