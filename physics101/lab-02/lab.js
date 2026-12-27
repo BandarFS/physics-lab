@@ -12,8 +12,8 @@
      8. PL.Well           the well and the stopwatch (question 6)
      9. PL.Ask / PL.Quiz / PL.Report  written answers, test yourself (optional), report (D60),
         without and with the advanced part
-    10. PL.Tap / PL.QList the one-tap prediction, and the questions as a list (D67)
-   Order of the page (D67): apparatus first, then the idea, then the questions one after another.
+    10. PL.Tap            the one-tap prediction before the first drop
+   The page has three parts (classic order): theory with numbered equations, practical, advanced.
    The timer of the basic part is an ideal one: it starts when the ball leaves the magnet, so there is
    no release delay (Bandar, 2026-12-27). The delay δ is studied in the advanced part, on ready times
    from a second device whose timer starts when the current is cut (03.1.02).
@@ -79,20 +79,6 @@
   // 40 cm and 80 cm are asked for: the prediction is about them, and question 5 compares their times
   function mine(y) { return t1.rows().filter(function (r) { return Math.abs(r.y - y) < 1e-6; })[0]; }
 
-  // Under the apparatus: the heights measured so far, always with the two that are asked for
-  function tally() {
-    var ul = $('tally'), n = 0, list = t1.raw().map(function (r) {
-      return { cm: Math.round(PL.parse(r.y) * 100), k: ['t1', 't2', 't3'].filter(function (c) { return r[c]; }).length };
-    });
-    ul.innerHTML = '';
-    if (list.length) [40, 80].forEach(function (cm) { if (!list.some(function (x) { return x.cm === cm; })) list.push({ cm: cm, k: 0 }); });
-    list.sort(function (a, b) { return a.cm - b.cm; }).forEach(function (x) {
-      if (x.k === 3) n++;
-      ul.appendChild(PL.el('li', x.k === 3 ? 'is-ok' : null, x.cm + ' cm · ' + x.k + '/3'));
-    });
-    $('down').hidden = TEACH || n < 5 || n < list.length;
-  }
-
   /* ---------- Advanced: the release delay δ of the second device ----------
      Four times the height takes twice the time, so  δ = 2 t̄(20 cm) − t̄(80 cm).
      Three drops per height give δ to about 0.4 ms. */
@@ -146,16 +132,6 @@
   });
 
   /* ---------- Question 2: the student's own line. Question 3: derivation, slope, g, unit ---------- */
-  var der1 = PL.Steps($('der1'), {
-    id: V + '-der1',
-    steps: [
-      { say: 'f02.d0', tex: 'y = \\tfrac{1}{2}\\, g\\, t^{2}' },
-      { say: 'f02.d1', tex: '\\begin{aligned} Y &= m\\,X + b \\\\ y &= \\left(\\tfrac{1}{2}\\, g\\right) t^{2} + 0 \\end{aligned}' },
-      { say: 'f02.d2', tex: '\\begin{aligned} Y &= y & \\qquad X &= t^{2} \\\\ ' + OP('m') + ' &' + OP('= \\tfrac{1}{2}\\, g') + ' & b &= 0 \\end{aligned}' },
-      { say: 'f02.d3', tex: '\\text{slope} = m = \\tfrac{1}{2}\\, g \\;\\Rightarrow\\; \\boxed{g_{\\text{exp}} = 2 \\times \\text{slope}}' }
-    ],
-    onDone: function () { refresh(); }
-  });
   function g1rows() { return t1.rows().map(function (r) { return { x: r.t2s, y: r.y }; }); }
   var g1 = PL.Graph($('g1'), {
     own: true, id: V + '-line1', x: 'x', y: 'y', xLabel: 'f02.axT2', xUnit: 's²', yLabel: 'f02.axY', yUnit: 'm',
@@ -177,7 +153,17 @@
     var mx = P.reduce(function (a, p) { return a + p.x; }, 0) / P.length;
     return Math.abs(L.m - f.m) <= 0.05 * f.m && Math.abs(L.at(mx) - f.at(mx)) <= 0.04 * f.at(mx);
   }
-  function q3ok() { return q2ok() && der1.done() && cSl.ok() && cSl2.ok() && cG.ok() && cU.ok(); }
+  // No formula beside the boxes: it is equation (3) of the theory. Two wrong tries open its derivation.
+  var coachG = PL.Coach($('gSteps'), { id: V + '-gx', input: $('gx'), box: cG, onChange: function () { checkAll(); },
+    ready: function () { return cSl2.ok(); }, steps: function () {
+      return [
+        { say: 'f02.d0', tex: 'y = \\tfrac{1}{2}\\, g\\, t^{2}' },
+        { say: 'f02.d1', tex: '\\begin{aligned} Y &= m\\,X + b \\\\ y &= \\left(\\tfrac{1}{2}\\, g\\right) t^{2} + 0 \\end{aligned}' },
+        { say: 'f02.d2', tex: '\\begin{aligned} Y &= y & \\qquad X &= t^{2} \\\\ ' + OP('m') + ' &' + OP('= \\tfrac{1}{2}\\, g') + ' & b &= 0 \\end{aligned}' },
+        { say: 'f02.d3', tex: '\\text{slope} = m = \\tfrac{1}{2}\\, g \\;\\Rightarrow\\; \\boxed{g = 2m}' }
+      ];
+    } });
+  function q3ok() { return q2ok() && cSl.ok() && cSl2.ok() && cG.ok() && cU.ok(); }
   // Uncertainty of g, worked out by the page: how far the STUDENT's line could tilt before it leaves
   // the points, u(m) = (largest distance of a point from the line) ÷ (half the range of t²), then u(g) = 2 u(m).
   // The least-squares formula used before is right for the best-fit line only; for a line drawn by hand it
@@ -201,9 +187,10 @@
     fb('fb1', q2ok() ? 'f02.fbLineOk' : 'f02.fbLine', q2ok());
   }
   function q3feedback() {
+    coachG.update();
     if (cSl.filled() && !cSl.ok()) return fb('fb2', 'f02.fbSlope');
     if (cSl2.filled() && !cSl2.ok()) return fb('fb2', 'f02.fbSame');
-    if (cG.filled() && !cG.ok()) return fb('fb2', 'f02.fbG');
+    if (cG.filled() && !cG.ok()) return hint('fb2', coachG, 'f02.fbG');
     if (cU.filled() && !cU.ok()) return fb('fb2', 'f02.fbUnit');
     if (q3ok()) return fb('fb2', 'f02.fbGood', true, { g: gs(cG.value()), bf: gs(bestG()) });
     fb('fb2', null);
@@ -379,8 +366,9 @@
     $('dM').textContent = 'δ = 2 × ' + at(Y1).tm.toFixed(4) + ' − ' + at(Y2).tm.toFixed(4) + ' =';
     $('rawG').textContent = PL.t('f02.rawG', { g: rawText() });
     $('q2b').hidden = !ok[0]; $('q2Lock').hidden = ok[0];
-    $('q3b').hidden = !(ok[1] && der1.done()); $('q3Lock').hidden = !$('q3b').hidden;
-    $('q3Lock').textContent = PL.t(ok[1] ? 'f02.q3Lock2' : 'f02.q3Lock1');
+    $('q3b').hidden = !ok[1]; $('q3Lock').hidden = ok[1];
+    $('qCount').textContent = PL.t('f02.qCount', { n: PL.iso(String(ok.filter(Boolean).length)) });
+    $('redo').hidden = TEACH || !t1.raw().length;
     $('q5Msg').hidden = ok[4]; $('q7Msg').hidden = ok[6];
     $('ugBox').hidden = !ok[2]; $('ugLock').hidden = ok[2];
     if (ok[2]) $('ugM').textContent = 'u(m) = ' + uM().toFixed(4) + ' m/s²';
@@ -392,7 +380,6 @@
     $('reportAdv').hidden = !adv; $('repAdvLock').hidden = adv;
   }
   function refresh() {
-    tally();
     g1.update(g1rows());
     oldTable();
     g2.update(old.map(function (r) { return { x: Math.sqrt(r.y), y: r.tm }; }));
@@ -403,15 +390,20 @@
   function f3(v) { return v.toFixed(3); }
   function slopeTex(L) { return '(' + f3(L.y2) + ' - ' + f3(L.y1) + ') \\div (' + f3(L.x2) + ' - ' + f3(L.x1) + ')'; }
   var MS2 = '\\ \\mathrm{m/s^2}';
-  function apparatus() {
+  // onPage: colours that follow the light, dark and black modes (the report is always white)
+  function apparatus(onPage) {
     var ticks = ''; for (var i = 0; i < 11; i++) ticks += 'M86 ' + (48 + i * 11.2) + 'h6';
     function word(x, y, k) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" fill="#222">' + PL.t(k) + '</text>'; }
-    return '<svg viewBox="0 0 250 192" font-size="10.5" font-family="IBM Plex Sans Arabic, sans-serif"><path d="M92 14V172M70 172H190" stroke="#333" stroke-width="3"/><path d="M92 30H124" stroke="#333" stroke-width="2"/><path d="' + ticks + '" stroke="#888"/>' +
+    var svg = '<svg viewBox="0 0 250 192" font-size="10.5" font-family="IBM Plex Sans Arabic, sans-serif"><path d="M92 14V172M70 172H190" stroke="#333" stroke-width="3"/><path d="M92 30H124" stroke="#333" stroke-width="2"/><path d="' + ticks + '" stroke="#888"/>' +
       '<path d="M56 98C78 90 70 32 122 32M56 112C74 126 70 164 112 164" stroke="#999" fill="none"/><rect x="122" y="24" width="24" height="16" rx="2" fill="#2457D6"/><circle cx="134" cy="47" r="6.5" fill="#555"/>' +
       '<path d="M134 60V146m-4-7 4 8 4-8" stroke="#888" fill="none" stroke-dasharray="4 3"/><rect x="112" y="160" width="44" height="7" rx="2" fill="#777"/>' +
       '<path d="M168 53.5V160M164 53.5h8M164 160h8" stroke="#2457D6"/><text x="180" y="107" fill="#2457D6" font-style="italic" font-size="13" text-anchor="middle">y</text>' +
       '<rect x="8" y="92" width="48" height="26" rx="4" fill="#1b1f27"/><text x="32" y="109" fill="#7CF29A" text-anchor="middle">0.4116</text>' +
       word(180, 35, 'f02.figMag') + word(32, 86, 'f02.figTimer') + word(134, 186, 'f02.figPad') + '</svg>';
+    if (!onPage) return svg;
+    return svg.replace(/(fill|stroke)="(#222|#333|#2457D6|#777|#888|#999|#555)"/g, function (m, p, c) {
+      return 'style="' + p + ':var(' + (c === '#2457D6' ? '--c-accent' : c === '#222' || c === '#333' ? '--c-ink' : '--c-muted') + ')"';
+    });
   }
   function typed(id) { return PL.tidy($(id).value); }
   var ADD = PL.Report.add, CUT = PL.Report.cut, CUTADD = PL.Report.cutAdd, SO = PL.Report.SO;
@@ -479,22 +471,20 @@
   // A new ID means new data: clear the readings and every answer box, open the prediction again
   function startOver() {
     t1.clear(); derD.reset(); pred.unlock(); g1.resetLine(); g2.resetLine();
-    disc.clear(); conc.clear(); askB.clear(); well.reset(); coachY.reset();
+    disc.clear(); conc.clear(); askB.clear(); well.reset(); coachY.reset(); coachG.reset();
     [cD0, cSl, cSl2, cG, cU, cPm, cPr, cR, cWd, cUg, cD, cB, cGB, cT].forEach(function (c) { c.clear(); });
     checkAll();
   }
   ready = true;
   refresh();
 
-  /* ---------- The questions as a list, and the way between the apparatus and question 1 ---------- */
-  var qs = document.querySelectorAll('details.lab-q');
-  PL.QList(qs, { count: $('qCount'), countKey: 'f02.qCount', end: $('h-rep') });
-  $('up').addEventListener('click', function () { PL.goTo($('fall')); });
-  $('down').addEventListener('click', function () { qs[0].open = true; PL.goTo(qs[0]); });
+  /* ---------- Theory: the drawing of the apparatus. Top button: straight to the practical part ---------- */
+  function rig() { $('rig').innerHTML = apparatus(true); }
+  rig(); document.addEventListener('langchange', rig);
+  $('toP').addEventListener('click', function (e) { e.preventDefault(); $('practical').open = true; PL.goTo($('practical')); });
   if (TEACH) {
     $('teachBar').hidden = false;
-    ['idFold', 'redo', 'repSec'].forEach(function (id) { $(id).hidden = true; });
-    qs[qs.length - 1].querySelector('.lab-q-next').remove();      // it leads to the report
+    ['start', 'repSec'].forEach(function (id) { $(id).hidden = true; });
     $('reportAdv').style.display = $('repAdvLock').style.display = 'none';
   }
   document.addEventListener('langchange', function () { setTimeout(checkAll, 0); });

@@ -6,10 +6,11 @@
   S.ar = S.ar || {}; S.en = S.en || {};
 
   Object.assign(S.ar, {
-    // One-tap prediction (tap.js), questions as a list (qlist.js), teaching view
+    // One-tap prediction (tap.js), teaching view
     'lab.tapK': 'توقّع:', 'lab.tapDone': 'توقّعك:', 'lab.tapEdit': 'غيّره', 'lab.tapLocked': '(أُقفل عند أول قياس)',
-    'lab.qNext': 'السؤال التالي', 'lab.qReport': 'إلى التقرير', 'lab.qUp': '↑ ارجع إلى الجهاز',
-    'lab.idFold': 'ستسلّم تقريرًا؟ اكتب رقمك الجامعي قبل القياس',
+    // the three parts of a lab page
+    'lab.partTheory': 'الجزء النظري', 'lab.partPractical': 'الجزء العملي', 'lab.partAdv': 'الجزء المتقدم',
+    'lab.toPractical': 'انتقل إلى الجزء العملي ↓', 'lab.goalH': 'الهدف', 'lab.theoryH': 'النظرية',
     'lab.teachBar': 'وضع الشرح: مثال محلول بأرقام جاهزة، ولا يخرج منه تقرير.', 'lab.teachOff': 'ارجع إلى تجربتي',
 
     // Data table
@@ -186,10 +187,11 @@
   });
 
   Object.assign(S.en, {
-    // One-tap prediction (tap.js), questions as a list (qlist.js), teaching view
+    // One-tap prediction (tap.js), teaching view
     'lab.tapK': 'Predict:', 'lab.tapDone': 'Your prediction:', 'lab.tapEdit': 'Change it', 'lab.tapLocked': '(locked at the first reading)',
-    'lab.qNext': 'Next question', 'lab.qReport': 'To the report', 'lab.qUp': '↑ Back to the apparatus',
-    'lab.idFold': 'Handing in a report? Enter your student ID before measuring',
+    // the three parts of a lab page
+    'lab.partTheory': 'Theoretical part', 'lab.partPractical': 'Practical part', 'lab.partAdv': 'Advanced part',
+    'lab.toPractical': 'Go to the practical part ↓', 'lab.goalH': 'Aim', 'lab.theoryH': 'Theory',
     'lab.teachBar': 'Teaching view: a worked example with ready numbers. It gives no report.', 'lab.teachOff': 'Back to my experiment',
 
     'lab.redoSaved': 'Picked up where you left off: your earlier readings and answers are saved on this device.',

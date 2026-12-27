@@ -33,7 +33,6 @@
     "physicslab.check.p101lab02demo-v4-g": '9.81',
     "physicslab.check.p101lab02demo-v4-pm": '9.81',
     "physicslab.check.p101lab02demo-v4-ug": '0.020',
-    "physicslab.steps.p101lab02demo-v4-der1": '1',
     "physicslab.check.p101lab02demo-v4-wd": '15.4'
   };
   var ar = document.documentElement.lang !== 'en';

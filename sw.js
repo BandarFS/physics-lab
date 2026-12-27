@@ -32,7 +32,6 @@ var PRECACHE = [
   'js/lab/histogram.js',
   'js/lab/ask.js',
   'js/lab/tap.js',
-  'js/lab/qlist.js',
   'js/lab/check.js',
   'js/lab/steps.js',
   'js/math.js',
