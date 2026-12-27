@@ -102,10 +102,15 @@
     quiet = true; t1.setRows(rows); quiet = false;
     fill();
   }
-  // The plateau read from the student's own numbers (D42, Dr. Bandar 2026-12-09), with the 10 % rule:
-  //   a = first voltage after which the rate rises by no more than 10 % in the next step (V₁: a or the next one)
-  //   b = last voltage before the rate jumps by more than 10 % in one step (V₂: b or the one before)
-  var JUMP = 1.10;
+  // The plateau read from the student's own numbers (D42, Dr. Bandar 2026-12-09), with the 10 % rule.
+  // The rise is judged over 50 V (two steps of 25 V), so that counting noise in one small step does not decide:
+  //   a = first voltage from which the rate rises by no more than 10 % over the next 50 V (V₁: up to 50 V above a)
+  //   b = last voltage before the rate jumps by more than 10 % over the next 50 V (V₂: down to 50 V below b)
+  var JUMP = 1.10, SPAN = 50;
+  function ahead(c, i) {             // the first reading at least SPAN volts above reading i, or -1
+    for (var j = i + 1; j < c.length; j++) if (c[j].V >= c[i].V + SPAN - 0.5) return j;
+    return -1;
+  }
   function curve() {
     var by = {};
     t1.rows().forEach(function (r) { if (r.t > 0) by[r.V] = { V: r.V, R: r.N / r.t }; });   // a repeated voltage: the last reading
@@ -113,10 +118,11 @@
   }
   function plateau() {
     var c = curve(), a = -1, b = -1;
-    for (var i = 0; i + 1 < c.length; i++) {
-      if (c[i].R < 1) continue;
-      if (a < 0) { if (c[i + 1].R <= JUMP * c[i].R) a = i; }
-      else if (c[i + 1].R > JUMP * c[i].R) { b = i; break; }
+    for (var i = 0; i < c.length; i++) {
+      var j = ahead(c, i);
+      if (j < 0 || c[i].R < 1) continue;
+      if (a < 0) { if (c[j].R <= JUMP * c[i].R) a = i; }
+      else if (c[j].R > JUMP * c[i].R) { b = i; break; }
     }
     return { c: c, a: a, b: b };
   }
@@ -128,7 +134,7 @@
   }
   var panel1 = PL.CountingPanel($('panel1'), {
     engine: engine, kind: 'a',
-    V: 200, Vmin: 0, Vmax: 1000, Vstep: 50,
+    V: 200, Vmin: 0, Vmax: 1000, Vstep: 25,
     times: [30, 60, 120], t: 60,
     sources: [{ key: 'S', label: 'lab02.srcS', src: ['S'] }], source: 'S',
     onReading: function (r) { pred.lock(); addPlateau(r); }
@@ -141,8 +147,8 @@
   function rowAt(v) { var hit = null; t1.rows().forEach(function (r) { if (Math.abs(r.V - v) < 0.5) hit = r; }); return hit; }
   function typed(id) { return PL.parse($(id).value); }
   function idx(v) { var c = plateau().c; for (var i = 0; i < c.length; i++) if (Math.abs(c[i].V - v) < 0.5) return i; return -1; }
-  function v1ok(v) { var P = plateau(), i = idx(v); return i >= 0 && (i === P.a || i === P.a + 1); }
-  function v2ok(v) { var P = plateau(), i = idx(v); return i >= 0 && (i === P.b || i === P.b - 1) && i > P.a; }
+  function v1ok(v) { var P = plateau(), i = idx(v); return i >= 0 && P.a >= 0 && i >= P.a && P.c[i].V <= P.c[P.a].V + SPAN; }
+  function v2ok(v) { var P = plateau(), i = idx(v); return i > P.a && P.b >= 0 && i <= P.b && P.c[i].V >= P.c[P.b].V - SPAN; }
   var cV1 = check('v1', function () { var v = typed('v1'); return q1ok() && v1ok(v) ? v : NaN; }, function () { return 0.5; });
   var cV2 = check('v2', function () { var v = typed('v2'); return q1ok() && v2ok(v) ? v : NaN; }, function () { return 0.5; });
   var cDV = check('dv', function () { return cV1.ok() && cV2.ok() ? cV2.value() - cV1.value() : NaN; }, function () { return 0.5; });
@@ -443,7 +449,7 @@
   // The graph stops at the first jump after the plateau: the discharge rates (thousands per second)
   // would squash the plateau into a flat line at the bottom
   function graphRows() {
-    var P = plateau(), out = P.b >= 0 ? P.c.slice(0, P.b + 2) : P.c;   // up to and with the first jump
+    var P = plateau(), out = P.b >= 0 ? P.c.slice(0, ahead(P.c, P.b) + 1) : P.c;   // up to and with the first jump
     $('g1Cut').hidden = out.length === P.c.length;
     return out;
   }
