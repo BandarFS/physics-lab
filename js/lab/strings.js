@@ -6,6 +6,12 @@
   S.ar = S.ar || {}; S.en = S.en || {};
 
   Object.assign(S.ar, {
+    // One-tap prediction (tap.js), questions as a list (qlist.js), teaching view
+    'lab.tapK': 'توقّع:', 'lab.tapDone': 'توقّعك:', 'lab.tapEdit': 'غيّره', 'lab.tapLocked': '(أُقفل عند أول قياس)',
+    'lab.qNext': 'السؤال التالي', 'lab.qReport': 'إلى التقرير', 'lab.qUp': '↑ ارجع إلى الجهاز',
+    'lab.idFold': 'ستسلّم تقريرًا؟ اكتب رقمك الجامعي قبل القياس',
+    'lab.teachBar': 'وضع الشرح: مثال محلول بأرقام جاهزة، ولا يخرج منه تقرير.', 'lab.teachOff': 'ارجع إلى تجربتي',
+
     // Data table
     'lab.redoSaved': 'أكملنا من حيث توقفت: قراءاتك وإجاباتك السابقة محفوظة في هذا الجهاز.',
     'lab.redoFresh': 'بدأنا من جديد. قِس بنفسك.',
@@ -180,6 +186,12 @@
   });
 
   Object.assign(S.en, {
+    // One-tap prediction (tap.js), questions as a list (qlist.js), teaching view
+    'lab.tapK': 'Predict:', 'lab.tapDone': 'Your prediction:', 'lab.tapEdit': 'Change it', 'lab.tapLocked': '(locked at the first reading)',
+    'lab.qNext': 'Next question', 'lab.qReport': 'To the report', 'lab.qUp': '↑ Back to the apparatus',
+    'lab.idFold': 'Handing in a report? Enter your student ID before measuring',
+    'lab.teachBar': 'Teaching view: a worked example with ready numbers. It gives no report.', 'lab.teachOff': 'Back to my experiment',
+
     'lab.redoSaved': 'Picked up where you left off: your earlier readings and answers are saved on this device.',
     'lab.redoFresh': 'Started again. Take your own readings.',
     'lab.redoAll': 'Start again',

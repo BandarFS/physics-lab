@@ -8,7 +8,8 @@
      t = sqrt(2y / g) + δ + noise
      g      accepted g, 9.81 m/s² (D33: Bandar chose the textbook value)
      δ      release delay of the magnet: the ball stays held for a few ms
-            after the current stops (left-over magnetism), 3–9 ms ⚠️ VERIFY
+            after the current stops (left-over magnetism), 3–9 ms ⚠️ VERIFY.
+            { delay: 0 } = a timer that starts when the ball leaves the magnet (Lab 02, basic part)
      noise  0.3 ms per drop (ball and pad contact) ⚠️ VERIFY
    The timer shows 0.1 ms. The height scale is read to 1 mm.
 
@@ -199,7 +200,7 @@
     function size() {
       var b = stage.getBoundingClientRect();
       dpr = Math.min(window.devicePixelRatio || 1, 3);
-      W = Math.max(280, b.width); H = W < 560 ? 340 : 380;
+      W = Math.max(280, b.width); H = W < 560 ? 270 : 340;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       cv.style.width = W + 'px'; cv.style.height = H + 'px';
       draw();
@@ -225,7 +226,7 @@
       ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
       ctx.direction = 'ltr';
       var narrow = W < 560;
-      var pad = H - 44, top = 34, ymax = o.ymax + 0.08, k = (pad - top) / ymax;   // px per metre
+      var pad = H - 44, top = W < 560 ? 58 : 44, ymax = o.ymax + 0.08, k = (pad - top) / ymax;   // px per metre
       var px = narrow ? W * 0.34 : W * 0.28, R = 9, rod = px - 60;
       // shadow, base and rod
       ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.beginPath(); ctx.ellipse(px - 10, pad + 32, 120, 7, 0, 0, 2 * Math.PI); ctx.fill();
@@ -266,7 +267,7 @@
       ctx.beginPath(); ctx.moveTo(px + 42, yb); ctx.lineTo(px + 42, pad - 6); ctx.stroke(); ctx.setLineDash([]);
       ctx.beginPath(); ctx.moveTo(px + 36, yb); ctx.lineTo(px + 48, yb); ctx.moveTo(px + 36, pad - 6); ctx.lineTo(px + 48, pad - 6); ctx.stroke();
       ctx.font = '600 13px ' + font; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      ctx.fillText('y = ' + (st.y * 100).toFixed(1) + ' cm', px + 52, (yb + pad - 6) / 2);
+      ctx.fillText('y = ' + (st.y * 100).toFixed(1) + ' cm', px + 52, W < 560 && (yb + pad - 6) / 2 < 158 ? 158 : (yb + pad - 6) / 2);
       // steel ball
       var by = Math.min(yb - R + st.ball * (pad - 6 - yb), pad - 6 - R);
       var g = ctx.createRadialGradient(px - 3, by - 4, 1, px, by, R + 1);
