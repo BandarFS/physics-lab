@@ -503,6 +503,7 @@ body.pl-noscroll { overflow: hidden; }
 .pl-print .pr-text .katex { white-space: nowrap; }
 .pl-print .pr-two { display: flex; gap: 8mm; align-items: center; }
 .pl-print .pr-two > div { flex: 1; min-width: 0; }
+.pl-print .pr-two > div:first-child { flex-grow: 1.4; }     /* the steps need more room than the drawing */
 .pl-print .pr-fig { text-align: center; }
 .pl-print .pr-fig svg { width: 62mm; max-width: 100%; height: auto; }
 .pl-print .pr-below { font-size: 9pt; color: #444; text-align: center; margin: 3px 0 0; }

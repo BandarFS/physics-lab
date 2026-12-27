@@ -435,11 +435,12 @@
   }
   function report(host, advanced) {
     PL.Report($(host), {
-      labId: LAB, brand: 'lab02.brand', title: 'lab02.rTitle', marks: 10, advanced: advanced, make: advanced ? 'lab.rMakeAdv' : null,
+      labId: LAB, brand: 'lab02.brand', title: 'lab02.rTitle', sub: 'lab02.rSub', marks: 10, advanced: advanced, make: advanced ? 'lab.rMakeAdv' : null,
       practice: function (exportId) { return who.practice(exportId); },
       sections: [
         { title: 'lab.rIntro', items: [
-          { label: 'lab02.wAim', text: 'lab02.goal' }, { label: 'lab02.wTheory', text: 'lab02.rTh' },
+          { label: 'lab02.wAim', text: 'lab02.goal' }, { label: 'lab02.wApp', text: 'lab02.rApp' },
+          { head: 'lab.rTheoryH' }, { text: 'lab02.rT1' }, { text: 'lab02.rT2' }, { text: 'lab02.rT3' },
           { label: 'lab02.wPred', text: function () { return PL.t(pred.locked() ? 'lab.rPredLocked' : 'lab.rPredOpen'); } }, { ask: pred }] },
         { title: 'lab.rMethod', items: [{ two: [
           [{ list: function () {
