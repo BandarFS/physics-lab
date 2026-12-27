@@ -392,14 +392,19 @@
   var MS2 = '\\ \\mathrm{m/s^2}';
   // onPage: colours that follow the light, dark and black modes (the report is always white)
   function apparatus(onPage) {
-    var ticks = ''; for (var i = 0; i < 11; i++) ticks += 'M86 ' + (48 + i * 11.2) + 'h6';
+    var ticks = ''; for (var i = 0; i < 14; i++) ticks += 'M160 ' + (198 - i * 10.4) + 'h' + (i % 2 ? 5 : 8);
     function word(x, y, k) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" fill="#222">' + PL.t(k) + '</text>'; }
-    var svg = '<svg viewBox="0 0 250 192" font-size="10.5" font-family="IBM Plex Sans Arabic, sans-serif"><path d="M92 14V172M70 172H190" stroke="#333" stroke-width="3"/><path d="M92 30H124" stroke="#333" stroke-width="2"/><path d="' + ticks + '" stroke="#888"/>' +
-      '<path d="M56 98C78 90 70 32 122 32M56 112C74 126 70 164 112 164" stroke="#999" fill="none"/><rect x="122" y="24" width="24" height="16" rx="2" fill="#2457D6"/><circle cx="134" cy="47" r="6.5" fill="#555"/>' +
-      '<path d="M134 60V146m-4-7 4 8 4-8" stroke="#888" fill="none" stroke-dasharray="4 3"/><rect x="112" y="160" width="44" height="7" rx="2" fill="#777"/>' +
-      '<path d="M168 53.5V160M164 53.5h8M164 160h8" stroke="#2457D6"/><text x="180" y="107" fill="#2457D6" font-style="italic" font-size="13" text-anchor="middle">y</text>' +
-      '<rect x="8" y="92" width="48" height="26" rx="4" fill="#1b1f27"/><text x="32" y="109" fill="#7CF29A" text-anchor="middle">0.4116</text>' +
-      word(180, 35, 'f02.figMag') + word(32, 86, 'f02.figTimer') + word(134, 186, 'f02.figPad') + '</svg>';
+    var svg = '<svg viewBox="0 0 330 236" font-size="11.5" font-family="IBM Plex Sans Arabic, sans-serif">' +
+      '<path d="M150 16V212M112 212H262" stroke="#333" stroke-width="3.5"/><path d="M150 39H191" stroke="#333" stroke-width="2.5"/>' +          // stand
+      '<path d="M160 56V198H171V56Z" stroke="#888" fill="none"/><path d="' + ticks + '" stroke="#888"/>' +                                      // ruler
+      '<path d="M62 112C70 44 110 26 191 34M62 142C72 196 110 204 180 202" stroke="#999" fill="none"/>' +                                       // wires
+      '<rect x="191" y="30" width="28" height="18" rx="2" fill="#2457D6"/><circle cx="205" cy="56" r="7.5" fill="#555"/>' +
+      '<path d="M205 70V186m-4-7 4 8 4-8" stroke="#888" fill="none" stroke-dasharray="4 3"/><rect x="180" y="198" width="50" height="8" rx="2" fill="#777"/>' +
+      '<path d="M242 63.5V198M238 63.5h8M238 198h8" stroke="#2457D6"/><text x="254" y="136" fill="#2457D6" font-style="italic" font-size="14" text-anchor="middle">y</text>' +
+      '<path d="M215 55H246M133 96H158M130 168H147" stroke="#999"/>' +                                                                          // lines to the names
+      '<rect x="12" y="112" width="54" height="30" rx="4" fill="#1b1f27"/><text x="39" y="131" fill="#7CF29A" text-anchor="middle">0.4116</text>' +
+      word(276, 38, 'f02.figMag') + word(280, 59, 'f02.figBall') + word(112, 100, 'f02.figRuler') + word(112, 172, 'f02.figStand') +
+      word(39, 157, 'f02.figTimer') + word(205, 229, 'f02.figPad') + '</svg>';
     if (!onPage) return svg;
     return svg.replace(/(fill|stroke)="(#222|#333|#2457D6|#777|#888|#999|#555)"/g, function (m, p, c) {
       return 'style="' + p + ':var(' + (c === '#2457D6' ? '--c-accent' : c === '#222' || c === '#333' ? '--c-ink' : '--c-muted') + ')"';
@@ -481,7 +486,7 @@
   /* ---------- Theory: the drawing of the apparatus. Top button: straight to the practical part ---------- */
   function rig() { $('rig').innerHTML = apparatus(true); }
   rig(); document.addEventListener('langchange', rig);
-  $('toP').addEventListener('click', function (e) { e.preventDefault(); $('practical').open = true; PL.goTo($('practical')); });
+  $('toP').addEventListener('click', function (e) { e.preventDefault(); PL.goTo($('practical')); });
   if (TEACH) {
     $('teachBar').hidden = false;
     ['start', 'repSec'].forEach(function (id) { $(id).hidden = true; });

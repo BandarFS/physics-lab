@@ -9,8 +9,8 @@
     // One-tap prediction (tap.js), teaching view
     'lab.tapK': 'توقّع:', 'lab.tapDone': 'توقّعك:', 'lab.tapEdit': 'غيّره', 'lab.tapLocked': '(أُقفل عند أول قياس)',
     // the three parts of a lab page
-    'lab.partTheory': 'الجزء النظري', 'lab.partPractical': 'الجزء العملي', 'lab.partAdv': 'الجزء المتقدم',
-    'lab.toPractical': 'انتقل إلى الجزء العملي ↓', 'lab.goalH': 'الهدف', 'lab.theoryH': 'النظرية',
+    'lab.partTheory': 'الجزء النظري', 'lab.partPractical': 'الجزء العملي', 'lab.practicalSub': 'قِس، ثم احسب، ثم اكتب تقريرك', 'lab.partAdv': 'الجزء المتقدم',
+    'lab.toPractical': 'انتقل إلى الجزء العملي ↓', 'lab.goalH': 'الأهداف', 'lab.theoryH': 'النظرية',
     'lab.teachBar': 'وضع الشرح: مثال محلول بأرقام جاهزة، ولا يخرج منه تقرير.', 'lab.teachOff': 'ارجع إلى تجربتي',
 
     // Data table
@@ -190,8 +190,8 @@
     // One-tap prediction (tap.js), teaching view
     'lab.tapK': 'Predict:', 'lab.tapDone': 'Your prediction:', 'lab.tapEdit': 'Change it', 'lab.tapLocked': '(locked at the first reading)',
     // the three parts of a lab page
-    'lab.partTheory': 'Theoretical part', 'lab.partPractical': 'Practical part', 'lab.partAdv': 'Advanced part',
-    'lab.toPractical': 'Go to the practical part ↓', 'lab.goalH': 'Aim', 'lab.theoryH': 'Theory',
+    'lab.partTheory': 'Theoretical part', 'lab.partPractical': 'Practical part', 'lab.practicalSub': 'Measure, calculate, then write your report', 'lab.partAdv': 'Advanced part',
+    'lab.toPractical': 'Go to the practical part ↓', 'lab.goalH': 'Objectives', 'lab.theoryH': 'Theory',
     'lab.teachBar': 'Teaching view: a worked example with ready numbers. It gives no report.', 'lab.teachOff': 'Back to my experiment',
 
     'lab.redoSaved': 'Picked up where you left off: your earlier readings and answers are saved on this device.',
