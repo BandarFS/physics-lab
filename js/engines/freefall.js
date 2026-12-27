@@ -8,7 +8,8 @@
      t = sqrt(2y / g) + δ + noise
      g      accepted g, 9.81 m/s² (D33: Bandar chose the textbook value)
      δ      release delay of the magnet: the ball stays held for a few ms
-            after the current stops (left-over magnetism), 3–9 ms ⚠️ VERIFY
+            after the current stops (left-over magnetism), 3–9 ms ⚠️ VERIFY.
+            { delay: 0 } = a timer that starts when the ball leaves the magnet (Lab 02, basic part)
      noise  0.3 ms per drop (ball and pad contact) ⚠️ VERIFY
    The timer shows 0.1 ms. The height scale is read to 1 mm.
 
