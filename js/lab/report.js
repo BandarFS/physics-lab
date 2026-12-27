@@ -34,14 +34,31 @@
        { graph: g1, below: 'f02.fig2' }            caption under the graph
        { hist: h1, stats: false }                  the histogram without its lines of statistics
        { two: [ [items], [items] ] }               two columns
-       { eq: function () { return ['g = 2m = …']; } }   lines of LaTeX, one box each
+       { list: ['f02.m1', 'f02.m2'] }              numbered steps; a function that returns the sentences also works
+       { question: 'f02.fallQ' }                   a question we ask, in bold black (the answer after it is blue)
+       { head: 'lab.rTheoryH' }                    a small heading inside a section
+     The student's own work looks like a pen on paper: dark blue, handwriting font.
+     Neighbouring eq / sol / key items share one box, never split over two pages.
+       { eq: function () { return ['g = 2m = …']; } }   lines of LaTeX
+       { sol: function () { return [               a solution with its steps:
+           { say: 'f02.rLaw' },                    a sentence
+           { note: 'f02.h2', tex: '…' },           an equation, what we did to it beside it in red
+           { tex: 't = … =', fin: '0.43\\ \\mathrm{s}' } ]; } }   fin: the answer, framed
        { key: function () { return 'g = …'; }, note: '…' }   the main result, framed
+       Colours in tex, one meaning each: PL.Report.add(s) red = what we add to BOTH sides,
+       PL.Report.cut(s) = a letter of the equation, struck out, PL.Report.cutAdd(s) = an
+       added letter, struck out, PL.Report.SO = the red arrow. Everything else stays blue.
+       { lines: fn, ink: true }                    values the student worked out, in two columns
        { ask: cer, only: [0, 1] }                  some of the written answers
        when: function () { return …; }             on any item: leave it out unless this is true
      A section may have marks: 2, and advanced: true (printed only when the
      report was made with { advanced: true }, the button inside the advanced part).
      o.marks: 10 adds the total box and lines for the supervisor's notes.
-     o.make: 'key' gives the button another label.
+     o.make: 'key' gives the button another label. o.sub: a smaller line under the title.
+     o.practice(null) must say if the lab was STARTED without an ID (PL.Identity does).
+   PAGES: we cut the report into sheets ourselves (sheets() below), because browsers
+   disagree on margins, and Safari cannot repeat a footer. So every sheet has the
+   same margins, the site line and the page number at its foot, in every browser.
    lines: fn returns [[label, value], …] (label already in words; null label = a sentence).
    practice(exportId) receives the ID typed at export, to compare with the start (D15).
    Answers to the conclusion questions are kept in this browser only.
@@ -53,6 +70,9 @@
   'use strict';
   var PL = window.PL;
 
+  var INK = '#173a94', RED = '#c8232c';      // same as --ink and --op in css/site.css, part 13
+  // Safari (and every browser on iPhone and iPad) adds its own paper margins
+  var WEBKIT = /AppleWebKit/.test(navigator.userAgent) && !/Chrome\/|Chromium\//.test(navigator.userAgent);
   var WHO = {};      // name and ID typed on this page, by lab: in memory only
 
   PL.Report = function (host, o) {
@@ -64,6 +84,7 @@
 
     host.innerHTML = '';
     host.classList.add('pl-report-form');
+    var warnNow = function () {};
 
     function render() {
       host.innerHTML = '';
@@ -87,6 +108,15 @@
       host.appendChild(row);
       [nameF, idF].forEach(function (f, i) { f.querySelector('input').setAttribute('data-who', o.labId + (i ? '-id' : '-name')); });
       host.appendChild(PL.el('p', 'pl-hint', PL.t('lab.rPrivacy')));
+      if (o.practice) {                                    // say it BEFORE the report is made, not on it
+        var warn = PL.el('p', 'pl-redo-note'); warn.setAttribute('role', 'status'); host.appendChild(warn);
+        warnNow = function () {
+          var none = o.practice(null), other = !none && who.id.trim() && o.practice(who.id.trim());
+          warn.hidden = !(none || other);
+          warn.textContent = none ? PL.t('lab.rWarnNoId') : other ? PL.t('lab.rWarnOther') : '';
+        };
+        warnNow();
+      }
       var msg = PL.el('p', 'pl-hint pl-bad'); msg.setAttribute('aria-live', 'polite');
       var go = PL.el('button', 'btn btn-primary', PL.t(o.make || 'lab.rMake')); go.type = 'button';
       go.addEventListener('click', function () {
@@ -108,7 +138,7 @@
       var i = PL.el('input'); i.type = 'text'; i.value = value; i.autocomplete = 'off';
       if (ltr) i.dir = 'ltr';
       i.addEventListener('input', function () {
-        onInput(i.value);
+        onInput(i.value); document.dispatchEvent(new CustomEvent('pl-who'));
         document.querySelectorAll('[data-who="' + i.getAttribute('data-who') + '"]').forEach(function (x) { if (x !== i) x.value = i.value; });
       });
       w.appendChild(i); return w;
@@ -120,10 +150,9 @@
       if (old) old.remove();
       var P = PL.el('div', 'pl-print theme-light'); P.id = 'pl-print';
       P.dir = PL.lang() === 'ar' ? 'rtl' : 'ltr';
-      // One table with a tfoot: browsers repeat the footer line on every printed page
-      var page = PL.el('table', 'pr-page'), body = PL.el('td');
-      page.appendChild(PL.el('tbody')).appendChild(PL.el('tr')).appendChild(body);
-      P.appendChild(page);
+      if (WEBKIT) P.classList.add('is-webkit');
+      var body = PL.el('div');                             // everything first, cut into sheets at the end
+      P.appendChild(body);
 
       var tableSnap = o.table ? o.table.snapshot() : null;
       var fit = o.graph ? o.graph.result() : null;
@@ -146,6 +175,7 @@
       var top = PL.el('div', 'pr-top'), name = PL.el('div');
       name.appendChild(PL.el('p', 'pr-brand', PL.t(o.brand || 'common.brand')));
       name.appendChild(PL.el('h1', null, PL.t(o.title)));
+      if (o.sub) name.appendChild(PL.el('p', 'pr-sub', PL.t(o.sub)));
       top.appendChild(name);
       if (o.marks) {
         var tot = PL.el('div', 'pr-total');
@@ -183,7 +213,7 @@
         tr.appendChild(PL.el('th', null, '#'));
         tableSnap.head.forEach(function (h) {
           var th = PL.el('th', null, h.label);
-          if (h.unit) { th.appendChild(document.createElement('br')); th.appendChild(PL.el('span', 'ltr', '(' + h.unit + ')')); }
+          if (h.unit) { th.appendChild(document.createTextNode(' ')); th.appendChild(PL.el('span', 'ltr', '(' + h.unit + ')')); }
           tr.appendChild(th);
         });
         var thead = PL.el('thead'); thead.appendChild(tr); t.appendChild(thead);
@@ -215,7 +245,7 @@
       if (!o.sections && (o.questions || []).length) {
         var s4 = section('lab.rConclusion');
         o.questions.forEach(function (k, i) {
-          var q = PL.el('p', 'pr-q'); q.innerHTML = (i + 1) + '. ' + PL.t(k); s4.appendChild(q);
+          var q = PL.el('p', 'pr-ask'); q.innerHTML = (i + 1) + '. ' + PL.t(k); s4.appendChild(q);
           s4.appendChild(PL.el('p', 'pr-a', (ans[k] || '').trim() || '—'));
         });
       }
@@ -228,16 +258,21 @@
         body.appendChild(notes);
       }
 
-      var foot = PL.el('div', 'pr-foot'), site = PL.el('span', null, PL.t('common.brand') + ' · ');
-      site.appendChild(PL.el('span', 'ltr', 'bandarfs.github.io/physics-lab' + (o.code ? ' · ' + code : '')));
-      foot.appendChild(site);
-      foot.appendChild(PL.el('span', null, PL.t('lab.rCopy')));
-      foot.appendChild(PL.el('span'));                    // the page number is drawn here by the browser (@page below)
-      page.appendChild(PL.el('tfoot')).appendChild(PL.el('tr')).appendChild(PL.el('td')).appendChild(foot);
-      var num = PL.el('style'), W = PL.t('lab.rPage').split(/\{\w\}/);
-      num.textContent = '@media print { @page { @bottom-' + (P.dir === 'rtl' ? 'left' : 'right') + ' { content: "' + W[0] + '" counter(page) "' + W[1] + '" counter(pages); } } }';
-      P.appendChild(num);
+      function foot(i, n) {
+        var f = PL.el('div', 'pr-foot'), site = PL.el('span', null, PL.t('common.brand') + ' · ');
+        site.appendChild(PL.el('span', 'ltr', 'bandarfs.github.io/physics-lab' + (o.code ? ' · ' + code : '')));
+        f.appendChild(site);
+        f.appendChild(PL.el('span', null, PL.t('lab.rCopy')));
+        f.appendChild(PL.el('span', null, PL.t('lab.rPage', { a: i, b: n })));
+        return f;
+      }
+      var size = PL.el('style');                           // only while the report is on the page
+      size.textContent = '@page { size: A4; margin: 0; }';
+      P.appendChild(size);
 
+      // A value and its unit (ρ = 19.32 g/cm³) stay on one line
+      var tw = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+      while (tw.nextNode()) tw.currentNode.nodeValue = tw.currentNode.nodeValue.replace(/\u2066[^\u2069]{1,30}\u2069/g, function (v) { return v.replace(/ /g, '\u00a0'); });
       document.body.appendChild(P);
       if (window.PL_math) window.PL_math.render(P);      // equations (D28)
       document.body.classList.add('pl-printing');
@@ -245,12 +280,74 @@
       document.title = (o.labId + '_' + who.id.trim()).replace(/[^\w\-]+/g, '_');   // suggested PDF file name
       var done = function () { document.body.classList.remove('pl-printing'); document.title = title; window.removeEventListener('afterprint', done); };
       window.addEventListener('afterprint', done);
-      // let the graph picture load before the print window opens
-      var imgs = [].slice.call(P.querySelectorAll('img')).filter(function (i) { return !i.complete; });
-      var open = function () { setTimeout(function () { window.print(); }, 50); };
-      var left = imgs.length;
-      if (!left) open();
-      imgs.forEach(function (i) { i.onload = i.onerror = function () { if (--left === 0) open(); }; });
+      // The pictures and the fonts must be here before we measure the sheets and open the print window
+      var opened = false;
+      var open = function () {
+        if (opened) return; opened = true;
+        P.classList.add('is-measuring'); sheets(P, body, foot); P.classList.remove('is-measuring');
+        setTimeout(function () { window.print(); }, 50);
+      };
+      var wait = [].slice.call(P.querySelectorAll('img')).filter(function (i) { return !i.complete; })
+        .map(function (i) { return new Promise(function (ok) { i.onload = i.onerror = ok; }); });
+      Promise.all(wait.concat(fonts())).then(open, open);
+      setTimeout(open, 4000);                              // never leave the student without a report
+    }
+    // Ask for the handwriting font early: the report is hidden, so the browser would fetch it too late
+    function fonts() {
+      if (!document.fonts || !document.fonts.load) return [];
+      return [['400', 'PL Hand', 'ع0'], ['400', 'IBM Plex Sans Arabic', 'ع0'], ['600', 'IBM Plex Sans Arabic', 'ع0'], ['700', 'IBM Plex Sans Arabic', 'ع0'],
+        ['400', 'KaTeX_Main', '0'], ['italic 400', 'KaTeX_Math', 'x']].map(function (f) {
+        return document.fonts.load(f[0] + ' 14px "' + f[1] + '"', f[2]).catch(function () {});
+      });
+    }
+
+    /* ---------- cut the report into A4 sheets ----------
+       Put the parts on a sheet one by one. A part that does not fit opens a new sheet.
+       A section stays whole, unless it has titled blocks (pr-long): then its blocks stay whole. */
+    function sheets(P, from, foot) {
+      var H = 0, sheet = null, all = [];
+      function open() {
+        var s = PL.el('div', 'pr-sheet'); sheet = PL.el('div', 'pr-body');
+        s.appendChild(sheet); P.appendChild(s); all.push(s);
+        H = parseFloat(getComputedStyle(sheet).height);    // the room on one sheet (css: .pr-body)
+        sheet.style.height = 'auto';
+      }
+      function over() { return sheet.offsetHeight > H + 1; }
+      function put(el, into) {
+        into.appendChild(el);
+        if (!over()) return true;
+        into.removeChild(el); return false;
+      }
+      open();
+      [].slice.call(from.children).forEach(function (sec) {
+        var parts = [].slice.call(sec.children);
+        if (put(sec, sheet)) return;
+        var long = sec.classList.contains('pr-long');
+        if (!long) {
+          if (sheet.children.length) open();
+          if (put(sec, sheet)) return;                     // else: longer than a whole sheet, cut between its lines
+        }
+        var box = sec.cloneNode(false), title = parts[0];
+        parts.forEach(function (p) { sec.removeChild(p); });
+        sheet.appendChild(box);
+        parts.forEach(function (p, i) {
+          if (p === title) { box.appendChild(p); return; }
+          if (put(p, box)) return;
+          var alone = i === 1 && !(sheet.children.length === 1);
+          if (alone) box.removeChild(title);               // a title never stays alone at the foot of a sheet
+          if (!box.children.length) sheet.removeChild(box);
+          if (sheet.children.length) open();
+          box = sec.cloneNode(false); sheet.appendChild(box);
+          if (alone) box.appendChild(title);
+          box.appendChild(p);                              // a part longer than a sheet simply runs on
+        });
+      });
+      P.removeChild(from);
+      all.forEach(function (s, i) {
+        var b = s.firstChild;
+        if (b.offsetHeight > H + 1) s.classList.add('is-tall'); else b.style.height = '';
+        s.appendChild(foot(i + 1, all.length));
+      });
     }
 
     function quizLine(quiz) {
@@ -286,12 +383,16 @@
         p.innerHTML = (it.label ? '<b>' + PL.t(it.label) + '</b> ' : '') + (typeof it.text === 'function' ? it.text() : PL.t(it.text));
         box.appendChild(p);
       }
-      if (it.eq) it.eq().forEach(function (tex) { box.appendChild(PL.el('p', 'pr-eq', '\\(' + tex + '\\)')); });
-      if (it.key) box.appendChild(PL.el('p', 'pr-key', '\\(' + it.key() + '\\)'));
+      if (it.question) { var qu = PL.el('p', 'pr-ask'); qu.innerHTML = typeof it.question === 'function' ? it.question() : PL.t(it.question); box.appendChild(qu); }
+      if (it.head) box.appendChild(PL.el('p', 'pr-h', PL.t(it.head)));
+      if (it.eq) it.eq().forEach(function (tex) { solve(box, { tex: tex }); });
+      if (it.sol) it.sol().forEach(function (l) { solve(box, l); });
+      if (it.key) solve(box, { fin: it.key() });
       if (it.fig) { var fg = PL.el('div', 'pr-fig'); fg.innerHTML = it.fig(); box.appendChild(fg); }
       if (it.list) {
         var ol = PL.el(it.ordered === false ? 'ul' : 'ol', 'pr-list');
-        it.list.forEach(function (k) { var li = PL.el('li'); li.innerHTML = PL.t(k); ol.appendChild(li); });
+        (typeof it.list === 'function' ? it.list() : it.list.map(function (k) { return PL.t(k); }))
+          .forEach(function (s) { var li = PL.el('li'); li.innerHTML = s; ol.appendChild(li); });
         box.appendChild(ol);
       }
       if (it.table) {
@@ -302,7 +403,7 @@
           tr.appendChild(PL.el('th', null, '#'));
           snap.head.forEach(function (h) {
             var th = PL.el('th', null, h.label);
-            if (h.unit) { th.appendChild(document.createElement('br')); th.appendChild(PL.el('span', 'ltr', '(' + h.unit + ')')); }
+            if (h.unit) { th.appendChild(document.createTextNode(' ')); th.appendChild(PL.el('span', 'ltr', '(' + h.unit + ')')); }
             tr.appendChild(th);
           });
           var thead = PL.el('thead'); thead.appendChild(tr); t.appendChild(thead);
@@ -336,12 +437,12 @@
           }
         }
       }
-      if (it.lines) { var L = it.lines(); if (L.length) lines(box, L); }
+      if (it.lines) { var L = it.lines(); if (L.length) lines(box, L, it.ink); }
       if (it.calc) { var cs = it.calc.summary(); if (cs.length) lines(box, cs.map(function (x) { return [null, x]; })); }
       if (it.ask) {
         it.ask.items().forEach(function (x, i) {
           if (it.only && it.only.indexOf(i) < 0) return;
-          var q = PL.el('p', 'pr-q'); q.innerHTML = x.q; box.appendChild(q);
+          var q = PL.el('p', 'pr-ask'); q.innerHTML = x.q; box.appendChild(q);
           box.appendChild(PL.el('p', 'pr-a', x.a || '—'));
         });
         if (it.pred) box.appendChild(PL.el('p', 'pr-note', PL.t(it.ask.locked() ? 'lab.rPredLocked' : 'lab.rPredOpen')));
@@ -351,8 +452,21 @@
       if (it.note) box.appendChild(PL.el('p', 'pr-note', PL.t(it.note)));
     }
 
-    function lines(sec, list) {
-      var dl = PL.el('div', 'pr-lines');
+    // One line of a solution. Neighbouring lines share one box.
+    function solve(box, l) {
+      var s = box.lastElementChild;
+      if (!s || !s.classList.contains('pr-sol')) { s = PL.el('div', 'pr-sol'); box.appendChild(s); }
+      if (l.say) { var w = PL.el('p'); w.innerHTML = typeof l.say === 'function' ? l.say() : PL.t(l.say); s.appendChild(w); }
+      if (!l.tex && !l.fin) return;
+      var row = PL.el('div', 'pr-row' + (l.note ? ' has-note' : '')), q = PL.el('span', 'pr-q');
+      if (l.note) row.appendChild(PL.el('span', 'pr-n', PL.t(l.note)));
+      if (l.tex) q.appendChild(PL.el('span', null, '\\(' + l.tex + '\\)'));
+      if (l.fin) q.appendChild(PL.el('span', 'pr-fin', '\\(' + l.fin + '\\)'));
+      row.appendChild(q); s.appendChild(row);
+    }
+
+    function lines(sec, list, ink) {
+      var dl = PL.el('div', 'pr-lines' + (ink ? ' is-ink' : ''));
       list.forEach(function (l) {
         var p = PL.el('p');
         if (l[0]) { p.appendChild(PL.el('span', 'pr-k', l[0] + ' ')); p.appendChild(PL.el('span', 'ltr', l[1])); }
@@ -364,7 +478,12 @@
     function pad(x) { return x < 10 ? '0' + x : '' + x; }
 
     document.addEventListener('langchange', render);
+    ['pl-who', 'pl-identity'].forEach(function (e) { document.addEventListener(e, function () { warnNow(); }); });
     render();
     return { make: make };
   };
+  PL.Report.add = function (s) { return '\\textcolor{' + RED + '}{' + s + '}'; };
+  PL.Report.cutAdd = function (s) { return PL.Report.add('\\cancel{' + s + '}'); };
+  PL.Report.cut = function (s) { return PL.Report.add('\\cancel{\\textcolor{' + INK + '}{' + s + '}}'); };
+  PL.Report.SO = PL.Report.add('\\;\\Rightarrow\\;');
 })();

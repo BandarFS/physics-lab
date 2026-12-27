@@ -422,7 +422,8 @@
 
   /* ---------- The report: the scientific template (D60) ---------- */
   var PER = '\\ \\mathrm{s^{-1}}', VOLT = '\\ \\mathrm{V}';
-  function typedText(id) { return $(id).value.trim(); }
+  function typedText(id) { return PL.tidy($(id).value); }
+  var ADD = PL.Report.add, CUT = PL.Report.cut, CUTADD = PL.Report.cutAdd, SO = PL.Report.SO;
   function apparatus() {
     function word(x, y, k) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" fill="#222">' + PL.t(k) + '</text>'; }
     return '<svg viewBox="0 0 250 170" font-size="11" font-family="IBM Plex Sans Arabic, sans-serif"><path d="M22 14V150M8 150H112M22 58H48" stroke="#333" stroke-width="3" fill="none"/>' +
@@ -434,16 +435,16 @@
   }
   function report(host, advanced) {
     PL.Report($(host), {
-      labId: LAB, brand: 'lab02.brand', title: 'lab02.h1', marks: 10, advanced: advanced, make: advanced ? 'lab.rMakeAdv' : null,
+      labId: LAB, brand: 'lab02.brand', title: 'lab02.rTitle', marks: 10, advanced: advanced, make: advanced ? 'lab.rMakeAdv' : null,
       practice: function (exportId) { return who.practice(exportId); },
       sections: [
         { title: 'lab.rIntro', items: [
           { label: 'lab02.wAim', text: 'lab02.goal' }, { label: 'lab02.wTheory', text: 'lab02.rTh' },
           { label: 'lab02.wPred', text: function () { return PL.t(pred.locked() ? 'lab.rPredLocked' : 'lab.rPredOpen'); } }, { ask: pred }] },
         { title: 'lab.rMethod', items: [{ two: [
-          [{ text: function () {
-            var v = t1.rows().map(function (r) { return r.V; });
-            return PL.t('lab02.rMethod', { a: PL.iso(Math.min.apply(null, v) + ' V'), b: PL.iso(Math.max.apply(null, v) + ' V') });
+          [{ list: function () {
+            var V1 = t1.rows().map(function (r) { return r.V; }), v = { a: PL.iso(Math.min.apply(null, V1) + ' V'), b: PL.iso(Math.max.apply(null, V1) + ' V') };
+            return [1, 2, 3, 4, 5].map(function (i) { return PL.t('lab02.rM' + i, v); });
           } }],
           [{ fig: apparatus, below: 'lab02.fgA' }]] }] },
         { title: 'lab.rFindings', items: [
@@ -472,11 +473,17 @@
             } }] }] },
         { title: 'lab.rDiscuss', marks: 2, items: [{ ask: disc }] },
         { title: 'lab.rApply', marks: 1, items: [
-          { text: 'lab02.app' },
-          { text: 'lab02.rLawN' },
-          { eq: function () { return ['\\dfrac{\\sqrt{N}}{N} = \\dfrac{1}{\\sqrt{N}} = 0.01 \\;\\Rightarrow\\; \\sqrt{N} = 100 \\;\\Rightarrow\\; N = (100)^2 = 10000']; } },
-          { text: 'lab02.rLawT' },
-          { eq: function () { return [LAW_R + ' \\;\\Rightarrow\\; R_s\\,t = N \\;\\Rightarrow\\; t = \\dfrac{N}{R_s}', 't = \\dfrac{10000}{' + typedText('rs') + '} = ' + typedText('at') + '\\ \\mathrm{s}']; } }] },
+          { question: 'lab02.app' },
+          { sol: function () {
+            return [{ say: 'lab02.rLawN' }, { tex: '\\dfrac{\\sqrt{N}}{N} = 0.01' },
+              { note: 'lab02.n1', tex: '\\dfrac{' + CUT('\\sqrt{N}') + '}{' + CUT('\\sqrt{N}') + '\\,\\sqrt{N}} = \\dfrac{1}{\\sqrt{N}} = 0.01' },
+              { note: 'lab02.n2', tex: '\\sqrt{N} = \\dfrac{1}{0.01} = 100' },
+              { note: 'lab02.n3', tex: 'N = (100)^{2} =', fin: '10000' },
+              { say: 'lab02.rLawT' }, { tex: LAW_R },
+              { note: 'lab02.n5', tex: ADD('t \\times') + ' R_s = ' + CUTADD('t') + ADD(' \\times') + ' \\dfrac{N}{' + CUT('t') + '} ' + SO + ' R_s\\,t = N' },
+              { note: 'lab02.n6', tex: '\\dfrac{' + CUT('R_s') + '\\,t}{' + CUTADD('R_s') + '} = \\dfrac{N}{' + ADD('R_s') + '} ' + SO + ' t = \\dfrac{N}{R_s}' },
+              { tex: 't = \\dfrac{10000}{' + typedText('rs') + '} =', fin: typedText('at') + '\\ \\mathrm{s}' }];
+          } }] },
         { title: 'lab.rConclusion', marks: 1, items: [{ ask: conc }] },
         { title: 'lab.rAdvanced', marks: '+1', advanced: true, items: [
           { block: 'lab02.advTau', items: [{ table: t3, below: 'lab02.tab3' },

@@ -49,6 +49,15 @@
     return parseFloat(s);
   };
 
+  // A typed number, tidy for the report: ".931" → "0.931", "١٫٥" → "1.5". Digits are never added or dropped.
+  PL.tidy = function (s) {
+    if (!isNum(PL.parse(s))) return String(s).trim();
+    return String(s).trim()
+      .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+      .replace(/[٫,]/g, '.').replace(/[−–]/g, '-').replace(/\s+/g, '').replace(/^\+/, '').replace(/^(-?)\./, '$10.').replace(/\.$/, '');
+  };
+
   // A plain number with `sig` significant figures (default 4). Very big or
   // very small numbers use powers of ten: 3.20×10⁻⁴.
   var SUP = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };

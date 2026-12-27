@@ -15,6 +15,7 @@
        onStart: function (seed) { … build the experiment with PL.Rand(seed) … }
      });
      who.practice(exportId)   // true when the report must say "Practice"
+     who.practice(null)       // true when the lab was started without an ID
    onStart runs once when the page opens (with the saved seed, or a random
    practice seed), and again whenever the student starts over with another ID.
    ============================================================ */
@@ -55,14 +56,14 @@
         if (!id) { inp.focus(); return; }
         if (!sure) { sure = true; btn.textContent = PL.t('lab.idSure'); return; }   // starting over clears the data
         st = { h: code(o.labId, id), seed: 'id|' + code(o.labId, id) };
-        typed = ''; sure = false; save(); render(); o.onStart(st.seed, true);
+        typed = ''; sure = false; save(); render(); o.onStart(st.seed, true); document.dispatchEvent(new CustomEvent('pl-identity'));
       });
       var b2 = PL.el('div', 'pl-tools'); b2.style.marginTop = '0'; b2.appendChild(btn);
       if (st.h) {
         var pr = PL.el('button', 'btn btn-ghost pl-btn', PL.t('lab.idToPractice')); pr.type = 'button';
         pr.addEventListener('click', function () {
           st = { h: null, seed: 'practice-' + Math.random().toString(36).slice(2) };
-          save(); render(); o.onStart(st.seed, true);
+          save(); render(); o.onStart(st.seed, true); document.dispatchEvent(new CustomEvent('pl-identity'));
         });
         b2.appendChild(pr);
       }
@@ -75,7 +76,7 @@
     o.onStart(st.seed, false);
 
     return {
-      practice: function (exportId) { return !st.h || code(o.labId, digits(exportId || '')) !== st.h; },
+      practice: function (exportId) { return exportId === null ? !st.h : !st.h || code(o.labId, digits(exportId || '')) !== st.h; },
       hasId: function () { return !!st.h; }
     };
   };

@@ -31,6 +31,13 @@
   src: url("../fonts/plex-arabic-latin-700.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD; }
 
+/* The handwriting font, for the student's work in the printed report only (Playpen Sans, OFL licence).
+   Browsers fetch it only when a report is made. */
+@font-face { font-family: "PL Hand"; font-weight: 400; size-adjust: 91%; src: url("../fonts/playpen-latin-400.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0370-03FF, U+2010-2026, U+2070-209C, U+2212, U+221A, U+2248, U+2264-2265; }
+@font-face { font-family: "PL Hand"; font-weight: 400; size-adjust: 98%; src: url("../fonts/playpen-arabic-400.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+200C-200E; }
+
 /* ---------- 2. Design variables (change the look HERE only) ----------
    Display modes (D27): light (below) is the default look.
    Dark and jet black (true #000 for OLED screens) only change colours, in
@@ -444,26 +451,38 @@ body.pl-noscroll { overflow: hidden; }
 .pl-score { font-weight: 600; }
 
 /* ---------- 13. The report (printed to PDF on the student's device) ---------- */
-/* The side margins are padding inside the report, not @page margins: some browsers
-   drop the @page margins, and the numbers at the edge were cut off (D60). */
+/* js/lab/report.js cuts the report into .pr-sheet pages, so the margins, the site line
+   and the page number are the same in every browser. */
 .pl-print { display: none; }
+.pl-print.is-measuring { display: block; position: absolute; top: 0; inset-inline-start: -300mm; }
 @media print {
-  @page { size: A4; margin: 14mm 0 13mm;
-    @bottom-left { font: 8.5pt "IBM Plex Sans Arabic", sans-serif; color: #555; padding-left: 17mm; vertical-align: top; }
-    @bottom-right { font: 8.5pt "IBM Plex Sans Arabic", sans-serif; color: #555; padding-right: 17mm; vertical-align: top; } }
   body.pl-printing > *:not(.pl-print) { display: none !important; }
-  body.pl-printing .pl-print { display: block; }
-  body.pl-printing { background: #fff; font-size: 10.5pt; line-height: 1.65; margin: 0; padding: 0; }
+  body.pl-printing .pl-print { display: block; position: static; }
+  body.pl-printing { background: #fff; margin: 0; padding: 0; }
   body.pl-printing * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
-.pl-print { color: #000; background: #fff; padding: 0 17mm; }
+.pl-print { --ink: #173a94; --op: #c8232c; --hand: "PL Hand", "IBM Plex Sans Arabic", sans-serif;
+  color: #000; background: #fff; width: 210mm; font-size: 10.5pt; line-height: 1.65; }
+.pl-print .pr-sheet { box-sizing: border-box; position: relative; width: 210mm; height: 296mm; padding: 15mm 20mm 0; break-after: page; overflow: hidden; }
+.pl-print .pr-sheet:last-child { break-after: auto; }
+.pl-print .pr-body { height: 261mm; }
+.pl-print .pr-foot { position: absolute; bottom: 9mm; left: 20mm; right: 20mm; display: grid; grid-template-columns: 1.5fr 1fr 1.5fr; padding-top: 5px; border-top: 1px solid #ccc; font-size: 8.5pt; line-height: 1.5; color: #555; }
+.pl-print .pr-foot > :nth-child(2) { text-align: center; }
+.pl-print .pr-foot > :nth-child(3) { text-align: end; }
+/* a part longer than one sheet: let it run on, with the foot line after it */
+.pl-print .pr-sheet.is-tall { height: auto; overflow: visible; }
+.pl-print .is-tall .pr-body { height: auto !important; }
+.pl-print .is-tall .pr-foot { position: static; margin-top: 5mm; }
+/* Safari adds its own paper margins (about 14 mm), so the sheet is only the text area, a little smaller */
+.pl-print.is-webkit { width: 170mm; margin: 0 auto; zoom: .87; }
+.pl-print.is-webkit .pr-sheet { width: 170mm; height: 269mm; padding: 0; }
+.pl-print.is-webkit .pr-foot { bottom: 0; left: 0; right: 0; }
 .pl-print p { margin: 0; }
-.pl-print .pr-page { border-collapse: collapse; width: 100%; table-layout: fixed; }
-.pl-print .pr-page > * > tr > td { padding: 0; vertical-align: top; }
 .pl-print .pr-head { border-bottom: 0; margin-bottom: 6px; }
 .pl-print .pr-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 10mm; border-bottom: 2px solid var(--c-accent); padding-bottom: 6px; }
 .pl-print .pr-brand { color: var(--c-accent); font-weight: 600; font-size: 10pt; }
 .pl-print h1 { font-size: 18pt; line-height: 1.35; margin: 0; }
+.pl-print .pr-sub { font-size: 11.5pt; font-weight: 500; color: #444; line-height: 1.5; }
 .pl-print .pr-total { flex: none; border: 1.5px solid #000; border-radius: 8px; padding: 2px 12px; text-align: center; min-width: 25mm; }
 .pl-print .pr-total span { display: block; font-size: 8.5pt; line-height: 1.4; }
 .pl-print .pr-total b { font-size: 14pt; line-height: 1.4; padding-inline-start: 9mm; }
@@ -487,20 +506,31 @@ body.pl-noscroll { overflow: hidden; }
 .pl-print .pr-fig { text-align: center; }
 .pl-print .pr-fig svg { width: 62mm; max-width: 100%; height: auto; }
 .pl-print .pr-below { font-size: 9pt; color: #444; text-align: center; margin: 3px 0 0; }
-.pl-print .pr-eq { direction: ltr; text-align: center; background: #f6f7fb; border-radius: 7px; padding: 5px 8px; margin: 5px 0; }
-.pl-print .pr-key { direction: ltr; text-align: center; border: 1.5px solid var(--c-accent); border-radius: 8px; padding: 6px 8px; margin: 7px 0 0; font-size: 11.5pt; }
 .pl-print .pr-table { border-collapse: collapse; width: 100%; font-size: 9.5pt; line-height: 1.5; }
 .pl-print .pr-table th, .pl-print .pr-table td { border: 1px solid #999; padding: 3px 5px; text-align: center; }
 .pl-print .pr-table th { background: #eef2fc; }
 .pl-print .pr-table tr { break-inside: avoid; }
-.pl-print .pr-graph { display: block; width: 100%; max-width: 125mm; margin: 4px auto 0; }
+.pl-print .pr-graph { display: block; width: 100%; max-width: 116mm; margin: 4px auto 0; }
 .pl-print .pr-lines p { margin: 3px 0; }
+.pl-print .pr-lines.is-ink { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; }
+/* the student's own work: dark pen blue, handwriting font. Red: what we do to both sides, and what cancels */
+.pl-print .pr-sol, .pl-print .pr-a, .pl-print .pr-table td:not(:first-child), .pl-print .is-ink .ltr { color: var(--ink); font-family: var(--hand); }
+.pl-print .pr-table td:not(:first-child) { font-size: 10pt; }
+.pl-print .pr-sol { background: #f6f7fb; border-radius: 7px; padding: 4px 12px; margin: 5px 0; break-inside: avoid; }
+.pl-print .pr-sol b { font-weight: inherit; }
+.pl-print .pr-row { margin: 8px 0; text-align: center; }
+.pl-print .pr-row.has-note { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; text-align: start; }
+.pl-print .pr-n { color: var(--op); font-size: 9.5pt; }
+.pl-print .pr-q { direction: ltr; unicode-bidi: isolate; display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 6px; }
+.pl-print .pr-q .katex { white-space: nowrap; }
+.pl-print .pr-fin { border: 1.6px solid var(--ink); border-radius: 7px; padding: 3px 9px; }
+.pl-print .pr-sol .katex :is(.mord, .mrel, .mbin, .mopen, .mclose, .mpunct):not(.amsrm, .delimsizing, .nulldelimiter) { font-family: "PL Hand", KaTeX_Main; font-style: normal; }
+.pl-print .pr-sol .katex .mathnormal { margin-right: 0 !important; }
 .pl-print .pr-k { color: #555; }
-.pl-print .pr-q { font-weight: 600; margin-top: 6px; }
-.pl-print .pr-a { white-space: pre-wrap; margin: 2px 0 0; padding-inline-start: 12px; border-inline-start: 3px solid var(--c-accent); }
-.pl-print .pr-notes p { height: 8mm; border-bottom: 1px dotted #888; }
-.pl-print .pr-foot { display: grid; grid-template-columns: 1.3fr 1fr 1.3fr; margin-top: 5mm; padding-top: 5px; border-top: 1px solid #ccc; font-size: 8.5pt; line-height: 1.5; color: #555; }
-.pl-print .pr-foot > :nth-child(2) { text-align: center; }
+.pl-print .pr-ask { font-weight: 600; margin-top: 6px; }
+.pl-print .pr-a { white-space: pre-wrap; margin: 2px 0 0; padding-inline-start: 12px; border-inline-start: 3px solid var(--ink); }
+.pl-print .pr-notes .pr-cap { margin: 4px 0 0; }
+.pl-print .pr-notes p { height: 7mm; border-bottom: 1px dotted #888; }
 
 /* ---------- 14. Lab pages (nuclear/lab-NN/), counting panel, histogram, written answers ---------- */
 .lab-flow { display: flex; flex-direction: column; gap: 28px; padding-bottom: var(--sec-y); }
@@ -570,7 +600,10 @@ body.pl-noscroll { overflow: hidden; }
 .pl-print .pr-cap { font-size: 11pt; margin: 10px 0 4px; break-after: avoid; page-break-after: avoid; }
 .pl-print .pr-text h3 { font-size: 11pt; margin: 8px 0 2px; }
 .pl-print .pr-text p, .pl-print .pr-list { margin: 3px 0; }
-.pl-print .pr-list { padding-inline-start: 18px; }
+.pl-print .pr-list { padding-inline-start: 20px; }
+.pl-print .pr-list li { margin: 3px 0; padding-inline-start: 3px; }
+.pl-print .pr-list li::marker { color: #1b47c9; font-weight: 700; }
+.pl-print .pr-h { color: #1b47c9; font-weight: 700; margin-top: 5px; }
 .pl-print .pr-note { font-size: 9pt; color: #555; font-style: italic; }
 .pl-print .pr-hist { max-width: 140mm; }
 .pl-print .pr-sec { break-inside: auto; }
