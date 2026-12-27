@@ -47,7 +47,7 @@
     }
   });
 
-  var pred = PL.Ask($('pred'), { id: LAB + '-pred', lockable: true, items: [{ q: 'f02.p1' }, { q: 'f02.p2' }] });
+  var pred = PL.Ask($('pred'), { id: LAB + '-pred', lockable: true, items: [{ q: 'f02.p1' }] });
 
   /* ---------- Question 1: the table ---------- */
   function times(r) { return [r.t1, r.t2, r.t3].filter(PL.isNum); }
@@ -68,7 +68,9 @@
     onChange: function () { refresh(); }
   });
   function fullRows() { return t1.rows().filter(function (r) { return times(r).length === 3; }); }
-  function q1ok() { var f = fullRows(); return f.length >= 5 && f.length === t1.rows().length && t1.allChecked(); }
+  function q1ok() { var f = fullRows(); return f.length >= 5 && f.length === t1.rows().length && t1.allChecked() && !!mine(0.40) && !!mine(0.80); }
+  // 40 cm and 80 cm are asked for: the prediction is about them, and question 5 compares their times
+  function mine(y) { return t1.rows().filter(function (r) { return Math.abs(r.y - y) < 1e-6; })[0]; }
 
   /* ---------- Advanced: the release delay δ of the second device ----------
      Four times the height takes twice the time, so  δ = 2 t̄(20 cm) − t̄(80 cm).
@@ -204,11 +206,21 @@
 
   /* ---------- Question 5: discussion. Question 7: conclusion ---------- */
   function wrote(ask) { return ask.items().every(function (x) { return x.a.length >= 10; }); }
-  var disc = PL.Ask($('disc'), { id: V + '-disc', items: [{ q: 'f02.w1' }, { q: 'f02.w2' }] });
+  var disc = PL.Ask($('disc'), { id: V + '-disc', items: [{ q: 'f02.w2' }, { q: 'f02.w1' }] });
+  var cR = PL.Check($('ra'), { id: V + '-ra', want: function () { return q1ok() ? mine(0.80).tm / mine(0.40).tm : NaN; },
+    tol: function () { return 0.011; }, onChange: function () { checkAll(); } });
   var conc = PL.Ask($('conc'), { id: V + '-conc', items: [{ q: 'f02.w3', rows: 4 }] });
   $('disc').addEventListener('input', function () { checkAll(); });
   $('conc').addEventListener('input', function () { checkAll(); });
-  function q5ok() { return q3ok() && wrote(disc); }
+  function q5ok() { return q3ok() && cR.ok() && wrote(disc); }
+  function predText() { var a = pred.items()[0].a; return a || PL.t('f02.noPred'); }
+  function cmpShow() {
+    var ok = q1ok();
+    $('cmpP').textContent = PL.t('f02.cmp', { p: predText() });
+    $('cmpT').textContent = ok ? mine(0.80).tm.toFixed(4) + ' ÷ ' + mine(0.40).tm.toFixed(4) + ' =' : 't(80 cm) ÷ t(40 cm) =';
+    if (!cR.filled()) return fb('fbR', null);
+    fb('fbR', cR.ok() ? 'f02.fbROk' : ok ? 'f02.fbR' : 'f02.q2Lock1b', cR.ok());
+  }
   function q7ok() { return wrote(conc); }
   function showU() {
     var on = q3ok(); $('uBox').hidden = !on; $('uLock').hidden = on;
@@ -218,24 +230,12 @@
     $('uRange').textContent = PL.t('f02.uRange', { a: PL.iso((g - u).toFixed(2)), b: PL.iso((g + u).toFixed(2) + ' m/s²') });
   }
 
-  /* ---------- Question 6: applications: fall time from 90 cm, depth of a well ---------- */
-  var Y_FALL = 0.90;
-  var cFt = PL.Check($('ft'), { id: V + '-ft', want: function () { return Math.sqrt(2 * Y_FALL / G_ACC); },
-    tol: function () { return 0.006; }, onChange: function () { checkAll(); } });
+  /* ---------- Question 6: application: the depth of a well ---------- */
   var cWd = PL.Check($('wd'), { id: V + '-wd', want: function () { var t = well.time(); return 0.5 * G_ACC * t * t; },
     tol: function (w) { return w * 0.012; }, onChange: function () { checkAll(); } });
   // No formula beside the boxes: two tries, then the steps, then a new try (Bandar 2026-12-25)
   var LAW = 'y = \\tfrac{1}{2}\\,g\\,t^{2}';
   function wellT() { return well.time().toFixed(2); }
-  var coachT = PL.Coach($('ftSteps'), { id: V + '-ft', input: $('ft'), box: cFt, onChange: function () { checkAll(); }, steps: function () {
-    return [
-      { say: 'f02.h0', tex: LAW },
-      { say: 'f02.h1a', tex: OP('2 \\times') + ' y = ' + OP('\\cancel{2} \\times') + ' \\tfrac{1}{\\cancel{2}}\\,g\\,t^{2} \\;\\Rightarrow\\; 2y = g\\,t^{2}' },
-      { say: 'f02.h2', tex: '\\dfrac{2y}{' + OP('g') + '} = \\dfrac{\\cancel{g}\\,t^{2}}{' + OP('\\cancel{g}') + '} \\;\\Rightarrow\\; t^{2} = \\dfrac{2y}{g}' },
-      { say: 'f02.h3', tex: '\\boxed{t = \\sqrt{\\dfrac{2y}{g}}}' },
-      { say: 'f02.h4', tex: 'y = 0.90\\ \\mathrm{m} \\;\\Rightarrow\\; t = \\sqrt{\\dfrac{2 \\times 0.90}{9.81}} = \\;?' }
-    ];
-  } });
   var coachY = PL.Coach($('wdSteps'), { id: V + '-wd', input: $('wd'), box: cWd, onChange: function () { checkAll(); },
     ready: function () { return PL.isNum(well.time()); }, steps: function () {
       return [
@@ -245,10 +245,9 @@
       ];
     } });
   function hint(id, coach, first) { fb(id, coach.say(first), false); }
-  function q6ok() { return cFt.ok() && cWd.ok(); }
+  function q6ok() { return cWd.ok(); }
   function q6feedback() {
-    coachT.update(); coachY.update();
-    if (cFt.ok()) fb('fbT', 'f02.fbFtOk', true); else if (cFt.filled()) hint('fbT', coachT, 'f02.fbFt'); else fb('fbT', null);
+    coachY.update();
     if (cWd.ok()) fb('fbW', 'f02.fbWdOk', true);
     else if (!cWd.filled()) fb('fbW', null);
     else if (!PL.isNum(well.time())) fb('fbW', 'f02.fbWdNeed');
@@ -349,8 +348,8 @@
 
   /* ---------- Opening steps in order, circles, report ---------- */
   function checkAll() {
-    [cD0, cSl, cSl2, cG, cU, cPm, cPr, cFt, cWd, cUg, cD, cB, cGB, cT].forEach(function (c) { c.test(); });
-    dFeedback0(); q2feedback(); q3feedback(); q4feedback(); q6feedback(); uFeedback(); dFeedback(); showU();
+    [cD0, cSl, cSl2, cG, cU, cPm, cPr, cR, cWd, cUg, cD, cB, cGB, cT].forEach(function (c) { c.test(); });
+    dFeedback0(); q2feedback(); q3feedback(); q4feedback(); q6feedback(); uFeedback(); dFeedback(); showU(); cmpShow();
     var ok = [q1ok(), q2ok(), q3ok(), q4ok(), q5ok(), q6ok(), q7ok()];
     ok.forEach(function (d, i) { PL.Done('q' + (i + 1), d); });
     var open = derD.done();
@@ -421,15 +420,12 @@
           { block: 'f02.b4', marks: 1, items: [{ sol: function () {
             return [{ tex: '\\dfrac{|\\,' + G_ACC.toFixed(2) + ' - ' + cPm.value().toFixed(2) + '\\,|}{' + G_ACC.toFixed(2) + '} \\times 100\\% =', fin: PL.fmt(cPr.value(), 3) + '\\%' }];
           } }] }] },
-        { title: 'lab.rDiscuss', marks: 2, items: [{ ask: disc }] },
-        { title: 'lab.rApply', marks: 1, items: [
-          { block: 'f02.fallH', items: [{ question: 'f02.fallQ' }, { sol: function () {
-            return [{ say: 'f02.rLaw' }, { tex: LAW }, { say: 'f02.rSolveT' },
-              { note: 'f02.h1a', tex: ADD('2 \\times') + ' y = ' + CUTADD('2') + ADD(' \\times') + ' \\tfrac{1}{' + CUT('2') + '}\\,g\\,t^{2} ' + SO + ' 2y = g\\,t^{2}' },
-              { note: 'f02.h2', tex: '\\dfrac{2y}{' + ADD('g') + '} = \\dfrac{' + CUT('g') + '\\,t^{2}}{' + CUTADD('g') + '} ' + SO + ' t^{2} = \\dfrac{2y}{g}' },
-              { note: 'f02.h3', tex: 't = \\sqrt{\\dfrac{2y}{g}}' },
-              { tex: 't = \\sqrt{\\dfrac{2 \\times 0.90}{9.81}} =', fin: typed('ft') + '\\ \\mathrm{s}' }];
-          } }] },
+        { title: 'lab.rDiscuss', marks: 2, items: [
+          { sol: function () {
+            return [{ say: 'f02.rCmp' }, { tex: '\\dfrac{t_{80}}{t_{40}} = \\dfrac{' + mine(0.80).tm.toFixed(4) + '}{' + mine(0.40).tm.toFixed(4) + '} =', fin: typed('ra') }];
+          } },
+          { ask: disc }] },
+        { title: 'f02.rApply', marks: 1, items: [
           { block: 'f02.wellH', items: [{ question: function () { return PL.t('f02.wellR', { t: PL.iso(well.time().toFixed(2) + ' s') }); } }, { sol: function () {
             return [{ say: 'f02.rLaw' }, { tex: LAW }, { say: 'f02.rSolveY' },
               { tex: 'y = \\tfrac{1}{2} \\times 9.81 \\times (' + well.time().toFixed(2) + ')^2 =', fin: typed('wd') + '\\ \\mathrm{m}' }];
@@ -461,8 +457,8 @@
   // A new ID means new data: clear the readings and every answer box, open the prediction again
   function startOver() {
     t1.clear(); derD.reset(); pred.unlock(); g1.resetLine(); g2.resetLine();
-    disc.clear(); conc.clear(); askB.clear(); well.reset(); coachT.reset(); coachY.reset();
-    [cD0, cSl, cSl2, cG, cU, cPm, cPr, cFt, cWd, cUg, cD, cB, cGB, cT].forEach(function (c) { c.clear(); });
+    disc.clear(); conc.clear(); askB.clear(); well.reset(); coachY.reset();
+    [cD0, cSl, cSl2, cG, cU, cPm, cPr, cR, cWd, cUg, cD, cB, cGB, cT].forEach(function (c) { c.clear(); });
     checkAll();
   }
   ready = true;
