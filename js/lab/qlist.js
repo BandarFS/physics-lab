@@ -11,13 +11,15 @@
        end: document.getElementById('h-rep')       // where the last button leads
      });
    Each <details> holds a .pl-dot in its <summary> and a .lab-q-in after it.
-     PL.goTo(element)   scrolls to an element (no animation when motion is reduced)
+     PL.goTo(element)   scrolls to an element, unless it is already in the upper part of the screen
    ============================================================ */
 (function () {
   'use strict';
   var PL = window.PL;
 
   PL.goTo = function (el) {
+    var top = el.getBoundingClientRect().top;
+    if (top > 80 && top < window.innerHeight * 0.45) return;          // already in good view: leave the page still
     el.scrollIntoView({ block: 'start', behavior: window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
 
