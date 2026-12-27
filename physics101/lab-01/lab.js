@@ -1,7 +1,7 @@
 /* ============================================================
    03.1.01 Physics 101, Lab 01: Measurement and uncertainty (the application: is this gold?)
    The clean lab template (D35–D39), short version (2026-12-25): one question
-   leads the page, 5 readings, 6 short questions. The instruments only
+   leads the page, 5 readings, 7 short questions. The instruments only
    measure; the STUDENT works out every number, and the page checks it.
      1. PL.Identity      start with the student ID (D15) → seed
      2. the piece        a gold-coloured cylinder made from the seed: its metal, size, zero errors, mass
@@ -13,7 +13,8 @@
      8. PL.RampPanel     advanced: hand stopwatch against the digital timer (js/engines/ramp.js)
      9. PL.Ask / PL.Quiz / PL.Report   discussion, conclusion, test yourself (optional), report (D60),
         made twice: without and with the advanced part
-   Basic level: uncertainty = least count. s, s/√n and propagation are advanced only.
+   Basic level: uncertainty = least count for one reading, half the range for the mean of the
+   five diameters (question b, 2026-12-27). s, s/√n and propagation are advanced only.
    ⚠️ VERIFY: accepted densities and the size of the piece. See 03.1.01.
    ============================================================ */
 (function () {
@@ -34,12 +35,13 @@
     var L0 = R.range(18, 24), D0 = R.range(9, 10.3);
     var zv = [0.02, 0.04, 0.06][Math.floor(R.next() * 3)], zm = [0.01, 0.02, 0.03, 0.04][Math.floor(R.next() * 4)];
     var m = Math.round(RHO[metal] * Math.PI * D0 * D0 * L0 / 4 / 1000 * 100) / 100;   // g
-    // five micrometer readings at five places (advanced): scatter 0.012 mm, zero already subtracted
+    // the diameter at five places: the first is the student's own reading, the others scatter by 0.012 mm,
+    // zero already subtracted. Half the range is never below the least count, so repeating always shows something
     var five, k = 0, s;
     do {
-      var r = R.child('five|' + k++); five = [0, 1, 2, 3, 4].map(function () { return Math.round((D0 + 0.012 * r.gauss()) * 100) / 100; });
-      s = PL.stats(five).sd;
-    } while (!(s > 0.004 && s < 0.02));
+      var r = R.child('five|' + k++); five = [0, 1, 2, 3, 4].map(function (i) { return Math.round((D0 + (i ? 0.012 * r.gauss() : 0)) * 100) / 100; });
+      s = PL.stats(five);
+    } while (!(s.sd < 0.02 && s.max - s.min > 0.025));
     obj = { metal: metal, L: L0, D: D0, zv: zv, zm: zm, m: m, five: five };
     rp = PL.Ramp(PL.Rand(LAB + '|ramp|' + seed));
   }
@@ -55,7 +57,8 @@
       }
     }
   });
-  function showPiece() { $('massT').textContent = obj.m.toFixed(2) + ' g'; $('five').textContent = obj.five.map(function (x) { return x.toFixed(2); }).join('   '); }
+  function fives() { return obj.five.map(function (x) { return x.toFixed(2); }); }
+  function showPiece() { $('massT').textContent = obj.m.toFixed(2) + ' g'; $('five').textContent = $('fiveA').textContent = fives().join(',  '); }
 
   /* ---------- 3. The guess: one tap, locked at the first reading ---------- */
   var GKEY = 'physicslab.guess.' + V, guess = '';
@@ -152,7 +155,18 @@
     fb('fb1', q1ok() ? 'm01.fb1Ok' : null, true);
   }
 
-  /* ---------- Question (b): derivation, then cm, volume, density, unit ---------- */
+  /* ---------- Question (b): repeat, take the mean, half the range as its uncertainty ---------- */
+  var cMean = PL.Check($('dm5'), { id: V + '-dm5', want: function () { return q1ok() ? PL.stats(obj.five).mean : NaN; }, tol: near(0.0006), onChange: on });
+  var cHalf = PL.Check($('du5'), { id: V + '-du5', want: function () { var s = PL.stats(obj.five); return q1ok() ? (s.max - s.min) / 2 : NaN; }, tol: near(0.0006), onChange: on });
+  function qrok() { return q1ok() && cMean.ok() && cHalf.ok(); }
+  function dText() { return cMean.value().toFixed(3) + ' ± ' + cHalf.value().toFixed(3); }
+  function qrfeedback() {
+    if (cMean.filled() && !cMean.ok()) return fb('fbR', 'm01.fbMean');
+    if (cHalf.filled() && !cHalf.ok()) return fb('fbR', 'm01.fbHalf');
+    fb('fbR', qrok() ? 'm01.fbROk' : null, true, { d: qrok() ? PL.iso('D = ' + dText() + ' mm') : '' });
+  }
+
+  /* ---------- Question (c): derivation, then cm, volume, density, unit ---------- */
   var der = PL.Steps($('der'), {
     id: V + '-der',
     steps: [
@@ -163,14 +177,14 @@
     ],
     onDone: function () { checkAll(); }
   });
-  var cDcm = PL.Check($('dcm'), { id: V + '-dcm', want: function () { return q1ok() ? corr('Dm') / 10 : NaN; }, tol: near(0.0006), onChange: on });
-  var cLcm = PL.Check($('lcm'), { id: V + '-lcm', want: function () { return q1ok() ? corr('L') / 10 : NaN; }, tol: near(0.0006), onChange: on });
+  var cDcm = PL.Check($('dcm'), { id: V + '-dcm', want: function () { return qrok() ? cMean.value() / 10 : NaN; }, tol: near(0.0006), onChange: on });
+  var cLcm = PL.Check($('lcm'), { id: V + '-lcm', want: function () { return qrok() ? corr('L') / 10 : NaN; }, tol: near(0.0006), onChange: on });
   var cVol = PL.Check($('vol'), { id: V + '-vol', want: function () {
     return cDcm.ok() && cLcm.ok() ? Math.PI * Math.pow(cDcm.value(), 2) * cLcm.value() / 4 : NaN; }, tol: rel(0.0012), onChange: on });          // 4 significant figures; π = 3.14 still passes
   var cRho = PL.Check($('rho'), { id: V + '-rho', want: function () { return cVol.ok() ? obj.m / cVol.value() : NaN; },
     tol: function (w) { return 0.0055 + 0.0004 * w; }, onChange: on });     // the second decimal place must be right: the uncertainty is there
   var cUn = PL.Check($('un'), { id: V + '-unit', want: function () { return 'g/cm³'; }, onChange: on });
-  function q2ok() { return q1ok() && der.done() && cDcm.ok() && cLcm.ok() && cVol.ok() && cRho.ok() && cUn.ok(); }
+  function q2ok() { return qrok() && der.done() && cDcm.ok() && cLcm.ok() && cVol.ok() && cRho.ok() && cUn.ok(); }
   function q2feedback() {
     if ((cDcm.filled() && !cDcm.ok()) || (cLcm.filled() && !cLcm.ok())) return fb('fb2', 'm01.fbCm');
     if (cVol.filled() && !cVol.ok()) return fb('fb2', 'm01.fbV');
@@ -180,7 +194,7 @@
     fb('fb2', null);
   }
 
-  /* ---------- Question (c): the verdict, percent error, conclusion ---------- */
+  /* ---------- Question (d): the verdict, percent error, conclusion ---------- */
   var cMetal = PL.Check($('metal'), { id: V + '-metal', want: function () { return q2ok() ? obj.metal : NaN; }, onChange: on });
   var cPm = PL.Check($('pm'), { id: V + '-pm', want: function () { return q2ok() ? cRho.value() : NaN; }, tol: near(0.006), onChange: on });
   var cPr = PL.Check($('pr'), { id: V + '-pr', want: function () { return cPm.ok() ? Math.abs(RHO[obj.metal] - cPm.value()) / RHO[obj.metal] * 100 : NaN; },
@@ -198,9 +212,9 @@
     fb('fb3', null);
   }
 
-  /* ---------- Question (d): discussion. (e): a gold bar. (f): conclusion ---------- */
-  // Relative uncertainty of the density from the least counts; D counts twice because it is squared
-  function relU() { return Math.sqrt(Math.pow(0.01 / obj.m, 2) + Math.pow(2 * LC.Dm / corr('Dm'), 2) + Math.pow(LC.L / corr('L'), 2)); }
+  /* ---------- Question (e): discussion. (f): a gold bar. (g): conclusion ---------- */
+  // Relative uncertainty of the density; D counts twice because it is squared
+  function relU() { return Math.sqrt(Math.pow(0.01 / obj.m, 2) + Math.pow(2 * cHalf.value() / cMean.value(), 2) + Math.pow(LC.L / corr('L'), 2)); }
   function rhoU() { return Math.max(0.01, cRho.value() * relU()); }
   function wrote(ask) { return ask.items().every(function (x) { return x.a.length >= 10; }); }
   var disc = PL.Ask($('disc'), { id: V + '-disc', items: [{ q: 'm01.e1' }, { q: 'm01.e2' }] });
@@ -265,7 +279,7 @@
     if (cS.filled() && !cS.ok()) return fb('fbA2', 'm01.fbS');
     if (cSE.filled() && !cSE.ok()) return fb('fbA2', 'm01.fbSE');
     if (cU5.filled() && !cU5.ok()) return fb('fbA2', 'm01.fbU5');
-    fb('fbA2', a2ok() ? 'm01.fbA2Ok' : null, true);
+    fb('fbA2', a2ok() ? 'm01.fbA2Ok' : null, true, { h: PL.iso(((PL.stats(obj.five).max - PL.stats(obj.five).min) / 2).toFixed(3) + ' mm') });
   }
 
   /* ---------- Advanced (c): hand stopwatch against the digital timer, on a slow ramp ---------- */
@@ -318,20 +332,21 @@
   function allBoxes() {
     var list = [];
     QTY.forEach(function (q) { list.push(q1[q.k].x, q1[q.k].u); });
-    return list.concat([cDcm, cLcm, cVol, cRho, cUn, cMetal, cPm, cPr, cBar, cRel, cUg, cSep, cS, cSE, cU5]);
+    return list.concat([cMean, cHalf, cDcm, cLcm, cVol, cRho, cUn, cMetal, cPm, cPr, cBar, cRel, cUg, cSep, cS, cSE, cU5]);
   }
   function checkAll() {
     if (!ready) return;
     allBoxes().forEach(function (c) { c.test(); });
-    q1feedback(); q2feedback(); q3feedback(); showU(); q5feedback(); a1feedback(); a2feedback();
-    var read = allRead(), d1 = q1ok(), d2 = q2ok(), ok = [d1, d2, solved(), q4ok(), cBar.ok(), wrote(cer)];
+    q1feedback(); qrfeedback(); q2feedback(); q3feedback(); showU(); q5feedback(); a1feedback(); a2feedback();
+    var read = allRead(), d1 = q1ok(), dr = qrok(), d2 = q2ok(), ok = [d1, d2, solved(), q4ok(), cBar.ok(), wrote(cer)];
     ok.forEach(function (d, i) { PL.Done('q' + (i + 1), d); });
+    PL.Done('qr', dr); $('qrb').hidden = !d1; $('qrLock').hidden = d1;   // question (b) on the page
     $('q4Msg').hidden = ok[3]; $('q6Msg').hidden = ok[5];
     $('q1Msg').hidden = read; $('q1Box').hidden = !read;
     QTY.forEach(function (q) { q1[q.k].xt.textContent = read ? q.x().toFixed(2) : ''; q1[q.k].zt.textContent = read ? q.z().toFixed(2) : ''; });
-    var open2 = d1 && der.done();
+    var open2 = dr && der.done();
     $('q2b').hidden = !open2; $('q2Lock').hidden = open2;
-    $('q2Lock').textContent = PL.t(d1 ? 'm01.q2Lock' : 'm01.q2First');
+    $('q2Lock').textContent = PL.t(dr ? 'm01.q2Lock' : 'm01.q2Need');
     $('rhoM').textContent = 'ρ = m ÷ V = ' + obj.m.toFixed(2) + ' ÷ V =';
     var named = d2 && cMetal.ok(); $('pdBox').hidden = !named;
     if (named) { var a = RHO[obj.metal].toFixed(2); $('pdA').textContent = 'PD = | ' + a + ' −'; $('pdB').textContent = '| ÷ ' + a + ' × 100 ='; }
@@ -360,10 +375,17 @@
           { head: 'lab.rTheoryH' }, { text: 'm01.rT1' }, { text: 'm01.rT2' }, { text: 'm01.rT3' }, { label: 'm01.wPred', text: guessText }] },
         { title: 'lab.rMethod', items: [{ two: [[{ list: ['m01.rM1', 'm01.rM2', 'm01.rM3', 'm01.rM4'] }], [{ fig: piece, below: 'm01.fig' }]] }] },
         { title: 'lab.rFindings', items: [
-          { block: 'm01.b1', marks: 2, items: [{ table: t1, below: 'm01.tab1' }, { table: t2, below: 'm01.tab2' }] },
+          { block: 'm01.b1', marks: 1, items: [{ table: t1, below: 'm01.tab1' }, { table: t2, below: 'm01.tab2' }] },
           { block: 'm01.b2', marks: 1, items: [{ ink: true, note: 'm01.uIs', lines: function () {
             return [[PL.t('m01.rL'), val('L')], [PL.t('m01.rDv'), val('Dv')], [PL.t('m01.rDm'), val('Dm')], [PL.t('m01.rM'), obj.m.toFixed(2) + ' ± 0.01 g']];
           } }] },
+          { block: 'm01.br', marks: 1, items: [
+            { sol: function () {
+              var f = obj.five, s = PL.stats(f);
+              return [{ tex: '\\bar{D} = \\dfrac{' + fives().join(' + ') + '}{5} = ' + cMean.value().toFixed(3) },
+                { tex: 'u = \\dfrac{' + s.max.toFixed(2) + ' - ' + s.min.toFixed(2) + '}{2} = ' + cHalf.value().toFixed(3) }];
+            } },
+            { key: function () { return 'D = ' + cMean.value().toFixed(3) + ' \\pm ' + cHalf.value().toFixed(3) + '\\ \\mathrm{mm}'; } }] },
           { block: 'm01.b3', marks: 2, items: [
             { eq: function () {
               return ['V = \\dfrac{\\pi D^2 L}{4} = \\dfrac{\\pi \\times (' + typed('dcm') + ')^2 \\times ' + typed('lcm') + '}{4} = ' + typed('vol') + '\\ \\mathrm{cm^3}',
@@ -389,12 +411,12 @@
         { title: 'lab.rAdvanced', marks: '+1', advanced: true, items: [
           { block: 'm01.a1H', items: [
             { eq: function () {
-              return ['\\dfrac{u(\\rho)}{\\rho} = \\sqrt{\\left(\\tfrac{0.01}{' + obj.m.toFixed(2) + '}\\right)^2 + \\left(2 \\times \\tfrac{0.01}{' + corr('Dm').toFixed(2) + '}\\right)^2 + \\left(\\tfrac{0.02}{' + corr('L').toFixed(2) + '}\\right)^2} = ' + typed('rel'),
+              return ['\\dfrac{u(\\rho)}{\\rho} = \\sqrt{\\left(\\tfrac{0.01}{' + obj.m.toFixed(2) + '}\\right)^2 + \\left(2 \\times \\tfrac{' + cHalf.value().toFixed(3) + '}{' + cMean.value().toFixed(3) + '}\\right)^2 + \\left(\\tfrac{0.02}{' + corr('L').toFixed(2) + '}\\right)^2} = ' + typed('rel'),
                 'u(\\rho_{\\mathrm{Au}}) = 19.32 \\times ' + typed('rel') + ' = ' + typed('ug') + GCC];
             } },
             { text: function () { return PL.t(cSep.value() === 'yes' ? 'm01.rSepYes' : 'm01.rSepNo'); } }] },
           { block: 'm01.a2H', items: [
-            { text: function () { return PL.t('m01.a2Do') + ' ' + PL.iso(obj.five.map(function (x) { return x.toFixed(2); }).join(', ')); } },
+            { text: function () { return PL.t('m01.a2Do') + ' ' + PL.iso(fives().join(', ')); } },
             { eq: function () {
               return ['s = ' + typed('s5') + '\\ \\mathrm{mm} \\qquad \\dfrac{s}{\\sqrt{5}} = ' + typed('se5') + '\\ \\mathrm{mm} \\qquad u = ' + typed('u5') + '\\ \\mathrm{mm}'];
             } }] },

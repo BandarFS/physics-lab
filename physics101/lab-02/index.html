@@ -100,8 +100,23 @@
         <p class="pl-hint" id="q1Msg" data-i18n="f02.q1Need"></p>
       </div>
 
+      <div class="lab-q" aria-labelledby="h-qd">
+        <h3 class="lab-qh" id="h-qd"><span class="pl-dot" data-done="qd"></span><span data-i18n="f02.qdH">2. صحّح زمن المؤقّت</span></h3>
+        <div class="lab-text" data-i18n-html="f02.qd"></div>
+        <div id="derD"></div>
+        <p class="pl-hint" id="qdLock"></p>
+        <div id="qdb" hidden>
+          <div class="lab-line"><span id="dM"></span><input class="pl-box" id="d0" aria-label="release delay"><span>s</span></div>
+          <p class="pl-fb" id="fb0" aria-live="polite"></p>
+          <div id="qdT" hidden>
+            <p data-i18n-html="f02.qdT"></p>
+            <div id="t2" class="lab-gap"></div>
+          </div>
+        </div>
+      </div>
+
       <div class="lab-q" aria-labelledby="h-q2">
-        <h3 class="lab-qh" id="h-q2"><span class="pl-dot" data-done="q2"></span><span data-i18n="f02.q2H">2. ارسم y مقابل t̄²</span></h3>
+        <h3 class="lab-qh" id="h-q2"><span class="pl-dot" data-done="q2"></span><span data-i18n="f02.q2H">3. ارسم y مقابل t²</span></h3>
         <p class="pl-hint" id="q2Lock" data-i18n="f02.q2Lock1"></p>
         <div id="q2b" hidden>
           <p data-i18n-html="f02.q2b"></p>
@@ -111,14 +126,14 @@
       </div>
 
       <div class="lab-q" aria-labelledby="h-q3">
-        <h3 class="lab-qh" id="h-q3"><span class="pl-dot" data-done="q3"></span><span data-i18n="f02.q3H">3. احسب الميل وتسارع الجاذبية</span></h3>
+        <h3 class="lab-qh" id="h-q3"><span class="pl-dot" data-done="q3"></span><span data-i18n="f02.q3H">4. احسب الميل وتسارع الجاذبية</span></h3>
         <p data-i18n="f02.q3a"></p>
         <div id="der1"></div>
         <p class="pl-hint" id="q3Lock"></p>
         <div id="q3b" hidden>
           <p class="lab-gap" data-i18n="f02.q3c"></p>
           <div class="lab-line">
-            <span>slope = Δy / Δ(t̄²) =</span><input class="pl-box" id="sl" aria-label="slope">
+            <span>slope = Δy / Δ(t²) =</span><input class="pl-box" id="sl" aria-label="slope">
           </div>
           <div class="lab-line">
             <span>g<sub>exp</sub> = 2 × slope = 2 ×</span><input class="pl-box" id="sl2" aria-label="slope">
@@ -130,7 +145,7 @@
       </div>
 
       <div class="lab-q" aria-labelledby="h-q4">
-        <h3 class="lab-qh" id="h-q4"><span class="pl-dot" data-done="q4"></span><span data-i18n="f02.q4H">4. احسب نسبة الخطأ (percent error)</span></h3>
+        <h3 class="lab-qh" id="h-q4"><span class="pl-dot" data-done="q4"></span><span data-i18n="f02.q4H">5. احسب نسبة الخطأ (percent error)</span></h3>
         <div class="lab-eq">\[ \text{PD} = \frac{|\,\text{accepted} - \text{measured}\,|}{\text{accepted}} \times 100\% \]</div>
         <div class="lab-line">
           <span>PD = | 9.81 −</span><input class="pl-box" id="pm" aria-label="measured g">
@@ -140,20 +155,20 @@
       </div>
 
       <div class="lab-q" aria-labelledby="h-q5">
-        <h3 class="lab-qh" id="h-q5"><span class="pl-dot" data-done="q5"></span><span data-i18n="f02.q5H">5. المناقشة</span></h3>
+        <h3 class="lab-qh" id="h-q5"><span class="pl-dot" data-done="q5"></span><span data-i18n="f02.q5H">6. المناقشة</span></h3>
         <p id="uLock" class="pl-hint" data-i18n="f02.uLock"></p>
         <div id="uBox" hidden>
           <p data-i18n-html="f02.uText"></p>
           <p class="lab-line"><b id="uVal"></b></p>
           <p class="pl-hint" id="uRange"></p>
-          <p class="pl-hint" data-i18n="f02.uHint"></p>
+          <p id="rawG"></p>
         </div>
         <div id="disc" class="lab-gap"></div>
         <p class="pl-hint" id="q5Msg" data-i18n="f02.q5Need"></p>
       </div>
 
       <div class="lab-q" aria-labelledby="h-q6">
-        <h3 class="lab-qh" id="h-q6"><span class="pl-dot" data-done="q6"></span><span data-i18n="f02.q6H">6. تطبيقات</span></h3>
+        <h3 class="lab-qh" id="h-q6"><span class="pl-dot" data-done="q6"></span><span data-i18n="f02.q6H">7. تطبيقات</span></h3>
         <h4 class="lab-sub" data-i18n="f02.fallH">كم يستغرق السقوط؟</h4>
         <p data-i18n-html="f02.fallQ"></p>
         <p class="pl-hint" data-i18n="f02.tryFirst"></p>
@@ -170,7 +185,7 @@
       </div>
 
       <div class="lab-q" aria-labelledby="h-q7">
-        <h3 class="lab-qh" id="h-q7"><span class="pl-dot" data-done="q7"></span><span data-i18n="f02.q7H">7. الاستنتاج</span></h3>
+        <h3 class="lab-qh" id="h-q7"><span class="pl-dot" data-done="q7"></span><span data-i18n="f02.q7H">8. الاستنتاج</span></h3>
         <div id="conc"></div>
         <p class="pl-hint" id="q7Msg" data-i18n="f02.q7Need"></p>
       </div>
@@ -203,9 +218,7 @@
           <p class="pl-fb" id="fbU" aria-live="polite"></p>
         </div>
 
-        <h3 class="lab-sub" data-i18n="f02.dH1">ما هو تأخّر الإفلات δ؟</h3>
-        <div class="lab-text" data-i18n-html="f02.dIntro"></div>
-        <h3 class="lab-sub" data-i18n="f02.dH2">كيف نجد δ؟</h3>
+        <h3 class="lab-sub" data-i18n="f02.dH1">طريقة ثانية لإيجاد δ: من النقاط كلها</h3>
         <p data-i18n-html="f02.dHow"></p>
         <div id="der2"></div>
         <p class="pl-hint" id="dLock" data-i18n="f02.dLock"></p>
