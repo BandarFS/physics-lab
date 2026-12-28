@@ -970,7 +970,10 @@ select.pl-box { width: auto; padding: 0 10px; cursor: pointer; }
 :root[data-theme="dark"] .lab-zone { --zone: #1D222D; }
 :root[data-theme="black"] .lab-zone { --zone: #10131B; }
 .lab-zone .lab-zone-h { --zone: var(--c-accent-fill); color: var(--c-on-accent); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; padding: 12px 0 13px; margin-bottom: 16px; }
-.lab-zone-h small { font-size: 16px; font-weight: 400; }
+.lab-zone-h h2 { margin: 0; }
+.lab-zone-h small { font-size: 16px; }
+.lab-count { margin-inline-start: auto; font-size: 16px; font-weight: 600; }
+@media (max-width: 480px) { .lab-zone-h small { display: none; } }
 .lab-one { max-width: 820px; margin-inline: auto; }
 
 /* theory: one column that reads like a lab manual; equations in the middle with their numbers */
