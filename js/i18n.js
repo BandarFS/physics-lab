@@ -26,6 +26,13 @@
     try { localStorage.setItem(KEY, lang); } catch (e) { /* private mode: just don't remember */ }
   }
 
+  // First visit, before the reader has chosen: follow the device. Arabic anywhere in
+  // its language list gives Arabic, otherwise English. Nothing is saved until they press the button.
+  function device() {
+    var list = [].concat(navigator.languages || navigator.language || 'ar');
+    return list.some(function (x) { return /^ar/i.test(x); }) ? 'ar' : 'en';
+  }
+
   function lookup(lang, key) {
     var table = (window.STRINGS || {})[lang] || {};
     return Object.prototype.hasOwnProperty.call(table, key) ? table[key] : null;
@@ -76,7 +83,7 @@
         set((window.PL_LANG || 'ar') === 'ar' ? 'en' : 'ar');
       });
     });
-    apply(saved() || 'ar'); // Arabic is the default
+    apply(saved() || device());
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
