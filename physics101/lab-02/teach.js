@@ -15,6 +15,11 @@
   if (!on) return;
   var DEMO = {
     "physicslab.well.p101lab02demo-v4": '1',
+    "physicslab.table.p101lab02demo-v4-balls": '{"steel":[0.2856],"alu":[0.2852],"plastic":[0.2865]}',
+    "physicslab.check.p101lab02demo-v4-balls-steel": '0.2856',
+    "physicslab.check.p101lab02demo-v4-balls-alu": '0.2852',
+    "physicslab.check.p101lab02demo-v4-balls-plastic": '0.2865',
+    "physicslab.ask.p101lab02demo-v4-predm": '{"a": {"f02.pm": "f02.pmc"}, "locked": true}',
     "physicslab.check.p101lab02demo-v4-sl": '4.907',
     "physicslab.check.p101lab02demo-v4-pr": '0.00',
     "physicslab.check.p101lab02demo-v4-d": '6.82',
@@ -37,6 +42,10 @@
   };
   var ar = document.documentElement.lang !== 'en';
   function answers(a) { return JSON.stringify({ a: a, locked: false }); }
+  DEMO['physicslab.ask.p101lab02demo-v4-obs'] = answers({
+    'f02.wm': ar ? 'الكرات وصلت في الزمن نفسه تقريبًا، مع أن كتلها مختلفة. إذًا الكتلة لا تؤثر، لأنها تُختصر من الطرفين.'
+      : 'The balls took almost the same time although their masses differ. So the mass does not matter: it cancels on both sides.'
+  });
   DEMO['physicslab.ask.p101lab02demo-v4-disc'] = answers({
     'f02.w2': ar ? 'نعم. الارتفاع تضاعف والزمن زاد 1.41 مرة فقط، لأن y يتناسب مع t²، فالزمن يتناسب مع جذر الارتفاع.'
       : 'Yes. The height doubled but the time grew only 1.41 times, because y goes with t², so the time goes with the square root of the height.',

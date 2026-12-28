@@ -1,5 +1,5 @@
 /* ============================================================
-   03.1.02 Physics 101, Lab 02: the well (question 6).
+   03.1.02 Physics 101, Lab 02: the well (question 7).
    A stone is let go, a stopwatch runs in real time and stops when the
    stone meets the water. Each student gets their own time from the seed.
    Air resistance and the travel time of the sound are left out.

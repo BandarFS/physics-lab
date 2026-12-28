@@ -16,11 +16,15 @@
    How a lab uses it:
      var ff = PL.FreeFall(PL.Rand('p101lab02|' + seed));
      ff.time(0.80, 2)       // electronic time (s) of drop no. 2 at y = 0.80 m (same every time)
+     ff.time(0.40, 1, { key: 'plastic', d: 0.02, rho: 1140 })   // the same drop with this ball (d in m, rho in kg/m³), slowed by the air
      PL.FreeFallPanel(host, {
        engine: ff, mode: 'timer',              // or 'hand' (Lab 01 Part B: the student times it too)
        y: 0.50, ymin: 0.10, ymax: 1.50, ystep: 0.05,
-       onReading: function (r) { … }           // r = { y, t, k } or, in 'hand' mode, { y, t, hand, k }
+       onReading: function (r) { … }           // r = { y, t, k, ball } or, in 'hand' mode, { y, t, hand, k }
+       say: function (r) { return '…'; }       // optional: the words under the apparatus after a drop
      });
+     panel.use(ball, y)     // hang another ball at y and hold the height there; use(null) = steel ball, free height
+                            // ball.look = [4 colours], ball.cap = a thin steel piece on top (for a ball a magnet does not hold)
    Colours come from css/site.css (--c-sim-*) and follow the display mode.
    ============================================================ */
 (function () {
@@ -28,14 +32,24 @@
   var PL = window.PL;
   var G_HAIL = 9.81;    // m/s², accepted value (D33). Local Hail value ≈ 9.79, mentioned in the lab text only
 
+  /* Fall time of a ball in air (s), from rest: weight, buoyancy, drag c·v² and the air the ball
+     pushes along (half its volume). Then m* v' = F − c v², so y = (v∞²/a₀) ln cosh(a₀ t / v∞).
+     Air 1.18 kg/m³ (25 °C), drag coefficient 0.45: a sphere at 1–5 m/s. ⚠️ VERIFY */
+  function airTime(y, g, ball) {
+    var AIR = 1.18, CD = 0.45, V = Math.PI * Math.pow(ball.d, 3) / 6;
+    var F = (ball.rho - AIR) * V * g, a0 = F / ((ball.rho + AIR / 2) * V), v2 = F / (0.5 * AIR * CD * Math.PI * ball.d * ball.d / 4);
+    var q = Math.exp(a0 * y / v2);
+    return Math.sqrt(v2) / a0 * Math.log(q + Math.sqrt(q * q - 1));
+  }
+
   PL.FreeFall = function (R, opts) {
     opts = opts || {};
     var g = opts.g || G_HAIL;
     var delay = opts.delay !== undefined ? opts.delay : R.range(0.003, 0.009);
     var noise = opts.noise !== undefined ? opts.noise : 0.0003;
-    function time(y, k) {
-      var r = R.child('y=' + Math.round(y * 1000) + '|k=' + k);
-      var t = Math.sqrt(2 * y / g) + delay + noise * r.gauss();
+    function time(y, k, ball) {
+      var r = R.child('y=' + Math.round(y * 1000) + '|k=' + k + (ball ? '|' + ball.key : ''));
+      var t = (ball ? airTime(y, g, ball) : Math.sqrt(2 * y / g)) + delay + noise * r.gauss();
       return Math.round(t * 1e4) / 1e4;          // the timer shows 0.1 ms
     }
     return { time: time, g: g, delay: delay, fallTime: function (y) { return Math.sqrt(2 * y / g); } };
@@ -61,7 +75,7 @@
 
   PL.FreeFallPanel = function (host, o) {
     var hand = o.mode === 'hand';
-    var st = { y: o.y || 0.5, busy: false, count: {}, shown: 0, ball: 0, held: true, hand: null, phase: 'idle', sound: true };
+    var st = { y: o.y || 0.5, busy: false, count: {}, shown: 0, ball: 0, held: true, hand: null, phase: 'idle', sound: true, kind: null, fixed: false };
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     host.innerHTML = '';
@@ -109,7 +123,7 @@
       snd.setAttribute('aria-pressed', st.sound ? 'true' : 'false');
       snd.addEventListener('click', function () { st.sound = !st.sound; build(); });
       act.appendChild(snd);
-      btns.forEach(function (b) { b.disabled = st.busy; });
+      btns.forEach(function (b, i) { b.disabled = st.busy || (st.fixed && i < 3); });      // the first three set the height
       cv.setAttribute('aria-label', PL.t('ff.aria'));
     }
     function setY(y) {
@@ -121,8 +135,8 @@
 
     /* ---------- one drop: the ball falls in real time; the timer runs ---------- */
     function fall(onDone) {
-      var key = Math.round(st.y * 1000), k = (st.count[key] || 0) + 1;
-      var t = o.engine.time(st.y, k), tf = o.engine.fallTime(st.y), delay = t - tf;
+      var kind = st.kind, key = Math.round(st.y * 1000) + (kind ? kind.key : ''), k = (st.count[key] || 0) + 1;
+      var t = o.engine.time(st.y, k, kind), tf = o.engine.fallTime(st.y), delay = t - tf;
       st.busy = true; st.held = true; st.ball = 0; st.shown = 0; build();
       var t0 = performance.now();
       (function step(now) {
@@ -137,7 +151,7 @@
           st.shown = t; st.ball = 1; st.held = false; draw();
           if (st.sound) knock();
           st.count[key] = k; st.busy = false;
-          onDone({ y: st.y, t: t, k: k }, t0 + t * 1000);
+          onDone({ y: st.y, t: t, k: k, ball: kind }, t0 + t * 1000);
         }
       })(t0);
       return t0;
@@ -147,7 +161,7 @@
       say(PL.t('ff.falling'));
       fall(function (r) {
         build();
-        say(PL.t('ff.done', { t: PL.iso(r.t.toFixed(4) + ' s'), y: PL.iso((r.y * 100).toFixed(1) + ' cm'), k: r.k }));
+        say(o.say && o.say(r) || PL.t('ff.done', { t: PL.iso(r.t.toFixed(4) + ' s'), y: PL.iso((r.y * 100).toFixed(1) + ' cm'), k: r.k }));
         if (o.onReading) o.onReading(r);
       });
     }
@@ -268,11 +282,13 @@
       ctx.beginPath(); ctx.moveTo(px + 36, yb); ctx.lineTo(px + 48, yb); ctx.moveTo(px + 36, pad - 6); ctx.lineTo(px + 48, pad - 6); ctx.stroke();
       ctx.font = '600 13px ' + font; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
       ctx.fillText('y = ' + (st.y * 100).toFixed(1) + ' cm', px + 52, W < 560 && (yb + pad - 6) / 2 < 158 ? 158 : (yb + pad - 6) / 2);
-      // steel ball
+      // the ball: steel, unless the lab hung another one
       var by = Math.min(yb - R + st.ball * (pad - 6 - yb), pad - 6 - R);
       var g = ctx.createRadialGradient(px - 3, by - 4, 1, px, by, R + 1);
-      g.addColorStop(0, '#FFFFFF'); g.addColorStop(.3, '#C9CED6'); g.addColorStop(.85, '#5E6570'); g.addColorStop(1, '#3A3F47');
+      var look = st.kind && st.kind.look || ['#FFFFFF', '#C9CED6', '#5E6570', '#3A3F47'];
+      g.addColorStop(0, look[0]); g.addColorStop(.3, look[1]); g.addColorStop(.85, look[2]); g.addColorStop(1, look[3]);
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, by, R, 0, 2 * Math.PI); ctx.fill();
+      if (st.kind && st.kind.cap) { ctx.fillStyle = '#4A505A'; rr(ctx, px - 4, by - R - 1, 8, 3, 1); ctx.fill(); }
       // timer box, cables (red from the magnet, black from the pad)
       var bw = narrow ? Math.min(150, W - px - 70) : Math.min(230, W * 0.34), bh = narrow ? 84 : 104;
       var bx = W - bw - (narrow ? 10 : 30), byy = narrow ? 60 : 84;
@@ -311,6 +327,13 @@
     document.addEventListener('langchange', function () { build(); draw(); });
     document.addEventListener('themechange', draw);
     build(); size();
-    return { setY: setY };
+    return {
+      setY: setY,
+      use: function (ball, y) {
+        if (st.busy) return false;
+        st.kind = ball || null; st.fixed = !!ball; status.textContent = '';
+        build(); setY(y || st.y); return true;
+      }
+    };
   };
 })();
