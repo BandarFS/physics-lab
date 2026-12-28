@@ -349,7 +349,7 @@
     $('q2Lock').textContent = PL.t(dr ? 'm01.q2Lock' : 'm01.q2Need');
     $('rhoM').textContent = 'ρ = m ÷ V = ' + obj.m.toFixed(2) + ' ÷ V =';
     var named = d2 && cMetal.ok(); $('pdBox').hidden = !named;
-    if (named) { var a = RHO[obj.metal].toFixed(2); $('pdA').textContent = 'PD = | ' + a + ' −'; $('pdB').textContent = '| ÷ ' + a + ' × 100 ='; }
+    if (named) { var a = RHO[obj.metal].toFixed(2); $('pdA').textContent = 'PE = | ' + a + ' −'; $('pdB').textContent = '| ÷ ' + a + ' × 100 ='; }
     $('a1Box').hidden = !d2; $('a1Lock').hidden = d2;
     var all = ok.every(Boolean), adv = all && a1ok() && a2ok();
     $('report').hidden = !all; $('repLock').hidden = all;
