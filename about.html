@@ -92,5 +92,49 @@
 <script src="js/glass.js"></script>
 <script src="js/motion.js"></script>
 <script src="js/pwa.js"></script>
+<script>
+/* A small temporary surprise: three taps on the 73. It switches itself off on 1 February 2027. */
+(function () {
+  if (Date.now() >= new Date(2027, 1, 1).getTime()) return;
+  var box = '[data-i18n-html="about.startP"] strong', taps = 0, last = 0, note = null;
+  var css = document.createElement('style');
+  css.textContent = box + '{touch-action:manipulation;-webkit-user-select:none;user-select:none}';
+  document.head.appendChild(css);
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest(box)) return;
+    taps = e.timeStamp - last < 900 ? taps + 1 : 1;
+    last = e.timeStamp;
+    if (taps < 3 || note) return;
+    taps = 0;
+    var text = function (code) {
+      return new TextDecoder().decode(Uint8Array.from(atob(code), function (c) { return c.charCodeAt(0); }));
+    };
+    note = document.createElement('div');
+    note.setAttribute('role', 'dialog');
+    note.setAttribute('aria-modal', 'true');
+    note.tabIndex = -1;
+    note.style.cssText = 'position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.25);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);cursor:pointer';
+    var card = document.createElement('div');
+    card.style.cssText = 'width:min(440px,100%);padding:40px 28px;border-radius:26px;text-align:center;background:var(--c-bg);color:var(--c-ink);border:1px solid var(--c-line);box-shadow:0 20px 60px rgba(0,0,0,.3)';
+    [['SGkgRHIuIEdoYWxhIQ==', 'ltr', 'font-size:32px;font-weight:700'],
+     ['R29vZCBsdWNrIG9uIHlvdXIgSmFudWFyeSBleGFtIQ==', 'ltr', 'font-size:20px;margin-top:14px;color:var(--c-muted)']].forEach(function (row) {
+      var p = document.createElement('p');
+      p.dir = row[1];
+      p.textContent = text(row[0]);
+      p.style.cssText = row[2];
+      card.appendChild(p);
+    });
+    note.appendChild(card);
+    var close = function () { note.remove(); note = null; document.removeEventListener('keydown', key); };
+    var key = function (ev) { if (ev.key === 'Escape') close(); };
+    /* wait a moment, so a fourth quick tap does not close it straight away */
+    var shown = Date.now();
+    note.addEventListener('click', function (ev) { ev.stopPropagation(); if (Date.now() - shown > 600) close(); });
+    document.addEventListener('keydown', key);
+    document.body.appendChild(note);
+    note.focus();
+  });
+})();
+</script>
 </body>
 </html>
