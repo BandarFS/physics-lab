@@ -92,5 +92,29 @@
 <script src="js/glass.js"></script>
 <script src="js/motion.js"></script>
 <script src="js/pwa.js"></script>
+<script>
+/* A small temporary surprise: three taps on the 73. It switches itself off on 1 February 2027. */
+(function () {
+  if (Date.now() >= new Date(2027, 1, 1).getTime()) return;
+  var box = '[data-i18n-html="about.startP"] strong', taps = 0, last = 0, note = null;
+  var css = document.createElement('style');
+  css.textContent = box + '{touch-action:manipulation;-webkit-user-select:none;user-select:none}';
+  document.head.appendChild(css);
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest(box)) return;
+    taps = e.timeStamp - last < 900 ? taps + 1 : 1;
+    last = e.timeStamp;
+    if (taps < 3 || note) return;
+    taps = 0;
+    note = document.createElement('div');
+    note.setAttribute('role', 'status');
+    note.dir = 'ltr';
+    note.textContent = atob('SGkgRHIuIEdoYWxhIQ==');
+    note.style.cssText = 'position:fixed;left:50%;bottom:calc(32px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;white-space:nowrap;padding:14px 28px;border-radius:999px;background:var(--c-ink);color:var(--c-bg);font-size:20px;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.25)';
+    document.body.appendChild(note);
+    setTimeout(function () { note.remove(); note = null; }, 4000);
+  });
+})();
+</script>
 </body>
 </html>
