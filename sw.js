@@ -141,7 +141,6 @@ var PRECACHE = [
   'physics101/lab-02/strings.js',
   'physics101/lab-02/lab.js',
   'physics101/lab-02/balls.js',
-  'physics101/lab-02/splash.js',
   'physics101/lab-02/well.js',
   'physics101/lab-02/teach.js',
   'fonts/playpen-arabic-400.woff2',
