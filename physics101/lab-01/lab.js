@@ -1,25 +1,25 @@
 /* ============================================================
    03.1.01 Physics 101, Lab 01: Measurement and uncertainty (the application: is this gold?)
-   The clean lab template (D35–D39), short version (2026-12-25): one question
-   leads the page, 5 readings, 7 short questions. The instruments only
-   measure; the STUDENT works out every number, and the page checks it.
+   The classic lab page (D69, D72): theory with numbered equations, practical, closing, advanced.
+   The instruments only measure; the STUDENT works out every number, and the page checks it.
      1. PL.Identity      start with the student ID (D15) → seed
      2. the piece        a gold-coloured cylinder made from the seed: its metal, size, zero errors, mass
      3. the guess        gold or not, locked at the first reading
      4. PL.GaugePanel    the virtual vernier and micrometer (js/engines/gauges.js)
      5. PL.Table         the readings (they come from the instruments, not typed)
      6. PL.Check/PL.Done answer boxes and the circle beside each question
-     7. PL.Steps         the density derivation with «التالي» (D36)
-     8. PL.RampPanel     advanced: hand stopwatch against the digital timer (js/engines/ramp.js)
-     9. PL.Ask / PL.Quiz / PL.Report   discussion, conclusion, test yourself (optional), report (D60),
+     7. PL.Coach         volume and gold bar: two wrong tries open the derivation
+     8. PL.Ask / PL.Quiz / PL.Report   discussion, conclusion, test yourself, report (D60),
         made twice: without and with the advanced part
    Basic level: uncertainty = least count for one reading, half the range for the mean of the
-   five diameters (question b, 2026-12-27). s, s/√n and propagation are advanced only.
+   five diameters (question 2, D64). s, s/√n and propagation are advanced only.
+   Teaching view: teach.js (#teach).
    ⚠️ VERIFY: accepted densities and the size of the piece. See 03.1.01.
    ============================================================ */
 (function () {
   'use strict';
-  var LAB = 'p101lab01', V = LAB + '-v3';  // v3: new page and new data, starts with fresh saved answers
+  var TEACH = !!window.M01_TEACH, SEED = 'p101lab01';     // teaching view: a worked example under its own saved names (teach.js)
+  var LAB = TEACH ? 'p101lab01demo' : SEED, V = LAB + '-v3';
   var $ = function (id) { return document.getElementById(id); };
   // Accepted densities, g/cm³. Au, Pb, Cu: NIST X-ray mass attenuation tables, table 1. Brass: C26000, Copper Development Association. ⚠️ VERIFY
   var RHO = { Au: 19.32, Pb: 11.35, Cu: 8.96, Br: 8.53 };
@@ -28,9 +28,9 @@
   var OP = PL.Steps.op;
 
   /* ---------- 1 + 2. Student ID → seed → this student's piece ---------- */
-  var obj = null, rp = null, ready = false;
+  var obj = null, ready = false;
   function make(seed) {
-    var R = PL.Rand(LAB + '|gold|' + seed);
+    var R = PL.Rand(SEED + '|gold|' + seed);
     var metal = R.next() < 0.4 ? 'Au' : ['Pb', 'Cu', 'Br'][Math.floor(R.next() * 3)];
     var L0 = R.range(18, 24), D0 = R.range(9, 10.3);
     var zv = [0.02, 0.04, 0.06][Math.floor(R.next() * 3)], zm = [0.01, 0.02, 0.03, 0.04][Math.floor(R.next() * 4)];
@@ -43,7 +43,6 @@
       s = PL.stats(five);
     } while (!(s.sd < 0.02 && s.max - s.min > 0.025));
     obj = { metal: metal, L: L0, D: D0, zv: zv, zm: zm, m: m, five: five };
-    rp = PL.Ramp(PL.Rand(LAB + '|ramp|' + seed));
   }
   PL.Redo($('redo'), { labId: LAB });
   var who = PL.Identity($('start'), {
@@ -58,7 +57,7 @@
     }
   });
   function fives() { return obj.five.map(function (x) { return x.toFixed(2); }); }
-  function showPiece() { $('massT').textContent = obj.m.toFixed(2) + ' g'; $('five').textContent = $('fiveA').textContent = fives().join(',  '); }
+  function showPiece() { $('massT').textContent = obj.m.toFixed(2) + ' g'; $('massL').textContent = 'm = ' + obj.m.toFixed(2) + ' g'; $('five').textContent = $('fiveA').textContent = fives().join(',  '); }
 
   /* ---------- 3. The guess: one tap, locked at the first reading ---------- */
   var GKEY = 'physicslab.guess.' + V, guess = '';
@@ -118,7 +117,7 @@
   function rel(k) { return function (w) { return Math.abs(w) * k; }; }
   function near(d) { return function () { return d; }; }
 
-  /* ---------- Question (a): subtract the zero error, write ± the least count ---------- */
+  /* ---------- Question 1: subtract the zero error, write ± the least count ---------- */
   var QTY = [
     { k: 'L', name: 'm01.colL', x: function () { return got(t1, 'L'); }, z: function () { return got(t1, 'zero'); } },
     { k: 'Dv', name: 'm01.colDv', x: function () { return got(t1, 'D'); }, z: function () { return got(t1, 'zero'); } },
@@ -155,7 +154,7 @@
     fb('fb1', q1ok() ? 'm01.fb1Ok' : null, true);
   }
 
-  /* ---------- Question (b): repeat, take the mean, half the range as its uncertainty ---------- */
+  /* ---------- Question 2: repeat, take the mean, half the range as its uncertainty ---------- */
   var cMean = PL.Check($('dm5'), { id: V + '-dm5', want: function () { return q1ok() ? PL.stats(obj.five).mean : NaN; }, tol: near(0.0006), onChange: on });
   var cHalf = PL.Check($('du5'), { id: V + '-du5', want: function () { var s = PL.stats(obj.five); return q1ok() ? (s.max - s.min) / 2 : NaN; }, tol: near(0.0006), onChange: on });
   function qrok() { return q1ok() && cMean.ok() && cHalf.ok(); }
@@ -166,17 +165,7 @@
     fb('fbR', qrok() ? 'm01.fbROk' : null, true, { d: qrok() ? PL.iso('D = ' + dText() + ' mm') : '' });
   }
 
-  /* ---------- Question (c): derivation, then cm, volume, density, unit ---------- */
-  var der = PL.Steps($('der'), {
-    id: V + '-der',
-    steps: [
-      { say: 'm01.d0', tex: '\\rho = \\dfrac{m}{V}' },
-      { say: 'm01.d1', tex: 'V = \\pi r^{2} \\times L' },
-      { say: 'm01.d2', tex: 'r = \\dfrac{D}{2} \\;\\Rightarrow\\; r^{2} = \\dfrac{D^{2}}{4} \\;\\Rightarrow\\; V = \\dfrac{\\pi D^{2} L}{4}' },
-      { say: 'm01.d3', tex: '\\rho = \\dfrac{m}{' + OP('\\pi D^{2} L / 4') + '} \\;\\Rightarrow\\; \\boxed{\\rho = \\dfrac{4m}{\\pi D^{2} L}}' }
-    ],
-    onDone: function () { checkAll(); }
-  });
+  /* ---------- Question 3: centimetres, volume, density, unit ---------- */
   var cDcm = PL.Check($('dcm'), { id: V + '-dcm', want: function () { return qrok() ? cMean.value() / 10 : NaN; }, tol: near(0.0006), onChange: on });
   var cLcm = PL.Check($('lcm'), { id: V + '-lcm', want: function () { return qrok() ? corr('L') / 10 : NaN; }, tol: near(0.0006), onChange: on });
   var cVol = PL.Check($('vol'), { id: V + '-vol', want: function () {
@@ -184,24 +173,32 @@
   var cRho = PL.Check($('rho'), { id: V + '-rho', want: function () { return cVol.ok() ? obj.m / cVol.value() : NaN; },
     tol: function (w) { return 0.0055 + 0.0004 * w; }, onChange: on });     // the second decimal place must be right: the uncertainty is there
   var cUn = PL.Check($('un'), { id: V + '-unit', want: function () { return 'g/cm³'; }, onChange: on });
-  function q2ok() { return qrok() && der.done() && cDcm.ok() && cLcm.ok() && cVol.ok() && cRho.ok() && cUn.ok(); }
+  // No formula beside the boxes: they are equations (4) and (5) of the theory. Two wrong volumes open the derivation of (5)
+  var coachVol = PL.Coach($('volSteps'), { id: V + '-vol', input: $('vol'), box: cVol, onChange: on, ready: function () { return cDcm.ok() && cLcm.ok(); }, steps: function () {
+    return [
+      { say: 'm01.d1', tex: 'V = \\pi r^{2} \\times L' },
+      { say: 'm01.d2', tex: 'r^{2} = \\dfrac{D^{2}}{4} \\;\\Rightarrow\\; \\boxed{V = \\dfrac{\\pi D^{2} L}{4}}' }
+    ];
+  } });
+  function q2ok() { return qrok() && cDcm.ok() && cLcm.ok() && cVol.ok() && cRho.ok() && cUn.ok(); }
   function q2feedback() {
+    coachVol.update();
     if ((cDcm.filled() && !cDcm.ok()) || (cLcm.filled() && !cLcm.ok())) return fb('fb2', 'm01.fbCm');
-    if (cVol.filled() && !cVol.ok()) return fb('fb2', 'm01.fbV');
+    if (cVol.filled() && !cVol.ok()) return fb('fb2', coachVol.say('m01.fbV'));
     if (cRho.filled() && !cRho.ok()) return fb('fb2', 'm01.fbRho');
     if (cUn.filled() && !cUn.ok()) return fb('fb2', 'm01.fbUnit');
     if (q2ok()) return fb('fb2', 'm01.fb2Ok', true, { r: PL.iso(PL.fmt(cRho.value(), 4) + ' g/cm³') });
     fb('fb2', null);
   }
 
-  /* ---------- Question (d): the verdict, percent error, conclusion ---------- */
+  /* ---------- Question 4: the verdict, percent error, conclusion ---------- */
   var cMetal = PL.Check($('metal'), { id: V + '-metal', want: function () { return q2ok() ? obj.metal : NaN; }, onChange: on });
   var cPm = PL.Check($('pm'), { id: V + '-pm', want: function () { return q2ok() ? cRho.value() : NaN; }, tol: near(0.006), onChange: on });
   var cPr = PL.Check($('pr'), { id: V + '-pr', want: function () { return cPm.ok() ? Math.abs(RHO[obj.metal] - cPm.value()) / RHO[obj.metal] * 100 : NaN; },
     tol: function (w) { return Math.max(0.02, Math.abs(w) * 0.02); }, onChange: on });
   function solved() { return q2ok() && cMetal.ok() && cPm.ok() && cPr.ok(); }
   function q3feedback() {
-    if (cMetal.filled() && !cMetal.ok()) return fb('fb3', q2ok() ? 'm01.fbMetal' : 'm01.a1Lock');
+    if (cMetal.filled() && !cMetal.ok()) return fb('fb3', 'm01.fbMetal');
     if (cPm.filled() && !cPm.ok()) return fb('fb3', 'm01.fbPm');
     if (cPr.filled() && !cPr.ok()) return fb('fb3', 'm01.fbPr');
     if (solved()) {
@@ -212,12 +209,12 @@
     fb('fb3', null);
   }
 
-  /* ---------- Question (e): discussion. (f): a gold bar. (g): conclusion ---------- */
+  /* ---------- Question 5: discussion. 6: a gold bar. 7: conclusion ---------- */
   // Relative uncertainty of the density; D counts twice because it is squared
   function relU() { return Math.sqrt(Math.pow(0.01 / obj.m, 2) + Math.pow(2 * cHalf.value() / cMean.value(), 2) + Math.pow(LC.L / corr('L'), 2)); }
   function rhoU() { return Math.max(0.01, cRho.value() * relU()); }
   function wrote(ask) { return ask.items().every(function (x) { return x.a.length >= 10; }); }
-  var disc = PL.Ask($('disc'), { id: V + '-disc', items: [{ q: 'm01.e1' }, { q: 'm01.e2' }] });
+  var disc = PL.Ask($('disc'), { id: V + '-disc', items: [{ q: 'm01.e1' }, { q: 'm01.e2' }, { q: 'm01.e3' }] });
   var cer = PL.Ask($('cer'), { id: V + '-cer', items: [{ q: 'm01.c2', rows: 3 }] });
   $('disc').addEventListener('input', on);
   $('cer').addEventListener('input', on);
@@ -246,10 +243,10 @@
     fb('fb5', cBar.ok() ? 'm01.fbBarOk' : cBar.filled() ? coachV.say('m01.fbBar') : null, cBar.ok());
   }
 
-  /* ---------- Test yourself: optional, no circle, does not hold back the report ---------- */
+  /* ---------- Test yourself: no circle, does not hold back the report ---------- */
   var quiz = PL.Quiz($('quiz'), {
     questions: [1, 2, 3].map(function (i) {
-      return { q: 'm01.q' + i + 'q', opts: ['a', 'b', 'c'].map(function (x) { return 'm01.q' + i + x; }), right: 1, exp: 'm01.q' + i + 'e' };
+      return { q: 'm01.q' + i + 'q', opts: ['a', 'b', 'c'].map(function (x) { return 'm01.q' + i + x; }), right: [1, 0, 2][i - 1], exp: 'm01.q' + i + 'e' };
     })
   });
 
@@ -282,52 +279,6 @@
     fb('fbA2', a2ok() ? 'm01.fbA2Ok' : null, true, { h: PL.iso(((PL.stats(obj.five).max - PL.stats(obj.five).min) / 2).toFixed(3) + ' mm') });
   }
 
-  /* ---------- Advanced (c): hand stopwatch against the digital timer, on a slow ramp ---------- */
-  var t3 = PL.Table($('t3'), {
-    id: V + '-hand', noAdd: true, noDel: true, redoRow: true,
-    onRedo: function () { PL.Redo.back($('ramp')); },
-    columns: [
-      { key: 'n', label: 'm01.colN' },
-      { key: 'h', label: 'm01.colHand', unit: 's', decimals: 2, redo: true },
-      { key: 'e', label: 'm01.colDig', unit: 's', decimals: 3 },
-      { key: 'd', label: 'm01.colDiff', unit: 's', compute: function (r) { return r.h - r.e; }, decimals: 2 }
-    ],
-    onChange: function () { handResults(); }
-  });
-  PL.RampPanel($('ramp'), {
-    engine: { time: function (k) { return rp.time(k); }, get len() { return rp.len; }, get theta() { return rp.theta; } },
-    onReading: function (r) {
-      t3.addRow({ n: t3.rows().reduce(function (a, x) { return Math.max(a, x.n || 0); }, 0) + 1, h: r.hand.toFixed(2), e: r.t.toFixed(3) });
-    }
-  });
-  function handStats() {
-    var rows = t3.rows().filter(function (r) { return PL.isNum(r.h) && PL.isNum(r.e); });
-    if (rows.length < 3) return null;
-    var h = PL.stats(rows.map(function (r) { return r.h; })), e = PL.stats(rows.map(function (r) { return r.e; }));
-    var se = h.sd / Math.sqrt(rows.length), off = h.mean - e.mean;
-    return { n: rows.length, h: h, e: e, se: se, off: off, k: Math.abs(off) / Math.max(se, 1e-9) };
-  }
-  function handLines() {
-    var s = handStats();
-    if (!s) return [];
-    return [
-      [PL.t('m01.bHand'), PL.fmtU(s.h.mean, s.se) + ' s   (n = ' + s.n + ')'],
-      [PL.t('m01.bHandSD'), 's = ' + PL.fmt(s.h.sd, 2) + ' s'],
-      [PL.t('m01.bDig'), s.e.mean.toFixed(3) + ' s   (s = ' + PL.fmt(s.e.sd, 1) + ' s)'],
-      [PL.t('m01.bOff'), (s.off >= 0 ? '+' : '') + s.off.toFixed(2) + ' s']
-    ];
-  }
-  function handResults() {
-    var box = $('resB'), s = handStats();
-    box.innerHTML = '';
-    if (!s) { box.appendChild(PL.el('p', 'pl-hint', PL.t('m01.bNeed'))); return; }
-    handLines().forEach(function (l) {
-      var p = PL.el('p', 'pl-res'); p.appendChild(PL.el('span', 'pl-res-k', l[0]));
-      p.appendChild(PL.el('span', 'pl-res-v ltr', l[1])); box.appendChild(p);
-    });
-  }
-  var askB = PL.Ask($('askB'), { id: V + '-b', items: [{ q: 'm01.qb1' }, { q: 'm01.qb2' }] });
-
   /* ---------- Opening steps in order, circles, report ---------- */
   function allBoxes() {
     var list = [];
@@ -340,20 +291,20 @@
     q1feedback(); qrfeedback(); q2feedback(); q3feedback(); showU(); q5feedback(); a1feedback(); a2feedback();
     var read = allRead(), d1 = q1ok(), dr = qrok(), d2 = q2ok(), ok = [d1, d2, solved(), q4ok(), cBar.ok(), wrote(cer)];
     ok.forEach(function (d, i) { PL.Done('q' + (i + 1), d); });
-    PL.Done('qr', dr); $('qrb').hidden = !d1; $('qrLock').hidden = d1;   // question (b) on the page
-    $('q4Msg').hidden = ok[3]; $('q6Msg').hidden = ok[5];
+    PL.Done('qr', dr); $('qrb').hidden = !d1; $('qrLock').hidden = d1;   // question 2 on the page
+    $('qCount').textContent = PL.t('m01.qCount', { n: PL.iso(String(ok.concat(dr).filter(Boolean).length)) });
+    [['t1', t1], ['t2', t2]].forEach(function (t) { $(t[0]).classList.toggle('is-bare', !t[1].raw().length); });   // no clear button before the first reading
     $('q1Msg').hidden = read; $('q1Box').hidden = !read;
     QTY.forEach(function (q) { q1[q.k].xt.textContent = read ? q.x().toFixed(2) : ''; q1[q.k].zt.textContent = read ? q.z().toFixed(2) : ''; });
-    var open2 = dr && der.done();
-    $('q2b').hidden = !open2; $('q2Lock').hidden = open2;
-    $('q2Lock').textContent = PL.t(dr ? 'm01.q2Lock' : 'm01.q2Need');
-    $('rhoM').textContent = 'ρ = m ÷ V = ' + obj.m.toFixed(2) + ' ÷ V =';
+    $('q2b').hidden = !dr; $('q2Lock').hidden = dr;
+    $('q3b').hidden = !d2; $('q3Lock').hidden = d2;
     var named = d2 && cMetal.ok(); $('pdBox').hidden = !named;
     if (named) { var a = RHO[obj.metal].toFixed(2); $('pdA').textContent = 'PE = | ' + a + ' −'; $('pdB').textContent = '| ÷ ' + a + ' × 100 ='; }
     $('a1Box').hidden = !d2; $('a1Lock').hidden = d2;
     var all = ok.every(Boolean), adv = all && a1ok() && a2ok();
     $('report').hidden = !all; $('repLock').hidden = all;
     $('reportAdv').hidden = !adv; $('repAdvLock').hidden = adv;
+    $('redo').hidden = TEACH || !started();
   }
 
   /* ---------- The report: the scientific template (D60) ---------- */
@@ -361,6 +312,30 @@
   function piece() {
     return '<svg viewBox="0 0 250 120" font-size="13" font-family="IBM Plex Sans Arabic, sans-serif"><path d="M60 30H190A11 26 0 0 1 190 82H60" fill="#EBC761" stroke="#8A6116"/><ellipse cx="60" cy="56" rx="11" ry="26" fill="#F7DE8C" stroke="#8A6116"/>' +
       '<path d="M60 100H190M60 95v10M190 95v10M30 30V82M25 30h10M25 82h10" stroke="#2457D6" fill="none"/><g fill="#2457D6" font-style="italic" text-anchor="middle"><text x="125" y="116">L</text><text x="16" y="61">D</text></g><text x="125" y="61" fill="#222" font-style="italic" text-anchor="middle">m</text></svg>';
+  }
+  // Figure 2: the two instruments, both closed on the same piece
+  function rig() {
+    var ink = 'var(--c-ink,#222)', out = '" stroke="' + ink + '" stroke-width="1.2"/>', s = '', i;
+    function box(x, y, w, h, c) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + c + out; }
+    function poly(d, c) { return '<path d="' + d + 'Z" fill="' + c + out; }
+    function tick(x, y, Y) { return 'M' + x + ' ' + y + 'V' + Y; }
+    function word(x, y, k) { return '<text x="' + x + '" y="' + y + '">' + PL.t('m01.' + k) + '</text>'; }
+    function lead(d) { return '<path d="' + d + '" stroke="var(--c-accent,#2457D6)" fill="none"/>'; }
+    function coin(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="25" fill="#EBC761" stroke="#8A6116" stroke-width="1.4"/>'; }
+    // vernier: beam, fixed jaw, sliding jaw with the vernier scale
+    s += poly('M24 34H352V60H62V112H50L24 82', '#CBD1DA') + poly('M112 60H238V80H142V88L124 112H112', '#9AA4B2') + coin(87, 87);
+    var t = '', v = ''; for (i = 0; i <= 28; i++) t += tick(62 + i * 10, i % 5 ? 53 : 48, 60);
+    for (i = 0; i <= 12; i++) v += tick(112 + i * 9.8, 60, i % 5 ? 66 : 70);
+    s += '<path d="' + t + v + '" stroke="#1b2130" stroke-width="1" fill="none"/>';
+    s += lead('M300 34V24') + word(300, 18, 'figBeam') + lead('M200 80V94') + word(200, 108, 'figVern') + lead('M56 112L78 128M118 112L96 128') + word(87, 142, 'figJaws');
+    // micrometer: frame, anvil and spindle, sleeve with its scale, thimble
+    s += '<path d="M50 206C44 292 158 292 158 212" fill="none" stroke="#6F7988" stroke-width="15"/>' + box(38, 194, 24, 18, '#CBD1DA') + box(112, 195, 48, 16, '#CBD1DA') + coin(87, 203);
+    s += box(152, 187, 84, 32, '#CBD1DA') + poly('M232 184L244 178H318V228H244L232 222', '#9AA4B2') + box(318, 194, 18, 18, '#6F7988');
+    t = 'M168 203H232'; for (i = 0; i <= 6; i++) t += tick(174 + i * 9, i % 2 ? 203 : 196, i % 2 ? 210 : 203);
+    for (i = 0; i <= 4; i++) t += 'M' + (i % 2 ? 236 : 234) + ' ' + (187 + i * 8) + 'H' + (i % 2 ? 246 : 252);
+    s += '<path d="' + t + '" stroke="#1b2130" stroke-width="1" fill="none"/>';
+    s += lead('M194 187V176') + word(194, 170, 'figSleeve') + lead('M282 228V240') + word(282, 255, 'figThimble');
+    return '<svg viewBox="0 0 372 284" font-size="13" font-family="IBM Plex Sans Arabic, sans-serif" text-anchor="middle" fill="' + ink + '">' + s + '</svg>';
   }
   function val(k) { return corr(k).toFixed(2) + ' ± ' + LC[k].toFixed(2) + ' mm'; }
   function typed(id) { return PL.tidy($(id).value); }
@@ -372,7 +347,9 @@
       sections: [
         { title: 'lab.rIntro', items: [
           { label: 'm01.wAim', text: 'm01.rAim' }, { label: 'm01.wApp', text: 'm01.rApp' },
-          { head: 'lab.rTheoryH' }, { text: 'm01.rT1' }, { text: 'm01.rT2' }, { text: 'm01.rT3' }, { label: 'm01.wPred', text: guessText }] },
+          { head: 'lab.rTheoryH' }, { text: 'm01.rT1' }, { eqn: 'x = x_r - z', n: 1 },
+          { text: 'm01.rT1b' }, { eqn: '\\bar{D} = \\dfrac{D_1 + D_2 + \\cdots + D_n}{n} \\qquad u = \\dfrac{D_{\\max} - D_{\\min}}{2}', n: 2 },
+          { text: 'm01.rT2' }, { eqn: '\\rho = \\dfrac{m}{V} \\qquad V = \\dfrac{\\pi D^2 L}{4}', n: 3 }, { text: 'm01.rT3' }, { label: 'm01.wPred', text: guessText }] },
         { title: 'lab.rMethod', items: [{ two: [[{ list: ['m01.rM1', 'm01.rM2', 'm01.rM3', 'm01.rM4'] }], [{ fig: piece, below: 'm01.fig' }]] }] },
         { title: 'lab.rFindings', items: [
           { block: 'm01.b1', marks: 1, items: [{ table: t1, below: 'm01.tab1' }, { table: t2, below: 'm01.tab2' }] },
@@ -419,8 +396,7 @@
             { text: function () { return PL.t('m01.a2Do') + ' ' + PL.iso(fives().join(', ')); } },
             { eq: function () {
               return ['s = ' + typed('s5') + '\\ \\mathrm{mm} \\qquad \\dfrac{s}{\\sqrt{5}} = ' + typed('se5') + '\\ \\mathrm{mm} \\qquad u = ' + typed('u5') + '\\ \\mathrm{mm}'];
-            } }] },
-          { block: 'm01.a3H', when: handStats, items: [{ table: t3, below: 'm01.tab3' }, { lines: handLines }, { ask: askB }] }] }
+            } }] }] }
       ]
     });
   }
@@ -429,13 +405,15 @@
 
   // A new ID means a new piece: clear the readings, the guess and every answer
   function startOver() {
-    t1.clear(); t2.clear(); t3.clear(); setGuess(''); disc.clear(); cer.clear(); askB.clear();
+    t1.clear(); t2.clear(); setGuess(''); disc.clear(); cer.clear();
     try { localStorage.removeItem('physicslab.' + V + '.locked'); } catch (e) {}
-    vern.reset(); mic.reset(); showGuess(); coachV.reset();
+    vern.reset(); mic.reset(); showGuess(); coachV.reset(); coachVol.reset();
     allBoxes().forEach(function (c) { c.clear(); });
   }
-  function words() { q1words(); showPiece(); showGuess(); handResults(); checkAll(); }
+  function words() { q1words(); showPiece(); showGuess(); $('rig').innerHTML = rig(); checkAll(); }
   ready = true;
   words();
+  $('toP').addEventListener('click', function (e) { e.preventDefault(); PL.goTo($('practical')); });
+  if (TEACH) { $('teachBar').hidden = false; ['start', 'repSec', 'repAdv'].forEach(function (id) { $(id).hidden = true; }); }
   document.addEventListener('langchange', function () { setTimeout(words, 0); });
 })();
