@@ -102,6 +102,7 @@
     wrap.className = 'theme-pick';
     var icon = document.createElement('span');
     var select = document.createElement('select');
+    select.autocomplete = 'off';   // after "back", the browser must not put an old choice back in the menu
     // two rows in the phone's own menu: colours, then glass (D51)
     var groups = [document.createElement('optgroup'), document.createElement('optgroup')];
     MODES.concat(['g:glass', 'g:basic']).forEach(function (m) {
@@ -142,6 +143,24 @@
     var follow = function () { if (mode === 'auto') apply(false); };
     if (dark.addEventListener) dark.addEventListener('change', follow); else if (dark.addListener) dark.addListener(follow);
   }
+
+  // Another open tab changed the look, or "back" brought this page out of the browser's memory:
+  // read the saved choices again, so every open page shows the same look.
+  function sync() {
+    mode = saved();
+    var g = null;
+    try { g = localStorage.getItem(GKEY); } catch (e) { /* private mode */ }
+    if (g) {
+      g = g === 'glass' ? 'glass' : 'basic';
+      if (glassNow() !== g) {
+        root.setAttribute('data-glass', g);
+        document.dispatchEvent(new CustomEvent('glasschange', { detail: { glass: g, auto: false } }));
+      }
+    }
+    apply(false);
+  }
+  window.addEventListener('storage', function (e) { if (e.key === KEY || e.key === GKEY || e.key === null) sync(); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) sync(); });
 
   // printing (and the PDF report) always uses light colours
   var before = null;
