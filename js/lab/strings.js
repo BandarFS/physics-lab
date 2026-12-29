@@ -158,8 +158,8 @@
     'lab.idSure': 'اضغط مرة أخرى: ستُمسح بياناتك في هذه التجربة',
     'lab.idToPractice': 'تدريب بلا رقم',
     'lab.idWithId': 'بياناتك مولّدة من رقمك الجامعي: خاصة بك، وتتكرر كما هي إذا أعدت القياس.',
-    'lab.idPractice': 'وضع التدريب: البيانات عشوائية، والتقرير سيُعلَّم «تدريب». لتقرير تسلّمه لمشرفك، اكتب رقمك الآن، قبل القياس.',
-    'lab.idHelp': 'الرقم لا يُحفظ ولا يُرسل. نحفظ في متصفحك رمزًا مشتقًا منه فقط، لتبقى بياناتك كما هي إذا أعدت فتح الصفحة. عند التصدير اكتب الرقم نفسه.',
+    'lab.idPractice': 'لتقرير تسلّمه لمشرفك، اكتب رقمك قبل القياس.',
+    'lab.idHelp': 'لا نحفظ الرقم نفسه، فاكتبه مرة أخرى عند التصدير.',
 
     // Histogram
     'lab.hAria': 'مدرّج تكراري للقراءات المكررة مع منحنيي بواسون وغاوس',
@@ -332,8 +332,8 @@
     'lab.idSure': 'Press again: your data in this lab will be cleared',
     'lab.idToPractice': 'Practice without an ID',
     'lab.idWithId': 'Your data comes from your university ID: it is yours alone, and comes out the same if you measure again.',
-    'lab.idPractice': 'Practice mode: the data is random, and the report will be marked “Practice”. For a report to hand in, type your ID now, before you measure.',
-    'lab.idHelp': 'The ID is never saved or sent. Only a code made from it is kept in your browser, so your data stays the same if you reopen the page. Type the same ID when you export.',
+    'lab.idPractice': 'For a report to hand in, type your ID before you measure.',
+    'lab.idHelp': 'We do not keep the ID itself, so type it again when you export.',
 
     'lab.hAria': 'Histogram of the repeated readings with the Poisson and Gauss curves',
     'lab.hEmpty': 'No readings yet',

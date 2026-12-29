@@ -13,7 +13,6 @@
     'f02.lead': 'تُسقط كرة فولاذية من ارتفاعات مختلفة، وترسم خطّك بنفسك، وتحسب منه تسارع الجاذبية.',
 
     'f02.need': 'أسقط كرة الفولاذ 3 مرات من كل ارتفاع، ومن 5 ارتفاعات على الأقل، منها ⁦40 cm⁩ و⁦80 cm⁩.',
-    'f02.quizF': 'اختبر نفسك: سؤالان سريعان',
 
     'f02.g1': 'نقيس تسارع الجاذبية الأرضية \\( g \\) من زمن سقوط كرة من ارتفاعات مختلفة.',
     'f02.g2': 'نتعلّم كيف نحوّل علاقة منحنية إلى خط مستقيم، ونحسب \\( g \\) من ميله.',
@@ -153,17 +152,6 @@
     'f02.w3': 'لخّص ما وجدته في جملتين أو ثلاث بكلماتك: ماذا قست، وما قيمة g، وماذا تعلّمت؟',
 
 
-    'f02.quizHelp': 'سؤالان سريعان لتتأكد أنك فهمت الفكرة، لا الحساب فقط. لا يمنعان فتح التقرير.',
-    'f02.k1': 'لو ضاعفنا الارتفاع y، ماذا يحدث لزمن السقوط t؟',
-    'f02.k1a': 'يتضاعف',
-    'f02.k1b': 'يزيد بنسبة ⁦√2⁩ تقريبًا (نحو ⁦1.41⁩ مرة)',
-    'f02.k1c': 'يبقى كما هو',
-    'f02.k1e': 'من \\( t = \\sqrt{2y/g} \\): الزمن يتناسب مع جذر الارتفاع، فمضاعفة y تضرب t في ⁦√2⁩ فقط.',
-    'f02.k2': 'لماذا نرسم y مقابل t² وليس مقابل t؟',
-    'f02.k2a': 'لأن رسم y مقابل t² خط مستقيم ميله g/2، فنقرأ g من الميل',
-    'f02.k2b': 'لأن t² أكبر من t فيصير الرسم أوضح',
-    'f02.k2c': 'لأن المؤقت يقيس t² مباشرة',
-    'f02.k2e': 'العلاقة \\( y = \\tfrac{1}{2} g t^2 \\) تربيعية في t، لكنها خطية في t². والخط المستقيم يسهل قراءة ميله.',
 
     'f02.advTag': 'اختياري',
     'f02.ugH': 'من أين جاء عدم اليقين في g؟',
@@ -240,7 +228,6 @@
     'f02.lead': 'Drop a steel ball from several heights, draw your own line, and work out the acceleration due to gravity from it.',
 
     'f02.need': 'Drop the steel ball 3 times at each height, from at least 5 heights, including 40 cm and 80 cm.',
-    'f02.quizF': 'Test yourself: two quick questions',
 
     'f02.g1': 'Measure the acceleration due to gravity \\( g \\) from the fall time of a ball at several heights.',
     'f02.g2': 'Learn to turn a curved relation into a straight line, and find \\( g \\) from its slope.',
@@ -380,17 +367,6 @@
     'f02.w3': 'Sum up what you found in two or three sentences of your own: what did you measure, what is g, and what did you learn?',
 
 
-    'f02.quizHelp': 'Two quick questions to check you understood the idea, not only the working. They do not hold back the report.',
-    'f02.k1': 'If we double the height y, what happens to the fall time t?',
-    'f02.k1a': 'It doubles',
-    'f02.k1b': 'It grows by about √2 (about 1.41 times)',
-    'f02.k1c': 'It stays the same',
-    'f02.k1e': 'From \\( t = \\sqrt{2y/g} \\): the time goes with the square root of the height, so doubling y multiplies t by only √2.',
-    'f02.k2': 'Why do we plot y against t² and not against t?',
-    'f02.k2a': 'Because y against t² is a straight line of slope g/2, so we read g from the slope',
-    'f02.k2b': 'Because t² is bigger than t, so the graph is clearer',
-    'f02.k2c': 'Because the timer measures t² directly',
-    'f02.k2e': 'The relation \\( y = \\tfrac{1}{2} g t^2 \\) is quadratic in t but linear in t². A straight line makes the slope easy to read.',
 
     'f02.advTag': 'optional',
     'f02.ugH': 'Where does the uncertainty of g come from?',

@@ -304,6 +304,9 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
 .prose ul { padding-inline-start: 22px; margin: 12px 0 0; }
 .prose strong { color: var(--c-ink); font-weight: 600; }
 .prose .back { margin-top: 48px; }
+.prose .shot { margin: 24px 0 0; }
+.prose .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--c-line); border-radius: var(--radius-card); }
+.prose .shot figcaption { font-size: var(--fs-small); color: var(--c-muted); margin-top: 8px; text-align: center; }
 
 /* ---------- 10. Footer (credit on every page, D14) ---------- */
 .footer { border-top: 1px solid var(--c-line); padding: 48px 0 56px; }

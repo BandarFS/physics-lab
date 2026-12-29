@@ -10,7 +10,7 @@
      6. PL.Graph own:true the student's own line (D39)
      7. PL.Check/PL.Done  answer boxes and the circle beside each question
      8. PL.Balls          three balls of different mass (question 1); PL.Well: the well and the stopwatch (question 7)
-     9. PL.Ask / PL.Quiz / PL.Report  written answers, test yourself (optional), report (D60),
+     9. PL.Ask / PL.Report  written answers, report (D60),
         without and with the advanced part
     10. PL.Tap            the one-tap predictions: one before the three balls, one before the steel ball
    The page has three parts (classic order): theory with numbered equations, practical, advanced.
@@ -301,13 +301,6 @@
     else if (!PL.isNum(well.time())) fb('fbW', 'f02.fbWdNeed');
     else hint('fbW', coachY, 'f02.fbWd');
   }
-
-  /* ---------- Test yourself: optional, no circle, does not hold back the report ---------- */
-  var quiz = PL.Quiz($('quiz'), {
-    questions: [1, 2].map(function (i, k) {
-      return { q: 'f02.k' + i, opts: ['a', 'b', 'c'].map(function (x) { return 'f02.k' + i + x; }), right: [1, 0][k], exp: 'f02.k' + i + 'e' };
-    })
-  });
 
   /* ---------- Advanced: uncertainty of g from the uncertainty of the slope ---------- */
   function uM() { return +(gU() / 2).toFixed(4); }               // as shown on the page

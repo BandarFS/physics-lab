@@ -3,13 +3,14 @@
    IMPORTANT: when you change any file listed below, raise VERSION
    by one (v1 -> v2). That tells every device to fetch the new copy.
    ============================================================ */
-var VERSION = 'v56';
+var VERSION = 'v60';
 var CACHE = 'physics-lab-' + VERSION;
 
 var PRECACHE = [
   './',
   'index.html',
   'about.html',
+  'img/first-version.webp',
   'manifest.webmanifest',
   'css/site.css',
   'js/strings.js',
