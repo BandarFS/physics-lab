@@ -1,12 +1,13 @@
 /* ============================================================
-   Physics Lab: shared lab tools, START OF A LAB with the student ID (02.1, D15)
-   Lab mode asks for an optional university ID at the start.
+   Physics Lab: shared lab tools, START OF A LAB with the student's details (02.1, D15)
+   Name, section and university ID are typed here, all optional, and printed
+   on the report (PL.who keeps them in memory only). Only the ID changes the data.
      With an ID:    the data comes from the ID: unique to this student, and
                     the same every time (reproducible).
      Without an ID: random data; the report is marked "Practice".
-   At export the report asks for the ID again. If it differs from the one
+   If the ID on the report differs from the one
    used at the start, the report is marked "Practice" (D15).
-   Privacy: the ID itself is never stored. Only a scrambled code made from
+   Privacy: name, section and ID are never stored. Only a scrambled code made from
    it (a hash) is kept in this browser, to rebuild the same data after a reload.
 
    How a lab uses it:
@@ -34,7 +35,14 @@
     var st = null;     // { h: hash of the ID or null, seed: text }
     try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
     if (!st || !st.seed) { st = { h: null, seed: 'practice-' + Math.random().toString(36).slice(2) }; save(); }
-    var typed = '', sure = false;
+    var who = PL.who(o.labId), sure = false, btn = null;
+
+    // the button shows only while it can do something: not once the data already comes from the typed ID
+    function sync() {
+      if (!btn) return;
+      var id = digits(who.id);
+      btn.hidden = !!id && code(o.labId, id) === st.h;
+    }
     function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
 
     host.classList.add('pl-start');
@@ -44,25 +52,27 @@
         PL.t(st.h ? 'lab.idWithId' : 'lab.idPractice'));
       host.appendChild(state);
       var row = PL.el('div', 'pl-fields');
-      var f = PL.el('label', 'pl-field');
-      f.appendChild(PL.el('span', null, PL.t('lab.idLabel')));
-      var inp = PL.el('input'); inp.type = 'text'; inp.inputMode = 'numeric'; inp.dir = 'ltr'; inp.autocomplete = 'off';
-      inp.value = typed;
-      inp.addEventListener('input', function () { typed = inp.value; sure = false; btn.textContent = PL.t('lab.idGo'); });
-      f.appendChild(inp); row.appendChild(f);
-      var btn = PL.el('button', 'btn btn-primary pl-btn', PL.t(sure ? 'lab.idSure' : 'lab.idGo')); btn.type = 'button';
+      row.appendChild(PL.whoInput(o.labId, 'name'));
+      row.appendChild(PL.whoInput(o.labId, 'sec'));
+      var f = PL.whoInput(o.labId, 'id'); row.appendChild(f);
+      var inp = f.querySelector('input');
+      inp.addEventListener('input', function () { sure = false; btn.textContent = PL.t('lab.idGo'); });
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !btn.hidden) btn.click(); });
+      btn = PL.el('button', 'btn btn-primary pl-btn', PL.t(sure ? 'lab.idSure' : 'lab.idGo')); btn.type = 'button';
       btn.addEventListener('click', function () {
-        var id = digits(typed);
+        var id = digits(who.id);
         if (!id) { inp.focus(); return; }
         if (!sure) { sure = true; btn.textContent = PL.t('lab.idSure'); return; }   // starting over clears the data
         st = { h: code(o.labId, id), seed: 'id|' + code(o.labId, id) };
-        typed = ''; sure = false; save(); render(); o.onStart(st.seed, true); document.dispatchEvent(new CustomEvent('pl-identity'));
+        sure = false; save(); render(); o.onStart(st.seed, true); document.dispatchEvent(new CustomEvent('pl-identity'));
       });
       var b2 = PL.el('div', 'pl-tools'); b2.style.marginTop = '0'; b2.appendChild(btn);
       if (st.h) {
         var pr = PL.el('button', 'btn btn-ghost pl-btn', PL.t('lab.idToPractice')); pr.type = 'button';
         pr.addEventListener('click', function () {
           st = { h: null, seed: 'practice-' + Math.random().toString(36).slice(2) };
+          who.id = ''; sure = false;
+          document.querySelectorAll('[data-who="' + o.labId + '-id"]').forEach(function (x) { x.value = ''; });
           save(); render(); o.onStart(st.seed, true); document.dispatchEvent(new CustomEvent('pl-identity'));
         });
         b2.appendChild(pr);
@@ -70,8 +80,10 @@
       row.appendChild(b2);
       host.appendChild(row);
       host.appendChild(PL.el('p', 'pl-hint', PL.t('lab.idHelp')));
+      sync();
     }
     document.addEventListener('langchange', render);
+    document.addEventListener('pl-who', sync);
     render();
     o.onStart(st.seed, false);
 

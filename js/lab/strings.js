@@ -154,13 +154,12 @@
     'lab.aLocked': 'أُقفل توقّعك عند أول قياس. ستقارنه بالنتيجة في الاستنتاج.',
 
     // Start of a lab with the student ID (D15)
-    'lab.idLabel': 'الرقم الجامعي (اختياري)',
     'lab.idGo': 'ابدأ برقمي',
     'lab.idSure': 'اضغط مرة أخرى: ستُمسح بياناتك في هذه التجربة',
     'lab.idToPractice': 'تدريب بلا رقم',
     'lab.idWithId': 'بياناتك مولّدة من رقمك الجامعي: خاصة بك، وتتكرر كما هي إذا أعدت القياس.',
-    'lab.idPractice': 'لتقرير تسلّمه لمشرفك، اكتب رقمك قبل القياس.',
-    'lab.idHelp': 'لا نحفظ الرقم نفسه، فاكتبه مرة أخرى عند التصدير.',
+    'lab.idPractice': 'لتقرير تسلّمه لمشرفك، اكتب بياناتك ثم اضغط «ابدأ برقمي» قبل القياس.',
+    'lab.idHelp': 'تظهر بياناتك على تقريرك. لا تُحفظ ولا تُرسل، فإن أعدت تحميل الصفحة فاكتبها من جديد.',
 
     // Histogram
     'lab.hAria': 'مدرّج تكراري للقراءات المكررة مع منحنيي بواسون وغاوس',
@@ -329,13 +328,12 @@
     'lab.aLockNote': 'Write your prediction now. It locks at the first measurement and appears in the report as you wrote it.',
     'lab.aLocked': 'Your prediction was locked at the first measurement. You will compare it with the result in the conclusion.',
 
-    'lab.idLabel': 'University ID (optional)',
     'lab.idGo': 'Start with my ID',
     'lab.idSure': 'Press again: your data in this lab will be cleared',
     'lab.idToPractice': 'Practice without an ID',
     'lab.idWithId': 'Your data comes from your university ID: it is yours alone, and comes out the same if you measure again.',
-    'lab.idPractice': 'For a report to hand in, type your ID before you measure.',
-    'lab.idHelp': 'We do not keep the ID itself, so type it again when you export.',
+    'lab.idPractice': 'For a report to hand in, type your details and press “Start with my ID” before you measure.',
+    'lab.idHelp': 'Your details appear on your report. They are not saved or sent, so type them again if you reload the page.',
 
     'lab.hAria': 'Histogram of the repeated readings with the Poisson and Gauss curves',
     'lab.hEmpty': 'No readings yet',
