@@ -203,7 +203,6 @@
     'l02.sum4': 'قانون رذرفورد \\(N \\propto 1/\\sin^4(\\theta/2)\\) اتفق مع بيانات 1913 عبر تغيّر في العدد يزيد على 4000 مرة.',
     'l02.sum5': 'التشتت ⁦(scattering)⁩ أداة لرؤية ما لا تراه المجاهر، وسنستعمله لقياس حجم النواة في الدرس 03.',
     'l02.next': 'الدرس 03: خصائص النواة (الحجم والكتلة)',
-    'l02.soon': 'قريبًا',
     'l02.prev': 'الدرس 01: رحلة إلى داخل النواة',
     'l02.lab': 'التجربة 1 (تشتت رذرفورد) تأتي مع هذا الدرس، وستُبنى لاحقًا على المحاكاة نفسها.',
     'l02.sources': 'المصادر: H. Geiger & E. Marsden, Proc. R. Soc. A 82 (1909) 495؛ E. Rutherford, Phil. Mag. 21 (1911) 669؛ H. Geiger & E. Marsden, Phil. Mag. 25 (1913) 604؛ طاقة ألفا من ENSDF (M. S. Basunia, Nucl. Data Sheets 121 (2014) 561)؛ ke² من CODATA 2022؛ K. S. Krane, Introductory Nuclear Physics، الفصل 6؛ اقتباس رذرفورد من Background to Modern Science (1938).'
@@ -396,7 +395,6 @@
     'l02.sum4': 'Rutherford\'s law \\(N \\propto 1/\\sin^4(\\theta/2)\\) matched the 1913 data over a change in count of more than 4000 times.',
     'l02.sum5': 'Scattering is a tool for seeing what no microscope can, and we will use it to measure the size of the nucleus in lesson 03.',
     'l02.next': 'Lesson 03: Nuclear properties (size and mass)',
-    'l02.soon': 'coming soon',
     'l02.prev': 'Lesson 01: Journey into the nucleus',
     'l02.lab': 'Lab 1 (Rutherford scattering) goes with this lesson and will be built later on the same simulation.',
     'l02.sources': 'Sources: H. Geiger & E. Marsden, Proc. R. Soc. A 82 (1909) 495; E. Rutherford, Phil. Mag. 21 (1911) 669; H. Geiger & E. Marsden, Phil. Mag. 25 (1913) 604; alpha energy from ENSDF (M. S. Basunia, Nucl. Data Sheets 121 (2014) 561); ke² from CODATA 2022; K. S. Krane, Introductory Nuclear Physics, ch. 6; Rutherford quote from Background to Modern Science (1938).'

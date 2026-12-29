@@ -88,7 +88,6 @@
 /* ---------- summary ---------- */
 .l02-sum { padding-inline-start: 22px; line-height: 1.9; }
 .l02-next { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-.l02-soon { opacity: .6; cursor: default; }
 .l02-src { font-size: var(--fs-small); color: var(--c-faint); line-height: 1.7; margin-top: 18px; }
 .l02-photo img { width: 100%; max-width: 520px; height: auto; border-radius: 12px; display: block; margin: 0 auto; }
 .l02-photo a { color: var(--c-accent); }
