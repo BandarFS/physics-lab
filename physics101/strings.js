@@ -4,7 +4,6 @@
   S.ar = S.ar || {}; S.en = S.en || {};
   Object.assign(S.ar, {
     'p101.title': 'مختبر فيزياء 101 · مختبر الفيزياء',
-    'p101.kicker': 'المقرر الثاني',
     'p101.h1': 'مختبر فيزياء 101',
     'p101.lead': 'درس قصير عن قيمة التجربة، ثم درس في الرسم البياني، ثم عشر تجارب في الميكانيكا بترتيب فصول Serway وHalliday. كل تجربة تنتهي بتقرير PDF على جهازك.',
     'p101.start': 'ابدأ من هنا: لماذا نجرّب؟',
@@ -30,7 +29,6 @@
   });
   Object.assign(S.en, {
     'p101.title': 'Physics 101 Lab · Physics Lab',
-    'p101.kicker': 'Course two',
     'p101.h1': 'Physics 101 Lab',
     'p101.lead': 'A short lesson on why we experiment, a lesson on graphs, then ten mechanics labs in the chapter order of Serway and Halliday. Every lab ends with a PDF report made on your device.',
     'p101.start': 'Start here: why experiments?',
