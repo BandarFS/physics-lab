@@ -3,7 +3,6 @@
   var S = window.STRINGS = window.STRINGS || { ar: {}, en: {} };
   Object.assign(S.ar, {
       "nuc.title": "الفيزياء النووية · مختبر الفيزياء",
-      "nuc.kicker": "المقرر الأول",
       "nuc.h1": "الفيزياء النووية",
       "nuc.lead": "17 درسًا و10 تجارب، من بنية النواة إلى الإشعاع في بيئتنا. نبدأ بمستوى Halliday وSerway، ثم نتبع ترتيب كتاب Krane.",
       "nuc.open": "متاح الآن",
@@ -82,7 +81,6 @@
   });
   Object.assign(S.en, {
       "nuc.title": "Nuclear Physics · Physics Lab",
-      "nuc.kicker": "Course one",
       "nuc.h1": "Nuclear Physics",
       "nuc.lead": "17 lessons and 10 labs, from the structure of the nucleus to the radiation around us. We start at the level of Halliday and Serway, then follow the order of Krane.",
       "nuc.open": "Available now",

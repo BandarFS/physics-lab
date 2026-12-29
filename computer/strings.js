@@ -4,7 +4,7 @@
   Object.assign(S.ar, {
     'cmp.title': 'كيف يعمل الكمبيوتر؟ · مختبر الفيزياء',
     'cmp.desc': 'كورس قصير من 10 دروس: كيف يعمل الكمبيوتر، من الذرة إلى الذكاء الاصطناعي.',
-    'cmp.kicker': 'كورس إضافي',
+    'cmp.kicker': 'خارج المقررات',
     'cmp.h1': 'كيف يعمل الكمبيوتر؟',
     'cmp.sub': 'من الذرة إلى الذكاء الاصطناعي',
     'cmp.lead': '10 دروس قصيرة. نغوص أولًا داخل المعالج حتى ذرات السيليكون، ثم نبني الكمبيوتر من جديد طبقة فوق طبقة. لا تحتاج إلى معرفة سابقة بالبرمجة.',
@@ -27,7 +27,7 @@
   Object.assign(S.en, {
     'cmp.title': 'How a Computer Works · Physics Lab',
     'cmp.desc': 'A short course of 10 lessons: how a computer works, from atom to AI.',
-    'cmp.kicker': 'Extra course',
+    'cmp.kicker': 'Outside the courses',
     'cmp.h1': 'How a Computer Works',
     'cmp.sub': 'From Atom to AI',
     'cmp.lead': '10 short lessons. First we dive into the processor, down to the silicon atoms. Then we build the computer again, one layer on top of another. No programming knowledge needed.',
