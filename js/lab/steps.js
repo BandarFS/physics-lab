@@ -45,7 +45,7 @@
       o.steps.forEach(function (s, i) {
         if (i > k) return;
         var li = PL.el('li', 'pl-step' + (i === k ? ' is-now' : ''));
-        li.appendChild(PL.el('span', 'pl-step-say', PL.t(s.say)));
+        var say = PL.el('span', 'pl-step-say'); say.innerHTML = PL.t(s.say); li.appendChild(say);   // our own words: safe
         var eq = PL.el('span', 'pl-step-eq'); eq.dir = 'ltr'; eq.innerHTML = tex(s.tex);   // our own LaTeX: safe
         li.appendChild(eq); list.appendChild(li);
       });
