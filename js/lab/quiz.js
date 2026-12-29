@@ -58,7 +58,7 @@
       });
       var s = result();
       score.textContent = s.done ? PL.t('lab.qScore', { s: s.right, n: s.total }) : '';
-      again.textContent = PL.t('lab.qReset');
+      again.textContent = PL.t('lab.qReset'); foot.style.display = s.done ? '' : 'none';   // no button before it can do something
       if (window.PL_math) window.PL_math.render(grid);   // equations in an explanation (D28)
     }
     function result() {

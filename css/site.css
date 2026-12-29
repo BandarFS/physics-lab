@@ -504,6 +504,9 @@ body.pl-noscroll { overflow: hidden; }
 .pl-print .pr-mark { flex: none; color: #000; font-size: 10.5pt; font-weight: 700; }
 .pl-print .pr-mark i { display: inline-block; width: 8mm; height: 5mm; border: 1.3px solid #555; border-radius: 4px; vertical-align: middle; }
 .pl-print .pr-text .katex { white-space: nowrap; }
+.pl-print .pr-eqn { display: grid; grid-template-columns: 2.4em minmax(0, 1fr) 2.4em; align-items: center; margin: 5px 0; }
+.pl-print .pr-eqn > div { grid-column: 2; text-align: center; direction: ltr; }
+.pl-print .pr-eqn > span { text-align: end; color: #555; }
 .pl-print .pr-two { display: flex; gap: 8mm; align-items: center; }
 .pl-print .pr-two > div { flex: 1; min-width: 0; }
 .pl-print .pr-two > div:first-child { flex-grow: 1.4; }     /* the steps need more room than the drawing */
@@ -528,6 +531,7 @@ body.pl-noscroll { overflow: hidden; }
 .pl-print .pr-q { direction: ltr; unicode-bidi: isolate; display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 6px; }
 .pl-print .pr-q .katex { white-space: nowrap; }
 .pl-print .pr-fin { border: 1.6px solid var(--ink); border-radius: 7px; padding: 3px 9px; }
+.pl-print .pr-sol .fbox { border-width: 1.6px !important; border-radius: 7px; }
 .pl-print .pr-sol .katex :is(.mord, .mrel, .mbin, .mopen, .mclose, .mpunct):not(.amsrm, .delimsizing, .nulldelimiter) { font-family: "PL Hand", KaTeX_Main; font-style: normal; }
 .pl-print .pr-sol .katex .mathnormal { margin-right: 0 !important; }
 .pl-print .pr-k { color: #555; }
@@ -598,6 +602,7 @@ body.pl-noscroll { overflow: hidden; }
 
 /* equations (KaTeX, D28): always left to right, also on Arabic pages (D3) */
 .katex { direction: ltr; unicode-bidi: isolate; font-size: 1.08em; }
+.katex svg { max-width: none; }                /* or the arrow over a vector disappears */
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
 
 /* report additions for the D25 parts */
@@ -1070,3 +1075,74 @@ select.pl-box { width: auto; padding: 0 10px; cursor: pointer; }
   .lab-tight .pl-redo { display: block; margin: 3px auto 0; }
   .lab-tight .pl-table input { width: 66px; min-width: 0; padding: 0 2px; font-size: 16px; }
 }
+
+/* ---------- 20. Physics 101, Lab 03: the force table ----------
+   One colour, one meaning: A orange, B violet, C pink, E teal, R ink; blue and amber only for the two components. */
+:root { --f-a: #B4480F; --f-b: #6D3FC0; --f-c: #B8256E; --f-e: #0B7370; --f-r: #16181D; --f-x: #1F5FE0; --f-y: #966000; }
+:root[data-theme="dark"], :root[data-theme="black"] { --f-a: #FF9F6B; --f-b: #B79BFF; --f-c: #FF8FC0; --f-e: #4FD0C8; --f-r: #F2F3F5; --f-x: #6BA4FF; --f-y: #FFD166; }
+.pl-print { --f-a: #B4480F; --f-b: #6D3FC0; --f-c: #B8256E; --f-e: #0B7370; --f-r: #16181D; --c-ink: #222; --c-muted: #777; }
+.ft-side { padding: 12px 18px 16px; }
+.lab-classic .cnt.ff.ft .cnt-controls { display: grid; gap: 14px; padding: 0; border: 0; justify-content: stretch; }
+.lab-classic .cnt.ff.ft .cnt-label { display: block; margin-bottom: 4px; }
+.lab-classic .cnt.ff.ft.is-gated .cnt-controls { display: none; }
+.lab-classic .cnt.ff.ft .cnt-status { padding: 12px 0 0; font-size: 16px; font-weight: 600; }
+.lab-classic .cnt.ff.ft .cnt-status.is-ok { color: var(--c-good); }
+.ft-knob .cnt-row { direction: ltr; justify-content: center; }
+.ft-knob .cnt-label { text-align: center; }
+.ft-knob input[type=range], .rope-bar input { width: 100%; min-height: 34px; accent-color: var(--c-accent); }
+.ft-need { margin: 0 0 14px; line-height: 1.8; }
+.ft-tabs { margin-bottom: 12px; }
+.ft .pl-tap { padding: 0 0 10px; }
+@media (min-width: 700px) {
+  .cnt.ft { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(250px, 1fr); align-items: center; }
+  .ft-side { padding: 16px 0 16px 0; padding-inline-end: 26px; }
+}
+.ft-t { max-width: 560px; margin-inline: auto; }
+.ft-t .pl-box { width: 6em; }
+.ft-u { display: inline-flex; gap: 8px; align-items: center; white-space: nowrap; }
+.ft-gap { margin-left: 18px; }
+.ft-w { max-width: 560px; margin-inline: auto; }
+@media (max-width: 480px) { .ft-gap { margin-left: 0; } .ft-t .pl-box { width: 4.5em; } .ft-t th, .ft-t td { padding-inline: 5px; } }
+.ft-ask { direction: inherit; font-size: 16px; }
+.ft-lamp { display: grid; gap: 8px 24px; align-items: center; }
+#lamp svg { display: block; width: 100%; max-width: 280px; margin: 0 auto; }
+@media (min-width: 620px) { .ft-lamp { grid-template-columns: 280px minmax(0, 1fr); } }
+#table2 { max-width: 820px; margin: 12px auto 0; }
+.rope { margin: 12px 0 16px; }
+.rope-bar { display: flex; gap: 14px; align-items: center; padding: 6px 18px 0; direction: ltr; }
+.rope-ang { flex: none; width: 5.2em; font-weight: 600; }
+.rope-vals { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 34px; direction: ltr; margin: 4px 0 0 !important; font-size: 17px; }
+.is-x { color: var(--f-x); } .is-y { color: var(--f-y); }
+.lab-classic .cnt.ff.rope .cnt-status { text-align: center; padding: 4px 18px 14px; }
+#headTail svg { display: block; max-width: 250px; margin-inline: auto; }
+.vp { margin-top: 14px; }
+.vp canvas { display: block; border: 1px solid var(--c-line-strong); border-radius: 10px; }
+.vp-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.vp-row .vp-k[aria-pressed="true"] { background: var(--k); border-color: var(--k); color: var(--c-bg); }
+.vp-hint { margin: 4px 0 10px; font-weight: 600; min-height: 1.8em; }
+.vp-hint.is-ok { color: var(--c-good); }
+.vp-edit { justify-content: center; margin-top: 10px; gap: 10px 22px; min-height: 46px; }
+.vp-f { display: inline-flex; gap: 6px; align-items: center; }
+.vp-f .pl-box { width: 4.6em; }
+.vp-f .cnt-step { border-color: var(--c-line-strong); color: var(--c-ink); background: var(--c-bg); }
+.ft-close { padding: 34px 0 10px; }
+.ft-close .pl-quiz { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ft-close .pl-q { padding: 20px; }
+.ft-close .pl-quiz-foot { margin: 14px 0 0; }
+@media (max-width: 900px) { .ft-close .pl-quiz { grid-template-columns: minmax(0, 1fr); } }
+.ft-t#tC .pl-box { width: 4.9em; }
+.ft-c { margin-top: 34px; }
+.kick-bar { display: flex; justify-content: center; padding: 0 18px 16px; }
+.lab-classic .cnt.ff.kick .cnt-status { padding: 12px 18px 10px; min-height: 3em; }
+.ft-calc { display: grid; gap: 10px 30px; align-items: start; }
+@media (min-width: 820px) { .ft-calc { grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); } #cFig { position: sticky; top: 90px; } }
+#cFig svg { display: block; width: 100%; max-width: 420px; margin: 0 auto; }
+.ft-step + .ft-step { border-top: 1px solid var(--c-line); margin-top: 16px; padding-top: 14px; }
+.ft-step h4 { margin: 0; font-size: 17px; }
+.ft-step p { margin: 2px 0 8px; color: var(--c-muted); }
+.ft-ln { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; direction: ltr; margin: 8px 0; font-size: 17px; }
+.ft-ln .pl-box { width: 5.2em; }
+.ft-ln .katex { font-size: 1.06em; }
+.ft-ln.is-sum { font-weight: 700; }
+.ft-row-r td { font-weight: 700; border-top: 2px solid var(--c-line-strong); }
+.lab-classic sub, .pl-print sub { font-size: .7em; line-height: 0; vertical-align: -.25em; }
