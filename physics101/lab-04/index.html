@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="j04.title">التجربة 04: حركة المقذوفات · مختبر الفيزياء</title>
+<meta name="description" content="تطلق كرة فولاذية أفقيًا ثم بزوايا مختلفة، وتقيس سرعة إطلاقها بطريقتين، ثم تصيب بها سفينة متحركة." data-i18n-attr="content:j04.lead">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../icons/icon-180.png">
+<link rel="preload" href="../../fonts/plex-arabic-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<script>try{var l=null;try{l=localStorage.getItem('physicslab.lang');}catch(e){}if(l!=='ar'&&l!=='en')l=[].concat(navigator.languages||navigator.language||'ar').some(function(x){return /^ar/i.test(x);})?'ar':'en';if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script>
+<script>try{var m=localStorage.getItem('physicslab.theme');if(['light','dark','black'].indexOf(m)<0)m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',m);}catch(e){}</script>
+<script>try{var g=localStorage.getItem('physicslab.glass');if(['glass','basic','auto-basic'].indexOf(g)<0)g=window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches?'basic':'glass';document.documentElement.setAttribute('data-glass',g==='glass'?'glass':'basic');}catch(e){document.documentElement.setAttribute('data-glass','glass');}</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="common.skip">تخطَّ إلى المحتوى</a>
+
+<header class="topbar">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="../../">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="1.8" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
+      <span data-i18n="common.brand">مختبر الفيزياء</span>
+    </a>
+    <div class="navlinks">
+      <a href="../../" data-i18n="common.navHome">الرئيسية</a>
+      <a href="../../#courses" data-i18n="common.navCourses">المقررات</a>
+      <a href="../../about.html" data-i18n="common.navAbout">عن الموقع</a>
+    </div>
+    <button class="lang-btn" type="button" data-lang-toggle data-i18n="common.toggle" data-i18n-attr="aria-label:common.toggleAria" aria-label="Switch to English">EN</button>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- The classic lab page: theory, practical, closing (D69, D72); no advanced part (Bandar, 2026-12-29) -->
+  <article class="wrap lab-clean lab-classic">
+    <header class="lab-head">
+      <div>
+        <p class="kicker"><a href="../" data-i18n="j04.kicker"></a></p>
+        <h1 data-i18n="j04.h1"></h1>
+      </div>
+      <a class="btn btn-ghost pl-btn" id="toP" href="#practical" data-i18n="lab.toPractical">انتقل إلى الجزء العملي ↓</a>
+    </header>
+    <p class="lab-teach" id="teachBar" hidden><span data-i18n="lab.teachBar"></span> <a href="./" data-i18n="lab.teachOff">ارجع إلى تجربتي</a></p>
+
+    <section class="lab-part-c lab-theory" id="theory" aria-labelledby="h-theory">
+      <h2 id="h-theory" data-i18n="lab.partTheory">الجزء النظري</h2>
+
+      <h3 class="lab-h" data-i18n="lab.goalH">الأهداف</h3>
+      <ul class="lab-goals"><li data-i18n-html="j04.g1"></li><li data-i18n-html="j04.g2"></li><li data-i18n-html="j04.g3"></li></ul>
+
+      <h3 class="lab-h" data-i18n="lab.theoryH">النظرية</h3>
+      <h4 class="lab-sub" data-i18n="j04.thA"></h4>
+      <p data-i18n-html="j04.th1"></p>
+      <div id="bus"></div>
+      <p data-i18n-html="j04.th2"></p>
+      <div class="lab-eqn"><div>\[ v_{0x} = v_0 \cos\theta \qquad\quad v_{0y} = v_0 \sin\theta \]</div><span class="ltr">(1)</span></div>
+      <p data-i18n-html="j04.th3"></p>
+      <div class="lab-eqn"><div>\[ x = v_{0x}\, t \]</div><span class="ltr">(2)</span></div>
+      <p data-i18n-html="j04.th4"></p>
+      <div class="lab-eqn"><div>\[ y = v_{0y}\, t - \tfrac{1}{2}\, g\, t^{2} \]</div><span class="ltr">(3)</span></div>
+      <h4 class="lab-sub" data-i18n="j04.thB"></h4>
+      <p data-i18n-html="j04.th5"></p>
+      <div class="lab-eqn"><div>\[ t = \sqrt{\frac{2h}{g}} \]</div><span class="ltr">(4)</span></div>
+      <p data-i18n-html="j04.th6"></p>
+      <div class="lab-eqn"><div>\[ v_0 = \frac{R}{t} \]</div><span class="ltr">(5)</span></div>
+      <h4 class="lab-sub" data-i18n="j04.thC"></h4>
+      <p data-i18n-html="j04.th7"></p>
+      <div class="lab-eqn"><div>\[ T = \frac{2 v_0 \sin\theta}{g} \]</div><span class="ltr">(6)</span></div>
+      <p data-i18n-html="j04.th8"></p>
+      <div class="lab-eqn"><div>\[ R = \frac{v_0^{2}}{g}\,\sin 2\theta \]</div><span class="ltr">(7)</span></div>
+      <p data-i18n-html="j04.th9"></p>
+      <div class="lab-eqn"><div>\[ m = \frac{v_0^{2}}{g} \]</div></div>
+      <p data-i18n-html="j04.th10"></p>
+      <div class="lab-eqn"><div>\[ v_0 = \sqrt{g\, m} \]</div><span class="ltr">(8)</span></div>
+      <p data-i18n-html="j04.th11"></p>
+      <div class="lab-eqn"><div>\[ \frac{|\,v_1 - v_2\,|}{(v_1 + v_2)/2} \times 100\% \]</div><span class="ltr">(9)</span></div>
+
+      <h3 class="lab-h" data-i18n="j04.procH"></h3>
+      <div class="lab-tools">
+        <div>
+          <p data-i18n-html="j04.toolsH"></p>
+          <ul class="lab-goals"><li data-i18n-html="j04.o1"></li><li data-i18n-html="j04.o2"></li><li data-i18n-html="j04.o3"></li><li data-i18n-html="j04.o4"></li><li data-i18n-html="j04.o5"></li></ul>
+        </div>
+        <figure class="lab-rig"><div id="rig"></div><figcaption data-i18n-html="j04.fig1"></figcaption></figure>
+      </div>
+      <ol class="lab-steps"><li data-i18n-html="j04.p1"></li><li data-i18n-html="j04.p2"></li><li data-i18n-html="j04.p3"></li><li data-i18n-html="j04.p4"></li><li data-i18n-html="j04.p5"></li><li data-i18n-html="j04.p6"></li></ol>
+    </section>
+
+    <section class="lab-part-c lab-zone" id="practical" aria-labelledby="h-practical">
+      <div class="lab-zone-h"><h2 id="h-practical" data-i18n="lab.partPractical">الجزء العملي</h2> <span class="lab-count" id="qCount"></span></div>
+      <div class="lab-part-in">
+        <div id="start"></div>
+        <div class="lab-cols">
+          <section class="lab-bench" aria-labelledby="h-meas">
+            <h3 class="lab-hide" id="h-meas" data-i18n="j04.measH"></h3>
+            <div id="fall"></div>
+            <div id="pred" hidden></div>
+            <p class="pl-hint" id="need"></p>
+          </section>
+          <section aria-labelledby="h-q">
+            <h3 class="lab-hide" id="h-q" data-i18n="j04.qH"></h3>
+            <div class="lab-q">
+              <h3 class="lab-qh" id="h-q1"><span class="pl-dot" data-done="q1"></span><span data-i18n="j04.q1H"></span></h3>
+              <p class="pl-hint" id="q1Need" data-i18n="j04.q1need"></p>
+              <div id="q1b" hidden>
+              <div class="pj-shots" id="shots"></div>
+              <p data-i18n="j04.q1a"></p>
+              <div class="lab-line"><span>R̄ =</span><input class="pl-box" id="rm" aria-label="mean R"><span>±</span><input class="pl-box" id="ru" aria-label="uncertainty of R"><span>m</span></div>
+              <p data-i18n="j04.q1b"></p>
+              <div class="lab-line"><span>t =</span><input class="pl-box" id="tf" aria-label="t"><span>s</span></div>
+              <div id="tSteps" hidden></div>
+              <p data-i18n="j04.q1c"></p>
+              <div class="lab-line"><span>v₁ = R̄ ÷ t =</span><input class="pl-box" id="v1" aria-label="v1"><span>m/s</span></div>
+              <p class="pl-fb" id="fb1" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="lab-q">
+              <h3 class="lab-qh" id="h-q2"><span class="pl-dot" data-done="q2"></span><span data-i18n="j04.q2H"></span></h3>
+              <p data-i18n-html="j04.q2"></p>
+              <div id="t1" class="lab-gap lab-tight"></div>
+              <button class="pl-chip" id="toGun" type="button" data-i18n="j04.toGun"></button>
+              <p class="lab-gap" data-i18n="j04.q2far"></p>
+              <div class="lab-line"><span>θ =</span><select class="pl-box pl-unit" id="far" aria-label="angle"><option value="" data-i18n="j04.pick"></option><option>10</option><option>20</option><option>30</option><option>45</option><option>60</option></select><span>°</span></div>
+              <p class="pl-fb" id="fb2" aria-live="polite"></p>
+            </div>
+          </section>
+        </div>
+        <div class="lab-low">
+            <div class="lab-q">
+              <h3 class="lab-qh" id="h-q3"><span class="pl-dot" data-done="q3"></span><span data-i18n="j04.q3H"></span></h3>
+              <p class="pl-hint" id="q3Lock" data-i18n="j04.q3Lock"></p>
+              <div id="q3b" hidden>
+              <p data-i18n="j04.q3"></p>
+              <div id="g1"></div>
+              <p class="pl-fb" id="fb3" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="lab-q">
+              <h3 class="lab-qh" id="h-q4"><span class="pl-dot" data-done="q4"></span><span data-i18n="j04.q4H"></span></h3>
+              <p class="pl-hint" id="q4Lock" data-i18n="j04.q4Lock"></p>
+              <div id="q4b" hidden>
+              <p data-i18n="j04.q4"></p>
+              <div class="lab-line"><span>slope = ΔR / Δ(sin 2θ) =</span><input class="pl-box" id="sl" aria-label="slope"><span>m</span></div>
+              <div class="lab-line"><span>v₂ =</span><input class="pl-box" id="v2" aria-label="v2">
+                <select class="pl-box pl-unit" id="un" aria-label="unit"><option value="" data-i18n="j04.unit"></option><option>m</option><option>m/s</option><option>m/s²</option><option>m²/s²</option></select></div>
+              <div id="vSteps" hidden></div>
+              <p class="pl-fb" id="fb4" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="lab-q">
+              <h3 class="lab-qh" id="h-q5"><span class="pl-dot" data-done="q5"></span><span data-i18n="j04.q5H"></span></h3>
+              <p class="pl-hint" id="q5Lock" data-i18n="j04.q5Lock"></p>
+              <div id="q5b" hidden>
+              <p data-i18n="j04.q5a"></p>
+              <table class="pj-two"><tbody><tr><td class="ltr"><b id="u1"></b></td><td id="r1"></td></tr><tr><td class="ltr"><b id="u2"></b></td><td id="r2"></td></tr></tbody></table>
+              <p data-i18n="j04.q5b"></p>
+              <div class="lab-line"><input class="pl-box" id="pd" aria-label="percent difference"><span>%</span></div>
+              <p data-i18n="j04.q5c"></p>
+              <div class="lab-line"><select class="pl-box pl-unit" id="ov" aria-label="overlap"><option value="" data-i18n="j04.pick"></option><option value="yes" data-i18n="j04.yes"></option><option value="no" data-i18n="j04.no"></option></select></div>
+              <p class="pl-fb" id="fb5" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="lab-q">
+              <h3 class="lab-qh" id="h-q6"><span class="pl-dot" data-done="q6"></span><span data-i18n="j04.q6H"></span></h3>
+              <div id="sea"></div>
+            </div>
+            <div class="lab-q">
+              <h3 class="lab-qh" id="h-q7"><span class="pl-dot" data-done="q7"></span><span data-i18n="j04.q7H"></span></h3>
+              <p id="cmpP"></p>
+              <div id="disc" class="lab-gap"></div>
+            </div>
+            <div class="lab-q">
+              <h3 class="lab-qh" id="h-q8"><span class="pl-dot" data-done="q8"></span><span data-i18n="j04.q8H"></span></h3>
+              <div id="conc"></div>
+            </div>
+        </div>
+        <section class="lab-end" aria-labelledby="h-rep" id="repSec">
+          <h3 class="lab-h" id="h-rep" data-i18n="j04.repH"></h3>
+          <p class="pl-hint" id="repLock" data-i18n="j04.repLock"></p>
+          <div id="report" hidden></div>
+        </section>
+        <div class="lab-end" id="redo"></div>
+      </div>
+    </section>
+
+    <section class="ft-close" aria-labelledby="h-quiz">
+      <h2 class="lab-h" id="h-quiz" data-i18n="j04.quizH"></h2>
+      <div id="quiz"></div>
+      <h2 class="lab-h" data-i18n="j04.learnH"></h2>
+      <ul class="lab-aims"><li data-i18n-html="j04.l1"></li><li data-i18n-html="j04.l2"></li><li data-i18n-html="j04.l3"></li></ul>
+    </section>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span class="credit" data-i18n-html="common.credit">© ⁦2026⁩ · أنشأه وطوّره <a href="https://www.linkedin.com/in/bandar-alsaleh-8a0957123" target="_blank" rel="noopener">بندر بن فهد الصالح</a></span>
+    <span data-i18n="common.indep">هذا المشروع شخصي.</span>
+    <a href="../../about.html" data-i18n="common.aboutLink">عن الموقع</a>
+  </div>
+</footer>
+
+<script src="../../js/strings.js"></script>
+<script src="../../js/lab/strings.js"></script>
+<script src="../../js/engines/strings.js"></script>
+<script src="strings.js"></script>
+<script src="../../js/i18n.js"></script>
+<script src="../../js/theme.js"></script>
+<script src="../../js/glass.js"></script>
+<script src="../../js/motion.js"></script>
+<script src="../../vendor/katex/katex.min.js"></script>
+<script src="../../vendor/katex/auto-render.min.js"></script>
+<script src="../../js/math.js"></script>
+<script src="../../js/lab/core.js"></script>
+<script src="../../js/lab/random.js"></script>
+<script src="../../js/lab/identity.js"></script>
+<script src="../../js/lab/redo.js"></script>
+<script src="../../js/lab/table.js"></script>
+<script src="../../js/lab/graph.js"></script>
+<script src="../../js/lab/ask.js"></script>
+<script src="../../js/lab/tap.js"></script>
+<script src="../../js/lab/quiz.js"></script>
+<script src="../../js/lab/check.js"></script>
+<script src="../../js/lab/steps.js"></script>
+<script src="../../js/lab/report.js"></script>
+<script src="../../js/engines/projectile.js"></script>
+<script src="bus.js"></script>
+<script src="ship.js"></script>
+<script src="sea.js"></script>
+<script src="teach.js"></script>
+<script src="lab.js"></script>
+<script src="../../js/pwa.js"></script>
+</body>
+</html>
