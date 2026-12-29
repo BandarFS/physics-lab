@@ -28,11 +28,11 @@
 
     // the drawing: a stand at the top, two balls, the floor. Fall height 200 units.
     var svg = add(stage, 'svg', { viewBox: '0 0 360 290', direction: 'ltr', 'aria-hidden': 'true' });
-    var MAG = 44, FLOOR = 258, HB = 22, LB = 11;     // magnet bottom, floor, ball radii
-    var TB = MAG + HB, TS = MAG + LB;                   // ball centres at the start
+    var MAG = 44, FLOOR = 258, HB = 22, LB = 10.2;   // magnet bottom, floor, ball radii (same iron: radius ratio is the cube root of 10)
+    var TB = MAG + HB, TS = TB + HB - LB;         // ball centres at the start: both undersides at one height
     add(svg, 'line', { 'class': 'i00-ink', x1: 70, y1: 26, x2: 290, y2: 26 });
     add(svg, 'rect', { 'class': 'i00-mag', x: 116, y: 26, width: 28, height: MAG - 26, rx: 3 });
-    add(svg, 'rect', { 'class': 'i00-mag', x: 228, y: 26, width: 24, height: MAG - 26, rx: 3 });
+    add(svg, 'rect', { 'class': 'i00-mag', x: 228, y: 26, width: 24, height: TS - LB - 26, rx: 3 });
     add(svg, 'line', { 'class': 'i00-floor', x1: 40, y1: FLOOR, x2: 320, y2: FLOOR });
     var big = add(svg, 'circle', { 'class': 'i00-heavy', cx: 130, cy: TB, r: HB });
     var small = add(svg, 'circle', { 'class': 'i00-light', cx: 240, cy: TS, r: LB });
@@ -58,10 +58,10 @@
       tBig.textContent = stripIso(PL.t('i00.heavy')); tSmall.textContent = stripIso(PL.t('i00.light'));
       act.innerHTML = '';
       var go = PL.el('button', 'btn btn-primary', PL.t(done ? 'i00.tryAgain' : 'i00.tryGo')); go.type = 'button';
-      go.disabled = running || (pick < 0 && !done);
+      go.disabled = running;
+      go.style.visibility = pick < 0 && !done ? 'hidden' : '';     // it appears with the prediction, and nothing moves
       go.addEventListener('click', function () { if (done) reset(); else fall(); });
       act.appendChild(go);
-      if (pick < 0 && !done) act.appendChild(PL.el('span', 'pl-hint', PL.t('i00.tryNeed')));
       if (done) {
         out.hidden = false;
         out.className = 'pl-verdict ' + (pick === 2 ? 'is-in' : 'is-out');
@@ -118,7 +118,6 @@
         add(svg, 'rect', { 'class': 'i00-node' + (i === 0 ? ' is-first' : ''), x: (p[0] - BW / 2).toFixed(1), y: (p[1] - BH / 2).toFixed(1), width: BW, height: BH, rx: 19 });
         add(svg, 'text', { 'class': 'i00-node-t', x: p[0].toFixed(1), y: (p[1] + 5).toFixed(1) }, PL.t(k));
       });
-      add(svg, 'text', { 'class': 'i00-mid', x: CX, y: CY + 5 }, PL.t('i00.cMid'));
     }
     render();
     document.addEventListener('langchange', render);
@@ -129,7 +128,7 @@
     questions: [
       { q: 'i00.q1', opts: ['i00.q1a', 'i00.q1b', 'i00.q1c'], right: 1, exp: 'i00.q1e' },
       { q: 'i00.q2', opts: ['i00.q2a', 'i00.q2b', 'i00.q2c'], right: 1, exp: 'i00.q2e' },
-      { q: 'i00.q3', opts: ['i00.q3a', 'i00.q3b', 'i00.q3c'], right: 1, exp: 'i00.q3e' }
+      { q: 'i00.q3', opts: ['i00.q3a', 'i00.q3b', 'i00.q3c'], right: 2, exp: 'i00.q3e' }
     ]
   });
 })();
