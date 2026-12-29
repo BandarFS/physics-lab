@@ -35,96 +35,105 @@
 </header>
 
 <main id="main">
-  <article class="wrap lab-clean lab-short">
+  <!-- The classic lab page (three parts): theory, practical, advanced -->
+  <article class="wrap lab-clean lab-classic">
     <header class="lab-head">
-      <p class="kicker"><a href="../" data-i18n="f02.kicker">مختبر فيزياء 101 · التجربة 02</a></p>
-      <h1 data-i18n="f02.h1">السقوط الحر: قياس g</h1>
-    </header>
-    <p class="lab-aim" data-i18n-html="f02.aim"></p>
-    <p class="lab-teach" id="teachBar" hidden><span data-i18n="lab.teachBar"></span> <a href="./" data-i18n="lab.teachOff">ارجع إلى تجربتي</a></p>
-    <details class="lab-fold lab-fold-box" id="idFold">
-      <summary><span data-i18n="lab.idFold">ستسلّم تقريرًا؟ اكتب رقمك الجامعي قبل القياس</span><span class="lab-arr" aria-hidden="true">▾</span></summary>
-      <div class="lab-fold-in">
-        <div id="start"></div>
+      <div>
+        <p class="kicker"><a href="../" data-i18n="f02.kicker">مختبر فيزياء 101 · التجربة 02</a></p>
+        <h1 data-i18n="f02.h1">السقوط الحر: قياس g</h1>
       </div>
-    </details>
+      <a class="btn btn-ghost pl-btn" id="toP" href="#practical" data-i18n="lab.toPractical">انتقل إلى الجزء العملي ↓</a>
+    </header>
+    <p class="lab-teach" id="teachBar" hidden><span data-i18n="lab.teachBar"></span> <a href="./" data-i18n="lab.teachOff">ارجع إلى تجربتي</a></p>
 
-    <section aria-labelledby="h-meas">
-      <h2 class="lab-hide" id="h-meas" data-i18n="f02.measH">القياس</h2>
-      <div id="fall"></div>
-      <div id="pred"></div>
-      <p class="pl-hint" data-i18n="f02.need"></p>
-      <ul class="lab-tally" id="tally"></ul>
-      <button type="button" class="btn btn-primary pl-btn lab-down" id="down" data-i18n="f02.down" hidden>اكتملت القراءات: أكمل الجدول ↓</button>
-      <div id="redo"></div>
+    <section class="lab-part-c lab-theory" id="theory" aria-labelledby="h-theory">
+      <h2 id="h-theory" data-i18n="lab.partTheory">الجزء النظري</h2>
+
+      <h3 class="lab-h" data-i18n="lab.goalH">الأهداف</h3>
+      <ul class="lab-goals"><li data-i18n-html="f02.g1"></li><li data-i18n-html="f02.g2"></li><li data-i18n-html="f02.g3"></li><li data-i18n-html="f02.g4"></li></ul>
+
+      <h3 class="lab-h" data-i18n="lab.theoryH">النظرية</h3>
+      <p data-i18n-html="f02.th1"></p>
+      <div class="lab-eqn"><div>\[ y = \tfrac{1}{2}\, g\, t^{2} \]</div><span class="ltr">(1)</span></div>
+      <p data-i18n-html="f02.th1b"></p>
+      <p data-i18n-html="f02.th2"></p>
+      <div class="lab-eqn"><div>\[ Y = m X + b \]</div><span class="ltr">(2)</span></div>
+      <p data-i18n-html="f02.th3"></p>
+      <div class="lab-eqn"><div>\[ m = \tfrac{1}{2}\, g \]</div></div>
+      <p data-i18n-html="f02.th3a"></p>
+      <div class="lab-eqn"><div>\[ g = 2 m \]</div><span class="ltr">(3)</span></div>
+      <p data-i18n-html="f02.th4"></p>
+      <div class="lab-eqn"><div>\[ \text{PE} = \frac{|\,\text{accepted} - \text{measured}\,|}{\text{accepted}} \times 100\% \]</div><span class="ltr">(4)</span></div>
+
+      <h3 class="lab-h" data-i18n="f02.procH">خطوات العمل</h3>
+      <div class="lab-tools">
+        <div>
+          <p data-i18n-html="f02.toolsH"></p>
+          <ul class="lab-goals"><li data-i18n-html="f02.o1"></li><li data-i18n-html="f02.o2"></li><li data-i18n-html="f02.o3"></li><li data-i18n-html="f02.o4"></li><li data-i18n-html="f02.o5"></li></ul>
+        </div>
+        <figure class="lab-rig"><div id="rig"></div><figcaption data-i18n-html="f02.fig1"></figcaption></figure>
+      </div>
+      <ol class="lab-steps">
+          <li data-i18n-html="f02.s0"></li>
+          <li data-i18n-html="f02.s1"></li>
+          <li data-i18n-html="f02.s2"></li>
+          <li data-i18n-html="f02.s3"></li>
+          <li data-i18n-html="f02.s4"></li>
+          <li data-i18n-html="f02.s5"></li>
+      </ol>
     </section>
 
-    <hr class="lab-sep">
-    <section aria-labelledby="h-idea">
-      <h2 class="lab-h" id="h-idea" data-i18n="f02.ideaH">الفكرة</h2>
-      <p data-i18n="f02.simple"></p>
-      <div class="lab-text" data-i18n-html="f02.idea"></div>
-    </section>
-    <div class="lab-folds lab-gap">
-      <details class="lab-fold">
-        <summary><span data-i18n="f02.stepsF">خطوات العمل، ولماذا كل خطوة</span><span class="lab-arr" aria-hidden="true">▾</span></summary>
-        <div class="lab-fold-in">
-          <div class="lab-text" data-i18n-html="f02.equip"></div>
-          <ol class="lab-steps">
-            <li><span data-i18n="f02.s1"></span> <span class="lab-why"><b data-i18n="f02.why">لماذا؟</b> <span data-i18n-html="f02.s1w"></span></span></li>
-            <li><span data-i18n="f02.s2"></span> <span class="lab-why"><b data-i18n="f02.why">لماذا؟</b> <span data-i18n-html="f02.s2w"></span></span></li>
-            <li><span data-i18n="f02.s3"></span> <span class="lab-why"><b data-i18n="f02.why">لماذا؟</b> <span data-i18n-html="f02.s3w"></span></span></li>
-            <li><span data-i18n="f02.s4"></span> <span class="lab-why"><b data-i18n="f02.why">لماذا؟</b> <span data-i18n-html="f02.s4w"></span></span></li>
-          </ol>
-        </div>
-      </details>
-      <details class="lab-fold">
-        <summary><span data-i18n="f02.termsF">المصطلحات</span><span class="lab-arr" aria-hidden="true">▾</span></summary>
-        <div class="lab-fold-in">
-          <dl class="lab-terms">
-            <div data-i18n-html="f02.tFree"></div>
-            <div data-i18n-html="f02.tG"></div>
-            <div data-i18n-html="f02.tMag"></div>
-            <div data-i18n-html="f02.tPad"></div>
-            <div data-i18n-html="f02.tSlope"></div>
-          </dl>
-        </div>
-      </details>
-    </div>
-
-    <hr class="lab-sep">
-    <section aria-labelledby="h-q">
-      <h2 class="lab-h" id="h-q" data-i18n="f02.qH">الأسئلة</h2>
-      <p class="pl-hint" id="qCount"></p>
-      <div class="lab-qs">
-        <details class="lab-q">
-          <summary><span class="pl-dot" data-done="q1"></span><h3 class="lab-qh" id="h-q1"><span data-i18n="f02.q1H">1. أكمل الجدول</span></h3><span class="lab-arr" aria-hidden="true">▾</span></summary>
-          <div class="lab-q-in">
+    <section class="lab-part-c lab-zone" id="practical" aria-labelledby="h-practical">
+      <div class="lab-zone-h"><h2 id="h-practical" data-i18n="lab.partPractical">الجزء العملي</h2> <span class="lab-count" id="qCount"></span></div>
+      <div class="lab-part-in">
+        <div id="start"></div>
+        <div class="lab-cols">
+          <section class="lab-bench" aria-labelledby="h-meas">
+            <h3 class="lab-hide" id="h-meas" data-i18n="f02.measH">القياس</h3>
+            <div id="fall"></div>
+            <div id="predB"></div>
+            <div id="pred"></div>
+            <p class="pl-hint" id="need"></p>
+            <button class="pl-chip" id="toSteel" type="button" data-i18n="f02.toSteel" hidden></button>
+          </section>
+          <section aria-labelledby="h-q">
+            <h3 class="lab-hide" id="h-q" data-i18n="f02.qH">الأسئلة</h3>
+            <div class="lab-q">
+              <h3 class="lab-qh" id="h-q1"><span class="pl-dot" data-done="q1"></span><span data-i18n="f02.q1H">1. هل تؤثر الكتلة في زمن السقوط؟</span></h3>
             <p data-i18n-html="f02.q1"></p>
-            <button type="button" class="btn btn-ghost pl-btn" id="up" data-i18n="lab.qUp">↑ ارجع إلى الجهاز</button>
-            <div id="t1" class="lab-gap lab-tight"></div>
+            <div id="balls"></div>
+            <div id="obs" class="lab-gap"></div>
             <p class="pl-hint" id="q1Msg" data-i18n="f02.q1Need"></p>
-          </div>
-        </details>
-        <details class="lab-q">
-          <summary><span class="pl-dot" data-done="q2"></span><h3 class="lab-qh" id="h-q2"><span data-i18n="f02.q2H">2. ارسم y مقابل t²</span></h3><span class="lab-arr" aria-hidden="true">▾</span></summary>
-          <div class="lab-q-in">
-            <p class="pl-hint" id="q2Lock" data-i18n="f02.q2Lock1"></p>
-            <div id="q2b" hidden>
-              <p data-i18n-html="f02.q2b"></p>
+            <div id="obsWhy" hidden>
+              <p data-i18n-html="f02.why1"></p>
+              <div class="lab-eqn"><div>\[ mg = ma \quad\Rightarrow\quad a = g \]</div></div>
+              <p data-i18n-html="f02.why2"></p>
+              <p id="obsNum"></p>
+            </div>
+            </div>
+            <div class="lab-q">
+              <h3 class="lab-qh" id="h-q2"><span class="pl-dot" data-done="q2"></span><span data-i18n="f02.q2H">2. كرة الفولاذ: أكمل الجدول</span></h3>
+            <p data-i18n-html="f02.q2"></p>
+            <div id="t1" class="lab-gap lab-tight"></div>
+            <button class="pl-chip" id="toFall" type="button" data-i18n="f02.toFall"></button>
+            </div>
+          </section>
+        </div>
+        <div class="lab-low">
+            <div class="lab-q">
+              <h3 class="lab-qh" id="h-q3"><span class="pl-dot" data-done="q3"></span><span data-i18n="f02.q3H">3. ارسم y مقابل t²</span></h3>
+            <p class="pl-hint" id="q3Lock" data-i18n="f02.q3Lock1"></p>
+            <div id="q3b" hidden>
+              <p data-i18n-html="f02.q3b"></p>
               <div id="g1"></div>
               <p class="pl-fb" id="fb1" aria-live="polite"></p>
             </div>
-          </div>
-        </details>
-        <details class="lab-q">
-          <summary><span class="pl-dot" data-done="q3"></span><h3 class="lab-qh" id="h-q3"><span data-i18n="f02.q3H">3. احسب الميل وتسارع الجاذبية</span></h3><span class="lab-arr" aria-hidden="true">▾</span></summary>
-          <div class="lab-q-in">
-            <p data-i18n="f02.q3a"></p>
-            <div id="der1"></div>
-            <p class="pl-hint" id="q3Lock"></p>
-            <div id="q3b" hidden>
-              <p class="lab-gap" data-i18n="f02.q3c"></p>
+            </div>
+            <div class="lab-q">
+              <h3 class="lab-qh" id="h-q4"><span class="pl-dot" data-done="q4"></span><span data-i18n="f02.q4H">4. احسب الميل وتسارع الجاذبية</span></h3>
+            <p class="pl-hint" id="q4Lock" data-i18n="f02.q4Lock1"></p>
+            <div id="q4b" hidden>
+              <p data-i18n="f02.q4c"></p>
               <div class="lab-line">
                 <span>slope = Δy / Δ(t²) =</span><input class="pl-box" id="sl" aria-label="slope">
               </div>
@@ -134,23 +143,20 @@
                 <select class="pl-box pl-unit" id="un" aria-label="unit"><option value="" data-i18n="f02.unit">الوحدة</option><option>m/s</option><option>m/s²</option><option>m²/s</option><option>s²/m</option></select>
               </div>
               <p class="pl-fb" id="fb2" aria-live="polite"></p>
+              <div id="gSteps" hidden></div>
             </div>
-          </div>
-        </details>
-        <details class="lab-q">
-          <summary><span class="pl-dot" data-done="q4"></span><h3 class="lab-qh" id="h-q4"><span data-i18n="f02.q4H">4. احسب نسبة الخطأ (percent error)</span></h3><span class="lab-arr" aria-hidden="true">▾</span></summary>
-          <div class="lab-q-in">
-            <div class="lab-eq">\[ \text{PD} = \frac{|\,\text{accepted} - \text{measured}\,|}{\text{accepted}} \times 100\% \]</div>
+            </div>
+            <div class="lab-q">
+              <h3 class="lab-qh" id="h-q5"><span class="pl-dot" data-done="q5"></span><span data-i18n="f02.q5H">5. احسب نسبة الخطأ (percent error)</span></h3>
+            <p data-i18n="f02.q5"></p>
             <div class="lab-line">
-              <span>PD = | 9.81 −</span><input class="pl-box" id="pm" aria-label="measured g">
+              <span>PE = | 9.81 −</span><input class="pl-box" id="pm" aria-label="measured g">
               <span>| ÷ 9.81 × 100 =</span><input class="pl-box" id="pr" aria-label="percent error"><span>%</span>
             </div>
             <p class="pl-fb" id="fb3" aria-live="polite"></p>
-          </div>
-        </details>
-        <details class="lab-q">
-          <summary><span class="pl-dot" data-done="q5"></span><h3 class="lab-qh" id="h-q5"><span data-i18n="f02.q5H">5. المناقشة</span></h3><span class="lab-arr" aria-hidden="true">▾</span></summary>
-          <div class="lab-q-in">
+            </div>
+            <div class="lab-q">
+              <h3 class="lab-qh" id="h-q6"><span class="pl-dot" data-done="q6"></span><span data-i18n="f02.q6H">6. المناقشة</span></h3>
             <p id="uLock" class="pl-hint" data-i18n="f02.uLock"></p>
             <div id="uBox" hidden>
               <p data-i18n-html="f02.uText"></p>
@@ -161,50 +167,33 @@
             <div class="lab-line"><span id="cmpT">t(80 cm) ÷ t(40 cm) =</span><input class="pl-box" id="ra" aria-label="ratio of the two times"></div>
             <p class="pl-fb" id="fbR" aria-live="polite"></p>
             <div id="disc" class="lab-gap"></div>
-            <p class="pl-hint" id="q5Msg" data-i18n="f02.q5Need"></p>
-          </div>
-        </details>
-        <details class="lab-q">
-          <summary><span class="pl-dot" data-done="q6"></span><h3 class="lab-qh" id="h-q6"><span data-i18n="f02.q6H">6. تطبيق: كم عمق البئر؟</span></h3><span class="lab-arr" aria-hidden="true">▾</span></summary>
-          <div class="lab-q-in">
+            </div>
+            <div class="lab-q">
+              <h3 class="lab-qh" id="h-q7"><span class="pl-dot" data-done="q7"></span><span data-i18n="f02.q7H">7. تطبيق: كم عمق البئر؟</span></h3>
             <p data-i18n="f02.wellQ"></p>
             <div id="well"></div>
             <p class="pl-hint" data-i18n="f02.tryFirst"></p>
             <div id="wdSteps" hidden></div>
             <div class="lab-line"><span>y =</span><input class="pl-box" id="wd" aria-label="y"><span>m</span></div>
             <p class="pl-fb" id="fbW" aria-live="polite"></p>
-          </div>
-        </details>
-        <details class="lab-q">
-          <summary><span class="pl-dot" data-done="q7"></span><h3 class="lab-qh" id="h-q7"><span data-i18n="f02.q7H">7. الاستنتاج</span></h3><span class="lab-arr" aria-hidden="true">▾</span></summary>
-          <div class="lab-q-in">
+            </div>
+            <div class="lab-q">
+              <h3 class="lab-qh" id="h-q8"><span class="pl-dot" data-done="q8"></span><span data-i18n="f02.q8H">8. الاستنتاج</span></h3>
             <div id="conc"></div>
-            <p class="pl-hint" id="q7Msg" data-i18n="f02.q7Need"></p>
-          </div>
-        </details>
+            </div>
+        </div>
+        <section class="lab-end" aria-labelledby="h-rep" id="repSec">
+          <h3 class="lab-h" id="h-rep" data-i18n="f02.repH">التقرير</h3>
+          <p class="pl-hint" id="repLock" data-i18n="f02.repLock"></p>
+          <div id="report" hidden></div>
+        </section>
+        <div class="lab-end" id="redo"></div>
       </div>
     </section>
 
-    <hr class="lab-sep">
-    <section aria-labelledby="h-rep" id="repSec">
-      <h2 class="lab-h" id="h-rep" data-i18n="f02.repH">التقرير</h2>
-      <p class="pl-hint" id="repLock" data-i18n="f02.repLock"></p>
-      <div id="report" hidden></div>
-    </section>
-    <div class="lab-folds lab-gap">
-      <details class="lab-fold">
-        <summary><span data-i18n="f02.quizF">اختبر نفسك: ثلاثة أسئلة سريعة</span><span class="lab-arr" aria-hidden="true">▾</span></summary>
-        <div class="lab-fold-in">
-          <p class="pl-hint" data-i18n="f02.quizHelp"></p>
-          <div id="quiz" class="lab-gap"></div>
-        </div>
-      </details>
-    </div>
-
-    <hr class="lab-sep lab-sep-big">
-    <details class="lab-adv" id="adv">
-      <summary><span><span data-i18n="f02.advH">للمستوى المتقدم</span> <span class="lab-tag" data-i18n="f02.advTag">اختياري</span></span><span class="lab-arr" aria-hidden="true">▾</span></summary>
-      <div class="lab-adv-in">
+    <details class="lab-part-c" id="adv">
+      <summary><h2><span data-i18n="lab.partAdv">الجزء المتقدم</span> <span class="lab-tag" data-i18n="f02.advTag">اختياري</span></h2><span class="lab-arr" aria-hidden="true">▾</span></summary>
+      <div class="lab-part-in lab-one">
         <h3 class="lab-sub" data-i18n="f02.ugH">من أين جاء عدم اليقين في g؟</h3>
         <div class="lab-text" data-i18n-html="f02.ug"></div>
         <p class="pl-hint" id="ugLock" data-i18n="f02.cLock"></p>
@@ -288,12 +277,11 @@
 <script src="../../js/lab/graph.js"></script>
 <script src="../../js/lab/ask.js"></script>
 <script src="../../js/lab/tap.js"></script>
-<script src="../../js/lab/qlist.js"></script>
-<script src="../../js/lab/quiz.js"></script>
 <script src="../../js/lab/check.js"></script>
 <script src="../../js/lab/steps.js"></script>
 <script src="../../js/lab/report.js"></script>
 <script src="../../js/engines/freefall.js"></script>
+<script src="balls.js"></script>
 <script src="well.js"></script>
 <script src="teach.js"></script>
 <script src="lab.js"></script>

@@ -11,6 +11,7 @@
       Every saved name in the lab must start with labId.
    2. After «أعد» on one reading (table.js), send the student back to the apparatus:
         PL.Redo.back(document.getElementById('fall'));
+   3. PL.goTo(element) scrolls to an element.
    ============================================================ */
 (function () {
   'use strict';
@@ -54,6 +55,13 @@
     }
     document.addEventListener('langchange', render);
     render();
+  };
+
+  // Scroll to an element, unless it is already in the upper part of the screen
+  PL.goTo = function (el) {
+    var top = el.getBoundingClientRect().top;
+    if (top > 80 && top < window.innerHeight * 0.45) return;
+    el.scrollIntoView({ block: 'start', behavior: window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
 
   // Scroll to the apparatus and say what to do; the note leaves at the next press there

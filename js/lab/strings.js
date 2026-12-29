@@ -6,10 +6,11 @@
   S.ar = S.ar || {}; S.en = S.en || {};
 
   Object.assign(S.ar, {
-    // One-tap prediction (tap.js), questions as a list (qlist.js), teaching view
+    // One-tap prediction (tap.js), teaching view
     'lab.tapK': 'توقّع:', 'lab.tapDone': 'توقّعك:', 'lab.tapEdit': 'غيّره', 'lab.tapLocked': '(أُقفل عند أول قياس)',
-    'lab.qNext': 'السؤال التالي', 'lab.qReport': 'إلى التقرير', 'lab.qUp': '↑ ارجع إلى الجهاز',
-    'lab.idFold': 'ستسلّم تقريرًا؟ اكتب رقمك الجامعي قبل القياس',
+    // the three parts of a lab page
+    'lab.partTheory': 'الجزء النظري', 'lab.partPractical': 'الجزء العملي', 'lab.partAdv': 'الجزء المتقدم',
+    'lab.toPractical': 'انتقل إلى الجزء العملي ↓', 'lab.goalH': 'الأهداف', 'lab.theoryH': 'النظرية',
     'lab.teachBar': 'وضع الشرح: مثال محلول بأرقام جاهزة، ولا يخرج منه تقرير.', 'lab.teachOff': 'ارجع إلى تجربتي',
 
     // Data table
@@ -157,8 +158,8 @@
     'lab.idSure': 'اضغط مرة أخرى: ستُمسح بياناتك في هذه التجربة',
     'lab.idToPractice': 'تدريب بلا رقم',
     'lab.idWithId': 'بياناتك مولّدة من رقمك الجامعي: خاصة بك، وتتكرر كما هي إذا أعدت القياس.',
-    'lab.idPractice': 'وضع التدريب: البيانات عشوائية، والتقرير سيُعلَّم «تدريب». لتقرير تسلّمه لمشرفك، اكتب رقمك الآن، قبل القياس.',
-    'lab.idHelp': 'الرقم لا يُحفظ ولا يُرسل. نحفظ في متصفحك رمزًا مشتقًا منه فقط، لتبقى بياناتك كما هي إذا أعدت فتح الصفحة. عند التصدير اكتب الرقم نفسه.',
+    'lab.idPractice': 'لتقرير تسلّمه لمشرفك، اكتب رقمك قبل القياس.',
+    'lab.idHelp': 'لا نحفظ الرقم نفسه، فاكتبه مرة أخرى عند التصدير.',
 
     // Histogram
     'lab.hAria': 'مدرّج تكراري للقراءات المكررة مع منحنيي بواسون وغاوس',
@@ -186,10 +187,11 @@
   });
 
   Object.assign(S.en, {
-    // One-tap prediction (tap.js), questions as a list (qlist.js), teaching view
+    // One-tap prediction (tap.js), teaching view
     'lab.tapK': 'Predict:', 'lab.tapDone': 'Your prediction:', 'lab.tapEdit': 'Change it', 'lab.tapLocked': '(locked at the first reading)',
-    'lab.qNext': 'Next question', 'lab.qReport': 'To the report', 'lab.qUp': '↑ Back to the apparatus',
-    'lab.idFold': 'Handing in a report? Enter your student ID before measuring',
+    // the three parts of a lab page
+    'lab.partTheory': 'Theoretical part', 'lab.partPractical': 'Practical part', 'lab.partAdv': 'Advanced part',
+    'lab.toPractical': 'Go to the practical part ↓', 'lab.goalH': 'Objectives', 'lab.theoryH': 'Theory',
     'lab.teachBar': 'Teaching view: a worked example with ready numbers. It gives no report.', 'lab.teachOff': 'Back to my experiment',
 
     'lab.redoSaved': 'Picked up where you left off: your earlier readings and answers are saved on this device.',
@@ -330,8 +332,8 @@
     'lab.idSure': 'Press again: your data in this lab will be cleared',
     'lab.idToPractice': 'Practice without an ID',
     'lab.idWithId': 'Your data comes from your university ID: it is yours alone, and comes out the same if you measure again.',
-    'lab.idPractice': 'Practice mode: the data is random, and the report will be marked “Practice”. For a report to hand in, type your ID now, before you measure.',
-    'lab.idHelp': 'The ID is never saved or sent. Only a code made from it is kept in your browser, so your data stays the same if you reopen the page. Type the same ID when you export.',
+    'lab.idPractice': 'For a report to hand in, type your ID before you measure.',
+    'lab.idHelp': 'We do not keep the ID itself, so type it again when you export.',
 
     'lab.hAria': 'Histogram of the repeated readings with the Poisson and Gauss curves',
     'lab.hEmpty': 'No readings yet',
