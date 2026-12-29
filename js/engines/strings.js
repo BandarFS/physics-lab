@@ -224,3 +224,31 @@
     'ff.handDone': 'Your watch: {h}. Digital timer: {t}. Both readings were added to the table.'
   });
 })();
+/* 03.3 Engines for Physics 101: words for the launcher panel. Keys start with "pj.". */
+(function () {
+  var S = window.STRINGS;
+  Object.assign(S.ar, {
+    'pj.ariaFlat': 'قاذف زنبركي أفقي على طاولة، وورق كربون وشريط قياس على الأرض',
+    'pj.ariaLevel': 'قاذف زنبركي مائل بزاوية، وسطح هبوط على مستوى فوهته',
+    'pj.angle': 'زاوية الإطلاق θ',
+    'pj.fire': 'أطلق الكرة ({k})',
+    'pj.next': 'انتقل إلى {a}',
+    'pj.flying': 'الكرة في الهواء…',
+    'pj.slow': 'العرض أبطأ من الواقع مرتين',
+    'pj.done': 'سقطت الكرة على بُعد {R}.',
+    'pj.allFlat': 'سقطت الكرة على بُعد {R}. اكتملت الطلقات، أكمل السؤال ⁦1⁩.',
+    'pj.allLevel': 'سقطت الكرة على بُعد {R}. اكتملت الطلقات، أكمل الجدول.'
+  });
+  Object.assign(S.en, {
+    'pj.ariaFlat': 'A spring launcher lying flat on a table, with carbon paper and a tape measure on the floor',
+    'pj.ariaLevel': 'A spring launcher at an angle, with a landing bench at the height of its muzzle',
+    'pj.angle': 'Launch angle θ',
+    'pj.fire': 'Fire the ball ({k})',
+    'pj.next': 'Go to {a}',
+    'pj.flying': 'The ball is in the air…',
+    'pj.slow': 'Shown at half speed',
+    'pj.done': 'The ball landed at {R}.',
+    'pj.allFlat': 'The ball landed at {R}. All shots are done: complete question 1.',
+    'pj.allLevel': 'The ball landed at {R}. All shots are done: complete the table.'
+  });
+})();
