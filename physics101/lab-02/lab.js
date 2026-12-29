@@ -64,12 +64,15 @@
 
   /* ---------- Question 1: three balls, one height ---------- */
   var YB = 0.40;
+  function needText() {
+    $('need').textContent = onBench ? PL.t('f02.needB', { b: PL.t(onBench.name), m: PL.iso(onBench.g.toFixed(1) + ' g') }) : PL.t('f02.need');
+  }
   function bench(ball) {
     if (!fall.use(ball, ball ? YB : 0.20)) return false;                // a ball is in the air
     onBench = ball;
     $('predB').hidden = !ball; $('pred').hidden = !!ball;
     $('toSteel').hidden = !ball || !balls.ok();                         // the way back, when a ball is dropped again
-    $('need').textContent = PL.t(ball ? 'f02.needB' : 'f02.need');
+    needText();
     if (!ball) balls.none();
     gate();
   }
@@ -87,7 +90,7 @@
     var on = q1ok(); $('obsWhy').hidden = !on; $('q1Msg').hidden = on;
     if (!on) return;
     var t = balls.times(), d = Math.max.apply(null, t) - Math.min.apply(null, t);
-    $('obsNum').textContent = PL.t('f02.obsNum', { d: ms(d * 1000), p: PL.iso((d / Math.min.apply(null, t) * 100).toFixed(1) + '%') });
+    $('obsNum').textContent = PL.t('f02.obsNum', { d: ms(d * 1000), p: PL.iso((d / Math.min.apply(null, t) * 100).toFixed(d < 0.0003 ? 2 : 1) + '%') });
   }
 
   /* ---------- Question 2: the table ---------- */
@@ -172,7 +175,7 @@
   /* ---------- Question 3: the student's own line. Question 4: derivation, slope, g, unit ---------- */
   function g1rows() { return t1.rows().map(function (r) { return { x: r.t2s, y: r.y }; }); }
   var g1 = PL.Graph($('g1'), {
-    own: true, id: V + '-line1', x: 'x', y: 'y', xLabel: 'f02.axT2', xUnit: 's²', yLabel: 'f02.axY', yUnit: 'm',
+    own: true, help: false, id: V + '-line1', x: 'x', y: 'y', xLabel: 'f02.axT2', xUnit: 's²', yLabel: 'f02.axY', yUnit: 'm',
     slopeUnit: 'm/s²', zero: true,
     onLine: function () { checkAll(); }
   });
@@ -183,7 +186,6 @@
   var cG = PL.Check($('gx'), { id: V + '-g', want: function () { return 2 * cSl2.value(); },
     tol: function (w) { return Math.max(0.02, Math.abs(w) * 0.003); }, onChange: function () { checkAll(); } });
   var cU = PL.Check($('un'), { id: V + '-unit', want: function () { return 'm/s²'; }, onChange: function () { checkAll(); } });
-  function bestG() { var f = g1.bestFit(); return f ? 2 * f.m : NaN; }
   // The line is good when its slope is within 5% of the best fit and it passes through the middle of the points
   function q3ok() {
     var L = g1.result(), f = g1.bestFit(), P = g1rows();
@@ -230,7 +232,7 @@
     if (cSl2.filled() && !cSl2.ok()) return fb('fb2', 'f02.fbSame');
     if (cG.filled() && !cG.ok()) return hint('fb2', coachG, 'f02.fbG');
     if (cU.filled() && !cU.ok()) return fb('fb2', 'f02.fbUnit');
-    if (q4ok()) return fb('fb2', 'f02.fbGood', true, { g: gs(cG.value()), bf: gs(bestG()) });
+    if (q4ok()) return fb('fb2', 'f02.fbGood', true, { g: gs(cG.value()) });
     fb('fb2', null);
   }
 
@@ -399,7 +401,6 @@
     var ok = [q1ok(), q2ok(), q3ok(), q4ok(), q5ok(), q6ok(), q7ok(), q8ok()];
     ok.forEach(function (d, i) { PL.Done('q' + (i + 1), d); });
     var open = derD.done();
-    $('q2Msg').hidden = ok[1];
     $('qdb').hidden = !open; $('qdLock').hidden = open;
     $('dM').textContent = 'δ = 2 × ' + at(Y1).tm.toFixed(4) + ' − ' + at(Y2).tm.toFixed(4) + ' =';
     $('rawG').textContent = PL.t('f02.rawG', { g: rawText() });
@@ -407,7 +408,7 @@
     $('q4b').hidden = !ok[2]; $('q4Lock').hidden = ok[2];
     $('qCount').textContent = PL.t('f02.qCount', { n: PL.iso(String(ok.filter(Boolean).length)) });
     $('redo').hidden = TEACH || !(t1.raw().length || predB.locked());
-    $('q6Msg').hidden = ok[5]; $('q8Msg').hidden = ok[7];
+    $('t1').classList.toggle('is-bare', !t1.raw().length);          // no clear or CSV button before the first reading
     $('ugBox').hidden = !ok[3]; $('ugLock').hidden = ok[3];
     if (ok[3]) $('ugM').textContent = 'u(m) = ' + uM().toFixed(4) + ' m/s²';
     $('dBox').hidden = !dOk(); $('dLock').hidden = dOk();
@@ -430,19 +431,19 @@
   var MS2 = '\\ \\mathrm{m/s^2}';
   // onPage: colours that follow the light, dark and black modes (the report is always white)
   function apparatus(onPage) {
-    var ticks = ''; for (var i = 0; i < 14; i++) ticks += 'M160 ' + (198 - i * 10.4) + 'h' + (i % 2 ? 5 : 8);
+    var ticks = ''; for (var i = 0; i < 14; i++) ticks += 'M70 ' + (198 - i * 10.4) + 'h' + (i % 2 ? 5 : 8);
     function word(x, y, k) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" fill="#222">' + PL.t(k) + '</text>'; }
     var svg = '<svg viewBox="0 0 330 236" font-size="11.5" font-family="IBM Plex Sans Arabic, sans-serif">' +
-      '<path d="M150 16V212M112 212H262" stroke="#333" stroke-width="3.5"/><path d="M150 39H191" stroke="#333" stroke-width="2.5"/>' +          // stand
-      '<path d="M160 56V198H171V56Z" stroke="#888" fill="none"/><path d="' + ticks + '" stroke="#888"/>' +                                      // ruler
-      '<path d="M62 112C70 44 110 26 191 34M62 142C72 196 110 204 180 202" stroke="#999" fill="none"/>' +                                       // wires
-      '<rect x="191" y="30" width="28" height="18" rx="2" fill="#2457D6"/><circle cx="205" cy="56" r="7.5" fill="#555"/>' +
-      '<path d="M205 70V186m-4-7 4 8 4-8" stroke="#888" fill="none" stroke-dasharray="4 3"/><rect x="180" y="198" width="50" height="8" rx="2" fill="#777"/>' +
-      '<path d="M242 63.5V198M238 63.5h8M238 198h8" stroke="#2457D6"/><text x="254" y="136" fill="#2457D6" font-style="italic" font-size="14" text-anchor="middle">y</text>' +
-      '<path d="M215 55H246M133 96H158M130 168H147" stroke="#999"/>' +                                                                          // lines to the names
-      '<rect x="12" y="112" width="54" height="30" rx="4" fill="#1b1f27"/><text x="39" y="131" fill="#7CF29A" text-anchor="middle">0.4116</text>' +
-      word(276, 38, 'f02.figMag') + word(280, 59, 'f02.figBall') + word(112, 100, 'f02.figRuler') + word(112, 172, 'f02.figStand') +
-      word(39, 157, 'f02.figTimer') + word(205, 229, 'f02.figPad') + '</svg>';
+      '<path d="M60 16V212M22 212H172" stroke="#333" stroke-width="3.5"/><path d="M60 39H101" stroke="#333" stroke-width="2.5"/>' +          // stand
+      '<path d="M70 56V198H81V56Z" stroke="#888" fill="none"/><path d="' + ticks + '" stroke="#888"/>' +                                      // ruler
+      '<path d="M129 33C160 2 264 4 271 112M140 202C200 206 246 194 252 142" stroke="#999" fill="none"/>' +                                       // wires
+      '<rect x="101" y="30" width="28" height="18" rx="2" fill="#2457D6"/><circle cx="115" cy="56" r="7.5" fill="#555"/>' +
+      '<path d="M115 70V186m-4-7 4 8 4-8" stroke="#888" fill="none" stroke-dasharray="4 3"/><rect x="90" y="198" width="50" height="8" rx="2" fill="#777"/>' +
+      '<path d="M152 63.5V198M148 63.5h8M148 198h8" stroke="#2457D6"/><text x="164" y="136" fill="#2457D6" font-style="italic" font-size="14" text-anchor="middle">y</text>' +
+      '<path d="M125 55H156M43 96H68M40 168H57" stroke="#999"/>' +                                                                          // lines to the names
+      '<rect x="244" y="112" width="54" height="30" rx="4" fill="#1b1f27"/><text x="271" y="131" fill="#7CF29A" text-anchor="middle">0.4116</text>' +
+      word(190, 40, 'f02.figMag') + word(186, 59, 'f02.figBall') + word(22, 100, 'f02.figRuler') + word(22, 172, 'f02.figStand') +
+      word(280, 157, 'f02.figTimer') + word(115, 229, 'f02.figPad') + '</svg>';
     if (!onPage) return svg;
     return svg.replace(/(fill|stroke)="(#222|#333|#2457D6|#777|#888|#999|#555)"/g, function (m, p, c) {
       return 'style="' + p + ':var(' + (c === '#2457D6' ? '--c-accent' : c === '#222' || c === '#333' ? '--c-ink' : '--c-muted') + ')"';
@@ -535,5 +536,5 @@
     ['start', 'repSec'].forEach(function (id) { $(id).hidden = true; });
     $('reportAdv').style.display = $('repAdvLock').style.display = 'none';
   }
-  document.addEventListener('langchange', function () { $('need').textContent = PL.t(onBench ? 'f02.needB' : 'f02.need'); setTimeout(checkAll, 0); });
+  document.addEventListener('langchange', function () { needText(); setTimeout(checkAll, 0); });
 })();

@@ -1016,6 +1016,9 @@ select.pl-box { width: auto; padding: 0 10px; cursor: pointer; }
 #toSteel { margin-top: 10px; }
 #toFall { min-height: 44px; margin-top: 8px; }
 #obsWhy { margin-top: 14px; }
+#t1.is-bare .pl-tools { display: none; }
+.lab-classic .well-bar .cnt-sound { background: var(--c-bg); color: var(--c-muted); border-color: var(--c-line-strong); }
+.lab-bench > :not(#fall) { max-width: 820px; margin-inline: auto; }
 .lab-cols .lab-q:first-of-type { margin-top: 8px; }
 .lab-end { max-width: 820px; margin: 0 auto; padding-top: 22px; border-top: 1px solid var(--c-line); }
 .lab-end + .lab-end { margin-top: 26px; }
@@ -1031,6 +1034,8 @@ select.pl-box { width: auto; padding: 0 10px; cursor: pointer; }
 @media (min-width: 1000px) {
   .lab-classic { max-width: 1000px; }
   .lab-cols > section + section { max-width: 820px; margin: 18px auto 0; }
+  .lab-classic .lab-cols .cnt.ff .cnt-actions { flex: 0 1 420px; }
+  .lab-classic .cnt.ff .cnt-controls { justify-content: center; }
 }
 /* the student ID in one row, so the apparatus comes up on the same screen */
 @media (min-width: 760px) {

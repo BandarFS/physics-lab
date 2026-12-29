@@ -249,7 +249,7 @@
         p.appendChild(PL.el('span', 'pl-res-k', PL.t('lab.gOwnPts')));
         p.appendChild(PL.el('span', 'ltr pl-res-v', '(' + PL.fmt(L.x1, 4) + ', ' + PL.fmt(L.y1, 4) + ')   (' + PL.fmt(L.x2, 4) + ', ' + PL.fmt(L.y2, 4) + ')'));
         out.appendChild(p);
-        out.appendChild(PL.el('p', 'pl-hint', PL.t('lab.gOwnHelp')));
+        if (o.help !== false) out.appendChild(PL.el('p', 'pl-hint', PL.t('lab.gOwnHelp')));   // off when the page says it above the graph
         return;
       }
       if (!state.fit) return;

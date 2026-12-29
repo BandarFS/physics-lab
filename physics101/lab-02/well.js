@@ -45,10 +45,9 @@
         '<defs><pattern id="wellBrick" width="26" height="16" patternUnits="userSpaceOnUse"><rect width="26" height="16" fill="#6b6459"/><path d="M0 .5H26M0 8.5H26M7 0V8M20 8V16" stroke="#3f3a33" stroke-width="1.4"/></pattern></defs>' +
         '<rect x="20" y="50" width="190" height="204" fill="#3a3026"/><rect x="20" y="46" width="190" height="6" fill="#5f7a3c"/>' +
         '<rect x="66" y="26" width="98" height="226" fill="url(#wellBrick)"/><rect x="80" y="26" width="70" height="226" fill="#151b26"/>' +
-        '<circle data-stone cx="115" r="9" fill="#cfc8ba"/>' +
         '<rect x="80" y="' + WATER + '" width="70" height="20" fill="#2f7fa6"/><path d="M80 ' + WATER + 'q9-4 17.5 0t17.5 0 17.5 0 17.5 0" fill="none" stroke="#8fd6ee" stroke-width="1.5"/>' +
         '<g data-ring fill="none" stroke="#cdeefa" stroke-width="2" opacity="0"><path d="M100 226l-7-15M115 224v-19M130 226l7-15"/></g>' +
-        '<rect x="60" y="20" width="110" height="9" rx="3" fill="#8a8274"/><rect x="82" y="19" width="66" height="11" fill="#151b26"/>' +
+        '<rect x="60" y="20" width="110" height="9" rx="3" fill="#8a8274"/><rect x="82" y="19" width="66" height="11" fill="#151b26"/><circle data-stone cx="115" r="9" fill="#cfc8ba"/>' +
         '<path d="M46 ' + TOP + 'V' + WATER + 'M41 ' + TOP + 'h10M41 ' + WATER + 'h10" stroke="#58c4dd" stroke-width="1.5"/><text x="33" y="136" fill="#58c4dd" font-size="17" text-anchor="middle">?</text>' +
         '<rect x="258" y="64" width="16" height="12" rx="3" fill="#c9ced8"/><circle cx="266" cy="120" r="46" fill="#c9ced8"/><circle cx="266" cy="120" r="39" fill="#10151d"/>' +
         '<text data-clock x="266" y="127" fill="#ffd866" font-size="19" font-weight="700" text-anchor="middle" direction="ltr"></text></svg>';
