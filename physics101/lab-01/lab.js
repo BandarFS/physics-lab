@@ -308,7 +308,7 @@
   function typed(id) { return PL.tidy($(id).value); }
   var ADD = PL.Report.add, CUT = PL.Report.cut, CUTADD = PL.Report.cutAdd, SO = PL.Report.SO;
   PL.Report($('report'), {
-      labId: LAB, brand: 'm01.brand', title: 'm01.rTitle', sub: 'm01.rSub', marks: 10,
+      labId: LAB, brand: 'm01.brand', title: 'm01.rTitle', marks: 10,
       practice: function (exportId) { return who.practice(exportId); },
       sections: [
         { title: 'lab.rIntro', items: [

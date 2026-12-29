@@ -446,7 +446,7 @@
   var ADD = PL.Report.add, CUT = PL.Report.cut, CUTADD = PL.Report.cutAdd, SO = PL.Report.SO;
   function report(host, advanced) {
     PL.Report($(host), {
-      labId: LAB, brand: 'f02.brand', title: 'f02.rTitle', sub: 'f02.rSub', marks: 10, advanced: advanced, make: advanced ? 'lab.rMakeAdv' : null,
+      labId: LAB, brand: 'f02.brand', title: 'f02.rTitle', marks: 10, advanced: advanced, make: advanced ? 'lab.rMakeAdv' : null,
       practice: function (exportId) { return who.practice(exportId); },
       sections: [
         { title: 'lab.rIntro', items: [

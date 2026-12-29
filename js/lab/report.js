@@ -54,7 +54,7 @@
      A section may have marks: 2, and advanced: true (printed only when the
      report was made with { advanced: true }, the button inside the advanced part).
      o.marks: 10 adds the total box and lines for the supervisor's notes.
-     o.make: 'key' gives the button another label. o.sub: a smaller line under the title.
+     o.brand: the course line at the top; o.title: the experiment. o.make: another label for the button.
      o.practice(null) must say if the lab was STARTED without an ID (PL.Identity does).
    PAGES: we cut the report into sheets ourselves (sheets() below), because browsers
    disagree on margins, and Safari cannot repeat a footer. So every sheet has the
@@ -169,7 +169,6 @@
       var top = PL.el('div', 'pr-top'), name = PL.el('div');
       name.appendChild(PL.el('p', 'pr-brand', PL.t(o.brand || 'common.brand')));
       name.appendChild(PL.el('h1', null, PL.t(o.title)));
-      if (o.sub) name.appendChild(PL.el('p', 'pr-sub', PL.t(o.sub)));
       top.appendChild(name);
       if (o.marks) {
         var tot = PL.el('div', 'pr-total');
@@ -178,8 +177,8 @@
       }
       head.appendChild(top);
       if (practice) head.appendChild(PL.el('p', 'pr-practice', PL.t('lab.rPractice')));
-      var meta = PL.el('dl', 'pr-meta');
-      [[PL.t('lab.rName'), who.name.trim(), false], [PL.t('lab.rSec'), who.sec.trim() || '........', true], [PL.t('lab.rId'), who.id.trim(), true],
+      var meta = PL.el('dl', 'pr-meta');          // the student: name, ID, section, date
+      [[PL.t('lab.rName'), who.name.trim(), false], [PL.t('lab.rId'), who.id.trim(), true], [PL.t('lab.rSec'), who.sec.trim() || '........', true],
        [PL.t('lab.rDate'), date, true]].concat(o.code ? [[PL.t('lab.rCode'), code, true]] : []).forEach(function (m) {
         var one = PL.el('div'); one.appendChild(PL.el('dt', null, m[0]));
         var dd = PL.el('dd'); dd.appendChild(PL.el('span', m[2] ? 'ltr' : null, m[1])); one.appendChild(dd); meta.appendChild(one);

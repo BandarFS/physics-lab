@@ -340,7 +340,7 @@
   function snap(head, body) { return { snapshot: function () { return { head: head().map(function (h) { return { html: h[0], unit: h[1] || '' }; }), body: body() }; } }; }
   function L(k) { return PL.t('v03.' + k); }
   PL.Report($('report'), {
-    labId: LAB, brand: 'v03.brand', title: 'v03.rTitle', sub: 'v03.rSub', marks: 10, practice: function (id) { return who.practice(id); },
+    labId: LAB, brand: 'v03.brand', title: 'v03.rTitle', marks: 10, practice: function (id) { return who.practice(id); },
     sections: [
       { title: 'lab.rIntro', items: [{ label: 'v03.wAim', text: 'v03.goal' }, { label: 'v03.wApp', text: 'v03.rApp' }, { head: 'lab.rTheoryH' }, { text: 'v03.rT1' }, { eqn: 'F_{xi} = F_i\\cos\\theta_i \\qquad F_{yi} = F_i\\sin\\theta_i', n: 1 },
         { text: 'v03.rT2' }, { eqn: 'F_{Rx} = \\sum_i F_{xi} = F_{x1} + F_{x2} \\qquad F_{Ry} = \\sum_i F_{yi} = F_{y1} + F_{y2}', n: 2 }, { eqn: 'F_R = \\sqrt{F_{Rx}^2 + F_{Ry}^2}', n: 3 }, { eqn: '\\theta_R = \\tan^{-1}\\!\\left(\\dfrac{F_{Ry}}{F_{Rx}}\\right)', n: 4 },
