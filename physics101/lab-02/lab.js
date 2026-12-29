@@ -3,35 +3,32 @@
    The clean lab template (D35–D39): the apparatus only measures;
    the STUDENT works out every number, and the page checks it.
      1. PL.Identity       start with the student ID (D15) → seed
-     2. PL.FreeFall       the physics (engine): g + release delay, from the seed
+     2. PL.FreeFall       the physics (engine): g and the timer scatter, from the seed
      3. PL.FreeFallPanel  the apparatus (D32: electromagnet + impact pad + timer)
      4. PL.Table          raw times from the apparatus; the student adds the mean and its square (t1)
-     5. PL.Steps          derivations with «التالي» and «فهمت» (D36)
+     5. PL.Coach          the derivation steps, opened by two wrong tries
      6. PL.Graph own:true the student's own line (D39)
      7. PL.Check/PL.Done  answer boxes and the circle beside each question
      8. PL.Balls          three balls of different mass (question 1); PL.Well: the well and the stopwatch (question 7)
-     9. PL.Ask / PL.Report  written answers, report (D60),
-        without and with the advanced part
-    10. PL.Tap            the one-tap predictions: one before the three balls, one before the steel ball
-   The page has three parts (classic order): theory with numbered equations, practical, advanced.
-   The timer of the basic part is an ideal one: it starts when the ball leaves the magnet, so there is
-   no release delay (Bandar, 2026-12-27). The delay δ is studied in the advanced part, on ready times
-   from a second device whose timer starts when the current is cut (03.1.02).
+     9. PL.Ask / PL.Report  written answers, report (D60)
+    10. PL.Quiz           test yourself, after the report (D72)
+    11. PL.Tap            the one-tap predictions: one before the three balls, one before the steel ball
+   The page has three parts (classic order): theory with numbered equations, practical, closing.
+   There is no advanced part (Bandar, 2026-12-29), and no release delay: the timer is an ideal one,
+   it starts when the ball leaves the magnet (Bandar, 2026-12-27).
    This file only wires them together.
-   ⚠️ VERIFY: the release delay range of the second device (3–9 ms), the timer scatter (0.3 ms),
-   and the 1 mm height uncertainty used for χ² (03.1.02).
+   ⚠️ VERIFY: the timer scatter (0.3 ms) (03.1.02).
    ============================================================ */
 (function () {
   'use strict';
   var TEACH = !!window.F02_TEACH, SEED = 'p101lab02';     // teaching view: a worked example under its own saved names (teach.js)
-  var LAB = TEACH ? 'p101lab02demo' : SEED, V = LAB + '-v4';   // v4: no release delay in the basic part, starts with fresh saved data
+  var LAB = TEACH ? 'p101lab02demo' : SEED, V = LAB + '-v4';   // v4: no release delay, starts with fresh saved data
   var $ = function (id) { return document.getElementById(id); };
   var G_ACC = PL.FreeFall.G_HAIL;          // 9.81 m/s² (D33)
-  var RES = 0.0001, UY = 0.001;            // timer reads 0.1 ms; height read to 1 mm
   var OP = PL.Steps.op;
 
   /* ---------- 1 + 2. Student ID → seed → this student's apparatus ---------- */
-  var ff = null, old = [], ready = false;
+  var ff = null, ready = false;
   var engine = {
     time: function (y, k, ball) { return ff.time(y, k, ball); },
     fallTime: function (y) { return ff.fallTime(y); },
@@ -45,8 +42,6 @@
     labId: LAB,
     onStart: function (seed, restart) {
       ff = PL.FreeFall(PL.Rand(SEED + '|' + seed), { delay: 0 });
-      var f2 = PL.FreeFall(PL.Rand(SEED + '|second|' + seed));                        // the second device, with a delay
-      old = [0.20, 0.50, 0.80, 1.10, 1.40].map(function (y) { return { y: y, tm: +((f2.time(y, 1) + f2.time(y, 2) + f2.time(y, 3)) / 3).toFixed(4) }; });
       well.setTime(+PL.Rand(SEED + '|well|' + seed).range(1.40, 2.30).toFixed(2));   // 9.6 to 25.9 m
       if (ready && restart) startOver();
     }
@@ -116,38 +111,6 @@
   // 40 cm and 80 cm are asked for: the prediction is about them, and question 6 compares their times
   function mine(y) { return t1.rows().filter(function (r) { return Math.abs(r.y - y) < 1e-6; })[0]; }
 
-  /* ---------- Advanced: the release delay δ of the second device ----------
-     Four times the height takes twice the time, so  δ = 2 t̄(20 cm) − t̄(80 cm).
-     Three drops per height give δ to about 0.4 ms. */
-  function at(y) { return old.filter(function (r) { return Math.abs(r.y - y) < 1e-6; })[0]; }
-  var Y1 = 0.20, Y2 = 0.80;
-  var derD = PL.Steps($('derD'), {
-    id: V + '-derD',
-    steps: [
-      { say: 'f02.z0', tex: '\\bar{t}_{20} = T + \\delta' },
-      { say: 'f02.z1', tex: '\\bar{t}_{80} = 2T + \\delta' },
-      { say: 'f02.z2', tex: '\\begin{gathered} ' + OP('2') + '\\,\\bar{t}_{20} ' + OP('-') + ' \\bar{t}_{80} \\\\ = \\cancel{2T} + 2\\delta - \\cancel{2T} - \\delta \\\\ = \\delta \\end{gathered}' },
-      { say: 'f02.z3', tex: '\\boxed{\\delta = 2\\,\\bar{t}_{20} - \\bar{t}_{80}}' }
-    ],
-    onDone: function () { refresh(); }
-  });
-  var cD0 = PL.Check($('d0'), { id: V + '-d0', want: function () { return 2 * at(Y1).tm - at(Y2).tm; },
-    tol: function () { return 0.00011; }, onChange: function () { refresh(); } });
-  function dOk() { return derD.done() && cD0.ok(); }
-  function oldTable() {
-    var T = $('oldT'), head = PL.el('tr'), tb = PL.el('tbody'), th = PL.el('thead'); T.innerHTML = '';
-    [PL.t('f02.colY') + ' (m)', PL.t('f02.colTm') + ' (s)'].forEach(function (h) { head.appendChild(PL.el('th', null, h)); });
-    old.forEach(function (r) {
-      var tr = PL.el('tr');
-      [r.y.toFixed(3), r.tm.toFixed(4)].forEach(function (v) { var td = PL.el('td', 'is-calc'); td.appendChild(PL.el('span', 'ltr', v)); tr.appendChild(td); });
-      tb.appendChild(tr);
-    });
-    th.appendChild(head); T.appendChild(th); T.appendChild(tb);
-  }
-  function dFeedback0() {
-    if (cD0.filled() && !cD0.ok()) return fb('fb0', 'f02.fbD0');
-    fb('fb0', dOk() ? 'f02.fbD0Ok' : null, true, { d: ms(cD0.value() * 1000) });
-  }
   function ms(v) { return PL.iso(v.toFixed(1) + ' ms'); }
 
   /* ---------- The apparatus: each drop goes into its height's row ---------- */
@@ -213,9 +176,6 @@
     var xs = P.map(function (p) { return p.x; }), half = (Math.max.apply(null, xs) - Math.min.apply(null, xs)) / 2;
     return Math.max(0.02, 2 * Math.max.apply(null, P.map(function (p) { return Math.abs(p.y - L.at(p.x)); })) / half);
   }
-  // g from the second device when δ is NOT subtracted (best-fit line)
-  function rawG() { var f = PL.fit(old.map(function (r) { return { x: r.tm * r.tm, y: r.y }; })); return f ? 2 * f.m : NaN; }
-  function rawText() { return PL.iso('g = ' + rawG().toFixed(2) + ' m/s²'); }
   function fb(id, key, good, vals) {
     var p = $(id); p.textContent = key ? PL.t(key, vals) : ''; p.className = 'pl-fb' + (key ? (good ? ' is-ok' : ' is-wrong') : '');
     if (key && window.PL_math) PL_math.render(p);
@@ -254,7 +214,7 @@
 
   /* ---------- Question 6: discussion. Question 8: conclusion ---------- */
   function wrote(ask) { return ask.items().every(function (x) { return x.a.length >= 10; }); }
-  var disc = PL.Ask($('disc'), { id: V + '-disc', items: [{ q: 'f02.w2' }, { q: 'f02.w1' }] });
+  var disc = PL.Ask($('disc'), { id: V + '-disc', items: [{ q: 'f02.w2' }, { q: 'f02.w1' }, { q: 'f02.w4' }] });
   var cR = PL.Check($('ra'), { id: V + '-ra', want: function () { return q2ok() ? mine(0.80).tm / mine(0.40).tm : NaN; },
     tol: function () { return 0.011; }, onChange: function () { checkAll(); } });
   var conc = PL.Ask($('conc'), { id: V + '-conc', items: [{ q: 'f02.w3', rows: 4 }] });
@@ -270,6 +230,11 @@
     fb('fbR', cR.ok() ? 'f02.fbROk' : ok ? 'f02.fbR' : 'f02.q3Lock1b', cR.ok());
   }
   function q8ok() { return wrote(conc); }
+
+  /* ---------- Test yourself: one question for each aim, in a new situation (D72) ---------- */
+  PL.Quiz($('quiz'), { questions: [1, 2, 3].map(function (i) {
+    return { q: 'f02.k' + i, opts: ['a', 'b', 'c'].map(function (x) { return 'f02.k' + i + x; }), right: [1, 2, 0][i - 1], exp: 'f02.k' + i + 'e' };
+  }) });
   function showU() {
     var on = q4ok(); $('uBox').hidden = !on; $('uLock').hidden = on;
     if (!on) return;
@@ -302,119 +267,22 @@
     else hint('fbW', coachY, 'f02.fbWd');
   }
 
-  /* ---------- Advanced: uncertainty of g from the uncertainty of the slope ---------- */
-  function uM() { return +(gU() / 2).toFixed(4); }               // as shown on the page
-  var cUg = PL.Check($('ugx'), { id: V + '-ug', want: function () { return q4ok() ? 2 * uM() : NaN; },
-    tol: function (w) { return w * 0.03; }, onChange: function () { checkAll(); } });
-  function uFeedback() {
-    if (!cUg.filled()) return fb('fbU', null);
-    fb('fbU', cUg.ok() ? 'f02.fbUgOk' : 'f02.fbUg', cUg.ok(), { r: PL.iso('± ' + gU().toFixed(2) + ' m/s²') });
-  }
-
-  /* ---------- Advanced: the same δ again, from t̄ against √y (second device, all the points) ---------- */
-  PL.Steps($('der2'), {
-    id: V + '-der2',
-    steps: [
-      { say: 'f02.e0', tex: 't = \\sqrt{\\dfrac{2y}{g}} + \\delta' },
-      { say: 'f02.e1', tex: 't = \\sqrt{\\dfrac{2}{g}}\\; \\sqrt{y} + \\delta' },
-      { say: 'f02.e2', tex: '\\underbrace{t}_{Y} = \\underbrace{\\sqrt{2/g}}_{m}\\; \\underbrace{\\sqrt{y}}_{X} + \\underbrace{\\delta}_{\\text{intercept}}' },
-      { say: 'f02.e3', tex: '\\delta = \\text{intercept}, \\qquad g = \\dfrac{2}{m^{2}}' }
-    ]
-  });
-  var g2 = PL.Graph($('g2'), {
-    own: true, id: V + '-line2', x: 'x', y: 'y', xLabel: 'f02.axSy', xUnit: 'm½', yLabel: 'f02.axT', yUnit: 's',
-    slopeUnit: 's/m½', zero: true,
-    onLine: function () { checkAll(); }
-  });
-  var cD = PL.Check($('dd'), { id: V + '-d', want: function () { var L = g2.result(); return L ? L.c * 1000 : NaN; },
-    tol: function (w) { return Math.max(0.05, Math.abs(w) * 0.03); }, onChange: function () { checkAll(); } });
-  var cB = PL.Check($('bb'), { id: V + '-b', want: function () { var L = g2.result(); return L ? L.m : NaN; },
-    tol: function (w) { return Math.abs(w) * 0.01; }, onChange: function () { checkAll(); } });
-  var cGB = PL.Check($('gb'), { id: V + '-gb', want: function () { var b = cB.value(); return 2 / (b * b); },
-    tol: function (w) { return Math.max(0.02, Math.abs(w) * 0.003); }, onChange: function () { checkAll(); } });
-  function advOk() { return cD.ok() && cB.ok() && cGB.ok(); }
-  function dFeedback() {
-    if (cB.filled() && !cB.ok()) return fb('fbD', 'f02.fbB');
-    if (cD.filled() && !cD.ok()) return fb('fbD', 'f02.fbD');
-    if (cGB.filled() && !cGB.ok()) return fb('fbD', 'f02.fbGB');
-    if (advOk()) {
-      if (cD.value() < 0) return fb('fbD', 'f02.fbDNeg');
-      return fb('fbD', 'f02.fbDOk', true, { d: ms(cD.value()), e: ms(cD0.value() * 1000), g: gs(cGB.value()) });
-    }
-    fb('fbD', null);
-  }
-
-  /* ---------- Advanced: χ² of the student's line in Graph 1 ---------- */
-  function chiRows(L) {
-    return t1.rows().map(function (r) {
-      var t = times(r), s = PL.stats(t), ut = Math.max(PL.isNum(s.se) ? s.se : 0, RES);
-      var x = r.t2s, u2 = 2 * r.tm * ut, sig = Math.sqrt(UY * UY + Math.pow(L.m * u2, 2)), yl = L.c + L.m * x;
-      return { x: x, y: r.y, yl: yl, sig: sig, term: Math.pow((r.y - yl) / sig, 2) };
-    });
-  }
-  function chiOf(L) { return chiRows(L).reduce(function (a, r) { return a + r.term; }, 0); }
-  var termBox = PL.el('input', 'pl-box'); termBox.setAttribute('aria-label', 'term 1');
-  function shown(r) { return { yl: +PL.fmt(r.yl, 5), sig: +PL.fmt(r.sig, 3) }; }   // the student works from the numbers on screen
-  var cT = PL.Check(termBox, { id: V + '-term1', want: function () {
-      var L = g1.result(); if (!L) return NaN; var r = chiRows(L)[0], s = shown(r); return Math.pow((r.y - s.yl) / s.sig, 2); },
-    tol: function (w) { return Math.max(0.05, Math.abs(w) * 0.05); }, onChange: function () { chiShow(); } });
-  function chiTable() {
-    var L = g1.result(), T = $('chiT'); T.innerHTML = '';
-    if (!L) return;
-    var head = PL.el('tr');
-    ['t² (s²)', 'y (m)', PL.t('f02.cColYl') + ' (m)', 'σ (m)', PL.t('f02.cColTerm')].forEach(function (h) { head.appendChild(PL.el('th', null, h)); });
-    var th = PL.el('thead'); th.appendChild(head); T.appendChild(th);
-    var tb = PL.el('tbody');
-    chiRows(L).forEach(function (r, i) {
-      var tr = PL.el('tr');
-      [PL.fmt(r.x, 4), r.y.toFixed(3), PL.fmt(r.yl, 5), PL.fmt(r.sig, 3)].forEach(function (v) { var td = PL.el('td', 'is-calc'); td.appendChild(PL.el('span', 'ltr', v)); tr.appendChild(td); });
-      var last = PL.el('td');
-      if (i === 0) last.appendChild(termBox); else { last.className = 'is-calc'; last.appendChild(PL.el('span', 'ltr', PL.fmt(r.term, 3))); }
-      tr.appendChild(last); tb.appendChild(tr);
-    });
-    T.appendChild(tb); cT.test(); chiShow();
-  }
-  function chiShow() {
-    var L = g1.result(), f = g1.bestFit(), p = $('fbC');
-    if (!L || !cT.ok()) { p.textContent = PL.t('f02.cWait'); p.className = 'pl-fb'; return; }
-    var c = chiOf(L), n = t1.rows().length, d = n - 2, b = f ? chiOf(f) : NaN;
-    p.textContent = '';
-    p.appendChild(document.createTextNode(PL.t('f02.cSum', { c: PL.iso(PL.fmt(c, 3)), d: PL.iso(String(d)), b: PL.iso(PL.fmt(b, 3)) })));
-    p.appendChild(document.createElement('br'));
-    var good = c <= 2 * Math.max(d, 1), best = !good && c <= b * 1.2 + 0.5;
-    p.appendChild(document.createTextNode(PL.t(good ? 'f02.cGood' : best ? 'f02.cCurve' : 'f02.cBad')));
-    p.className = 'pl-fb ' + (good || best ? 'is-ok' : 'is-wrong');
-  }
-  var askB = PL.Ask($('askB'), { id: V + '-b', items: [{ q: 'f02.qb1' }, { q: 'f02.qb2' }] });
-
   /* ---------- Opening steps in order, circles, report ---------- */
   function checkAll() {
-    [cD0, cSl, cSl2, cG, cU, cPm, cPr, cR, cWd, cUg, cD, cB, cGB, cT].forEach(function (c) { c.test(); });
-    dFeedback0(); q3feedback(); q4feedback(); q5feedback(); q7feedback(); uFeedback(); dFeedback(); showU(); cmpShow(); whyShow();
+    [cSl, cSl2, cG, cU, cPm, cPr, cR, cWd].forEach(function (c) { c.test(); });
+    q3feedback(); q4feedback(); q5feedback(); q7feedback(); showU(); cmpShow(); whyShow();
     var ok = [q1ok(), q2ok(), q3ok(), q4ok(), q5ok(), q6ok(), q7ok(), q8ok()];
     ok.forEach(function (d, i) { PL.Done('q' + (i + 1), d); });
-    var open = derD.done();
-    $('qdb').hidden = !open; $('qdLock').hidden = open;
-    $('dM').textContent = 'δ = 2 × ' + at(Y1).tm.toFixed(4) + ' − ' + at(Y2).tm.toFixed(4) + ' =';
-    $('rawG').textContent = PL.t('f02.rawG', { g: rawText() });
     $('q3b').hidden = !ok[1]; $('q3Lock').hidden = ok[1];
     $('q4b').hidden = !ok[2]; $('q4Lock').hidden = ok[2];
     $('qCount').textContent = PL.t('f02.qCount', { n: PL.iso(String(ok.filter(Boolean).length)) });
     $('redo').hidden = TEACH || !(t1.raw().length || predB.locked());
     $('t1').classList.toggle('is-bare', !t1.raw().length);          // no clear or CSV button before the first reading
-    $('ugBox').hidden = !ok[3]; $('ugLock').hidden = ok[3];
-    if (ok[3]) $('ugM').textContent = 'u(m) = ' + uM().toFixed(4) + ' m/s²';
-    $('dBox').hidden = !dOk(); $('dLock').hidden = dOk();
-    $('cBox').hidden = !ok[3]; $('cLock').hidden = ok[3];
-    if (ok[3]) chiTable();
-    var all = ok.every(Boolean), adv = all && dOk() && advOk();
+    var all = ok.every(Boolean);
     $('report').hidden = !all; $('repLock').hidden = all;
-    $('reportAdv').hidden = !adv; $('repAdvLock').hidden = adv;
   }
   function refresh() {
     g1.update(g1rows());
-    oldTable();
-    g2.update(old.map(function (r) { return { x: Math.sqrt(r.y), y: r.tm }; }));
     checkAll();
   }
 
@@ -444,14 +312,14 @@
   }
   function typed(id) { return PL.tidy($(id).value); }
   var ADD = PL.Report.add, CUT = PL.Report.cut, CUTADD = PL.Report.cutAdd, SO = PL.Report.SO;
-  function report(host, advanced) {
-    PL.Report($(host), {
-      labId: LAB, brand: 'f02.brand', title: 'f02.rTitle', marks: 10, advanced: advanced, make: advanced ? 'lab.rMakeAdv' : null,
+  PL.Report($('report'), {
+      labId: LAB, brand: 'f02.brand', title: 'f02.rTitle', marks: 10,
       practice: function (exportId) { return who.practice(exportId); },
       sections: [
         { title: 'lab.rIntro', items: [
           { label: 'f02.wAim', text: 'f02.goal' }, { label: 'f02.wApp', text: 'f02.rApp' },
-          { head: 'lab.rTheoryH' }, { text: 'f02.rT1' }, { text: 'f02.rT2' }, { text: 'f02.rT3' },
+          { head: 'lab.rTheoryH' }, { text: 'f02.rT1' }, { eqn: 'y = \\tfrac{1}{2}\\, g\\, t^{2}', n: 1 },
+          { text: 'f02.rT2' }, { eqn: 'Y = m X + b', n: 2 }, { text: 'f02.rT2b' }, { eqn: 'g = 2 m', n: 3 }, { text: 'f02.rT3' },
           { label: 'f02.wPred', text: function () { return PL.t(predB.locked() && pred.locked() ? 'lab.rPredLocked' : 'lab.rPredOpen'); } }, { ask: { items: function () { return predB.items().concat(pred.items()); } } }] },
         { title: 'lab.rMethod', items: [{ two: [
           [{ list: function () {
@@ -482,37 +350,17 @@
             return [{ say: 'f02.rLaw' }, { tex: LAW }, { say: 'f02.rSolveY' },
               { tex: 'y = \\tfrac{1}{2} \\times 9.81 \\times (' + well.time().toFixed(2) + ')^2 =', fin: typed('wd') + '\\ \\mathrm{m}' }];
           } }] }] },
-        { title: 'lab.rConclusion', marks: 1, items: [{ ask: conc }] },
-        { title: 'lab.rAdvanced', marks: '+1', advanced: true, items: [
-          { block: 'f02.ugH', items: [{ eq: function () {
-            return ['u(g) = 2\\,u(m) = 2 \\times ' + uM().toFixed(4) + ' = ' + (cUg.ok() ? typed('ugx') : '\\ldots') + MS2];
-          } }] },
-          { block: 'f02.qdH', items: [
-            { text: 'f02.rTd' },
-            { sol: function () {
-              return [{ tex: '\\delta = 2\\,\\bar{t}_{20} - \\bar{t}_{80} = 2 \\times ' + at(Y1).tm.toFixed(4) + ' - ' + at(Y2).tm.toFixed(4) + ' =', fin: typed('d0') + '\\ \\mathrm{s}' }];
-            } }] },
-          { block: 'f02.dH1', items: [
-            { graph: g2, fitLines: false, below: 'f02.fig3' },
-            { eq: function () {
-              return ['m = ' + typed('bb') + '\\ \\mathrm{s/m^{1/2}} \\qquad \\delta = Y_1 - m X_1 = ' + typed('dd') + '\\ \\mathrm{ms}',
-                'g = \\dfrac{2}{m^2} = ' + cGB.value().toFixed(2) + MS2];
-            } }] },
-          { lines: function () { return cT.ok() ? [[PL.t('f02.resChi'), 'χ² = ' + PL.fmt(chiOf(g1.result()), 3) + '  (n − 2 = ' + (t1.rows().length - 2) + ')']] : []; } },
-          { ask: askB }] }
+        { title: 'lab.rConclusion', marks: 1, items: [{ ask: conc }] }
       ]
     });
-  }
-  report('report', false);
-  report('reportAdv', true);
 
   // A new ID means new data: clear the readings and every answer box, open the prediction again
   function startOver() {
     balls.reset(); obs.clear(); predB.unlock();
-    t1.clear(); derD.reset(); pred.unlock(); g1.resetLine(); g2.resetLine();
-    disc.clear(); conc.clear(); askB.clear(); well.reset(); coachY.reset(); coachG.reset();
+    t1.clear(); pred.unlock(); g1.resetLine();
+    disc.clear(); conc.clear(); well.reset(); coachY.reset(); coachG.reset();
     balls.pick(balls.next());
-    [cD0, cSl, cSl2, cG, cU, cPm, cPr, cR, cWd, cUg, cD, cB, cGB, cT].forEach(function (c) { c.clear(); });
+    [cSl, cSl2, cG, cU, cPm, cPr, cR, cWd].forEach(function (c) { c.clear(); });
     checkAll();
   }
   ready = true;
@@ -527,7 +375,6 @@
   if (TEACH) {
     $('teachBar').hidden = false;
     ['start', 'repSec'].forEach(function (id) { $(id).hidden = true; });
-    $('reportAdv').style.display = $('repAdvLock').style.display = 'none';
   }
   document.addEventListener('langchange', function () { needText(); setTimeout(checkAll, 0); });
 })();
