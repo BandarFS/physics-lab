@@ -25,7 +25,7 @@
 
   /* ---------- 1. the moving light ---------- */
   var els = [], lx = innerWidth * 0.3, ly = -120, tx = lx, ty = ly, lastPtr = -1e9, busy = false, prev = 0;
-  var CATCH = 37;   // ms: how quickly the light catches the mouse (smaller = faster), the same on every screen
+  var CATCH = 200 / 3;   // ms: the light covers 95% of the way to the mouse in 0.2 s (Bandar's choice), the same on every screen
   function target(now) {
     if (now - lastPtr < 1600 || (hover && lastPtr > 0)) return;
     var s = (window.scrollY || 0) / 700;   // while scrolling, the light glides across the page
