@@ -170,7 +170,7 @@
     'ft.aria': 'طاولة القوى من الأعلى: قرص مدرّج، وخيوط تشدّ حلقة في المنتصف',
 
     // the report
-    'v03.brand': 'مختبر الفيزياء · فيزياء 101', 'v03.rTitle': 'التجربة 03: المتجهات وطاولة القوى', 'v03.rSub': 'التطبيق: مصباح معلّق بحبلين',
+    'v03.brand': 'فيزياء 101 · تقرير معمل', 'v03.rTitle': 'التجربة 03: المتجهات وطاولة القوى', 
     'v03.wAim': 'الهدف:', 'v03.wApp': 'التطبيق:', 'v03.wPred': 'التوقّع:',
     'v03.goal': 'قياس محصّلة قوتين على طاولة القوى، وحسابها بالمركّبات (components)، والتحقق من أن محصّلة القوى المتزنة صفر في حدود عدم اليقين.',
     'v03.rApp': 'نستعمل شرط الاتزان لنحسب الشدّ في حبلين يحملان مصباحًا.',
@@ -354,7 +354,7 @@
     'ft.on': 'The ring is in the centre: the forces are balanced.', 'ft.offc': 'The ring is not in the centre.',
     'ft.aria': 'The force table from above: a disc with a degree scale, and strings pulling a ring in the middle',
 
-    'v03.brand': 'Physics Lab · Physics 101', 'v03.rTitle': 'Lab 03: Vectors and the force table', 'v03.rSub': 'Application: a lamp on two ropes',
+    'v03.brand': 'Physics 101 · Lab report', 'v03.rTitle': 'Lab 03: Vectors and the force table', 
     'v03.wAim': 'Aim:', 'v03.wApp': 'Application:', 'v03.wPred': 'Prediction:',
     'v03.goal': 'Measure the resultant of two forces on a force table, calculate it from components, and check that balanced forces have a zero resultant within the uncertainty.',
     'v03.rApp': 'We use the condition of equilibrium to find the tension in two ropes that hold a lamp.',

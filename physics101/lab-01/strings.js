@@ -167,9 +167,9 @@
 
     'm01.repH': 'التقرير',
     'm01.repLock': 'يُفتح التقرير بعد أن تكتمل الدوائر السبع.',
-    'm01.brand': 'مختبر الفيزياء · فيزياء 101',
+    'm01.brand': 'فيزياء 101 · تقرير معمل',
     'm01.wAim': 'الهدف:', 'm01.wPred': 'التخمين قبل القياس:',
-    'm01.rTitle': 'التجربة 01: القياس وعدم اليقين', 'm01.rSub': 'التطبيق: هل هذا ذهب؟', 'm01.wApp': 'التطبيق:',
+    'm01.rTitle': 'التجربة 01: القياس وعدم اليقين', 'm01.wApp': 'التطبيق:',
     'm01.rAim': 'تعلّم القياس بالورنية والميكرومتر، وكتابة كل نتيجة بوحدتها وعدم اليقين فيها.',
     'm01.rApp': 'نستعمل هذه القياسات لحساب كثافة قطعة ذهبية اللون، ثم نحكم: هل هي ذهب؟',
     'm01.rT1': 'لا توجد أداة تعطي قيمة تامّة، لذلك نكتب كل قياس \\( x \\pm u \\)، حيث \\( u \\) عدم اليقين (uncertainty)، ونأخذه للقراءة الواحدة أصغر تدريج في الأداة. وإذا لم تقرأ الأداة صفرًا وهي مغلقة، طرحنا خطأ الصفر (zero error) من كل قراءة، لأنه خطأ منهجي لا يزيله التكرار:',
@@ -351,9 +351,9 @@
 
     'm01.repH': 'Report',
     'm01.repLock': 'The report opens once all seven circles are green.',
-    'm01.brand': 'Physics Lab · Physics 101',
+    'm01.brand': 'Physics 101 · Lab report',
     'm01.wAim': 'Aim:', 'm01.wPred': 'Guess before measuring:',
-    'm01.rTitle': 'Lab 01: Measurement and uncertainty', 'm01.rSub': 'Application: is this gold?', 'm01.wApp': 'Application:',
+    'm01.rTitle': 'Lab 01: Measurement and uncertainty', 'm01.wApp': 'Application:',
     'm01.rAim': 'Learn to measure with the vernier caliper and the micrometer, and to write every result with its unit and its uncertainty.',
     'm01.rApp': 'Use these measurements to work out the density of a gold-coloured piece, then decide: is it gold?',
     'm01.rT1': 'No instrument gives an exact value, so we write every measurement as \\( x \\pm u \\), where \\( u \\) is the uncertainty, which for a single reading is the least count of the instrument. If the closed instrument does not read zero, we subtract the zero error from every reading, because it is a systematic error that repeating does not remove:',
