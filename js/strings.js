@@ -100,7 +100,7 @@ window.STRINGS = {
     'about.privH': 'خصوصيتك',
     'about.priv1': 'لا حسابات، ولا نجمع أي بيانات. كل شيء يبقى على جهازك، حتى تقريرك. ويمكنك تثبيت الموقع واستعماله دون إنترنت.',
     'about.aiH': 'كيف بُني',
-    'about.aiP': 'صممت الموقع وراجعته بنفسي. ورجعت في الفيزياء النووية إلى محاضرات جامعة الملك سعود المرئية، وإلى تقاريري في المعمل أيام دراستي (⁦2016–2017⁩). واستعنت بالذكاء الاصطناعي في البرمجة وصياغة النصوص.',
+    'about.aiP': 'أنشأت الموقع وراجعته بنفسي. ورجعت في الفيزياء النووية إلى محاضرات جامعة الملك سعود المرئية، وإلى تقاريري في المعمل أيام دراستي (⁦2016–2017⁩). واستعنت بالذكاء الاصطناعي في البرمجة وصياغة النصوص.',
     'about.back': 'العودة إلى الرئيسية'
   },
 
@@ -197,7 +197,7 @@ window.STRINGS = {
     'about.privH': 'Your privacy',
     'about.priv1': 'No accounts, and we collect no data. Everything stays on your device, even your report. You can install the site and use it offline.',
     'about.aiH': 'How it was built',
-    'about.aiP': 'I designed the site and reviewed it myself. For nuclear physics I went back to King Saud University’s video lectures and to my own lab reports from my student days (2016–2017). I used AI for the programming and for wording the text.',
+    'about.aiP': 'I created the site and reviewed it myself. For nuclear physics I went back to King Saud University’s video lectures and to my own lab reports from my student days (2016–2017). I used AI for the programming and for wording the text.',
     'about.back': 'Back to home'
   }
 };
