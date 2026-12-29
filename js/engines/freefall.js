@@ -217,6 +217,7 @@
       W = Math.max(280, b.width); H = W < 560 ? 270 : 340;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       cv.style.width = W + 'px'; cv.style.height = H + 'px';
+      if (W >= 900) { H = 340; cv.height = Math.round(H * 1.3 * dpr); cv.style.height = H * 1.3 + 'px'; W /= 1.3; dpr *= 1.3; }   // a wide place: the same drawing, 1.3 times larger
       draw();
     }
     function col(n, f) { return PL.cssVar(n, f); }
@@ -252,8 +253,8 @@
       // metre scale on the rod (cm)
       ctx.strokeStyle = mut; ctx.fillStyle = mut; ctx.lineWidth = 1; ctx.font = '11px ' + font;
       ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-      for (var c = 0; c <= Math.round(ymax * 100); c += 5) {
-        var yy = Math.round(pad - c / 100 * k) + 0.5, l = c % 10 === 0 ? 9 : 5;
+      for (var c = 0; c <= Math.round(ymax * 100); c += 5) {                                         // zero = the top of the pad, where y starts
+        var yy = Math.round(pad - 6 - c / 100 * k) + 0.5, l = c % 10 === 0 ? 9 : 5;
         ctx.beginPath(); ctx.moveTo(rod + 11, yy); ctx.lineTo(rod + 11 + l, yy); ctx.stroke();
         if (c % 20 === 0) ctx.fillText(String(c), rod - 6, yy);
       }

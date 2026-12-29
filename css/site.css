@@ -1027,12 +1027,10 @@ select.pl-box { width: auto; padding: 0 10px; cursor: pointer; }
 .lab-classic .cnt.ff .cnt-actions .btn { flex: 1; max-width: 320px; white-space: nowrap; }
 .lab-classic .cnt.ff .cnt-sound { position: absolute; top: 8px; right: 8px; margin: 0; min-height: 36px; padding: 0 12px; font-size: 13px; background: var(--c-bg); color: var(--c-muted); border-color: var(--c-line-strong); }
 
-/* laptop and tablet on its side: measuring in two columns, the apparatus beside its table;
-   the questions after it (.lab-low) use one wider column, so the graph is large */
+/* laptop and tablet on its side: the apparatus large, across the page; the questions under it in one column */
 @media (min-width: 1000px) {
-  .lab-classic { max-width: 1240px; }
-  #toFall { display: none; }
-  .lab-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 36px; align-items: start; }
+  .lab-classic { max-width: 1000px; }
+  .lab-cols > section + section { max-width: 820px; margin: 18px auto 0; }
 }
 /* the student ID in one row, so the apparatus comes up on the same screen */
 @media (min-width: 760px) {
@@ -1042,7 +1040,6 @@ select.pl-box { width: auto; padding: 0 10px; cursor: pointer; }
   .lab-classic #start .pl-field { width: 230px; flex: none; }
   .lab-classic #start .pl-hint { flex: 1 1 100%; margin: 0; }
 }
-@media (min-width: 1000px) and (min-height: 640px) { .lab-bench { position: sticky; top: 84px; } }
 @media (max-width: 480px), (min-width: 1000px) {
   .lab-classic .cnt.ff .cnt-label { display: none; }
   .lab-classic .cnt.ff .cnt-controls { padding: 10px 10px 4px; gap: 8px; align-items: center; }

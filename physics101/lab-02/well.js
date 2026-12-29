@@ -14,47 +14,21 @@
   var PL = window.PL;
   var TOP = 26, WATER = 232;            // drawing: where the stone starts and where the water is
 
-  var audio = null;
-  function wake() { try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); if (audio.resume) audio.resume(); } catch (e) { /* no sound: fine */ } }
-  // A stone meets water: a short slap, then the "bloop" of the air it pulls under. A trapped bubble rings
-  // like a small bell (Minnaert: f is about 3.3 / radius in m) and its note RISES as it closes; a note that
-  // falls sounds like a drum. Then a few small drops, and the echo of the brick shaft. Returns the samples.
-  function water(sr) {
-    var len = Math.floor(sr * 1.5), d = new Float32Array(len), i, low = 0, soft = 0, peak = 0;
-    function bubble(at, f, rise, tau, amp) {
-      var a = Math.floor(at * sr), n = Math.min(len - a, Math.floor(tau * 7 * sr)), ph = 0;
-      for (var k = 0; k < n; k++) {
-        var t = k / sr;
-        ph += 2 * Math.PI * f * (1 + rise * Math.min(1, t / (tau * 3))) / sr;
-        d[a + k] += amp * Math.min(1, t / .002) * Math.exp(-t / tau) * Math.sin(ph);
-      }
-    }
-    for (i = 0; i < len; i++) {                                        // slap and spray: noise without its low part
-      var t = i / sr, w = Math.random() * 2 - 1;
-      low += .12 * (w - low); soft += .3 * (w - low - soft);
-      d[i] = soft * (1.5 * Math.exp(-t / .012) + .45 * Math.min(1, t / .04) * Math.exp(-t / .11));
-    }
-    bubble(.045, 330, .9, .06, .9);                                    // the large bubble, about 1 cm
-    bubble(.17, 520, .7, .04, .4);
-    for (i = 0; i < 16; i++) {                                         // small drops, fewer and fewer
-      var u = Math.random();
-      bubble(.12 + .75 * u * u, 800 + 1700 * Math.random(), .4, .008 + .016 * Math.random(), .05 + .13 * Math.random());
-    }
-    [[.029, .42], [.041, .36], [.053, .3]].forEach(function (e) {      // the shaft: echoes that get duller
-      var n = Math.floor(e[0] * sr), out = new Float32Array(len), lp = 0;
-      for (var k = n; k < len; k++) { lp += .35 * (d[k - n] + out[k - n] - lp); out[k] = e[1] * lp; }
-      for (k = 0; k < len; k++) d[k] += .5 * out[k];
-    });
-    for (i = 0; i < len; i++) peak = Math.max(peak, Math.abs(d[i]));
-    for (i = 0; i < len; i++) d[i] *= .6 / peak * Math.min(1, (len - i) / (.1 * sr));
-    return d;
+  // The splash is a real recording (splash.js), decoded when the stone is let go
+  var audio = null, sample = null;
+  function wake() {
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.resume) audio.resume();
+      if (sample || !PL.SPLASH) return;
+      var raw = atob(PL.SPLASH), b = new Uint8Array(raw.length);
+      for (var i = 0; i < raw.length; i++) b[i] = raw.charCodeAt(i);
+      audio.decodeAudioData(b.buffer, function (buf) { sample = buf; }, function () { /* no sound: fine */ });
+    } catch (e) { /* no sound: fine */ }
   }
   function splash() {
-    if (!audio) return;
-    try {
-      var d = water(audio.sampleRate), buf = audio.createBuffer(1, d.length, audio.sampleRate), s = audio.createBufferSource();
-      buf.getChannelData(0).set(d); s.buffer = buf; s.connect(audio.destination); s.start();
-    } catch (e) { /* no sound: fine */ }
+    if (!audio || !sample) return;
+    try { var s = audio.createBufferSource(); s.buffer = sample; s.connect(audio.destination); s.start(); } catch (e) { /* no sound: fine */ }
   }
 
   PL.Well = function (host, o) {
