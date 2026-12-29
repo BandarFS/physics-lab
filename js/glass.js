@@ -16,7 +16,7 @@
   var root = document.documentElement;
   var PICK = '.topbar nav, .lang-btn, .theme-pick, .btn-primary, .btn-ghost, .card, .nuc-item';
   // how deep the bending reaches from the edge, in px (Chrome/Edge only)
-  var LENS = [['.topbar nav', 16], ['.card', 22], ['.btn-primary', 14], ['.btn-ghost', 14]];
+  var LENS = [['.topbar nav', 16], ['.btn-primary', 14], ['.btn-ghost', 14]];
   var ua = navigator.userAgent;
   var blink = /Chrome\/|Edg\//.test(ua) && !/CriOS|EdgiOS|FxiOS|Firefox/.test(ua) && 'ResizeObserver' in window;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;

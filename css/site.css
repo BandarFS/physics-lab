@@ -866,7 +866,7 @@ select.pl-box { width: auto; padding: 0 10px; cursor: pointer; }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   /* the soft light behind every page: two layers that drift slowly (no squares, D51) */
   :root[data-glass="glass"] body::before, :root[data-glass="glass"] body::after {
-    content: ""; position: fixed; z-index: -1; pointer-events: none; width: 70vmax; height: 70vmax; border-radius: 50%;
+    content: ""; position: fixed; z-index: -1; pointer-events: none; width: 70vmax; height: 70vmax; /* no border-radius: it cut one glow with a hard edge */
   }
   :root[data-glass="glass"] body::before {
     top: -28vmax; inset-inline-end: -20vmax;
@@ -901,7 +901,9 @@ select.pl-box { width: auto; padding: 0 10px; cursor: pointer; }
     background: var(--gl-tint);
     box-shadow: var(--gl-shadow), inset 0 1px 0 var(--gl-in), inset 0 0 0 1px var(--gl-hair);
   }
-  :root[data-glass="glass"] :where(.topbar nav, .lang-btn, .theme-pick, .btn-primary, .btn-ghost, .card) {
+  /* live blur only on small pieces. Not on .card: a card is large, and the browser would blur everything behind it
+     again in every frame while the light moves. Behind a card there is only soft light, so the blur showed nothing. */
+  :root[data-glass="glass"] :where(.topbar nav, .lang-btn, .theme-pick, .btn-primary, .btn-ghost) {
     -webkit-backdrop-filter: blur(16px) saturate(180%); backdrop-filter: blur(16px) saturate(180%);
   }
   :root[data-glass="glass"] :where(.topbar nav, .lang-btn, .theme-pick, .nuc-item, .pl-q) { background: var(--gl-tint-text); }
