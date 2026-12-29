@@ -85,10 +85,11 @@ window.STRINGS = {
     'about.freeP': 'هذا الموقع مبادرة شخصية لخدمة المجتمع، مجاني للطلاب وأعضاء هيئة التدريس ولكل من يحب الفيزياء.',
     'about.rights': '© ⁦2026⁩ بندر بن فهد الصالح. جميع الحقوق محفوظة. يُسمح باستعمال الموقع في التعلّم والتدريس، ولا يُسمح بنسخه أو إعادة نشره أو بيعه دون إذن.',
     'about.whoH': 'من أنا',
-    'about.whoP': 'أنا <strong>بندر بن فهد بن صالح الصالح</strong>. درست البكالوريوس في الفيزياء في جامعة الملك سعود، وحصل مشروع تخرجي على جائزة أفضل بحث في القسم. بعدها درست الماجستير في الفيزياء النووية والبيئية في جامعة جلاسكو في بريطانيا. مهتم بالفيزياء النووية والمفاعلات، وقياس الإشعاع والوقاية منه، والنشاط الإشعاعي في البيئة، والمحاكاة الحاسوبية.',
+    'about.whoP': 'أنا <strong>بندر بن فهد بن صالح الصالح</strong>. حصلت على البكالوريوس في الفيزياء من جامعة الملك سعود، ونال مشروع تخرجي جائزة أفضل بحث في القسم. ثم حصلت على الماجستير في الفيزياء النووية والبيئية من جامعة جلاسكو في بريطانيا. وكانت الفيزياء النووية وتحليل البيانات من أقوى موادي. مهتم بالفيزياء النووية والمفاعلات، وقياس الإشعاع والوقاية منه، والنشاط الإشعاعي في البيئة، والمحاكاة الحاسوبية.',
     'about.whyH': 'لماذا هذا الموقع',
     'about.whyP1': 'كانت لدي خطة لتسهيل تعليم الفيزياء النووية، وكنت أنوي تقديمها ملفات ⁦PDF⁩ وشرائح عرض. ثم رأيت موقعًا للفيزياء العامة صنعه أحد طلابي، <strong>عمر التميمي</strong>، فسألت نفسي: لماذا لا أجعلها موقعًا تفاعليًا؟ شكرًا يا عمر على هذا الإلهام.',
     'about.whyP2': 'ثم توسّعت الفكرة: معمل للفيزياء العامة، وكورس عن الكمبيوتر، وأطمح أن أضيف لاحقًا المفاعلات النووية والطاقة.',
+    'about.whyP3': 'بعض المعامل تنقصها الأجهزة، وفي بعض الدول قد لا توجد أصلًا. وقد يود الطالب أن يجرّب بنفسه أو يعيد التجربة. هذا الموقع يتيح له ذلك مجانًا، أينما كان.',
     'about.startH': 'البداية وسرّ الرقم 73',
     'about.startP': 'انطلق المشروع يوم 7 ديسمبر 2026 الساعة 3 فجرًا، ونُشر الموقع أول مرة بعد نحو 7 ساعات. ومن 7 و3 جاء <strong>73</strong>:',
     'about.start1': '73 عدد أولي، ومعكوسه 37 عدد أولي أيضًا.',
@@ -100,7 +101,7 @@ window.STRINGS = {
     'about.privH': 'خصوصيتك',
     'about.priv1': 'لا حسابات، ولا نجمع أي بيانات. كل شيء يبقى على جهازك، حتى تقريرك. ويمكنك تثبيت الموقع واستعماله دون إنترنت.',
     'about.aiH': 'كيف بُني',
-    'about.aiP': 'أنشأت الموقع وراجعته بنفسي. ورجعت في الفيزياء النووية إلى محاضرات جامعة الملك سعود المرئية، وإلى تقاريري في المعمل أيام دراستي (⁦2016–2017⁩). واستعنت بالذكاء الاصطناعي في البرمجة وصياغة النصوص.',
+    'about.aiP': 'أنشأت الموقع وراجعت الفيزياء فيه بنفسي. ورجعت في الفيزياء النووية إلى تقاريري القديمة أيام دراستي في جامعة الملك سعود وفي بريطانيا، وإلى محاضرات جامعية وكتب ومراجع علمية. واستعنت بالذكاء الاصطناعي في البرمجة وصياغة النصوص.',
     'about.back': 'العودة إلى الرئيسية'
   },
 
@@ -182,10 +183,11 @@ window.STRINGS = {
     'about.freeP': 'This site is a personal community-service initiative, free for students, teaching staff and anyone who loves physics.',
     'about.rights': '© 2026 Bandar Fahad Alsaleh. All rights reserved. You may use the site for learning and teaching. Copying, republishing or selling it needs permission.',
     'about.whoH': 'Who I am',
-    'about.whoP': 'I am <strong>Bandar Fahad S. Alsaleh</strong>. I studied physics for my BSc at King Saud University, where my graduation project won the department’s Best Research Award. I then did an MSc in Nuclear and Environmental Physics at the University of Glasgow in the UK. I am interested in nuclear physics and reactors, radiation measurement and protection, environmental radioactivity, and computer simulation.',
+    'about.whoP': 'I am <strong>Bandar Fahad S. Alsaleh</strong>. I earned my BSc in Physics from King Saud University, where my graduation project won the department’s Best Research Award. I then earned an MSc in Nuclear and Environmental Physics from the University of Glasgow in the UK. Nuclear physics and data analysis were among my strongest subjects. I am interested in nuclear physics and reactors, radiation measurement and protection, environmental radioactivity, and computer simulation.',
     'about.whyH': 'Why this site',
     'about.whyP1': 'I had a plan to make nuclear physics easier to teach, and I meant to deliver it as PDFs and slides. Then I saw a general physics website made by one of my students, <strong>Omar Al-Tamimi</strong>, and asked myself: why not make it an interactive site? Thank you, Omar, for the inspiration.',
     'about.whyP2': 'Then the idea grew: a general physics lab, a course about the computer, and later, I hope, nuclear reactors and energy.',
+    'about.whyP3': 'Some labs lack equipment, and in some countries there may be no lab at all. A student may also want to try things alone or repeat an experiment. This site lets them do that for free, wherever they are.',
     'about.startH': 'The start, and why 73',
     'about.startP': 'The project started on 7 December 2026 at 3 a.m., and the site was first published about 7 hours later. The 7 and the 3 give <strong>73</strong>:',
     'about.start1': '73 is prime, and its mirror, 37, is prime too.',
@@ -197,7 +199,7 @@ window.STRINGS = {
     'about.privH': 'Your privacy',
     'about.priv1': 'No accounts, and we collect no data. Everything stays on your device, even your report. You can install the site and use it offline.',
     'about.aiH': 'How it was built',
-    'about.aiP': 'I created the site and reviewed it myself. For nuclear physics I went back to King Saud University’s video lectures and to my own lab reports from my student days (2016–2017). I used AI for the programming and for wording the text.',
+    'about.aiP': 'I created the site and reviewed its physics myself. For nuclear physics I went back to my old reports from my studies at King Saud University and in the UK, and to university lectures, books and scientific references. I used AI for the programming and for wording the text.',
     'about.back': 'Back to home'
   }
 };
