@@ -154,11 +154,11 @@
 
     // closing: test yourself, what did we learn (D72)
     'f02.quizH': 'اختبر نفسك',
-    'f02.k1': 'على القمر ⁦g ≈ 1.6 m/s²⁩ ولا يوجد هواء. أفلت رائد فضاء مطرقة وريشة معًا من الارتفاع نفسه. ماذا يحدث؟',
-    'f02.k1a': 'تصل المطرقة أولًا، لأنها أثقل',
-    'f02.k1b': 'تصلان معًا، وفي زمن أطول من زمن المطرقة على الأرض',
-    'f02.k1c': 'تبقيان معلّقتين، لأنه لا يوجد هواء',
-    'f02.k1e': 'لا هواء يؤخّر الريشة، فتتسارعان معًا بالمقدار نفسه. و g هناك أصغر، فالزمن أطول. وقد جرّبها رائد فضاء على القمر عام 1971.',
+    'f02.k1': 'سقط حجر من سطح بيت في ⁦1.0 s⁩. ربطنا به حجرًا مثله تمامًا، فصارت الكتلة ضعفين، وأسقطناهما من السطح نفسه. كم يصير الزمن؟',
+    'f02.k1a': '⁦0.5 s⁩، لأن الكتلة تضاعفت',
+    'f02.k1b': '⁦1.0 s⁩، كما كان',
+    'f02.k1c': '⁦0.7 s⁩، لأن الوزن أكبر',
+    'f02.k1e': 'تضاعف الوزن وتضاعفت الكتلة التي يسرّعها، فبقي التسارع g. وكل حجر يسقط بجانب الآخر، فلا يشدّه ولا يؤخّره.',
     'f02.k2': 'بدّل طالب المحورين: t² على الرأسي و y على الأفقي، فكان ميل خطه ⁦0.204 s²/m⁩. كيف يجد g؟',
     'f02.k2a': '⁦g = 0.204 ÷ 2⁩',
     'f02.k2b': '⁦g = 2 × 0.204⁩',
@@ -393,11 +393,11 @@
 
     // closing: test yourself, what did we learn (D72)
     'f02.quizH': 'Test yourself',
-    'f02.k1': 'On the Moon g ≈ 1.6 m/s² and there is no air. An astronaut lets go of a hammer and a feather together from the same height. What happens?',
-    'f02.k1a': 'The hammer lands first, because it is heavier',
-    'f02.k1b': 'They land together, and take longer than the hammer would on Earth',
-    'f02.k1c': 'They stay where they are, because there is no air',
-    'f02.k1e': 'No air holds the feather back, so both accelerate by the same amount. There g is smaller, so the time is longer. An astronaut tried it on the Moon in 1971.',
+    'f02.k1': 'A stone falls from the roof of a house in 1.0 s. We tie an identical stone to it, so the mass is doubled, and drop them from the same roof. What is the time now?',
+    'f02.k1a': '0.5 s, because the mass is doubled',
+    'f02.k1b': '1.0 s, as before',
+    'f02.k1c': '0.7 s, because the weight is larger',
+    'f02.k1e': 'The weight is doubled, and so is the mass it has to accelerate, so the acceleration is still g. Each stone falls beside the other, and neither pulls the other down or holds it back.',
     'f02.k2': 'A student swaps the axes: t² is vertical and y is horizontal. The slope of the line is 0.204 s²/m. How do we find g?',
     'f02.k2a': 'g = 0.204 ÷ 2',
     'f02.k2b': 'g = 2 × 0.204',
