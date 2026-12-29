@@ -24,7 +24,8 @@
   function on() { return root.getAttribute('data-glass') === 'glass'; }
 
   /* ---------- 1. the moving light ---------- */
-  var els = [], lx = innerWidth * 0.3, ly = -120, tx = lx, ty = ly, lastPtr = -1e9, busy = false;
+  var els = [], lx = innerWidth * 0.3, ly = -120, tx = lx, ty = ly, lastPtr = -1e9, busy = false, prev = 0;
+  var CATCH = 37;   // ms: how quickly the light catches the mouse (smaller = faster), the same on every screen
   function target(now) {
     if (now - lastPtr < 1600 || (hover && lastPtr > 0)) return;
     var s = (window.scrollY || 0) / 700;   // while scrolling, the light glides across the page
@@ -42,12 +43,13 @@
   }
   function frame(now) {
     target(now);
-    var k = reduce ? 1 : 0.14, nx = lx + (tx - lx) * k, ny = ly + (ty - ly) * k;
+    var dt = prev ? Math.min(now - prev, 100) : 16.7; prev = now;   // time since the last frame
+    var k = reduce ? 1 : 1 - Math.exp(-dt / CATCH), nx = lx + (tx - lx) * k, ny = ly + (ty - ly) * k;
     var moving = Math.abs(nx - lx) > 0.3 || Math.abs(ny - ly) > 0.3;
     lx = nx; ly = ny; shade();
     if (moving) requestAnimationFrame(frame); else busy = false;
   }
-  function wake() { if (!busy && on()) { busy = true; requestAnimationFrame(frame); } }
+  function wake() { if (!busy && on()) { busy = true; prev = 0; requestAnimationFrame(frame); } }
   function pointer(x, y) { tx = x; ty = y; lastPtr = performance.now(); wake(); }
   addEventListener('pointermove', function (e) { pointer(e.clientX, e.clientY); }, { passive: true });
   addEventListener('touchmove', function (e) { var t = e.touches[0]; if (t) pointer(t.clientX, t.clientY); }, { passive: true });
