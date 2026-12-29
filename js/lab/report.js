@@ -62,7 +62,7 @@
    lines: fn returns [[label, value], …] (label already in words; null label = a sentence).
    practice(exportId) receives the ID typed at export, to compare with the start (D15).
    Answers to the conclusion questions are kept in this browser only.
-   Name and university ID are never saved: they are typed at export time.
+   Name, section and ID are never saved: PL.who keeps them in memory.
    Two reports of one lab (without / with the advanced part) share them.
    o.code: true prints the check code of D15. Hidden until the checker page exists (D46, D60).
    ============================================================ */
@@ -73,18 +73,17 @@
   var INK = '#173a94', RED = '#c8232c';      // same as --ink and --op in css/site.css, part 13
   // Safari (and every browser on iPhone and iPad) adds its own paper margins
   var WEBKIT = /AppleWebKit/.test(navigator.userAgent) && !/Chrome\/|Chromium\//.test(navigator.userAgent);
-  var WHO = {};      // name, section and ID typed on this page, by lab: in memory only
 
   PL.Report = function (host, o) {
     var KEY = 'physicslab.report.' + o.labId;
     var ans = {};
     try { ans = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
-    var who = WHO[o.labId] = WHO[o.labId] || { name: '', sec: '', id: '' };
+    var who = PL.who(o.labId);     // typed at the start of the lab (or here, if left empty there)
     function save() { try { localStorage.setItem(KEY, JSON.stringify(ans)); } catch (e) {} }
 
     host.innerHTML = '';
     host.classList.add('pl-report-form');
-    var warnNow = function () {};
+    var warnNow = function () {}, whoNow = function () {};
 
     function render() {
       host.innerHTML = '';
@@ -101,14 +100,20 @@
         });
       }
       host.appendChild(PL.el('h3', 'pl-h3', PL.t('lab.rWho')));
-      var row = PL.el('div', 'pl-fields');
-      var nameF = input(PL.t('lab.rName'), who.name, function (v) { who.name = v; }, false);
-      var secF = input(PL.t('lab.rSec'), who.sec, function (v) { who.sec = v; }, true);
-      var idF = input(PL.t('lab.rId'), who.id, function (v) { who.id = v; }, true);
-      row.appendChild(nameF); row.appendChild(secF); row.appendChild(idF);
-      host.appendChild(row);
-      [nameF, idF].forEach(function (f, i) { f.querySelector('input').setAttribute('data-who', o.labId + (i ? '-id' : '-name')); });
-      host.appendChild(PL.el('p', 'pl-hint', PL.t('lab.rPrivacy')));
+      // Already typed at the start of the lab: one line. Still missing: the fields, here.
+      var sum = PL.el('p', 'pl-who-line'), row = PL.el('div', 'pl-fields'), note = PL.el('p', 'pl-hint', PL.t('lab.rPrivacy'));
+      var nameF = PL.whoInput(o.labId, 'name'), idF = PL.whoInput(o.labId, 'id');
+      row.appendChild(nameF); row.appendChild(PL.whoInput(o.labId, 'sec')); row.appendChild(idF);
+      host.appendChild(sum); host.appendChild(row); host.appendChild(note);
+      whoNow = function () {
+        var full = !!(who.name.trim() && who.id.trim());
+        sum.textContent = [[PL.t('lab.rName'), who.name], [PL.t('lab.rSec'), who.sec], [PL.t('lab.rId'), who.id]]
+          .filter(function (x) { return x[1].trim(); })
+          .map(function (x) { return x[0] + ': \u2068' + x[1].trim() + '\u2069'; }).join(' · ');
+        if (row.contains(document.activeElement)) return;   // never hide a field while the student types in it
+        sum.hidden = !full; row.hidden = note.hidden = full;
+      };
+      whoNow();
       if (o.practice) {                                    // say it BEFORE the report is made, not on it
         var warn = PL.el('p', 'pl-redo-note'); warn.setAttribute('role', 'status'); host.appendChild(warn);
         warnNow = function () {
@@ -133,18 +138,6 @@
       host.appendChild(act); host.appendChild(msg);
       host.appendChild(PL.el('p', 'pl-hint', PL.t('lab.rHow')));
     }
-    function input(label, value, onInput, ltr) {
-      var w = PL.el('label', 'pl-field');
-      w.appendChild(PL.el('span', null, label));
-      var i = PL.el('input'); i.type = 'text'; i.value = value; i.autocomplete = 'off';
-      if (ltr) i.dir = 'ltr';
-      i.addEventListener('input', function () {
-        onInput(i.value); document.dispatchEvent(new CustomEvent('pl-who'));
-        document.querySelectorAll('[data-who="' + i.getAttribute('data-who') + '"]').forEach(function (x) { if (x !== i) x.value = i.value; });
-      });
-      w.appendChild(i); return w;
-    }
-
     /* ---------- build the printable page ---------- */
     function make() {
       var old = document.getElementById('pl-print');
@@ -482,7 +475,7 @@
     function pad(x) { return x < 10 ? '0' + x : '' + x; }
 
     document.addEventListener('langchange', render);
-    ['pl-who', 'pl-identity'].forEach(function (e) { document.addEventListener(e, function () { warnNow(); }); });
+    ['pl-who', 'pl-identity'].forEach(function (e) { document.addEventListener(e, function () { warnNow(); whoNow(); }); });
     render();
     return { make: make };
   };
