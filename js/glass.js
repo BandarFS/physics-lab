@@ -15,8 +15,9 @@
   'use strict';
   var root = document.documentElement;
   var PICK = '.topbar nav, .lang-btn, .theme-pick, .btn-primary, .btn-ghost, .card, .nuc-item';
+  var BIG = '.topbar nav, .card, .nuc-item';
   // how deep the bending reaches from the edge, in px (Chrome/Edge only)
-  var LENS = [['.topbar nav', 16], ['.btn-primary', 14], ['.btn-ghost', 14]];
+  var LENS = [['.topbar nav', 16], ['.card', 22], ['.btn-primary', 14], ['.btn-ghost', 14]];
   var ua = navigator.userAgent;
   var blink = /Chrome\/|Edg\//.test(ua) && !/CriOS|EdgiOS|FxiOS|Firefox/.test(ua) && 'ResizeObserver' in window;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -31,14 +32,45 @@
     var s = (window.scrollY || 0) / 700;   // while scrolling, the light glides across the page
     tx = innerWidth * (0.5 + 0.42 * Math.sin(s)); ty = -160 + 60 * Math.cos(s * 1.3);
   }
+  // Large pieces (cards, rows, the top bar) carry their light on two thin layers of their own, moved only with
+  // "transform". So the graphics chip slides a finished picture, and the browser does not paint the card again.
+  function layers(el) {
+    var g = el._glass;
+    if (g && g.rim.parentNode === el) return g;
+    if (!g) {
+      g = el._glass = {};
+      ['rim', 'light'].forEach(function (k) {
+        var box = document.createElement('span');
+        box.className = 'gl-' + k; box.setAttribute('aria-hidden', 'true'); box.appendChild(document.createElement('i'));
+        g[k] = box;
+      });
+    }
+    el.appendChild(g.rim); el.appendChild(g.light); el.classList.add('gl-live');
+    return g;
+  }
   function shade() {
-    for (var i = 0; i < els.length; i++) {
-      var el = els[i], r = el.getBoundingClientRect();
+    var list = [], i;
+    for (i = 0; i < els.length; i++) {       // first read every position, then write (faster than mixing them)
+      var r = els[i].getBoundingClientRect();
       if (r.bottom < -50 || r.top > innerHeight + 50 || !r.width) continue;
-      var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-      el.style.setProperty('--hx', ((lx - r.left) / r.width * 100).toFixed(1) + '%');
-      el.style.setProperty('--hy', Math.max(-40, Math.min(140, (ly - r.top) / r.height * 100)).toFixed(1) + '%');
-      el.style.setProperty('--la', (Math.atan2(cx - lx, -(cy - ly)) * 180 / Math.PI).toFixed(0) + 'deg');
+      list.push([els[i], r]);
+    }
+    for (i = 0; i < list.length; i++) {
+      var el = list[i][0], b = list[i][1], w = b.width, h = b.height;
+      var a = Math.atan2(b.left + w / 2 - lx, -(b.top + h / 2 - ly));   // direction of the light
+      var y = Math.max(-0.4 * h, Math.min(1.4 * h, ly - b.top));
+      if (el.matches(BIG)) {
+        var g = layers(el), side = Math.ceil(Math.hypot(w, h));
+        if (g.side !== side) { g.side = side; g.rim.firstChild.style.cssText = 'width:' + side + 'px;height:' + side + 'px;margin:' + (-side / 2) + 'px'; }
+        // the same gradient length that CSS uses for this angle
+        var len = Math.abs(w * Math.sin(a)) + Math.abs(h * Math.cos(a));
+        g.rim.firstChild.style.transform = 'rotate(' + a.toFixed(3) + 'rad) scaleY(' + (len / side).toFixed(4) + ')';
+        g.light.firstChild.style.transform = 'translate3d(' + (lx - b.left).toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+      } else {
+        el.style.setProperty('--hx', ((lx - b.left) / w * 100).toFixed(1) + '%');
+        el.style.setProperty('--hy', (y / h * 100).toFixed(1) + '%');
+        el.style.setProperty('--la', (a * 180 / Math.PI).toFixed(0) + 'deg');
+      }
     }
   }
   function frame(now) {
@@ -47,9 +79,9 @@
     var k = reduce ? 1 : 1 - Math.exp(-dt / CATCH), nx = lx + (tx - lx) * k, ny = ly + (ty - ly) * k;
     var moving = Math.abs(nx - lx) > 0.3 || Math.abs(ny - ly) > 0.3;
     lx = nx; ly = ny; shade();
-    if (moving) requestAnimationFrame(frame); else busy = false;
+    if (moving) requestAnimationFrame(frame); else { busy = false; root.classList.remove('gl-moving'); }
   }
-  function wake() { if (!busy && on()) { busy = true; prev = 0; requestAnimationFrame(frame); } }
+  function wake() { if (!busy && on()) { busy = true; prev = 0; root.classList.add('gl-moving'); requestAnimationFrame(frame); } }
   function pointer(x, y) { tx = x; ty = y; lastPtr = performance.now(); wake(); }
   addEventListener('pointermove', function (e) { pointer(e.clientX, e.clientY); }, { passive: true });
   addEventListener('touchmove', function (e) { var t = e.touches[0]; if (t) pointer(t.clientX, t.clientY); }, { passive: true });

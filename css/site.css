@@ -882,6 +882,8 @@ select.pl-box { width: auto; padding: 0 10px; cursor: pointer; }
   :root[data-theme="black"][data-glass="glass"] body::before, :root[data-theme="black"][data-glass="glass"] body::after { width: 36vmax; height: 36vmax; }
   :root[data-theme="black"][data-glass="glass"] body::before { top: -16vmax; inset-inline-end: -14vmax; animation-name: gl-drift-k; }
   :root[data-theme="black"][data-glass="glass"] body::after { bottom: -18vmax; inset-inline-start: -16vmax; animation-name: gl-drift-k; }
+  /* the slow background waits while the light moves: otherwise every blurred card is worked out again for both */
+  :root.gl-moving body::before, :root.gl-moving body::after { animation-play-state: paused; }
   @keyframes gl-drift-k { to { transform: translate(3vw, 3vh) scale(1.08); } }
   @keyframes gl-drift-a { to { transform: translate(-16vw, 22vh) scale(1.15); } }
   @keyframes gl-drift-b { to { transform: translate(20vw, -26vh) scale(.92); } }
@@ -901,9 +903,7 @@ select.pl-box { width: auto; padding: 0 10px; cursor: pointer; }
     background: var(--gl-tint);
     box-shadow: var(--gl-shadow), inset 0 1px 0 var(--gl-in), inset 0 0 0 1px var(--gl-hair);
   }
-  /* live blur only on small pieces. Not on .card: a card is large, and the browser would blur everything behind it
-     again in every frame while the light moves. Behind a card there is only soft light, so the blur showed nothing. */
-  :root[data-glass="glass"] :where(.topbar nav, .lang-btn, .theme-pick, .btn-primary, .btn-ghost) {
+  :root[data-glass="glass"] :where(.topbar nav, .lang-btn, .theme-pick, .btn-primary, .btn-ghost, .card) {
     -webkit-backdrop-filter: blur(16px) saturate(180%); backdrop-filter: blur(16px) saturate(180%);
   }
   :root[data-glass="glass"] :where(.topbar nav, .lang-btn, .theme-pick, .nuc-item, .pl-q) { background: var(--gl-tint-text); }
@@ -920,6 +920,28 @@ select.pl-box { width: auto; padding: 0 10px; cursor: pointer; }
     content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
     background: radial-gradient(140px 100px at var(--hx, 25%) var(--hy, 0%), var(--gl-hl), transparent 70%),
                 linear-gradient(180deg, var(--gl-in), transparent 38%);
+  }
+  /* large pieces: the same edge and reflection as two layers that glass.js moves with transform, never painted again */
+  :root[data-glass="glass"] .gl-live::before { display: none; }
+  :root[data-glass="glass"] .gl-live::after { background: linear-gradient(180deg, var(--gl-in), transparent 38%); }
+  .gl-rim, .gl-light { display: none; }
+  :root[data-glass="glass"] :is(.gl-rim, .gl-light) {
+    display: block; position: absolute; inset: 0; z-index: -1; margin: 0; border-radius: inherit; overflow: hidden; pointer-events: none;
+  }
+  :root[data-glass="glass"] .gl-rim {
+    padding: 1.25px;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  .gl-rim i, .gl-light i { position: absolute; will-change: transform; }
+  .gl-rim i {
+    left: 50%; top: 50%;
+    background: linear-gradient(var(--gl-rim-hi), var(--gl-rim-lo) 32%, transparent 50%, var(--gl-rim-lo) 68%, var(--gl-rim-hi));
+  }
+  .nuc-item.is-open .gl-rim i { background: linear-gradient(var(--c-accent), rgba(36, 87, 214, .25) 40%, rgba(88, 196, 221, .6)); }
+  .gl-light i {
+    left: 0; top: 0; width: 280px; height: 200px; margin: -100px 0 0 -140px;
+    background: radial-gradient(closest-side, var(--gl-hl), transparent 70%);
   }
   /* coloured glass: the main button keeps its blue but you still see through it */
   :root[data-glass="glass"] .btn-primary {
