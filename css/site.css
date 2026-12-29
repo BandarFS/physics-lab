@@ -410,6 +410,8 @@ body.pl-noscroll { overflow: hidden; }
 .pl-field { display: flex; flex-direction: column; gap: 4px; flex: 1 1 140px; font-size: var(--fs-small); color: var(--c-muted); margin-top: 12px; }
 .pl-fields .pl-field { margin-top: 0; }
 .pl-field.pl-wide { flex-basis: 100%; }
+.pl-who-line { margin: 8px 0 0; font-weight: 600; }
+.pl-fields[hidden], .pl-report-form [hidden], .pl-start [hidden] { display: none !important; }
 .pl-field.pl-short { flex: 0 1 100px; }
 .pl-field input, .pl-field textarea {
   min-height: var(--tap); padding: 8px 12px; border: 1px solid var(--c-line-strong); border-radius: 12px;
@@ -1051,12 +1053,11 @@ select.pl-box { width: auto; padding: 0 10px; cursor: pointer; }
   .lab-classic .lab-cols .cnt.ff .cnt-actions { flex: 0 1 420px; }
   .lab-classic .cnt.ff .cnt-controls { justify-content: center; }
 }
-/* the student ID in one row, so the apparatus comes up on the same screen */
+/* the student's details in one row, so the apparatus comes up on the same screen */
 @media (min-width: 760px) {
   .lab-classic #start { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; }
-  .lab-classic #start .pl-start-state { flex: 1 1 44%; margin: 0; }
-  .lab-classic #start .pl-fields { flex: 0 1 auto; margin: 0; align-items: end; }
-  .lab-classic #start .pl-field { width: 230px; flex: none; }
+  .lab-classic #start .pl-start-state { flex: 1 1 100%; margin: 0; }
+  .lab-classic #start .pl-fields { flex: 1 1 100%; margin: 0; align-items: end; }
   .lab-classic #start .pl-hint { flex: 1 1 100%; margin: 0; }
 }
 @media (max-width: 480px), (min-width: 1000px) {

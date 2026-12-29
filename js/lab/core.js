@@ -197,6 +197,27 @@
   /* ---------- short code (D15) ----------
      Same input always gives the same 8 characters. Used on the report so the
      instructor can check it on a checker page later. Not a password. */
+  // The student's name, section and ID for one lab. In memory only, never saved.
+  // Typed once at the start of the practical part, printed on the report.
+  var WHO = {};
+  PL.who = function (labId) { return WHO[labId] = WHO[labId] || { name: '', sec: '', id: '' }; };
+  // One of those three fields. Every copy of it on the page shows the same text.
+  PL.whoInput = function (labId, field) {
+    var key = { name: 'lab.rName', sec: 'lab.rSec', id: 'lab.rId' }[field];
+    var w = PL.el('label', 'pl-field');
+    w.appendChild(PL.el('span', null, PL.t(key)));
+    var i = PL.el('input'); i.type = 'text'; i.value = PL.who(labId)[field]; i.autocomplete = 'off';
+    if (field !== 'name') i.dir = 'ltr';
+    if (field === 'id') i.inputMode = 'numeric';
+    i.setAttribute('data-who', labId + '-' + field);
+    i.addEventListener('input', function () {
+      PL.who(labId)[field] = i.value;
+      document.querySelectorAll('[data-who="' + labId + '-' + field + '"]').forEach(function (x) { if (x !== i) x.value = i.value; });
+      document.dispatchEvent(new CustomEvent('pl-who'));
+    });
+    w.appendChild(i); return w;
+  };
+
   PL.hash = function (text) {
     var h1 = 0x811c9dc5, h2 = 0x01000193 ^ 0x5bd1e995;
     for (var i = 0; i < text.length; i++) {
