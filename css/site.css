@@ -780,6 +780,7 @@ select.pl-box { width: auto; padding: 0 10px; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .pl-dot, .lab-arr { transition: none; } }
 
 /* ---------- 17. Physics 101, Lesson 00 (why experiments): small pieces used only there ---------- */
+.g01-eqn { direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
 .i00-stage svg { width: 100%; max-width: 360px; height: auto; display: block; margin: 8px auto 0; }
 .i00-ink { stroke: var(--c-ink); stroke-width: 2; }
 .i00-floor { stroke: var(--c-ink); stroke-width: 3; stroke-linecap: round; }

@@ -42,9 +42,8 @@
     </header>
 
     <section aria-labelledby="h-goal">
-      <h2 class="lab-h" id="h-goal" data-i18n="g01.goalH">الهدف</h2>
-      <p class="lab-goal" data-i18n="g01.goal"></p>
-      <p class="lab-simple"><b data-i18n="g01.simpleK">الهدف ببساطة:</b> <span data-i18n="g01.simple"></span></p>
+      <h2 class="lab-h" id="h-goal" data-i18n="g01.goalH">الأهداف</h2>
+      <ul class="lab-text" data-i18n-html="g01.goal"></ul>
     </section>
 
     <hr class="lab-sep">
@@ -68,8 +67,8 @@
               <text x="58" y="244">0</text><text x="58" y="204">0.5</text><text x="58" y="164">1.0</text><text x="58" y="124">1.5</text><text x="58" y="84">2.0</text><text x="58" y="44">2.5</text></g>
             <line class="f-acc" x1="70" y1="222" x2="390" y2="62"/>
             <path class="f-tri" d="M118,198 L342,198 L342,86"/>
-            <g class="f-bars"><line x1="102" y1="196" x2="102" y2="216"/><line x1="166" y1="172" x2="166" y2="192"/><line x1="230" y1="134" x2="230" y2="154"/><line x1="294" y1="108" x2="294" y2="128"/><line x1="358" y1="68" x2="358" y2="88"/></g>
-            <g class="f-pts"><circle cx="102" cy="206" r="4"/><circle cx="166" cy="182" r="4"/><circle cx="230" cy="144" r="4"/><circle cx="294" cy="118" r="4"/><circle cx="358" cy="78" r="4"/></g>
+            <g class="f-bars"><line x1="102" y1="190" x2="102" y2="210"/><line x1="166" y1="171" x2="166" y2="191"/><line x1="230" y1="127" x2="230" y2="147"/><line x1="294" y1="107" x2="294" y2="127"/><line x1="358" y1="65" x2="358" y2="85"/></g>
+            <g class="f-pts"><circle cx="102" cy="200" r="4"/><circle cx="166" cy="181" r="4"/><circle cx="230" cy="137" r="4"/><circle cx="294" cy="117" r="4"/><circle cx="358" cy="75" r="4"/></g>
             <text class="f-strong" x="230" y="20" data-i18n="g01.fTitle">العنوان: v مقابل t</text>
             <text x="230" y="284" data-i18n="g01.fAxX">الزمن t (s)</text>
             <text x="20" y="140" transform="rotate(-90 20 140)" data-i18n="g01.fAxY">السرعة v (m/s)</text>
@@ -98,8 +97,29 @@
     </section>
 
     <hr class="lab-sep">
+    <section aria-labelledby="h-fit">
+      <h2 class="lab-h" id="h-fit"><span class="n ltr">4</span><span data-i18n="g01.fitH"></span><span class="pl-dot" data-done="fit"></span></h2>
+      <p data-i18n="g01.fitHelp"></p>
+      <div id="fitline" class="lab-gap"></div>
+    </section>
+
+    <hr class="lab-sep">
+    <section aria-labelledby="h-sl">
+      <h2 class="lab-h" id="h-sl"><span class="n ltr">5</span><span data-i18n="g01.slH"></span><span class="pl-dot" data-done="sl"></span></h2>
+      <div class="lab-text" data-i18n-html="g01.slIntro"></div>
+      <p class="lab-line" id="slPts"></p>
+      <p class="pl-hint" data-i18n="g01.slDo"></p>
+      <div class="lab-line"><span>Δv = v₂ − v₁ =</span><input class="pl-box" id="slDv" aria-label="delta v"><span>m/s</span></div>
+      <div class="lab-line"><span>Δt = t₂ − t₁ =</span><input class="pl-box" id="slDt" aria-label="delta t"><span>s</span></div>
+      <div class="lab-line"><span>m = Δv / Δt =</span><input class="pl-box" id="slM" aria-label="slope">
+        <select class="pl-box pl-unit" id="slU" aria-label="unit"><option value="" data-i18n="g01.unit">الوحدة</option><option>m/s</option><option>m/s²</option><option>s</option><option>m·s</option></select></div>
+      <p class="pl-fb" id="slFb" aria-live="polite"></p>
+      <div class="lab-text" data-i18n-html="g01.slWhy"></div>
+    </section>
+
+    <hr class="lab-sep">
     <section aria-labelledby="h-hand">
-      <h2 class="lab-h" id="h-hand"><span class="n ltr">4</span><span data-i18n="g01.handH"></span></h2>
+      <h2 class="lab-h" id="h-hand"><span class="n ltr">6</span><span data-i18n="g01.handH"></span></h2>
       <div class="lab-text" data-i18n-html="g01.handIntro"></div>
       <div class="pl-table-wrap"><table class="pl-table g01-lt" id="cartT"></table></div>
       <p class="pl-hint" data-i18n="g01.dataCap"></p>
@@ -136,27 +156,6 @@
     </section>
 
     <hr class="lab-sep">
-    <section aria-labelledby="h-fit">
-      <h2 class="lab-h" id="h-fit"><span class="n ltr">5</span><span data-i18n="g01.fitH"></span><span class="pl-dot" data-done="fit"></span></h2>
-      <p data-i18n="g01.fitHelp"></p>
-      <div id="fitline" class="lab-gap"></div>
-    </section>
-
-    <hr class="lab-sep">
-    <section aria-labelledby="h-sl">
-      <h2 class="lab-h" id="h-sl"><span class="n ltr">6</span><span data-i18n="g01.slH"></span><span class="pl-dot" data-done="sl"></span></h2>
-      <div class="lab-text" data-i18n-html="g01.slIntro"></div>
-      <p class="lab-line" id="slPts"></p>
-      <p class="pl-hint" data-i18n="g01.slDo"></p>
-      <div class="lab-line"><span>Δv = v₂ − v₁ =</span><input class="pl-box" id="slDv" aria-label="delta v"><span>m/s</span></div>
-      <div class="lab-line"><span>Δt = t₂ − t₁ =</span><input class="pl-box" id="slDt" aria-label="delta t"><span>s</span></div>
-      <div class="lab-line"><span>m = Δv / Δt =</span><input class="pl-box" id="slM" aria-label="slope">
-        <select class="pl-box pl-unit" id="slU" aria-label="unit"><option value="" data-i18n="g01.unit">الوحدة</option><option>m/s</option><option>m/s²</option><option>s</option><option>m·s</option></select></div>
-      <p class="pl-fb" id="slFb" aria-live="polite"></p>
-      <div class="lab-text" data-i18n-html="g01.slWhy"></div>
-    </section>
-
-    <hr class="lab-sep">
     <section aria-labelledby="h-lin">
       <h2 class="lab-h" id="h-lin"><span class="n ltr">7</span><span data-i18n="g01.linH"></span><span class="pl-dot" data-done="lin"></span></h2>
       <p data-i18n-html="g01.linHelp"></p>
@@ -178,9 +177,14 @@
 
     <hr class="lab-sep">
     <section aria-labelledby="h-quiz">
-      <h2 class="lab-h" id="h-quiz"><span data-i18n="g01.quizH">اختبر نفسك</span> <span class="lab-tag" data-i18n="g01.tag">اختياري</span></h2>
-      <p class="pl-hint" data-i18n="g01.quizHelp"></p>
+      <h2 class="lab-h" id="h-quiz" data-i18n="g01.quizH">اختبر نفسك</h2>
       <div id="quiz" class="lab-gap"></div>
+    </section>
+
+    <hr class="lab-sep">
+    <section aria-labelledby="h-sum">
+      <h2 class="lab-h" id="h-sum" data-i18n="g01.sumH">ماذا تعلّمنا؟</h2>
+      <div class="lab-text" data-i18n-html="g01.sum"></div>
     </section>
 
     <hr class="lab-sep lab-sep-big">

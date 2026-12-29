@@ -2,9 +2,9 @@
    03.2.01 Physics 101, Lesson 01: Graphs (clean template, D35–D39).
    The student works, the page checks (PL.Check). A circle beside each "try it":
      sc   choose the scale: largest value ÷ squares, then round UP to 1-2-5 (Dr. Bandar's rule)
-     —    by hand and by computer: data table, printable paper (paper.html), copy for a spreadsheet
      fit  draw the best line yourself (drag two points; above/below and error-bar counts)
      sl   slope of your own line from its two points, with the unit
+     —    the same data by hand and by computer: table, printable paper (paper.html), copy for a spreadsheet
      lin  predict, then straighten a curve: y against t, then y against t² (shared PL.Graph)
    Advanced (folded): χ² of the student's own line, the best fit, common straightening tricks.
    Then the shared Test yourself (PL.Quiz). No report: this is a lesson.
@@ -23,7 +23,7 @@
     function rel(w) { return Math.abs(w) * 0.006 + 1e-9; }
     var cDiv = PL.Check($('scDiv'), { want: function () { return MAX / N; }, tol: rel, onChange: done });
     // practice: [largest, unit, squares, division, scale]
-    var ROWS = [[0.90, 'm', 10, 0.09, 0.1], [7.3, 'N', 8, 0.9125, 1], [14, 's', 10, 1.4, 2]], boxes = [];
+    var ROWS = [[0.17, 'm', 10, 0.017, 0.02], [7.3, 'N', 8, 0.9125, 1], [41, 's', 10, 4.1, 5]], boxes = [];
     var tab = $('scPract');
     function head() {          // only the header row changes with the language; the boxes stay
       var old = tab.querySelector('thead'); if (old) old.remove();
@@ -160,7 +160,7 @@
     var X0 = 0, X1 = 0.8, Y0 = 0, Y1 = 1.4;
     var START = [{ x: 0.1, y: 0.5 }, { x: 0.7, y: 0.8 }];
     var H = START.map(function (h) { return Object.assign({}, h); });
-    var showBest = false, drag = -1;
+    var showBest = false, drag = -1, moved = false;      // moved: no verdict before the student has tried
 
     host.classList.add('g01-fit');
     var box = PL.el('div', 'g01-fit-box'), cv = PL.el('canvas');
@@ -271,7 +271,8 @@
       res('g01.fitAbove', String(above));
       res('g01.fitBelow', String(below));
       res('g01.fitIn', inBar + ' / ' + P.length);
-      out.appendChild(PL.el('p', 'pl-verdict ' + (good ? 'is-in' : 'is-out'), PL.t(good ? 'g01.fitOk' : 'g01.fitNo')));
+      out.appendChild(PL.el('p', moved ? 'pl-verdict ' + (good ? 'is-in' : 'is-out') : 'pl-hint', PL.t(good ? 'g01.fitOk' : 'g01.fitNo')));
+      if (bar.firstChild) bar.firstChild.style.display = good || showBest ? '' : 'none';      // the best line is for comparing, after the try
       PL.Done('fit', good);
       Line.good = good;
       Line.H = H.map(function (h) { return { x: h.x, y: h.y }; });
@@ -284,7 +285,8 @@
       var b1 = PL.el('button', 'btn btn-ghost pl-btn', PL.t(showBest ? 'g01.fitHide' : 'g01.fitShow')); b1.type = 'button';
       b1.addEventListener('click', function () { showBest = !showBest; buttons(); draw(); });
       var b2 = PL.el('button', 'btn btn-ghost pl-btn', PL.t('g01.fitReset')); b2.type = 'button';
-      b2.addEventListener('click', function () { H = START.map(function (h) { return Object.assign({}, h); }); showBest = false; buttons(); draw(); });
+      b2.addEventListener('click', function () { H = START.map(function (h) { return Object.assign({}, h); }); showBest = false; moved = false; buttons(); draw(); });
+      b1.style.display = Line.good || showBest ? '' : 'none';
       bar.appendChild(b1); bar.appendChild(b2);
     }
 
@@ -294,7 +296,7 @@
       var p = at(e), near = -1, dmin = 30;
       H.forEach(function (h, i) { var d = Math.hypot(sx(h.x) - p.x, sy(h.y) - p.y); if (d < dmin) { dmin = d; near = i; } });
       if (near < 0) return;
-      drag = near; cv.setPointerCapture(e.pointerId); e.preventDefault(); draw();
+      drag = near; moved = true; cv.setPointerCapture(e.pointerId); e.preventDefault(); draw();
     });
     cv.addEventListener('pointermove', function (e) {
       if (drag < 0) return;
@@ -333,6 +335,7 @@
         ask.appendChild(b);
       });
       $('linBox').hidden = !guess;
+      ask.style.display = guess ? 'none' : ''; ask.previousElementSibling.hidden = !!guess;   // one row of buttons at a time
       if (!guess) return;
       if (mode === 't2') seenT2 = true;
       PL.Done('lin', seenT2);
@@ -495,6 +498,6 @@
 
   /* ---------- Test yourself ---------- */
   function qz(i, right) { return { q: 'g01.q' + i, opts: ['a', 'b', 'c'].map(function (x) { return 'g01.q' + i + x; }), right: right, exp: 'g01.q' + i + 'e' }; }
-  PL.Quiz($('quiz'), { questions: [qz(1, 1), qz(2, 1), qz(3, 1), qz(6, 1)] });
+  PL.Quiz($('quiz'), { questions: [qz(1, 1), qz(2, 2), qz(3, 1), qz(6, 1)] });
   PL.Quiz($('quizAdv'), { questions: [qz(5, 1)] });
 })();
