@@ -24,7 +24,7 @@ window.STRINGS = {
     'common.glass': 'الزجاج',
     'common.glass.glass': 'زجاجي',
     'common.glass.basic': 'بسيط (أخف، للأجهزة القديمة)',
-    'common.credit': '© ⁦2026⁩ · صمّم هذا الموقع: <a href="https://www.linkedin.com/in/bandar-alsaleh-8a0957123" target="_blank" rel="noopener">بندر بن فهد الصالح</a>',
+    'common.credit': '© ⁦2026⁩ · أنشأه وطوّره <a href="https://www.linkedin.com/in/bandar-alsaleh-8a0957123" target="_blank" rel="noopener">بندر بن فهد الصالح</a>',
     'common.indep': 'هذا المشروع شخصي.',
     'common.aboutLink': 'عن الموقع',
 
@@ -76,7 +76,7 @@ window.STRINGS = {
 
     /* about page */
     'about.title': 'عن الموقع · مختبر الفيزياء',
-    'about.desc': 'لماذا بُني هذا المختبر، وكيف تتعلم فيه، ومن صممه.',
+    'about.desc': 'لماذا بُني هذا المختبر، وكيف تتعلم فيه، ومن أنشأه وطوّره.',
     'about.h1': 'عن الموقع',
     'about.lead': '<strong>افهم الفيزياء بأن تجرّبها.</strong> مختبر افتراضي مجاني بالعربية والإنجليزية، يعمل على جوالك وجهازك.',
     'about.howH': 'كيف تتعلم هنا',
@@ -123,7 +123,7 @@ window.STRINGS = {
     'common.glass': 'Glass',
     'common.glass.glass': 'Glass',
     'common.glass.basic': 'Basic (lighter, for older devices)',
-    'common.credit': '© 2026 · Site designed by <a href="https://www.linkedin.com/in/bandar-alsaleh-8a0957123" target="_blank" rel="noopener">Bandar Fahad Alsaleh</a>',
+    'common.credit': '© 2026 · Created and developed by <a href="https://www.linkedin.com/in/bandar-alsaleh-8a0957123" target="_blank" rel="noopener">Bandar Fahad Alsaleh</a>',
     'common.indep': 'This is a personal project.',
     'common.aboutLink': 'About',
 
@@ -173,7 +173,7 @@ window.STRINGS = {
     'home.gTime': 'time t (s)',
 
     'about.title': 'About · Physics Lab',
-    'about.desc': 'Why this lab was built, how you learn here, and who designed it.',
+    'about.desc': 'Why this lab was built, how you learn here, and who created and developed it.',
     'about.h1': 'About',
     'about.lead': '<strong>Understand physics by trying it.</strong> A free virtual lab in Arabic and English, on your phone and your computer.',
     'about.howH': 'How you learn here',
