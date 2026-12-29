@@ -6,6 +6,8 @@
    A buoy shows R on the sea once it is right (Bandar found the first wording unclear, 2026-12-29).
    The loading of the ship is the clock (40 s, then 3 minutes). When it ends the ship fires at us
    and comes back with the same numbers, so no work and no mark is lost.
+   «Show me the method» (Bandar, 2026-12-29) opens the steps at any time, as two wrong tries do.
+   The clock waits until «Got it». The steps end with "= ?": the student works out every number.
      var sea = PL.Sea(host, { id: 'p101lab04-v1', onChange: fn });
      sea.set({ v, D, th, u, start })   this student's numbers
      sea.ok()   sea.reset()   sea.numbers()   sea.answers()  → { th, R, T, d, x } as typed
@@ -24,9 +26,9 @@
 
     host.classList.add('sea');
     host.innerHTML = '<div class="sea-tabs"><button class="pl-chip" type="button"></button><button class="pl-chip" type="button"></button></div><p class="sea-say"></p><div class="sea-pic"></div><p class="pl-fb sea-fb" aria-live="polite"></p>' +
-      '<div class="sea-row"><div class="sea-q"></div><div class="sea-q"></div><div class="sea-act"><button class="btn btn-primary pl-btn" type="button"></button><button class="btn btn-ghost pl-btn" type="button"></button></div></div><div class="sea-coach"><p></p><div></div></div>';
+      '<div class="sea-row"><div class="sea-q"></div><div class="sea-q"></div><div class="sea-act"><button class="btn btn-primary pl-btn" type="button"></button><button class="btn btn-ghost pl-btn sea-2nd" type="button"></button><button class="btn btn-ghost pl-btn sea-how" type="button"></button></div></div><div class="sea-coach"><p></p><div></div></div>';
     function $(s) { return host.querySelector(s); }
-    var tabs = host.querySelectorAll('.sea-tabs button'), qs = host.querySelectorAll('.sea-q'), act = $('.sea-act .btn-primary'), alt = $('.sea-act .btn-ghost'), coach = $('.sea-coach'), names = [];
+    var tabs = host.querySelectorAll('.sea-tabs button'), qs = host.querySelectorAll('.sea-q'), act = $('.sea-act .btn-primary'), alt = $('.sea-2nd'), how = $('.sea-how'), coach = $('.sea-coach'), names = [];
     function field(box, key, sym, unit) {
       var l = PL.el('label', 'sea-f'), n = PL.el('span'), r = PL.el('span', 'sea-u'), i = PL.el('input', 'pl-box');
       names.push([n, key]); r.appendChild(PL.el('span', null, sym + ' =')); r.appendChild(i); r.appendChild(PL.el('span', null, unit)); l.appendChild(n); l.appendChild(r); box.appendChild(l);
@@ -44,6 +46,7 @@
       if (!ship) return;
       var ph = ship.phase(), busy = !/^(ready|load|won|down)$/.test(ph), more = ph === 'won' && round === 1 && found.length < 2;
       act.disabled = busy; act.textContent = PL.t(ph === 'ready' ? 'j04.go' : ph === 'won' ? (round === 1 ? 'j04.toR2' : 'j04.replay') : ph === 'down' ? 'j04.again' : round === 1 ? 'j04.fire' : 'j04.fire2');
+      how.hidden = !coach.hidden || ph === 'won' || busy; how.textContent = PL.t('j04.how'); ship.hold(!coach.hidden);
       alt.hidden = !more; alt.textContent = PL.t('j04.second');
       [iTh, iX, iR, iT, iD].forEach(function (i) { i.disabled = busy; });
       ship.buoy(round === 2 && bR.ok() ? R2() : NaN);
@@ -73,8 +76,8 @@
     }
     function steps() {
       if (!coach.hidden) return;
-      var op = PL.Steps.op, box = coach.lastChild; coach.hidden = false; coach.firstChild.textContent = PL.t('j04.help'); box.innerHTML = '';
-      PL.Steps(box, { steps: round === 1 ? [
+      var op = PL.Steps.op, box = PL.el('div'); coach.hidden = false; coach.lastChild.innerHTML = ''; coach.lastChild.appendChild(box); coach.firstChild.textContent = PL.t(round === 1 ? 'j04.help1' : 'j04.help2');
+      PL.Steps(box, { onDone: function () { coach.hidden = true; ui(); (round === 1 ? iTh : [iR, iT, iD].filter(function (i, k) { return ![bR, bT, bD][k].ok(); })[0] || iX).focus(); }, steps: round === 1 ? [
         { say: 'j04.d1', tex: 'R = \\frac{v_0^2}{g}\\,\\sin 2\\theta' },
         { say: 'j04.d2', tex: op('g\\times') + ' R = \\cancel{' + op('g') + '}\\times\\frac{v_0^2}{\\cancel{g}}\\,\\sin 2\\theta \\;\\Rightarrow\\; gR = v_0^2\\,\\sin 2\\theta' },
         { say: 'j04.d3', tex: '\\frac{gR}{' + op('v_0^2') + '} = \\frac{\\cancel{v_0^2}\\,\\sin 2\\theta}{\\cancel{' + op('v_0^2') + '}} \\;\\Rightarrow\\; \\sin 2\\theta = \\frac{gR}{v_0^2}' },
@@ -84,6 +87,7 @@
         { say: 'j04.e2', tex: 'T = \\frac{2 v_0 \\sin\\theta}{g} = \\frac{2\\times ' + N.v + '\\times\\sin ' + N.th + '^\\circ}{9.81}' },
         { say: 'j04.e3', tex: 'd = u\\,T = ' + N.u + '\\times T' },
         { say: 'j04.e4', tex: 'x = R + d = \\;?' }] });
+      ui();
     }
     // two wrong values of R, T or d open the steps too
     [[iR, bR], [iT, bT], [iD, bD]].forEach(function (p) { p[0].addEventListener('change', function () { if (p[1].filled() && !p[1].ok() && ++wrong >= 2) steps(); }); });
@@ -105,6 +109,7 @@
     alt.addEventListener('click', function () { ship.again(true); iTh.value = ''; iTh.focus(); fb(''); ui(); });
     [iTh, iX].forEach(function (i) { i.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); press(); } }); });
     iTh.addEventListener('input', function () { var v = PL.parse(iTh.value); if (v >= 5 && v <= 85) ship.aim(v); });
+    how.addEventListener('click', function () { steps(); coach.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
     [0, 1].forEach(function (i) { tabs[i].addEventListener('click', function () { if (round !== i + 1) start(i + 1); }); });
     document.addEventListener('langchange', words);
     function ok() { return !!done.th && !!done.x && bR.ok() && bT.ok() && bD.ok(); }

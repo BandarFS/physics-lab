@@ -14,7 +14,8 @@
    ============================================================ */
 (function () {
   'use strict';
-  var LAB = 'p101lab04', V = LAB + '-v1', G = PL.Projectile.G, H = PL.Projectile.H, D2R = Math.PI / 180, ANG = [10, 20, 30, 45, 60];
+  var TEACH = !!window.J04_TEACH, SEED = 'p101lab04';     // teaching view: a worked example under its own saved names (teach.js)
+  var LAB = TEACH ? 'p101lab04demo' : SEED, V = LAB + '-v1', G = PL.Projectile.G, H = PL.Projectile.H, D2R = Math.PI / 180, ANG = [10, 20, 30, 45, 60];
   var $ = function (id) { return document.getElementById(id); }, OP = PL.Steps.op, MS = ' m/s';
   var pj = null, ready = false;
   var engine = { shot: function (m, a, k) { return pj.shot(m, a, k); }, get v0() { return pj.v0; } };
@@ -26,8 +27,8 @@
   var who = PL.Identity($('start'), {
     labId: LAB,
     onStart: function (seed, restart) {
-      pj = PL.Projectile(PL.Rand(LAB + '|' + seed));
-      var r = PL.Rand(LAB + '|sea|' + seed), pick = function (a) { return a[Math.floor(r.range(0, a.length))]; };
+      pj = PL.Projectile(PL.Rand(SEED + '|' + seed));
+      var r = PL.Rand(SEED + '|sea|' + seed), pick = function (a) { return a[Math.floor(r.range(0, a.length))]; };
       sea.set({ v: 50, D: pick([170, 180, 190, 200, 210, 220, 230]), th: pick([25, 30, 35]), u: pick([5, 6]), start: 280 });
       if (ready && restart) startOver();
     }
@@ -184,7 +185,7 @@
     if (both()) { $('u1').textContent = 'v₁ = ' + pm(cV1.value(), u1()); $('u2').textContent = 'v₂ = ' + pm(cV2.value(), u2()); $('r1').textContent = range(cV1.value(), u1()); $('r2').textContent = range(cV2.value(), u2()); }
     $('cmpP').textContent = tableOk() ? cmp() : PL.t('j04.cmpNo'); $('cmpP').className = tableOk() ? '' : 'pl-hint';
     $('qCount').textContent = PL.t('j04.qCount', { n: PL.iso(String(ok.filter(Boolean).length)) });
-    $('redo').hidden = !flat.length;
+    $('redo').hidden = TEACH || !flat.length;
     $('t1').classList.toggle('is-bare', !t1.raw().length); $('toGun').hidden = !q1ok();
     if (ok[0] && gun.mode() === 'flat' && !gun.busy()) bench('level');              // question 1 is done: the launcher tilts for question 2
     var all = ok.every(Boolean); $('report').hidden = !all; $('repLock').hidden = all;
@@ -272,6 +273,7 @@
 
   ready = true; shotsShow(); bench(full() && q1ok() ? 'level' : 'flat'); refresh();
   if (gun.mode() === 'level') { var nx = ANG.filter(function (a) { var r = row(a); return !r || shots(r).length < 3; })[0]; if (nx) gun.angle(nx); }
+  if (TEACH) { $('teachBar').hidden = false; ['start', 'repSec'].forEach(function (id) { $(id).hidden = true; }); }
   PL.BusScene($('bus'));
   function rig() { $('rig').innerHTML = apparatus(true); }
   rig(); document.addEventListener('langchange', function () { rig(); shotsShow(); bench(gun.mode()); setTimeout(checkAll, 0); });

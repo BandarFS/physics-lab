@@ -3,7 +3,7 @@
    IMPORTANT: when you change any file listed below, raise VERSION
    by one (v1 -> v2). That tells every device to fetch the new copy.
    ============================================================ */
-var VERSION = 'v71';
+var VERSION = 'v72';
 var CACHE = 'physics-lab-' + VERSION;
 
 var PRECACHE = [
@@ -42,6 +42,7 @@ var PRECACHE = [
   'js/engines/gauges.js',
   'js/engines/freefall.js',
   'js/engines/forcetable.js',
+  'js/engines/projectile.js',
   'js/engines/charged.js',
   'vendor/katex/katex.min.css',
   'vendor/katex/katex.min.js',
@@ -153,6 +154,15 @@ var PRECACHE = [
   'physics101/lab-03/paper.js',
   'physics101/lab-03/teach.js',
   'physics101/lab-03/lab.js',
+  'physics101/lab-04/',
+  'physics101/lab-04/index.html',
+  'physics101/lab-04/strings.js',
+  'physics101/lab-04/bus.js',
+  'physics101/lab-04/ship.js',
+  'physics101/lab-04/sea.js',
+  'physics101/lab-04/teach.js',
+  'physics101/lab-04/lab.js',
+  'physics101/lab-04/img/saudi-flag.svg',
   'fonts/playpen-arabic-400.woff2',
   'fonts/playpen-latin-400.woff2',
   'fonts/plex-arabic-arabic-400.woff2',

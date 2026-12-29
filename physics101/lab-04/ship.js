@@ -54,6 +54,7 @@
     function flight(th) { return 2 * c.v * Math.sin(th * D2R) / G; }
 
     /* ---------- the story: phase by phase ---------- */
+    var held = false;
     function fresh(keep) {
       var old = keep && st ? st.trails : [];
       st = { phase: 'ready', left: c ? c.load : 0, x: c ? (c.kind === 'sail' ? c.start : c.D) : 200, sail: 0, sink: 0, soot: 0, th: c && c.kind === 'sail' ? c.th : 20,
@@ -81,7 +82,7 @@
       now += dt;
       if (!c) return;
       if (st.phase === 'load') {
-        st.left -= dt;
+        if (!held) st.left -= dt;                                                // the clock waits while the method is open
         if (st.left <= 0) { st.left = 0; st.phase = 'late'; st.wait = 2.6; }
       } else if (st.phase === 'sail') {
         st.sail = Math.min(1, st.sail + dt * 1.6);
@@ -276,8 +277,8 @@
     function hud(g, p, font, small) {
       var fs = small ? 13 : 16;
       if (st.phase === 'load' || st.phase === 'ready') {
-        var s = Math.ceil(st.left - 1e-6), m = Math.floor(s / 60), txt = m + ':' + ('0' + s % 60).slice(-2), low = st.phase === 'load' && st.left <= 20;
-        var ar = PL.lang() === 'ar'; g.font = '600 ' + fs + 'px ' + font; g.textAlign = 'center'; var lab = PL.t('j04.shLoad'), w1 = g.measureText(lab).width, w2 = g.measureText('0:00').width, w = w1 + w2 + 44, x = W * (small ? .36 : .5) - w / 2, y = small ? 20 : 26;
+        var s = Math.ceil(st.left - 1e-6), m = Math.floor(s / 60), txt = m + ':' + ('0' + s % 60).slice(-2), low = !held && st.phase === 'load' && st.left <= 20;
+        var ar = PL.lang() === 'ar'; g.font = '600 ' + fs + 'px ' + font; g.textAlign = 'center'; var lab = PL.t(held ? 'j04.shHeld' : 'j04.shLoad'), w1 = g.measureText(lab).width, w2 = g.measureText('0:00').width, w = w1 + w2 + 44, x = W * (small ? .36 : .5) - w / 2, y = small ? 20 : 26;
         g.fillStyle = low ? '#B42318' : p.soft; g.beginPath(); g.roundRect(x, y - fs, w, fs * 2, fs); g.fill();
         g.fillStyle = low ? '#fff' : p.ink; g.direction = ar ? 'rtl' : 'ltr'; g.fillText(lab, ar ? x + w - 16 - w1 / 2 : x + 16 + w1 / 2, y + 1); g.direction = 'ltr'; g.fillText(txt, ar ? x + 16 + w2 / 2 : x + w - 16 - w2 / 2, y + 1);
       }
@@ -306,6 +307,7 @@
         st.aim = v; st.phase = 'sail'; st.note = null; st.fast = Math.max(1, Math.ceil((st.x - v) / c.u / 9)); return true;
       },
       again: function (keep) { var th = st.th, a = st.asked; fresh(keep); if (c.kind === 'angle' && a) { st.th = th; st.asked = true; } st.phase = 'load'; if (sound) wake(); },
+      hold: function (b) { held = b; },                                   // stops and restarts the clock
       buoy: function (R) { mark = R; },                                   // round 2: where the ball will land
       phase: function () { return st.phase; },
       left: function (s) { if (PL.isNum(s)) { c.load = s; st.left = s; } return st.left; }
