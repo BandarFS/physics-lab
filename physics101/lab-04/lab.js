@@ -233,7 +233,7 @@
         { label: 'j04.wAim', text: 'j04.goal' }, { label: 'j04.wApp', text: 'j04.rApp' }, { head: 'lab.rTheoryH' },
         { text: 'j04.rT1' }, { eqn: 'x = v_0 \\cos\\theta \\; t', n: 1 }, { eqn: 'y = v_0 \\sin\\theta \\; t - \\tfrac{1}{2}\\, g\\, t^{2}', n: 2 },
         { text: 'j04.rT2' }, { eqn: 't = \\sqrt{\\dfrac{2h}{g}}', n: 3 }, { eqn: 'v_0 = \\dfrac{R}{t}', n: 4 },
-        { text: 'j04.rT3' }, { eqn: 'R = \\dfrac{v_0^{2}}{g}\\,\\sin 2\\theta', n: 5 }, { text: 'j04.rT4' }, { eqn: 'v_0 = \\sqrt{g\\, m}', n: 6 },
+        { text: 'j04.rT3' }, { eqn: 'T = \\dfrac{2 v_0 \\sin\\theta}{g}', n: 5 }, { eqn: 'R = \\dfrac{v_0^{2}}{g}\\,\\sin 2\\theta', n: 6 }, { text: 'j04.rT4' }, { eqn: 'v_0 = \\sqrt{g\\, m}', n: 7 },
         { label: 'j04.wPred', text: function () { return PL.t(pred.locked() ? 'lab.rPredLocked' : 'lab.rPredOpen'); } }, { ask: pred }] },
       { title: 'lab.rMethod', items: [{ two: [[{ list: ['j04.rM1', 'j04.rM2', 'j04.rM3', 'j04.rM4'] }], [{ fig: apparatus, below: 'j04.fig1' }]] }] },
       { title: 'lab.rFindings', items: [
