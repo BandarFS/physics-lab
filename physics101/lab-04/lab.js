@@ -10,7 +10,7 @@
      6. PL.Sea                        question 6, the ship (Bandar's idea, 2026-12-29)
      7. PL.Report, PL.Quiz            report (D60), test yourself
    Uncertainty (D64): readings = half the range; slope = farthest point ÷ half the x-range.
-   ⚠️ VERIFY: scatter of one shot 0.5 % and 0.25°, the same speed at every angle (03.1.04).
+   Scatter of one shot 0.5 % and 0.25° (Bandar accepted 2026-12-29). ⚠️ VERIFY: the same speed at every angle (03.1.04).
    ============================================================ */
 (function () {
   'use strict';

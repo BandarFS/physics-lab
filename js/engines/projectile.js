@@ -6,7 +6,7 @@
 
    Physics (seeded per student, D15), g = 9.81 m/s² (D33), no air:
      v₀     3.20 to 3.80 m/s, the same at every angle (a simplification ⚠️ VERIFY)
-     scatter of one shot: 0.5 % in the speed, 0.25° in the angle ⚠️ VERIFY
+     scatter of one shot: 0.5 % in the speed, 0.25° in the angle (Bandar accepted 2026-12-29)
      x = v₀ cos θ · t,  y = v₀ sin θ · t − ½ g t²
    The carbon paper is read to 1 mm. Air takes 0.2 to 0.4 % off the range of this ball, less than the scatter.
 
