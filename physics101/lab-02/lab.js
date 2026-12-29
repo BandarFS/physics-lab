@@ -12,8 +12,10 @@
      8. PL.Balls          three balls of different mass (question 1); PL.Well: the well and the stopwatch (question 7)
      9. PL.Ask / PL.Report  written answers, report (D60),
         without and with the advanced part
-    10. PL.Tap            the one-tap predictions: one before the three balls, one before the steel ball
-   The page has three parts (classic order): theory with numbered equations, practical, advanced.
+    10. PL.Quiz           test yourself, after the report (D72)
+    11. PL.Tap            the one-tap predictions: one before the three balls, one before the steel ball
+   The page has three parts (classic order): theory with numbered equations, practical, closing;
+   then the folded advanced part.
    The timer of the basic part is an ideal one: it starts when the ball leaves the magnet, so there is
    no release delay (Bandar, 2026-12-27). The delay δ is studied in the advanced part, on ready times
    from a second device whose timer starts when the current is cut (03.1.02).
@@ -254,7 +256,7 @@
 
   /* ---------- Question 6: discussion. Question 8: conclusion ---------- */
   function wrote(ask) { return ask.items().every(function (x) { return x.a.length >= 10; }); }
-  var disc = PL.Ask($('disc'), { id: V + '-disc', items: [{ q: 'f02.w2' }, { q: 'f02.w1' }] });
+  var disc = PL.Ask($('disc'), { id: V + '-disc', items: [{ q: 'f02.w2' }, { q: 'f02.w1' }, { q: 'f02.w4' }] });
   var cR = PL.Check($('ra'), { id: V + '-ra', want: function () { return q2ok() ? mine(0.80).tm / mine(0.40).tm : NaN; },
     tol: function () { return 0.011; }, onChange: function () { checkAll(); } });
   var conc = PL.Ask($('conc'), { id: V + '-conc', items: [{ q: 'f02.w3', rows: 4 }] });
@@ -270,6 +272,11 @@
     fb('fbR', cR.ok() ? 'f02.fbROk' : ok ? 'f02.fbR' : 'f02.q3Lock1b', cR.ok());
   }
   function q8ok() { return wrote(conc); }
+
+  /* ---------- Test yourself: one question for each aim, in a new situation (D72) ---------- */
+  PL.Quiz($('quiz'), { questions: [1, 2, 3].map(function (i) {
+    return { q: 'f02.k' + i, opts: ['a', 'b', 'c'].map(function (x) { return 'f02.k' + i + x; }), right: [1, 2, 0][i - 1], exp: 'f02.k' + i + 'e' };
+  }) });
   function showU() {
     var on = q4ok(); $('uBox').hidden = !on; $('uLock').hidden = on;
     if (!on) return;
@@ -451,7 +458,8 @@
       sections: [
         { title: 'lab.rIntro', items: [
           { label: 'f02.wAim', text: 'f02.goal' }, { label: 'f02.wApp', text: 'f02.rApp' },
-          { head: 'lab.rTheoryH' }, { text: 'f02.rT1' }, { text: 'f02.rT2' }, { text: 'f02.rT3' },
+          { head: 'lab.rTheoryH' }, { text: 'f02.rT1' }, { eqn: 'y = \\tfrac{1}{2}\\, g\\, t^{2}', n: 1 },
+          { text: 'f02.rT2' }, { eqn: 'Y = m X + b', n: 2 }, { text: 'f02.rT2b' }, { eqn: 'g = 2 m', n: 3 }, { text: 'f02.rT3' },
           { label: 'f02.wPred', text: function () { return PL.t(predB.locked() && pred.locked() ? 'lab.rPredLocked' : 'lab.rPredOpen'); } }, { ask: { items: function () { return predB.items().concat(pred.items()); } } }] },
         { title: 'lab.rMethod', items: [{ two: [
           [{ list: function () {

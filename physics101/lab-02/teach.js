@@ -49,7 +49,9 @@
   DEMO['physicslab.ask.p101lab02demo-v4-disc'] = answers({
     'f02.w2': ar ? 'نعم. الارتفاع تضاعف والزمن زاد 1.41 مرة فقط، لأن y يتناسب مع t²، فالزمن يتناسب مع جذر الارتفاع.'
       : 'Yes. The height doubled but the time grew only 1.41 times, because y goes with t², so the time goes with the square root of the height.',
-    'f02.w1': ar ? 'نعم، لأن القيمة المقبولة تقع داخل مدى g ± u.' : 'Yes, because the accepted value lies inside g ± u.'
+    'f02.w1': ar ? 'نعم، لأن القيمة المقبولة تقع داخل مدى g ± u.' : 'Yes, because the accepted value lies inside g ± u.',
+    'f02.w4': ar ? 'العشوائي: تغيّر قراءة المؤقّت بين محاولة وأخرى، ويقلّله التكرار والمتوسط. المنهجي: مقاومة الهواء تزيد كل زمن، وتقلّلها كرة ثقيلة صغيرة.'
+      : 'Random: the timer reading changes from drop to drop, and repeating and taking the mean reduces it. Systematic: air resistance makes every time longer, and a small heavy ball reduces it.'
   });
   DEMO['physicslab.ask.p101lab02demo-v4-conc'] = answers({
     'f02.w3': ar ? 'قست زمن سقوط كرة من خمسة ارتفاعات، ووجدت g = 9.81 m/s² من ميل y مقابل t². وتعلّمت أن y يتناسب مع مربع الزمن.'
