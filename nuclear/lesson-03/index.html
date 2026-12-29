@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="l03.title">الدرس 03: حجم النواة وكتلتها · مختبر الفيزياء</title>
+<meta name="description" content="كيف نقيس نصف قطر نواة لا يراها أي مجهر، وكيف نزنها، ولماذا كتلتها أقل من مجموع كتل أجزائها." data-i18n-attr="content:l03.lead">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../icons/icon-180.png">
+<link rel="preload" href="../../fonts/plex-arabic-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.css">
+<link rel="stylesheet" href="../../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="lesson.css">
+<script>try{var l=null;try{l=localStorage.getItem('physicslab.lang');}catch(e){}if(l!=='ar'&&l!=='en')l=[].concat(navigator.languages||navigator.language||'ar').some(function(x){return /^ar/i.test(x);})?'ar':'en';if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script>
+<script>try{var m=localStorage.getItem('physicslab.theme');if(['light','dark','black'].indexOf(m)<0)m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',m);}catch(e){}</script>
+<script>try{var g=localStorage.getItem('physicslab.glass');if(['glass','basic','auto-basic'].indexOf(g)<0)g=window.matchMedia&&matchMedia('(prefers-reduced-transparency: reduce)').matches?'basic':'glass';document.documentElement.setAttribute('data-glass',g==='glass'?'glass':'basic');}catch(e){document.documentElement.setAttribute('data-glass','glass');}</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="common.skip">تخطَّ إلى المحتوى</a>
+
+<header class="topbar">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="../../">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="1.8" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
+      <span data-i18n="common.brand">مختبر الفيزياء</span>
+    </a>
+    <div class="navlinks">
+      <a href="../../" data-i18n="common.navHome">الرئيسية</a>
+      <a href="../../#courses" data-i18n="common.navCourses">المقررات</a>
+      <a href="../../about.html" data-i18n="common.navAbout">عن الموقع</a>
+    </div>
+    <button class="lang-btn" type="button" data-lang-toggle data-i18n="common.toggle" data-i18n-attr="aria-label:common.toggleAria" aria-label="Switch to English">EN</button>
+  </nav>
+</header>
+
+<main id="main">
+  <article class="wrap lab-clean">
+    <header class="lab-head">
+      <p class="kicker"><a href="../" data-i18n="l03.crumb">الفيزياء النووية · الدرس 03</a></p>
+      <h1 data-i18n="l03.h1">حجم النواة وكتلتها</h1>
+    </header>
+
+    <section aria-labelledby="h-goal">
+      <h2 class="lab-h" id="h-goal" data-i18n="l03.goalH">الأهداف</h2>
+      <ul class="lab-text" data-i18n-html="l03.goal"></ul>
+    </section>
+
+    <hr class="lab-sep">
+    <section aria-labelledby="h-s1">
+      <h2 class="lab-h" id="h-s1"><span class="n ltr">1</span><span data-i18n="l03.s1H"></span></h2>
+      <div class="lab-text" data-i18n-html="l03.s1"></div>
+      <div class="l03-pic l03-clay" id="clay"></div>
+      <div id="clayQ"></div>
+      <div class="l03-act"><button class="btn btn-primary pl-btn" type="button" id="press" data-i18n="l03.press"></button></div>
+      <div id="clayAfter" aria-live="polite" hidden>
+        <div class="lab-text" data-i18n-html="l03.s1b"></div>
+        <div class="lab-eqn"><div>\[ R = r_0\,A^{1/3} \]</div><span class="ltr">(1)</span></div>
+        <div class="lab-text" data-i18n-html="l03.s1c"></div>
+      </div>
+    </section>
+
+    <hr class="lab-sep">
+    <section aria-labelledby="h-s2">
+      <h2 class="lab-h" id="h-s2"><span class="n ltr">2</span><span data-i18n="l03.s2H"></span><span class="pl-dot" data-done="s2"></span></h2>
+      <div class="lab-text" data-i18n-html="l03.s2"></div>
+      <div class="lab-eqn"><div>\[ \lambda = \frac{hc}{E} \]</div><span class="ltr">(2)</span></div>
+      <p data-i18n="l03.s2do"></p>
+      <div class="lab-line"><span>λ = 1240 ÷ 420 =</span><input class="pl-box" id="lam" aria-label="wavelength in fm"><span>fm</span></div>
+      <div id="smallQ" hidden>
+        <p data-i18n="l03.s2ask"></p>
+        <div class="lab-line"><select class="pl-box pl-unit" id="small" data-i18n-attr="aria-label:l03.s2ask"><option value="" data-i18n="l03.pick"></option><option value="yes" data-i18n="l03.yes"></option><option value="no" data-i18n="l03.no"></option></select></div>
+      </div>
+      <p class="pl-fb" id="fb2" aria-live="polite"></p>
+      <figure class="l03-figure"><div class="l03-pic" id="scatter"></div><figcaption class="l03-cap" data-i18n="l03.f1Cap"></figcaption></figure>
+      <div class="lab-gap"><div class="lab-text" data-i18n-html="l03.s2b"></div></div>
+    </section>
+
+    <hr class="lab-sep">
+    <section aria-labelledby="h-s3">
+      <h2 class="lab-h" id="h-s3"><span class="n ltr">3</span><span data-i18n="l03.s3H"></span><span class="pl-dot" data-done="s3"></span></h2>
+      <div class="lab-text" data-i18n-html="l03.s3"></div>
+      <figure class="l03-figure l03-wide"><div id="size"></div>
+        <p class="pl-fb l03-mid" id="fbR0" aria-live="polite"></p>
+        <p class="l03-legend"><span><i class="is-p"></i><span data-i18n="l03.f2P"></span></span><span><i class="is-n"></i><span data-i18n="l03.f2N"></span></span></p>
+        <figcaption class="l03-cap" data-i18n="l03.f2Cap"></figcaption></figure>
+      <div id="uBox" hidden>
+        <div class="lab-text" data-i18n-html="l03.s3b"></div>
+        <div class="lab-line"><span>A<sup>1/3</sup> = 238<sup>1/3</sup> =</span><input class="pl-box" id="cub" aria-label="cube root of 238"></div>
+        <div class="lab-line"><span>R = 1.2 × 238<sup>1/3</sup> =</span><input class="pl-box" id="ru" aria-label="R in fm"><span>fm</span></div>
+        <p class="pl-fb" id="fb3" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <hr class="lab-sep">
+    <section aria-labelledby="h-s4">
+      <h2 class="lab-h" id="h-s4"><span class="n ltr">4</span><span data-i18n="l03.s4H"></span></h2>
+      <div class="lab-text" data-i18n-html="l03.s4"></div>
+      <div id="den"></div>
+      <div id="denAfter" hidden>
+        <div class="lab-eqn"><div>\[ \rho = \frac{u}{\tfrac{4}{3}\pi r_0^3} \approx 2.3\times10^{17}\ \mathrm{kg/m^3} \]</div><span class="ltr">(3)</span></div>
+        <div class="lab-text" data-i18n-html="l03.s4b"></div>
+      </div>
+    </section>
+
+    <hr class="lab-sep">
+    <section aria-labelledby="h-s5">
+      <h2 class="lab-h" id="h-s5"><span class="n ltr">5</span><span data-i18n="l03.s5H"></span><span class="pl-dot" data-done="s5"></span></h2>
+      <div class="lab-text" data-i18n-html="l03.s5"></div>
+      <figure class="l03-figure l03-wide"><div id="spectro"></div><figcaption class="l03-cap" data-i18n="l03.f3Cap"></figcaption></figure>
+      <div class="lab-gap"><div class="lab-text" data-i18n-html="l03.s5b"></div></div>
+      <div class="lab-eqn"><div>\[ v = \frac{E}{B_1} \]</div><span class="ltr">(4)</span></div>
+      <div class="lab-text" data-i18n-html="l03.s5c"></div>
+      <div class="lab-eqn"><div>\[ m = \frac{q B_2 r}{v} \]</div><span class="ltr">(5)</span></div>
+      <h3 class="lab-sub" data-i18n="l03.calcH"></h3>
+      <p class="pl-hint" id="calcWait" data-i18n="l03.calcWait"></p>
+      <div id="calc" hidden>
+        <p id="given" class="l03-given ltr"></p>
+        <div class="l03-step" id="st1"><p data-i18n="l03.c1"></p><div class="lab-line"><span>v = E / B<sub>1</sub> =</span><input class="pl-box" id="c1" aria-label="v in 10^4 m/s"><span>×10<sup>4</sup> m/s</span></div></div>
+        <div class="l03-step" id="st2"><p id="c2say"></p><div class="lab-line"><span>r =</span><input class="pl-box" id="c2" aria-label="r in m"><span>m</span></div></div>
+        <div class="l03-step" id="st3"><p data-i18n="l03.c3"></p><div class="lab-line"><span>m =</span><input class="pl-box" id="c3" aria-label="m in 10^-26 kg"><span>×10<sup>−26</sup> kg</span></div>
+          <div class="l03-act"><button class="btn btn-ghost pl-btn" type="button" id="how" data-i18n="l03.how"></button></div>
+          <div class="l03-coach" id="howBox" hidden><p data-i18n="l03.howP"></p><div id="howIn"></div></div></div>
+        <div class="l03-step" id="st4"><p data-i18n-html="l03.c4"></p><div class="lab-line"><span>m =</span><input class="pl-box" id="c4" aria-label="m in u"><span>u</span></div></div>
+        <div class="l03-step" id="st5"><p data-i18n="l03.c5"></p><div class="lab-line"><span>A =</span><input class="pl-box" id="c5" aria-label="A"></div></div>
+        <p class="pl-fb" id="fb5" aria-live="polite"></p>
+        <div id="isoBox" hidden>
+          <div class="lab-text" data-i18n-html="l03.s5d"></div>
+          <div class="lab-eq">\[ 0.758\times 34.97 + 0.242\times 36.97 = 35.45\ \mathrm{u} \]</div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="lab-sep">
+    <section aria-labelledby="h-s6">
+      <h2 class="lab-h" id="h-s6"><span class="n ltr">6</span><span data-i18n="l03.s6H"></span><span class="pl-dot" data-done="s6"></span></h2>
+      <div class="lab-text" data-i18n-html="l03.s6"></div>
+      <figure class="l03-figure"><div class="l03-pic l03-bal" id="balance"></div><figcaption class="l03-cap" data-i18n="l03.f4Cap"></figcaption></figure>
+      <p class="lab-gap" data-i18n="l03.m1"></p>
+      <div class="lab-line"><span>2 × 1.007825 + 2 × 1.008665 =</span><input class="pl-box" id="m1" aria-label="sum in u"><span>u</span></div>
+      <p class="pl-hint" data-i18n="l03.mNote"></p>
+      <div class="l03-step" id="m2Q" hidden><p data-i18n="l03.m2"></p><div class="lab-line"><span>Δm =</span><input class="pl-box" id="m2" aria-label="missing mass in u"><span>u</span></div></div>
+      <p class="pl-fb" id="fb6" aria-live="polite"></p>
+      <div id="mAfter" hidden><div class="lab-text" data-i18n-html="l03.s6b"></div></div>
+      <div id="redo" class="lab-gap"></div>
+    </section>
+
+    <hr class="lab-sep">
+    <section aria-labelledby="h-quiz">
+      <h2 class="lab-h" id="h-quiz" data-i18n="l03.quizH">اختبر نفسك</h2>
+      <div id="quiz" class="lab-gap"></div>
+    </section>
+
+    <hr class="lab-sep">
+    <section aria-labelledby="h-sum">
+      <h2 class="lab-h" id="h-sum" data-i18n="l03.sumH">ماذا تعلّمنا؟</h2>
+      <div class="lab-text" data-i18n-html="l03.sum"></div>
+      <p class="l03-nav lab-gap">
+        <a class="btn btn-ghost" href="../lesson-02/" data-i18n="l03.prev"></a>
+        <span class="btn btn-ghost l03-soon" aria-disabled="true"><span data-i18n="l03.next"></span> · <span data-i18n="l03.soon"></span></span>
+      </p>
+      <p class="l03-src" data-i18n="l03.sources"></p>
+    </section>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span class="credit" data-i18n-html="common.credit">© ⁦2026⁩ · أنشأه وطوّره <a href="https://www.linkedin.com/in/bandar-alsaleh-8a0957123" target="_blank" rel="noopener">بندر بن فهد الصالح</a></span>
+    <span data-i18n="common.indep">هذا المشروع شخصي.</span>
+    <a href="../../about.html" data-i18n="common.aboutLink">عن الموقع</a>
+  </div>
+</footer>
+
+<script src="../../js/strings.js"></script>
+<script src="../../js/lab/strings.js"></script>
+<script src="strings.js"></script>
+<script src="../../js/i18n.js"></script>
+<script src="../../js/theme.js"></script>
+<script src="../../js/glass.js"></script>
+<script src="../../js/motion.js"></script>
+<script src="../../vendor/katex/katex.min.js"></script>
+<script src="../../vendor/katex/auto-render.min.js"></script>
+<script src="../../js/math.js"></script>
+<script src="../../js/lab/core.js"></script>
+<script src="../../js/lab/redo.js"></script>
+<script src="../../js/lab/tap.js"></script>
+<script src="../../js/lab/check.js"></script>
+<script src="../../js/lab/steps.js"></script>
+<script src="../../js/lab/quiz.js"></script>
+<script src="data.js"></script>
+<script src="figures.js"></script>
+<script src="size.js"></script>
+<script src="spectro.js"></script>
+<script src="lesson.js"></script>
+<script src="../../js/pwa.js"></script>
+</body>
+</html>
