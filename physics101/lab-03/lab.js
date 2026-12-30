@@ -296,6 +296,8 @@
     }
     judge('fb3', [[cDf, 'v03.fbDf'], [cDt, 'v03.fbDf'], [cPe, 'v03.fbPe'], [cIn, 'v03.fbIn']], on && cmpOk(), on && agree() && agreeT() ? 'v03.fbInY' : 'v03.fbInN');
     proof(on);
+    panel.mark(cTr.ok() && cFR.ok() && panel.state().on ? ((panel.state().f.E[0] + 180) % 360) : null);
+    if (panel3) panel3.mark(putOk() ? cT.value() : null);
     judge('fbP', [[cMc, 'v03.fbMc'], [cTc, 'v03.fbTc']], on && putOk(), panel3 && panel3.state().on ? 'v03.pfOk' : 'v03.pfNear', on && { a: PL.iso(cM.value() + ' g'), b: deg(cTe.value()) });
     judge('fb4', [[cL, coachT.say('v03.fbT')]], ok[3], 'v03.fbTOk');
     $('cBox').hidden = !ok[1]; $('cLock').hidden = ok[1];
@@ -329,7 +331,7 @@
     sections: [
       { title: 'lab.rIntro', items: [{ label: 'v03.wAim', text: 'v03.goal' }, { label: 'v03.wApp', text: 'v03.rApp' }, { head: 'lab.rTheoryH' }, { text: 'v03.rT1' }, { eqn: 'F_{xi} = F_i\\cos\\theta_i \\qquad F_{yi} = F_i\\sin\\theta_i', n: 1 },
         { text: 'v03.rT2' }, { eqn: 'F_{Rx} = \\sum_i F_{xi} = F_{x1} + F_{x2} \\qquad F_{Ry} = \\sum_i F_{yi} = F_{y1} + F_{y2}', n: 2 }, { eqn: 'F_R = \\sqrt{F_{Rx}^2 + F_{Ry}^2}', n: 3 }, { eqn: '\\theta_R = \\tan^{-1}\\!\\left(\\dfrac{F_{Ry}}{F_{Rx}}\\right)', n: 4 },
-        { text: 'v03.rT3' }, { eqn: 'F_R = F_E \\qquad \\theta_R = \\theta_E - 180^\\circ', n: 5 },
+        { text: 'v03.rT3' }, { eqn: '\\vec{F}_R = -\\vec{F}_E \\;\\Rightarrow\\; F_R = F_E \\qquad \\theta_R = \\theta_E - 180^\\circ', n: 5 },
         { text: 'v03.rT4' }, { eqn: '\\text{PE} = \\dfrac{|\\,\\text{accepted} - \\text{measured}\\,|}{\\text{accepted}} \\times 100\\%', n: 6 }] },
       { title: 'lab.rMethod', items: [{ two: [[{ list: ['v03.rM1', 'v03.rM2', 'v03.rM3', 'v03.rM4'] }], [{ fig: PL.ForceRig, below: 'v03.figT' }]] }] },
       { title: 'lab.rFindings', items: [

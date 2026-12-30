@@ -63,7 +63,7 @@
     
 
     'v03.q2H': '2. الحساب: المحصّلة بالمركّبات',
-    'v03.fbFR': 'المحصّلة لها مقدار القوة الموازنة نفسه.',
+    'v03.fbFR': 'F_R لها مقدار F_E نفسه.',
     'v03.fbM': 'اكتب كتلة m_E التي استقرت معها الحلقة في المركز على جهازك.',
     'v03.fbDm': 'ابدأ من الاتزان. عُدّ الغرامات التي تزيدها حتى تتحرك الحلقة، ثم ارجع وعُدّ التي تنقصها. اكتب العدد الأكبر.',
     'v03.fbTh': 'اكتب الزاوية θ_E التي استقرت عندها الحلقة في المركز.',
@@ -138,7 +138,7 @@
     'v03.learnH': 'ماذا تعلّمنا؟',
     'v03.l_1': 'القوى متجهات: نجمعها بالمقدار والاتجاه معًا، وليس كالأعداد.',
     'v03.l_2': 'المركّبات تحوّل جمع المتجهات إلى جمع أعداد، كل محور وحده.',
-    'v03.l_3': 'مجموع القوى على جسم ساكن صفر، وبهذا نعرف قوة لم نقسها، مثل الشدّ في حبل.',
+    'v03.l_3': 'مجموع القوى على جسم ساكن صفر. لذلك القوة الموازنة F_E لها مقدار المحصّلة F_R نفسه، وتعاكسها في الاتجاه.',
 
     // measure, calculate, compare, then the calculated force on the table
     'v03.figPost': 'عمود',
@@ -173,7 +173,7 @@
     'v03.tab2': '<b>الجدول 2.</b> المحصّلة من التجربة ومن الحساب.',
     'v03.rProof': 'ثم عُلّقت القوة الموازنة المحسوبة، ⁦{m}⁩ عند {t}، فاستقرت الحلقة في المركز.',
     'v03.rProofN': 'ثم عُلّقت القوة الموازنة المحسوبة، ⁦{m}⁩ عند {t}، فاقتربت الحلقة جدًا من المركز.',
-    'v03.q1a': 'بعد أن تستقر الحلقة في المركز، أكمل الجدول بالمعادلة ⁦(5)⁩. الصف الأخير هو المحصّلة، وتعرفها من القوة الموازنة بالمعادلة ⁦(7)⁩:',
+    'v03.q1a': 'بعد أن تستقر الحلقة في المركز، أكمل الجدول بالمعادلة ⁦(5)⁩. الصف الأخير هو المحصّلة F_R: <strong>مقدارها يساوي مقدار F_E، واتجاهها معاكس</strong>، كما في المعادلة ⁦(7)⁩:',
     'v03.q1b': 'والآن: كم غرامًا يلزم حتى تتحرك الحلقة من المركز (لكي نحسب عدم اليقين)؟ زد m_E غرامًا غرامًا حتى تتحرك، ثم ارجع وأنقصها. اكتب العدد الأكبر:',
     'v03.q1c': 'أي تغيير أصغر من هذا لا نلاحظه، إذًا هو عدم اليقين في القوة الموازنة F_E. حوّله إلى نيوتن:',
     'v03.q2Lock': 'أكمل F_1 وF_2 في جدول السؤال ⁦1⁩ أولًا.',
@@ -351,7 +351,7 @@
     'v03.learnH': 'What did we learn?',
     'v03.l_1': 'Forces are vectors: we add them with both size and direction, not like plain numbers.',
     'v03.l_2': 'Components turn adding vectors into adding numbers, each axis on its own.',
-    'v03.l_3': 'The forces on a body at rest add up to zero, and this gives us a force we did not measure, such as the tension in a rope.',
+    'v03.l_3': 'The forces on a body at rest add up to zero. So the equilibrant F_E has the same size as the resultant F_R, and the opposite direction.',
 
     // measure, calculate, compare, then the calculated force on the table
     'v03.figPost': 'post',
@@ -386,7 +386,7 @@
     'v03.tab2': '<b>Table 2.</b> The resultant from the experiment and from the calculation.',
     'v03.rProof': 'Then the calculated equilibrant, {m} at {t}, was hung on the table, and the ring rested in the centre.',
     'v03.rProofN': 'Then the calculated equilibrant, {m} at {t}, was hung on the table, and the ring came very close to the centre.',
-    'v03.q1a': 'When the ring rests in the centre, complete the table with equation (5). The last row is the resultant, which you know from the equilibrant by equation (7):',
+    'v03.q1a': 'When the ring rests in the centre, complete the table with equation (5). The last row is the resultant F_R: <strong>the same size as F_E, in the opposite direction</strong>, as in equation (7):',
     'v03.q1b': 'Now: how many grams does it take to move the ring from the centre (so that we can find the uncertainty)? Add to m_E gram by gram until it moves, then go back and take grams off. Write the larger number:',
     'v03.q1c': 'We cannot notice a change smaller than this, so it is the uncertainty of the equilibrant F_E. Turn it into newtons:',
     'v03.q2Lock': 'First complete F_1 and F_2 in the table of question 1.',
