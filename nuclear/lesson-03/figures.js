@@ -77,7 +77,8 @@
       return H + 8;
     });
     return {
-      press: function (end) { if (stop) stop(); stop = L.run(1500, function (q) { p = q; pic.render(); }, end); },
+      // eight balls into one (yes), or one ball back into eight (no)
+      press: function (yes, end) { if (stop) stop(); stop = L.run(1500, function (q) { p = yes ? q : 1 - q; pic.render(); }, end); },
       set: function (done) { if (stop) stop(); p = done ? 1 : 0; pic.render(); }
     };
   };
