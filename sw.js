@@ -3,7 +3,7 @@
    IMPORTANT: when you change any file listed below, raise VERSION
    by one (v1 -> v2). That tells every device to fetch the new copy.
    ============================================================ */
-var VERSION = 'v76';
+var VERSION = 'v77';
 var CACHE = 'physics-lab-' + VERSION;
 
 var PRECACHE = [
@@ -160,6 +160,7 @@ var PRECACHE = [
   'physics101/lab-03/strings.js',
   'physics101/lab-03/rope.js',
   'physics101/lab-03/kick.js',
+  'physics101/lab-03/rig.js',
   'physics101/lab-03/paper.js',
   'physics101/lab-03/teach.js',
   'physics101/lab-03/lab.js',

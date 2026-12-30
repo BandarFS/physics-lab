@@ -20,6 +20,8 @@
      var panel = PL.ForceTablePanel(host, { onChange: function (state) { … } });
      panel.set({ f: { A: [70, 100], B: [110, 100], E: [270, 100] }, twin: true })   // one knob: the angle between A and B
      panel.set({ f: { … }, move: 'E', off: off })                                   // two knobs: angle and mass of E
+     panel.set({ …, glide: true })     // the ring moves to its new place instead of jumping there
+     PL.ForceTablePanel(host, { view: true })   // a table without knobs; only the ring can be pulled
      panel.side        the column beside the drawing, above the knobs: a lab may put its prediction there
      state = { f, on, twin }   on: the ring rests in the middle
    ============================================================ */
@@ -87,8 +89,8 @@
     function setA(v) { f[move][0] = ((Math.round(v * 2) / 2) % 360 + 360) % 360; changed(); }
     function setM(v) { f[move][1] = clamp(Math.round(v), 50, 400); changed(); }
     function build() {
-      ctl.innerHTML = ''; knobs = [];
-      if (twin) knob('ft.between', '°', { get: function () { return f.B[0] - f.A[0]; }, put: setTwin, min: 20, max: 180, step: 1 });
+      ctl.innerHTML = ''; knobs = []; ctl.hidden = !!o.view;
+      if (o.view) ; else if (twin) knob('ft.between', '°', { get: function () { return f.B[0] - f.A[0]; }, put: setTwin, min: 20, max: 180, step: 1 });
       else {
         knob('ft.angle', '°', { get: function () { return f[move][0]; }, put: setA, min: 0, max: 359.5, step: 0.5 });
         knob('ft.mass', 'g', { get: function () { return f[move][1]; }, put: setM, min: 50, max: 400, step: 1, coarse: 1 });
@@ -188,6 +190,7 @@
       var p = at(e), best = null, bd = 34;
       if (gated()) return null;
       if (Math.hypot(p[0] - ring[0] * R, p[1] - ring[1] * R) < 28) return 'ring';
+      if (o.view) return null;
       (twin ? ['A', 'B'] : [move]).forEach(function (k) {
         var a = f[k][0] * D, d = Math.hypot(p[0] - (R + 18) * Math.cos(a), p[1] - (R + 18) * Math.sin(a)); if (d < bd) { bd = d; best = k; }
       });
@@ -213,7 +216,7 @@
       side: side,
       set: function (s) {
         f = JSON.parse(JSON.stringify(s.f)); off = s.off || null; twin = !!s.twin; move = s.move || 'E';
-        build(); size(); changed(true); ring = goal.slice(); draw();
+        build(); size(); changed(true); if (!s.glide) ring = goal.slice(); draw();
       },
       state: function () { return { f: f, on: on, twin: twin }; }
     };

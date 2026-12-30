@@ -80,7 +80,7 @@
       <div class="lab-eqn"><div>\[ \text{PE} = \frac{|\,\text{accepted} - \text{measured}\,|}{\text{accepted}} \times 100\% \]</div><span class="ltr">(8)</span></div>
 
       <h3 class="lab-h" data-i18n-html="v03.procH">خطوات العمل</h3>
-      <div class="lab-tools">
+      <div class="lab-tools is-big">
         <div>
           <p data-i18n-html="v03.toolsH"></p>
           <ul class="lab-goals"><li data-i18n-html="v03.o1"></li><li data-i18n-html="v03.o2"></li><li data-i18n-html="v03.o3"></li><li data-i18n-html="v03.o4"></li></ul>
@@ -103,47 +103,52 @@
         <div class="lab-low">
             <div class="lab-q">
               <h3 class="lab-qh" id="h-q1"><span class="pl-dot" data-done="q1"></span><span data-i18n-html="v03.q1H"></span></h3>
-              <div class="lab-line ft-ask"><span data-i18n-html="v03.q1"></span><span class="ft-u" dir="ltr"><input class="pl-box" id="ab" aria-label="angle between A and B"><span>°</span></span></div>
+              <p data-i18n-html="v03.q1a"></p>
+              <div class="pl-table-wrap ft-w"><table class="pl-table ft-t" id="tM"></table></div>
+              <p class="lab-gap" data-i18n-html="v03.q1b"></p>
+              <div class="lab-line ft-ask"><span class="ft-u" dir="ltr"><input class="pl-box" id="dm" aria-label="change of mass"><span>g</span></span></div>
+              <p data-i18n-html="v03.q1c"></p>
+              <div class="lab-line"><span class="ft-u" dir="ltr"><span>(<span id="dmT"></span> ÷ 1000) × 9.81 = ±</span><input class="pl-box" id="e2" aria-label="u(E)"><span>N</span></span></div>
               <p class="pl-fb" id="fb1" aria-live="polite"></p>
-              <p id="why1" data-i18n-html="v03.why1" hidden></p>
             </div>
             <div class="lab-q">
               <h3 class="lab-qh" id="h-q2"><span class="pl-dot" data-done="q2"></span><span data-i18n-html="v03.q2H"></span></h3>
-              <p data-i18n-html="v03.q2b"></p>
-              <div class="pl-table-wrap ft-w"><table class="pl-table ft-t" id="tM"></table></div>
-              <p class="lab-gap" data-i18n-html="v03.q2"></p>
-              <div class="lab-line ft-ask"><span class="ft-u" dir="ltr"><input class="pl-box" id="dm" aria-label="change of mass"><span>g</span></span></div>
-              <p data-i18n-html="v03.q2c"></p>
-              <div class="lab-line"><span class="ft-u" dir="ltr"><span>(<span id="dmT"></span> ÷ 1000) × 9.81 = ±</span><input class="pl-box" id="e2" aria-label="u(E)"><span>N</span></span></div>
+              <p class="pl-hint" id="q2Lock" data-i18n-html="v03.q2Lock"></p>
+              <p id="q2a" data-i18n-html="v03.q2a" hidden></p>
+              <div class="ft-calc" id="calcBox" hidden><div id="calc"></div><div id="cFig"></div></div>
               <p class="pl-fb" id="fb2" aria-live="polite"></p>
             </div>
             <div class="lab-q">
               <h3 class="lab-qh" id="h-q3"><span class="pl-dot" data-done="q3"></span><span data-i18n-html="v03.q3H"></span></h3>
               <p class="pl-hint" id="q3Lock" data-i18n-html="v03.q3Lock"></p>
-              <div class="ft-calc" id="calcBox" hidden><div id="calc"></div><div id="cFig"></div></div>
-              <p class="pl-fb" id="fb3" aria-live="polite"></p>
-            </div>
-            <div class="lab-q">
-              <h3 class="lab-qh" id="h-q4"><span class="pl-dot" data-done="q4"></span><span data-i18n-html="v03.q4H"></span></h3>
-              <p class="pl-hint" id="q4Lock" data-i18n-html="v03.q4Lock"></p>
-              <div id="q4b" hidden>
-                <p data-i18n-html="v03.q4a"></p>
+              <div id="q3b" hidden>
+                <p data-i18n-html="v03.q3a"></p>
+                <div class="pl-table-wrap ft-w"><table class="pl-table ft-t" id="tC"></table></div>
+                <p class="lab-gap" data-i18n-html="v03.q3b"></p>
                 <div class="lab-line"><span id="peT"></span><span class="ft-u" dir="ltr"><input class="pl-box" id="pe" aria-label="percent error"><span>%</span></span></div>
-                <div class="lab-line ft-ask"><span id="inQ"></span><select class="pl-box" id="inn"><option value=""></option><option value="y" data-i18n-html="v03.yes"></option><option value="n" data-i18n-html="v03.no"></option></select></div>
-                <div class="lab-line ft-ask"><span id="inQ2"></span><select class="pl-box" id="inn2"><option value=""></option><option value="y" data-i18n-html="v03.yes"></option><option value="n" data-i18n-html="v03.no"></option></select></div>
-              <p class="pl-fb" id="fb4" aria-live="polite"></p>
+                <div class="lab-line ft-ask"><span data-i18n-html="v03.inQ"></span><select class="pl-box" id="inn"><option value=""></option><option value="yy" data-i18n-html="v03.inA"></option><option value="yn" data-i18n-html="v03.inB"></option><option value="ny" data-i18n-html="v03.inC"></option><option value="nn" data-i18n-html="v03.inD"></option></select></div>
+                <p class="pl-fb" id="fb3" aria-live="polite"></p>
+                <div id="table3"></div>
+                <div id="proof">
+                  <h4 class="lab-sub" data-i18n-html="v03.pfH"></h4>
+                  <p data-i18n-html="v03.pf1"></p>
+                  <div class="ft-ln"><span id="pfM"></span><span class="ft-u"><input class="pl-box" id="mc" aria-label="calculated m_E"><span>g</span></span></div>
+                  <div class="ft-ln"><span id="pfT"></span><span class="ft-u"><input class="pl-box" id="tc" aria-label="calculated angle of E"><span>°</span></span></div>
+                  <p class="pl-fb" id="fbP" aria-live="polite"></p>
+                  <button type="button" class="btn btn-primary" id="put" data-i18n-html="v03.pfGo" disabled></button>
+                </div>
               </div>
             </div>
             <div class="lab-q">
-              <h3 class="lab-qh" id="h-q5"><span class="pl-dot" data-done="q5"></span><span data-i18n-html="v03.q5H"></span></h3>
+              <h3 class="lab-qh" id="h-q4"><span class="pl-dot" data-done="q4"></span><span data-i18n-html="v03.q4H"></span></h3>
               <div class="ft-lamp"><div id="lamp"></div><div><p id="lampQ"></p>
               <div class="lab-line"><span>T =</span><span class="ft-u" dir="ltr"><input class="pl-box" id="tt" aria-label="T"><span>N</span></span></div>
-              <p class="pl-fb" id="fb5" aria-live="polite"></p>
+              <p class="pl-fb" id="fb4" aria-live="polite"></p>
               </div></div>
               <div id="tSteps" hidden></div>
             </div>
             <div class="lab-q">
-              <h3 class="lab-qh" id="h-q6"><span class="pl-dot" data-done="q6"></span><span data-i18n-html="v03.q6H"></span></h3>
+              <h3 class="lab-qh" id="h-q5"><span class="pl-dot" data-done="q5"></span><span data-i18n-html="v03.q5H"></span></h3>
               <div id="disc"></div>
               <div id="concl"></div>
             </div>
@@ -157,7 +162,7 @@
       </div>
     </section>
 
-    <section class="ft-close" aria-labelledby="h-quiz">
+    <section class="ft-close is-even" aria-labelledby="h-quiz">
       <h2 class="lab-h" id="h-quiz" data-i18n-html="v03.quizH">اختبر نفسك</h2>
       <div id="quiz"></div>
       <h2 class="lab-h" data-i18n-html="v03.learnH">ماذا تعلّمنا؟</h2>
@@ -219,7 +224,6 @@
 <script src="../../js/lab/identity.js"></script>
 <script src="../../js/lab/redo.js"></script>
 <script src="../../js/lab/ask.js"></script>
-<script src="../../js/lab/tap.js"></script>
 <script src="../../js/lab/check.js"></script>
 <script src="../../js/lab/steps.js"></script>
 <script src="../../js/lab/quiz.js"></script>
@@ -227,6 +231,7 @@
 <script src="../../js/engines/forcetable.js"></script>
 <script src="rope.js"></script>
 <script src="kick.js"></script>
+<script src="rig.js"></script>
 <script src="paper.js"></script>
 <script src="teach.js"></script>
 <script src="lab.js"></script>
