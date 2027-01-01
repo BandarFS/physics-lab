@@ -280,7 +280,8 @@
     ok.forEach(function (d, i) { PL.Done('q' + (i + 1), d); });
     $('qCount').textContent = PL.t('v03.qCount', { n: PL.iso(String(ok.filter(Boolean).length)) });
     $('dmT').textContent = cDm.ok() ? String(cDm.value()) : '…';
-    judge('fb1', [[cFA, 'v03.fbF', { k: sy('F_1') }], [cFB, 'v03.fbF', { k: sy('F_2') }], [cM, 'v03.fbM'], [cTe, 'v03.fbTh'], [cE, 'v03.fbE'], [cTr, 'v03.fbR'], [cFR, 'v03.fbFR'], [cDm, 'v03.fbDm'], [cU, 'v03.fbU']], ok[0], 'v03.fbEOk', ok[0] && { r: PL.iso(f2(cE.value()) + ' ± ' + f2(cU.value()) + ' N'), t: PL.iso(cTr.value() + '° ± 0.5°') });
+    judge('fb1', [[cFA, 'v03.fbF', { k: sy('F_1') }], [cFB, 'v03.fbF', { k: sy('F_2') }], [cM, 'v03.fbM'], [cTe, 'v03.fbTh'], [cE, 'v03.fbE'], [cDm, 'v03.fbDm'], [cU, 'v03.fbU']], ok[0], 'v03.fbEOk', ok[0] && { r: PL.iso(f2(cE.value()) + ' ± ' + f2(cU.value()) + ' N'), t: PL.iso(cTr.value() + '° ± 0.5°') });
+    judge('fbRow', [[cFR, 'v03.fbFR'], [cTr, 'v03.fbR']], cFR.ok() && cTr.ok(), 'v03.fbRow');   // the student decides what F_R is; the page only asks
     function way(t) { return { t: '<span class="ltr">' + t + '</span>' }; }
     function neg(v) { return v < 0 ? '(' + f2(v) + ')' : f2(v); }
     function part(c, k, f) { return [c, 'v03.fbC', way(f2((k === 'A' ? cFA : cFB).value()) + ' × ' + f + ' ' + S[k][0] + '°')]; }
