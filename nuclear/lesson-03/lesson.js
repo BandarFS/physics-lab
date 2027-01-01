@@ -26,13 +26,14 @@
   function rel(p) { return function (w) { return Math.abs(w) * p; }; }
 
   /* ---------- 1. clay ---------- */
-  var pressed = false, clay = L.Clay($('clay')), CK = 'physicslab.l03.clay';
+  var pressed = false, one = false, clay = L.Clay($('clay')), CK = 'physicslab.l03.clay';
   try { pressed = localStorage.getItem(CK) === '1'; } catch (e) {}
   PL.Tap($('clayQ'), { id: 'l03-clay', q: 'l03.clayQ', opts: ['l03.clay8', 'l03.clay4', 'l03.clay2'], onPick: function (yes) { $('press').disabled = !yes; } });
-  if (pressed) { clay.set(true); $('clayQ').classList.add('is-shut'); }
+  if (pressed) { one = true; clay.set(true); $('clayQ').classList.add('is-shut'); }
   $('press').addEventListener('click', function () {
     $('press').disabled = true; $('clayQ').classList.add('is-shut');
-    clay.press(function () { pressed = true; try { localStorage.setItem(CK, '1'); } catch (e) {} $('press').disabled = false; update(); });
+    // the button turns eight balls into one and back, as often as the student likes; the explanation stays
+    clay.press(!one, function () { one = !one; pressed = true; try { localStorage.setItem(CK, '1'); } catch (e) {} $('press').disabled = false; update(); });
   });
 
   /* ---------- 2. electrons ---------- */
@@ -78,7 +79,7 @@
   /* ---------- what shows, and the circles ---------- */
   function update() {
     if (!m2) return;                                   // still building
-    $('press').textContent = PL.t(pressed ? 'l03.pressAgain' : 'l03.press');
+    $('press').textContent = PL.t(one ? 'l03.split' : 'l03.press');
     $('clayAfter').hidden = !pressed;
 
     var d2 = lam.ok() && small.ok(); $('smallQ').hidden = !lam.ok(); fb('fb2', d2 ? 'l03.fb2' : null, true);
