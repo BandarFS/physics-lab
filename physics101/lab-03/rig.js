@@ -66,6 +66,10 @@
       var q = pol(F[0] === 'E' ? R * 0.5 : R * 0.41, F[1], 32);
       s += '<text x="' + (q[0] - (F[0] === 'E' ? 14 : 0)).toFixed(1) + '" y="' + q[1].toFixed(1) + '" fill="' + F[2] + '" font-size="25" font-weight="700">F<tspan font-size="17" dy="5">' + F[0] + '</tspan></text>';
     });
+    // the resultant: no string pulls along it, so it is a see-through dashed arrow, opposite to F_E
+    var ra = FS[2][1] - 180, h = pol(112, ra, 9), u1 = pol(94, ra + 5, 9), u2 = pol(94, ra - 5, 9), rl = pol(84, ra + 24, 9);
+    s += '<g opacity=".5"><path d="M' + f(pol(17, ra, 9)) + 'L' + f(pol(96, ra, 9)) + '" fill="none" stroke="#16181D" stroke-width="6" stroke-dasharray="11 9" stroke-linecap="butt"/><path d="M' + f(h) + 'L' + f(u1) + 'L' + f(u2) + 'Z" fill="#16181D"/></g>' +
+      '<text x="' + rl[0].toFixed(1) + '" y="' + rl[1].toFixed(1) + '" fill="#16181D" fill-opacity=".7" font-size="25" font-weight="700">F<tspan font-size="17" dy="5">R</tspan></text>';
     // names: a dot on the part, a line, and the word
     function name(p, x, y, k) {
       var right = x > CX;
