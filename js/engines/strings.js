@@ -252,3 +252,20 @@
     'pj.allLevel': 'The ball landed at {R}. All shots are done: complete the table.'
   });
 })();
+
+/* 04.2 Engines for Physics 102: words for the string panel. Keys start with "wv.". */
+(function () {
+  var S = window.STRINGS;
+  Object.assign(S.ar, {
+    'wv.aria': 'وتر مشدود بين هزّاز وبكرة، وكتلة معلّقة تشدّه، ومولّد يعرض التردد',
+    'wv.f': 'التردد', 'wv.m': 'الكتلة المعلّقة',
+    'wv.record': 'سجّل القراءة',
+    'wv.slow': 'الخط يبيّن حركة الوتر أبطأ من الواقع ⁦15⁩ مرة، والظل ما تراه العين.'
+  });
+  Object.assign(S.en, {
+    'wv.aria': 'A string stretched between a vibrator and a pulley by a hanging mass, with a generator that shows the frequency',
+    'wv.f': 'Frequency', 'wv.m': 'Hanging mass',
+    'wv.record': 'Record the reading',
+    'wv.slow': 'The line shows the string 15 times slower than it really moves; the shade is what the eye sees.'
+  });
+})();

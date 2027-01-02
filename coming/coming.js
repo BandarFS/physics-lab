@@ -40,18 +40,6 @@
   }
 
   var RIGS = {
-    // a circuit without one wire
-    physics102: function () {
-      return line('M306 60H190V120M190 146V220H270M340 220H400M470 220H540V162M540 118V60H424') +
-        line('M168 120H212M178 146H202') + text(136, 139, 'a') +
-        line('M400 207H470V233H400Z', 'l f') + text(435, 256, 'b') +
-        '<g class="lit1"><circle cx="540" cy="140" r="40" fill="#FFD866" opacity=".3"/></g><circle class="l f" cx="540" cy="140" r="22"/>' +
-        '<circle class="lit1" cx="540" cy="140" r="21" fill="#FFD866"/>' + line('M524.5 124.5L555.5 155.5M555.5 124.5L524.5 155.5') + text(612, 145, 'c') +
-        line('M312 60H418', 'gap') +
-        hot('on', 'dev', [250, 176, 110, 90], '<g class="arm" style="transform-origin:270px 220px;transform-box:view-box"><path class="l" d="M270 220L332.6 188.8" /></g>' +
-          '<circle class="l f" cx="270" cy="220" r="4"/><circle class="l f" cx="340" cy="220" r="4"/>' + text(305, 256, 'dev')) +
-        crane(262, 365, -32, 60, [296, -40, 138, 58], line('M306 0L365 -32L424 0', 'l thin') + line('M306 0H424', 'l thick') + text(474, 6, 'part', 'tag'));
-    },
     // a spring scale over a dry beaker; aluminium block: 5.00 N in air, 5.00 (1 - 1/2.70) = 3.15 N in water
     'fluids-heat': function () {
       return '<rect class="water" x="311" y="172" width="108" height="89" style="transform-origin:365px 261px"/>' +
