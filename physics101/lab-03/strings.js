@@ -142,7 +142,7 @@
     'v03.l_3': 'مجموع القوى على جسم ساكن صفر. لذلك القوة الموازنة F_E لها مقدار المحصّلة F_R نفسه، وتعاكسها في الاتجاه.',
 
     // measure, calculate, compare, then the calculated force on the table
-    'v03.figPost': 'عمود',
+    
     'v03.figLegs': 'أرجل',
     'v03.figScrew': 'برغي ضبط',
     'v03.figAria': 'طاولة القوى من زاوية: قرص مدرّج على عمود بثلاث أرجل، وثلاثة خيوط تمر على بكرات وتحمل أثقالًا',
@@ -356,7 +356,7 @@
     'v03.l_3': 'The forces on a body at rest add up to zero. So the equilibrant F_E has the same size as the resultant F_R, and the opposite direction.',
 
     // measure, calculate, compare, then the calculated force on the table
-    'v03.figPost': 'post',
+    
     'v03.figLegs': 'legs',
     'v03.figScrew': 'level screw',
     'v03.figAria': 'The force table seen at an angle: a disc with a scale on a post with three legs, and three strings over pulleys with hanging masses',

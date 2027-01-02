@@ -41,11 +41,17 @@
       var c = Math.cos(a * D), q = Math.sin(a * D), w = [], i, m = pol(R + 12, a, -4);
       path([pol(15, a, 9), pol(R + 12, a, 11)], col, 3);
       if (q > 0) path([pol(R - 9, a, 5), pol(R + 9, a, 5)], STEEL, 7);
-      else path([pol(R - 12, a, -24), pol(R + 9, a, -24), pol(R + 9, a, 5), pol(R - 12, a, 5)], STEEL, 7);
+      else path([pol(R - 9, a, 5), pol(R + 5, a, 5), pol(R + 5, a, -18)], STEEL, 7);
       path([pol(R + 6, a, -6), pol(R + 15, a, -3)], STEEL, 7);
       for (i = 0; i < 36; i++) w.push(P((R + 12 + 15 * Math.cos(i * 10 * D)) * c, (R + 12 + 15 * Math.cos(i * 10 * D)) * q, -4 + 15 * Math.sin(i * 10 * D)));
       s += '<path d="M' + w.map(f).join('L') + 'Z" fill="#E3E6EB" stroke="' + DARK + '" stroke-width="3.4"/><circle cx="' + m[0].toFixed(1) + '" cy="' + m[1].toFixed(1) + '" r="3" fill="' + DARK + '"/>';
+      for (w = [], i = 0; i <= 9; i++) w.push(P((R + 12 + 14.5 * Math.cos(i * 10 * D)) * c, (R + 12 + 14.5 * Math.cos(i * 10 * D)) * q, -3 + 14.5 * Math.sin(i * 10 * D)));
+      path(w, col, 3);                                         // the string lies on the wheel, then hangs
     }
+    // the end of a string, tied to the ring
+    function knot(a, col) { var k = pol(15, a, 9); s += '<circle cx="' + k[0].toFixed(1) + '" cy="' + k[1].toFixed(1) + '" r="3.8" fill="' + col + '"/>'; }
+    // half of the ring: the far half goes behind the pin, the near half in front of it
+    function half(near) { var y = P(0, 0, 9)[1].toFixed(1); ['#22262E', '#AEB6C2'].forEach(function (c, i) { s += '<path d="M' + (CX - 15) + ' ' + y + 'A15 8.6 0 0 ' + (near ? 0 : 1) + ' ' + (CX + 15) + ' ' + y + '" fill="none" stroke="' + c + '" stroke-width="' + (i ? 1.6 : 4.6) + '"/>'; }); }
     // name, angle, colour, number of slotted masses on the hanger (the hanger counts as one)
     var FS = [['1', 40, '#B4480F', 3], ['2', 130, '#6D3FC0', 2], ['E', 256.87, '#0B7370', 4]], top = P(0, 0, 0), low = P(0, 0, -14), i, foot = P(0, 0, -281);
 
@@ -58,17 +64,18 @@
     oval(top, R, url('t'), DARK, 1.8);
     for (i = 0; i < 360; i += 5) path([pol(R - 3, i), pol(R - 3 - (i % 30 ? i % 10 ? 6 : 10 : 16), i)], '#4A5160', i % 30 ? 1 : 1.8);
     for (i = 0; i < 360; i += 30) { var n = pol(R - 33, i); s += '<text transform="translate(' + n[0].toFixed(1) + ' ' + (n[1] + 4).toFixed(1) + ') scale(1 .8)" font-size="15" fill="#3A404C">' + i + '°</text>'; }
-    path([P(0, 0, 0), P(0, 0, 17)], '#B42318', 4);
     pulley(FS[0][1], FS[0][2]); pulley(FS[1][1], FS[1][2]);
-    s += '<ellipse cx="' + CX + '" cy="' + P(0, 0, 9)[1].toFixed(1) + '" rx="15" ry="8.6" fill="none" stroke="#1B1E25" stroke-width="4"/>';
-    path([pol(15, FS[2][1], 9), pol(R + 12, FS[2][1], 11)], FS[2][2], 3); weights(FS[2][1], FS[2][2], FS[2][3]); pulley(FS[2][1], FS[2][2]);
+    half(false); knot(FS[0][1], FS[0][2]); knot(FS[1][1], FS[1][2]);
+    oval(P(0, 0, 0), 5, '#59616F'); path([P(0, 0, 0), P(0, 0, 32)], '#59616F', 4.4); path([P(-0.8, 0, 1), P(-0.8, 0, 31)], '#D5DAE1', 1.5);   // the pin stands on the disc, through the ring
+    s += '<circle cx="' + CX + '" cy="' + P(0, 0, 34)[1].toFixed(1) + '" r="4.6" fill="#B42318"/>'; half(true);
+    path([pol(15, FS[2][1], 9), pol(R + 12, FS[2][1], 11)], FS[2][2], 3); knot(FS[2][1], FS[2][2]); weights(FS[2][1], FS[2][2], FS[2][3]); pulley(FS[2][1], FS[2][2]);
     FS.forEach(function (F) {
       var q = pol(F[0] === 'E' ? R * 0.5 : R * 0.41, F[1], 32);
       s += '<text x="' + (q[0] - (F[0] === 'E' ? 14 : 0)).toFixed(1) + '" y="' + q[1].toFixed(1) + '" fill="' + F[2] + '" font-size="25" font-weight="700">F<tspan font-size="17" dy="5">' + F[0] + '</tspan></text>';
     });
     // the resultant: no string pulls along it, so it is a see-through dashed arrow, opposite to F_E
-    var ra = FS[2][1] - 180, h = pol(112, ra, 9), u1 = pol(94, ra + 5, 9), u2 = pol(94, ra - 5, 9), rl = pol(84, ra + 24, 9);
-    s += '<g opacity=".5"><path d="M' + f(pol(17, ra, 9)) + 'L' + f(pol(96, ra, 9)) + '" fill="none" stroke="#16181D" stroke-width="6" stroke-dasharray="11 9" stroke-linecap="butt"/><path d="M' + f(h) + 'L' + f(u1) + 'L' + f(u2) + 'Z" fill="#16181D"/></g>' +
+    var ra = FS[2][1] - 180, h = pol(118, ra, 9), u1 = pol(99, ra + 5, 9), u2 = pol(99, ra - 5, 9), rl = pol(84, ra + 24, 9);
+    s += '<g opacity=".5"><path d="M' + f(pol(36, ra, 9)) + 'L' + f(pol(101, ra, 9)) + '" fill="none" stroke="#16181D" stroke-width="6" stroke-dasharray="11 9" stroke-linecap="butt"/><path d="M' + f(h) + 'L' + f(u1) + 'L' + f(u2) + 'Z" fill="#16181D"/></g>' +
       '<text x="' + rl[0].toFixed(1) + '" y="' + rl[1].toFixed(1) + '" fill="#16181D" fill-opacity=".7" font-size="25" font-weight="700">F<tspan font-size="17" dy="5">R</tspan></text>';
     // names: a dot on the part, a line, and the word
     function name(p, x, y, k) {
@@ -78,7 +85,7 @@
     }
     var w1 = P((R + 26) * Math.cos(FS[0][1] * D), (R + 26) * Math.sin(FS[0][1] * D), -245), wE = P((R + 26) * Math.cos(FS[2][1] * D), (R + 26) * Math.sin(FS[2][1] * D), -95);
     name(pol(R + 22, FS[0][1], 8), 664, 78, 'figPul'); name(pol(15, -20, 9), 664, 158, 'figRing'); name([w1[0] + 23, w1[1]], 664, 268, 'figHan');
-    name(P(12, 0, -225), 664, 358, 'figPost'); name(pol(95, 330, -303), 664, 412, 'figLegs'); name(pol(165, 330, FLOOR + 30), 664, 466, 'figScrew');
+    name(pol(95, 330, -303), 664, 385, 'figLegs'); name(pol(165, 330, FLOOR + 30), 664, 452, 'figScrew');
     name(pol(R - 8, 176), 240, 160, 'figScale'); name(wE, 240, 350, 'figStr');
 
     return '<svg viewBox="150 28 690 545" direction="ltr" role="img" aria-label="' + PL.t('v03.figAria') + '" font-family="IBM Plex Sans Arabic, sans-serif" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round"><defs>' +
