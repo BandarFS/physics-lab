@@ -267,6 +267,17 @@ a.card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
 .card-meta { font-size: 15px; color: var(--c-muted); margin-top: auto; }
 .card-outline { border: 1px solid var(--c-line); }
 .card-wide { margin-top: 20px; }  /* one card across the whole row, under the three courses */
+/* home: the quiet row of courses not built yet (D82) */
+.soon-title { font-size: 17px; font-weight: 500; color: var(--c-muted); margin: 44px 0 14px; }
+.soon-row { border-top: 1px dashed var(--c-line-strong); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px; }
+.soon-row a { padding: 18px 4px; }
+.soon-row a:hover b { color: var(--c-accent); }
+.soon-row b { display: block; font-size: 17px; font-weight: 600; }
+.soon-row span { font-size: var(--fs-small); color: var(--c-muted); }
+@media (max-width: 760px) {
+  .soon-row { grid-template-columns: minmax(0, 1fr); }
+  .soon-row a + a { border-top: 1px dashed var(--c-line-strong); }
+}
 
 .badge { align-self: flex-start; font-size: var(--fs-tiny); font-weight: 600; padding: 4px 10px; border-radius: 10px; }
 .badge-1 { background: var(--c-accent-fill); color: var(--c-on-accent); }
