@@ -3,7 +3,7 @@
    IMPORTANT: when you change any file listed below, raise VERSION
    by one (v1 -> v2). That tells every device to fetch the new copy.
    ============================================================ */
-var VERSION = 'v80';
+var VERSION = 'v81';
 var CACHE = 'physics-lab-' + VERSION;
 
 var PRECACHE = [
@@ -23,7 +23,6 @@ var PRECACHE = [
   'coming/coming.css',
   'coming/coming.js',
   'coming/strings.js',
-  'physics102/',
   'fluids-heat/',
   'optics/',
   'modern/',
@@ -50,6 +49,7 @@ var PRECACHE = [
   'js/engines/freefall.js',
   'js/engines/forcetable.js',
   'js/engines/projectile.js',
+  'js/engines/waves.js',
   'js/engines/charged.js',
   'vendor/katex/katex.min.css',
   'vendor/katex/katex.min.js',
@@ -181,6 +181,15 @@ var PRECACHE = [
   'physics101/lab-04/teach.js',
   'physics101/lab-04/lab.js',
   'physics101/lab-04/img/saudi-flag.svg',
+  'physics102/',
+  'physics102/index.html',
+  'physics102/strings.js',
+  'physics102/lab-01/',
+  'physics102/lab-01/index.html',
+  'physics102/lab-01/strings.js',
+  'physics102/lab-01/scenes.js',
+  'physics102/lab-01/teach.js',
+  'physics102/lab-01/lab.js',
   'fonts/playpen-arabic-400.woff2',
   'fonts/playpen-latin-400.woff2',
   'fonts/plex-arabic-arabic-400.woff2',
