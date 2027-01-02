@@ -1212,7 +1212,7 @@ select.pl-box { width: auto; padding: 0 10px; cursor: pointer; }
 .pj-pe { direction: ltr; display: inline-flex; align-items: center; gap: 4px; }
 .pj-pe input { width: 74px; min-width: 0; }
 #ov { width: auto; max-width: 100%; padding-inline: 14px 30px; }
-@media (max-width: 480px) { .pj-cmp th, .pj-cmp td { padding: 6px 2px; font-size: 14px; } .pj-pe input { width: 58px; padding: 0 2px; } }
+@media (max-width: 480px) { .pj-cmp th, .pj-cmp td { padding: 6px 2px; font-size: 14px; white-space: normal; } .pj-pe input { width: 58px; padding: 0 2px; } }
 .sea-tabs, .sea-act { display: flex; flex-wrap: wrap; gap: 8px; }
 .sea-tabs .pl-chip { min-height: 44px; }
 .sea-tabs .pl-chip:disabled { opacity: .5; }

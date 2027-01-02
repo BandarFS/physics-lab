@@ -11,7 +11,7 @@
      6. PL.Sea                        question 5, the ship (Bandar's idea, 2026-12-29)
      7. PL.Report, PL.Quiz            report (D60), test yourself
    Uncertainty (D64): readings = half the range; calculated R: u(R) = 2 R u(v)/v. They agree when the difference is not larger than the two together.
-   Scatter of one shot 0.5 % and 0.25° (Bandar accepted 2026-12-29). ⚠️ VERIFY: the same speed at every angle (03.1.04).
+   Scatter of one shot 0.5 % and 0.25° (Bandar accepted 2026-12-29). Same speed at every angle: a simplification he accepted 2027-01-02.
    ============================================================ */
 (function () {
   'use strict';
