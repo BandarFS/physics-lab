@@ -25,7 +25,7 @@
    ============================================================ */
 (function () {
   'use strict';
-  var PL = window.PL, G = 9.81, L = 1.20, LS = 2.00, WIDTH = 0.45, SLOW = 40;
+  var PL = window.PL, G = 9.81, L = 1.20, LS = 2.00, WIDTH = 0.45, SLOW = 15;   // SLOW: 100 Hz is shown at 6.7 Hz, 9 pictures per swing on a 60 Hz screen
 
   PL.WaveString = function (R) {
     var grams = Math.round(R.range(2.80, 3.20) * 100) / 100, mu = grams / 1000 / LS;
