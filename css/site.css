@@ -1195,9 +1195,24 @@ select.pl-box { width: auto; padding: 0 10px; cursor: pointer; }
 .lab-theory .lab-sub { font-size: 17px; font-weight: 700; margin: 22px 0 4px; }
 .pj-shots { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin: 0 0 12px; font-weight: 600; }
 .pj-shots > span { white-space: nowrap; }
-.pj-two { width: fit-content; margin: 6px auto 12px; }
-.pj-two td { padding: 5px 12px; white-space: nowrap; }
-@media (max-width: 480px) { .pj-two td { padding: 4px 5px; font-size: 14px; } }
+.pj-parts { justify-content: center; margin-bottom: 8px; }
+.pj-need { text-align: center; margin: 0 auto 12px; max-width: 760px; line-height: 1.8; }
+.pj-at { min-width: 5em; font-weight: 600; }
+#curve svg { display: block; width: 100%; max-width: 640px; margin-inline: auto; }
+.pj-draw { stroke-dasharray: 1; animation: pj-draw 2.2s ease-out both; }
+@keyframes pj-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .pj-draw { animation: none; } }
+.pl-print .pr-fig svg.pj-svg { display: block; width: 96mm; margin-inline: auto; }
+.pj-key { display: flex; justify-content: center; gap: 24px; font-size: 14px; color: var(--c-muted); }
+.pj-key i { display: inline-block; width: 22px; height: 3px; background: #E0702A; vertical-align: middle; margin-inline-end: 7px; }
+.pj-key .is-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--c-accent); }
+.pj-cmp { width: 100%; max-width: 620px; margin: 10px auto; text-align: center; }
+.pj-cmp b, .pj-cmp small { display: block; font-weight: 600; }
+.pj-cmp small { color: var(--c-muted); font-weight: 400; }
+.pj-pe { direction: ltr; display: inline-flex; align-items: center; gap: 4px; }
+.pj-pe input { width: 74px; min-width: 0; }
+#ov { width: auto; max-width: 100%; padding-inline: 14px 30px; }
+@media (max-width: 480px) { .pj-cmp th, .pj-cmp td { padding: 6px 2px; font-size: 14px; white-space: normal; } .pj-pe input { width: 58px; padding: 0 2px; } }
 .sea-tabs, .sea-act { display: flex; flex-wrap: wrap; gap: 8px; }
 .sea-tabs .pl-chip { min-height: 44px; }
 .sea-tabs .pl-chip:disabled { opacity: .5; }

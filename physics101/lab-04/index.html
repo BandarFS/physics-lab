@@ -72,12 +72,9 @@
       <div class="lab-eqn"><div>\[ T = \frac{2 v_0 \sin\theta}{g} \]</div><span class="ltr">(6)</span></div>
       <p data-i18n-html="j04.th8"></p>
       <div class="lab-eqn"><div>\[ R = \frac{v_0^{2}}{g}\,\sin 2\theta \]</div><span class="ltr">(7)</span></div>
+      <h4 class="lab-sub" data-i18n="j04.thD"></h4>
       <p data-i18n-html="j04.th9"></p>
-      <div class="lab-eqn"><div>\[ m = \frac{v_0^{2}}{g} \]</div></div>
-      <p data-i18n-html="j04.th10"></p>
-      <div class="lab-eqn"><div>\[ v_0 = \sqrt{g\, m} \]</div><span class="ltr">(8)</span></div>
-      <p data-i18n-html="j04.th11"></p>
-      <div class="lab-eqn"><div>\[ \frac{|\,v_1 - v_2\,|}{(v_1 + v_2)/2} \times 100\% \]</div><span class="ltr">(9)</span></div>
+      <div class="lab-eqn"><div>\[ \text{PE} = \frac{|\,\text{accepted} - \text{measured}\,|}{\text{accepted}} \times 100\% \]</div><span class="ltr">(8)</span></div>
 
       <h3 class="lab-h" data-i18n="j04.procH"></h3>
       <div class="lab-tools">
@@ -97,9 +94,10 @@
         <div class="lab-cols">
           <section class="lab-bench" aria-labelledby="h-meas">
             <h3 class="lab-hide" id="h-meas" data-i18n="j04.measH"></h3>
-            <div id="fall"></div>
+            <div class="sea-tabs pj-parts" id="parts"><button class="pl-chip" type="button" data-part="flat" data-i18n="j04.part1"></button><button class="pl-chip" type="button" data-part="level" data-i18n="j04.part2"></button></div>
+            <p class="pj-need" id="need"></p>
             <div id="pred" hidden></div>
-            <p class="pl-hint" id="need"></p>
+            <div id="fall"></div>
           </section>
           <section aria-labelledby="h-q">
             <h3 class="lab-hide" id="h-q" data-i18n="j04.qH"></h3>
@@ -114,7 +112,7 @@
               <div class="lab-line"><span>t =</span><input class="pl-box" id="tf" aria-label="t"><span>s</span></div>
               <div id="tSteps" hidden></div>
               <p data-i18n="j04.q1c"></p>
-              <div class="lab-line"><span>v₁ = R̄ ÷ t =</span><input class="pl-box" id="v1" aria-label="v1"><span>m/s</span></div>
+              <div class="lab-line"><span>v₀ = R̄ ÷ t =</span><input class="pl-box" id="v1" aria-label="v0"><span>m/s</span></div>
               <p class="pl-fb" id="fb1" aria-live="polite"></p>
               </div>
             </div>
@@ -124,7 +122,7 @@
               <div id="t1" class="lab-gap lab-tight"></div>
               <button class="pl-chip" id="toGun" type="button" data-i18n="j04.toGun"></button>
               <p class="lab-gap" data-i18n="j04.q2far"></p>
-              <div class="lab-line"><span>θ =</span><select class="pl-box pl-unit" id="far" aria-label="angle"><option value="" data-i18n="j04.pick"></option><option>10</option><option>20</option><option>30</option><option>45</option><option>60</option></select><span>°</span></div>
+              <div class="lab-line"><span>θ =</span><select class="pl-box pl-unit" id="far" aria-label="angle"><option value="" data-i18n="j04.pick"></option><option>20</option><option>30</option><option>45</option><option>60</option><option>70</option></select><span>°</span></div>
               <p class="pl-fb" id="fb2" aria-live="polite"></p>
             </div>
           </section>
@@ -134,8 +132,11 @@
               <h3 class="lab-qh" id="h-q3"><span class="pl-dot" data-done="q3"></span><span data-i18n="j04.q3H"></span></h3>
               <p class="pl-hint" id="q3Lock" data-i18n="j04.q3Lock"></p>
               <div id="q3b" hidden>
-              <p data-i18n="j04.q3"></p>
-              <div id="g1"></div>
+              <p id="q3say"></p>
+              <div class="lab-line"><span class="pj-at">θ = 30°</span><span>R =</span><input class="pl-box" id="c30" aria-label="calculated R at 30°"><span>m</span></div>
+              <div id="cSteps" hidden></div>
+              <div class="lab-line"><span class="pj-at">θ = 45°</span><span>R =</span><input class="pl-box" id="c45" aria-label="calculated R at 45°"><span>m</span></div>
+              <div class="lab-line"><span class="pj-at">θ = 60°</span><span>R =</span><input class="pl-box" id="c60" aria-label="calculated R at 60°"><span>m</span></div>
               <p class="pl-fb" id="fb3" aria-live="polite"></p>
               </div>
             </div>
@@ -144,37 +145,23 @@
               <p class="pl-hint" id="q4Lock" data-i18n="j04.q4Lock"></p>
               <div id="q4b" hidden>
               <p data-i18n="j04.q4"></p>
-              <div class="lab-line"><span>slope = ΔR / Δ(sin 2θ) =</span><input class="pl-box" id="sl" aria-label="slope"><span>m</span></div>
-              <div class="lab-line"><span>v₂ =</span><input class="pl-box" id="v2" aria-label="v2">
-                <select class="pl-box pl-unit" id="un" aria-label="unit"><option value="" data-i18n="j04.unit"></option><option>m</option><option>m/s</option><option>m/s²</option><option>m²/s²</option></select></div>
-              <div id="vSteps" hidden></div>
+              <div id="curve"></div>
+              <p class="pj-key"><span><i class="is-dot"></i><span data-i18n="j04.keyM"></span></span><span><i></i><span data-i18n="j04.keyC"></span></span></p>
+              <p data-i18n="j04.q4b"></p>
+              <table class="pl-table pj-cmp"><thead><tr><th>θ</th><th data-i18n="j04.colM"></th><th data-i18n="j04.colC"></th><th data-i18n="j04.colD"></th><th>PE</th></tr></thead><tbody id="cmpT"><tr><td class="ltr">30°</td><td id="m30"></td><td id="k30"></td><td id="d30"></td><td><span class="pj-pe"><input class="pl-box" id="p30" aria-label="PE at 30°">%</span></td></tr><tr><td class="ltr">45°</td><td id="m45"></td><td id="k45"></td><td id="d45"></td><td><span class="pj-pe"><input class="pl-box" id="p45" aria-label="PE at 45°">%</span></td></tr><tr><td class="ltr">60°</td><td id="m60"></td><td id="k60"></td><td id="d60"></td><td><span class="pj-pe"><input class="pl-box" id="p60" aria-label="PE at 60°">%</span></td></tr></tbody></table>
+              <p class="lab-gap" data-i18n="j04.q4c"></p>
+              <div class="lab-line"><select class="pl-box pl-unit" id="ov" aria-label="agree"><option value="" data-i18n="j04.pick"></option><option value="yes" data-i18n="j04.yes"></option><option value="no" data-i18n="j04.no"></option></select></div>
               <p class="pl-fb" id="fb4" aria-live="polite"></p>
               </div>
             </div>
             <div class="lab-q">
               <h3 class="lab-qh" id="h-q5"><span class="pl-dot" data-done="q5"></span><span data-i18n="j04.q5H"></span></h3>
-              <p class="pl-hint" id="q5Lock" data-i18n="j04.q5Lock"></p>
-              <div id="q5b" hidden>
-              <p data-i18n="j04.q5a"></p>
-              <table class="pj-two"><tbody><tr><td class="ltr"><b id="u1"></b></td><td id="r1"></td></tr><tr><td class="ltr"><b id="u2"></b></td><td id="r2"></td></tr></tbody></table>
-              <p data-i18n="j04.q5b"></p>
-              <div class="lab-line"><input class="pl-box" id="pd" aria-label="percent difference"><span>%</span></div>
-              <p data-i18n="j04.q5c"></p>
-              <div class="lab-line"><select class="pl-box pl-unit" id="ov" aria-label="overlap"><option value="" data-i18n="j04.pick"></option><option value="yes" data-i18n="j04.yes"></option><option value="no" data-i18n="j04.no"></option></select></div>
-              <p class="pl-fb" id="fb5" aria-live="polite"></p>
-              </div>
-            </div>
-            <div class="lab-q">
-              <h3 class="lab-qh" id="h-q6"><span class="pl-dot" data-done="q6"></span><span data-i18n="j04.q6H"></span></h3>
               <div id="sea"></div>
             </div>
             <div class="lab-q">
-              <h3 class="lab-qh" id="h-q7"><span class="pl-dot" data-done="q7"></span><span data-i18n="j04.q7H"></span></h3>
+              <h3 class="lab-qh" id="h-q6"><span class="pl-dot" data-done="q6"></span><span data-i18n="j04.q6H"></span></h3>
               <p id="cmpP"></p>
               <div id="disc" class="lab-gap"></div>
-            </div>
-            <div class="lab-q">
-              <h3 class="lab-qh" id="h-q8"><span class="pl-dot" data-done="q8"></span><span data-i18n="j04.q8H"></span></h3>
               <div id="conc"></div>
             </div>
         </div>
@@ -231,6 +218,7 @@
 <script src="bus.js"></script>
 <script src="ship.js"></script>
 <script src="sea.js"></script>
+<script src="curve.js"></script>
 <script src="teach.js"></script>
 <script src="lab.js"></script>
 <script src="../../js/pwa.js"></script>

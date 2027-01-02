@@ -2,7 +2,8 @@
    03.1.04 Physics 101, Lab 04: one fall, seen from two places (theory part).
    A passenger lets go of a ball in a bus that moves at a constant 4 m/s.
    From inside the ball falls straight down; from the pavement it draws a curve.
-   Both pictures are the same motion, so changing the view only changes the trace.
+   Both pictures are the same motion. Changing the view plays the fall again from the start,
+   so the new observer also sees the moment of letting go (Bandar, 2027-01-02).
      PL.BusScene(host)
    ============================================================ */
 (function () {
@@ -17,7 +18,7 @@
     cv.setAttribute('role', 'img'); cap.setAttribute('aria-live', 'polite'); stage.appendChild(cv); host.appendChild(stage); host.appendChild(bar); host.appendChild(cap);
     var bIn = PL.el('button', 'pl-chip'), bOut = PL.el('button', 'pl-chip'), go = PL.el('button', 'btn btn-primary pl-btn');
     [bIn, bOut, go].forEach(function (b) { b.type = 'button'; bar.appendChild(b); });
-    bIn.addEventListener('click', function () { inside = true; words(); draw(); }); bOut.addEventListener('click', function () { inside = false; words(); draw(); }); go.addEventListener('click', drop);
+    bIn.addEventListener('click', function () { inside = true; words(); drop(); }); bOut.addEventListener('click', function () { inside = false; words(); drop(); }); go.addEventListener('click', drop);
     function words() {
       bIn.textContent = PL.t('j04.busIn'); bOut.textContent = PL.t('j04.busOut'); go.textContent = PL.t('j04.busGo');
       bIn.setAttribute('aria-pressed', String(inside)); bOut.setAttribute('aria-pressed', String(!inside));
