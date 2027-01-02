@@ -73,10 +73,10 @@
       var q = pol(F[0] === 'E' ? R * 0.5 : R * 0.41, F[1], 32);
       s += '<text x="' + (q[0] - (F[0] === 'E' ? 14 : 0)).toFixed(1) + '" y="' + q[1].toFixed(1) + '" fill="' + F[2] + '" font-size="25" font-weight="700">F<tspan font-size="17" dy="5">' + F[0] + '</tspan></text>';
     });
-    // the resultant: no string pulls along it, so it is a see-through dashed arrow, opposite to F_E
-    var ra = FS[2][1] - 180, h = pol(118, ra, 9), u1 = pol(99, ra + 5, 9), u2 = pol(99, ra - 5, 9), rl = pol(84, ra + 24, 9);
-    s += '<g opacity=".5"><path d="M' + f(pol(36, ra, 9)) + 'L' + f(pol(101, ra, 9)) + '" fill="none" stroke="#16181D" stroke-width="6" stroke-dasharray="11 9" stroke-linecap="butt"/><path d="M' + f(h) + 'L' + f(u1) + 'L' + f(u2) + 'Z" fill="#16181D"/></g>' +
-      '<text x="' + rl[0].toFixed(1) + '" y="' + rl[1].toFixed(1) + '" fill="#16181D" fill-opacity=".7" font-size="25" font-weight="700">F<tspan font-size="17" dy="5">R</tspan></text>';
+    // the resultant: no string pulls along it, so it is a dashed arrow, thinner than the strings, dark, and opposite to F_E
+    var ra = FS[2][1] - 180, h = pol(138, ra, 9), u1 = pol(117, ra + 3.4, 9), u2 = pol(117, ra - 3.4, 9), rl = pol(88, ra + 21, 9);
+    s += '<path d="M' + f(pol(17, ra, 9)) + 'L' + f(pol(119, ra, 9)) + '" fill="none" stroke="#16181D" stroke-width="2.2" stroke-dasharray="7 4.5" stroke-linecap="butt"/><path d="M' + f(h) + 'L' + f(u1) + 'L' + f(u2) + 'Z" fill="#16181D"/>' +
+      '<text x="' + rl[0].toFixed(1) + '" y="' + rl[1].toFixed(1) + '" fill="#16181D" font-size="25" font-weight="700">F<tspan font-size="17" dy="5">R</tspan></text>';
     // names: a dot on the part, a line, and the word
     function name(p, x, y, k) {
       var right = x > CX;
