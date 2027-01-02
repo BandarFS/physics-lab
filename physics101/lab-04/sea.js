@@ -45,12 +45,12 @@
     function ui() {
       if (!ship) return;
       var ph = ship.phase(), busy = !/^(ready|load|won|down)$/.test(ph), more = ph === 'won' && round === 1 && found.length < 2;
-      act.disabled = busy; act.textContent = PL.t(ph === 'ready' ? 'j04.go' : ph === 'won' ? (round === 1 ? 'j04.toR2' : 'j04.replay') : ph === 'down' ? 'j04.again' : round === 1 ? 'j04.fire' : 'j04.fire2');
+      act.disabled = busy; act.textContent = PL.t(ph === 'ready' ? 'j04.go' : ph === 'won' ? (round === 1 ? 'j04.toR2' : done.th ? 'j04.replay' : 'j04.r1') : ph === 'down' ? 'j04.again' : round === 1 ? 'j04.fire' : 'j04.fire2');
       how.hidden = !coach.hidden || ph === 'won' || busy; how.textContent = PL.t('j04.how'); ship.hold(!coach.hidden);
       alt.hidden = !more; alt.textContent = PL.t('j04.second');
       [iTh, iX, iR, iT, iD].forEach(function (i) { i.disabled = busy; });
       ship.buoy(round === 2 && bR.ok() ? R2() : NaN);
-      for (var i = 0; i < 2; i++) { tabs[i].textContent = PL.t('j04.r' + (i + 1)) + (done[i ? 'x' : 'th'] ? ' ✓' : ''); tabs[i].setAttribute('aria-pressed', String(round === i + 1)); tabs[i].disabled = busy || (i === 1 && !done.th); qs[i].hidden = round !== i + 1; }
+      for (var i = 0; i < 2; i++) { tabs[i].textContent = PL.t('j04.r' + (i + 1)) + (done[i ? 'x' : 'th'] ? ' ✓' : ''); tabs[i].setAttribute('aria-pressed', String(round === i + 1)); tabs[i].disabled = busy; qs[i].hidden = round !== i + 1; }
     }
     function words() {
       names.forEach(function (n) { n[0].textContent = PL.t(n[1]); });
@@ -81,8 +81,9 @@
         { say: 'j04.d1', tex: 'R = \\frac{v_0^2}{g}\\,\\sin 2\\theta' },
         { say: 'j04.d2', tex: op('g\\times') + ' R = \\cancel{' + op('g') + '}\\times\\frac{v_0^2}{\\cancel{g}}\\,\\sin 2\\theta \\;\\Rightarrow\\; gR = v_0^2\\,\\sin 2\\theta' },
         { say: 'j04.d3', tex: '\\frac{gR}{' + op('v_0^2') + '} = \\frac{\\cancel{v_0^2}\\,\\sin 2\\theta}{\\cancel{' + op('v_0^2') + '}} \\;\\Rightarrow\\; \\sin 2\\theta = \\frac{gR}{v_0^2}' },
-        { say: 'j04.d4', tex: '2\\theta = \\sin^{-1}\\!\\left(\\frac{9.81\\times ' + N.D + '}{' + N.v + '^2}\\right)' },
-        { say: 'j04.d5', tex: '\\theta = \\frac{2\\theta}{' + op('2') + '} = \\;?' }] : [
+        { say: 'j04.d4', tex: op('\\sin^{-1}') + '(\\sin 2\\theta) = ' + op('\\sin^{-1}') + '\\!\\left(\\frac{gR}{v_0^2}\\right) \\;\\Rightarrow\\; 2\\theta = \\sin^{-1}\\!\\left(\\frac{gR}{v_0^2}\\right)' },
+        { say: 'j04.d5', tex: '\\frac{\\cancel{2}\\,\\theta}{\\cancel{' + op('2') + '}} = \\frac{\\sin^{-1}\\!\\left(\\frac{gR}{v_0^2}\\right)}{' + op('2') + '} \\;\\Rightarrow\\; \\theta = \\frac{1}{2}\\,\\sin^{-1}\\!\\left(\\frac{gR}{v_0^2}\\right)' },
+        { say: 'j04.d6', tex: '\\theta = \\frac{1}{2}\\,\\sin^{-1}\\!\\left(\\frac{9.81\\times ' + N.D + '}{' + N.v + '^2}\\right) = \\;?' }] : [
         { say: 'j04.e1', tex: 'R = \\frac{v_0^2}{g}\\,\\sin 2\\theta = \\frac{' + N.v + '^2}{9.81}\\,\\sin ' + 2 * N.th + '^\\circ' },
         { say: 'j04.e2', tex: 'T = \\frac{2 v_0 \\sin\\theta}{g} = \\frac{2\\times ' + N.v + '\\times\\sin ' + N.th + '^\\circ}{9.81}' },
         { say: 'j04.e3', tex: 'd = u\\,T = ' + N.u + '\\times T' },
@@ -94,7 +95,7 @@
     function press() {
       var ph = ship.phase(), v;
       if (ph === 'ready') { ship.begin(); fb(''); return ui(); }
-      if (ph === 'won') { start(2); return; }
+      if (ph === 'won') { start(round === 2 && !done.th ? 1 : 2); return; }
       if (ph === 'down') { ship.again(true); fb(''); return ui(); }
       if (ph !== 'load') return;
       if (round === 1) { v = PL.parse(iTh.value); if (!(v >= 5 && v <= 85)) return fb('badTh', {}, false); ship.fire(v); fb('fly'); }

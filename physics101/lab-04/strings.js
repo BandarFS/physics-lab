@@ -128,7 +128,7 @@
     'j04.miss2': 'سقطت الكرة على بُعد {R}، والسفينة وصلت إلى {x}. فقد تقدّمت {m} أثناء الطيران.',
     'j04.late': 'انتهى التحميل قبل أن نطلق، فأصابتنا السفينة! ستعود بالأرقام نفسها، فلا يضيع حسابك.',
     'j04.fly': 'الكرة في الهواء…', 'j04.sail': 'السفينة تتقدّم، والمدفع سيُطلق عند {d}.', 'j04.seaDone': 'أصبت السفينة في الجولتين.',
-    'j04.d1': 'قانون المدى، والمدى هنا هو بُعد السفينة', 'j04.d2': 'اضرب الطرفين في g', 'j04.d3': 'اقسم الطرفين على v₀²', 'j04.d4': 'عوّض، ثم خذ معكوس الجيب', 'j04.d5': 'اقسم على ⁦2⁩ فتحصل على الزاوية',
+    'j04.d1': 'قانون المدى، والمدى هنا هو بُعد السفينة', 'j04.d2': 'اضرب الطرفين في g', 'j04.d3': 'اقسم الطرفين على v₀²', 'j04.d4': 'طبّق معكوس الجيب (inverse sine) على الطرفين، فيلغي الجيب', 'j04.d5': 'اقسم الطرفين على ⁦2⁩', 'j04.d6': 'عوّض بأرقام سفينتك',
     'j04.e1': 'أين تسقط الكرة؟ من قانون المدى', 'j04.e2': 'كم تبقى في الهواء؟', 'j04.e3': 'كم تتقدّم السفينة في الزمن نفسه؟ السرعة × الزمن', 'j04.e4': 'إذًا نطلق وهي أبعد من مكان السقوط بهذه المسافة، فتلتقي هي والكرة عنده',
     'j04.how': 'وضّح لي الطريقة', 'j04.shHeld': 'العدّاد متوقف',
     'j04.help1': 'العدّاد متوقف حتى تضغط «فهمت». نعرف المدى، ونبحث عن الزاوية:',
@@ -317,7 +317,7 @@
     'j04.miss2': 'The ball landed at {R}, but the ship had reached {x}. It moved {m} during the flight.',
     'j04.late': 'The loading ended before we fired, and the ship hit us! It will come back with the same numbers, so your work is not lost.',
     'j04.fly': 'The ball is in the air…', 'j04.sail': 'The ship is moving, and the cannon will fire at {d}.', 'j04.seaDone': 'You hit the ship in both rounds.',
-    'j04.d1': 'The range law; here the range is the distance to the ship', 'j04.d2': 'Multiply both sides by g', 'j04.d3': 'Divide both sides by v₀²', 'j04.d4': 'Put the numbers in, then take the inverse sine', 'j04.d5': 'Divide by 2 to get the angle',
+    'j04.d1': 'The range law; here the range is the distance to the ship', 'j04.d2': 'Multiply both sides by g', 'j04.d3': 'Divide both sides by v₀²', 'j04.d4': 'Apply the inverse sine to both sides; it undoes the sine', 'j04.d5': 'Divide both sides by 2', 'j04.d6': 'Put in the numbers of your ship',
     'j04.e1': 'Where does the ball land? From the range law', 'j04.e2': 'How long does it stay in the air?', 'j04.e3': 'How far does the ship move in the same time? Speed × time', 'j04.e4': 'So we fire when the ship is this much beyond the landing point, and it meets the ball there',
 
     'j04.q7H': '7. Discussion',

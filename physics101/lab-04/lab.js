@@ -253,7 +253,7 @@
       { title: 'j04.rApply', marks: 1, items: [
         { block: 'j04.ra', items: [
           { question: function () { var n = sea.numbers(); return PL.t('j04.rS1', { D: num(n.D, 0, ' m'), v: num(n.v, 0, ' m/s') }); } },
-          { sol: function () { var n = sea.numbers(); return [{ say: 'j04.rLaw' }, { tex: '\\sin 2\\theta = \\dfrac{gR}{v_0^{2}} = \\dfrac{9.81 \\times ' + n.D + '}{' + n.v + '^{2}} = ' + (G * n.D / n.v / n.v).toFixed(3) }, { tex: '\\theta =', fin: sea.answers().th + '^\\circ' }]; } }] },
+          { sol: function () { var n = sea.numbers(), th = sea.answers().th, half = '\\dfrac{\\sin^{-1}(' + (G * n.D / n.v / n.v).toFixed(3) + ')}{2}'; return [{ say: 'j04.rLaw' }, { tex: '\\sin 2\\theta = \\dfrac{gR}{v_0^{2}} = \\dfrac{9.81 \\times ' + n.D + '}{' + n.v + '^{2}} = ' + (G * n.D / n.v / n.v).toFixed(3) }, { tex: '\\theta = ' + (+th > 45 ? '90^\\circ - ' : '') + half + ' =', fin: th + '^\\circ' }]; } }] },
         { block: 'j04.rb', items: [
           { question: function () { var n = sea.numbers(); return PL.t('j04.rS2', { u: num(n.u, 0, ' m/s'), v: num(n.v, 0, ' m/s'), th: num(n.th, 0, '°') }); } },
           { sol: function () { var n = sea.numbers(), a = sea.answers();
