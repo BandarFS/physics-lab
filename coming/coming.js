@@ -112,6 +112,9 @@
   }
   function move() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
 
+  // where each drawing's middle is, so that it sits in the middle of the page
+  var MIDDLE = { 'fluids-heat': 290, optics: 323, modern: 333 };
+
   function say() {
     var key = state['in'] ? (state.on ? 'both' : 'in') : (state.on ? 'on' : 'idle');
     main.querySelector('.cm-say').textContent = t(key === 'idle' ? 'idle' : id + '.' + key);
@@ -128,7 +131,7 @@
     var n = 0;
     main.innerHTML = '<div class="wrap cm"><h1>' + t(id + '.h1') + '</h1>' +
       '<p class="cm-tape"><b>' + t('state') + '</b>' + t('early') + '</p>' +
-      '<svg class="cm-rig" viewBox="0 -100 720 372" role="group" aria-label="' + t(id + '.aria') + '">' + RIGS[id]() + '</svg>' +
+      '<svg class="cm-rig" viewBox="' + (MIDDLE[id] - 360) + ' -100 720 372" role="group" aria-label="' + t(id + '.aria') + '">' + RIGS[id]() + '</svg>' +
       '<p class="cm-say" aria-live="polite"></p><ol class="cm-labs">' +
       t(id + '.labs').map(function (l) { return '<li><i>' + (l[2] ? '' : ++n) + '</i>' + l[0] + '<span>' + l[1] + '</span></li>'; }).join('') + '</ol></div>';
     main.querySelectorAll('.hot').forEach(function (h) {
