@@ -31,25 +31,15 @@
 .cm-rig .hot:hover .l:not(.thick, .thin) { stroke-width: 3; }
 .cm-rig .hot:focus-visible .hit { stroke: var(--c-accent); stroke-width: 2; }
 
-/* movement: the load sways while it waits, then the crane lowers it by --d */
-.cm-rig .sway { animation: cm-sway 5s ease-in-out infinite alternate; }
-@keyframes cm-sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
-.cm-rig .load, .cm-rig .arm, .cm-rig .block { transition: transform .9s var(--ease); }
+/* what moves is moved by coming.js (SVG attributes, see the note there); CSS only fades things */
 .cm-rig .tag { transition: opacity .3s; }
-.cm-rig .water { transform: scaleY(0); transition: transform 1.2s var(--ease); fill: #58C4DD; opacity: .45; }
-.cm-rig .tank { transition: transform 1.2s var(--ease); fill: #58C4DD; opacity: .45; }
+.cm-rig :is(.water, .tank) { fill: #58C4DD; opacity: .45; }
 .cm-rig .stream { opacity: 0; stroke: #58C4DD; stroke-width: 4; fill: none; }
 .cm-rig :is(.lit, .lit0, .lit1) { opacity: 0; transition: opacity .4s; }
 
-.is-in .sway { animation: none; }
-.is-in .load { transform: translateY(var(--d)); }
 .is-in :is(.gap, .tag) { opacity: 0; }
-.is-in .water { transform: none; }
-.is-in .tank { transform: scaleY(0); }
 .is-in .stream { animation: cm-pour 1.2s linear; }
 @keyframes cm-pour { 0%, 80% { opacity: .7; } 100% { opacity: 0; } }
-.is-on .arm { transform: rotate(26.5deg); }
-.is-on .block { transform: translateY(92px); }
 .is-on .lit, .is-on:not(.is-in) .lit0, .is-on.is-in .lit1 { opacity: 1; }
 .is-on.is-in .lit1 { transition-delay: .7s; }
 .is-on.is-in .off1 { opacity: 0; }
@@ -67,5 +57,4 @@
   .cm-labs span { grid-column: 2; }
   .cm-rig text { font-size: 21px; }
 }
-:root[data-glass="basic"] .cm-rig .sway { animation: none; }
 @media (prefers-reduced-motion: reduce) { .cm-rig *, .cm-rig { animation: none !important; transition: none !important; } }
