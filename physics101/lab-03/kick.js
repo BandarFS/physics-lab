@@ -66,17 +66,26 @@
       if (!one) { arrow(K1, c1, '1', 5); arrow(K2, c2, '2', 5); }
       ball(B[0], B[1], s * end * U / r);
 
+      // a player from above, facing the ball: legs, arms, shirt, then the head with its hair
       function player(a, col, n) {
-        var k = U / 100, b = 82 - 10 * swing;
+        var k = U / 100, b = 92 - 10 * swing, skin = lt ? '#E0AC84' : '#CF9C74', dark = '#22262E';
+        function line(ps, c, w) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); ps.forEach(function (p) { g.lineTo(p[0] - b, p[1]); }); g.stroke(); }
+        function oval(x, y, rx, ry, c) { g.fillStyle = c; g.beginPath(); g.ellipse(x - b, y, rx, ry, 0, 0, 7); g.fill(); }
+        var foot = b - 42 + 22 * swing;
         g.save(); g.translate(ox, oy); g.rotate(-a * D); g.scale(k, k);
-        g.fillStyle = 'rgba(0,0,0,.16)'; g.beginPath(); g.ellipse(-b + 4, 7, 20, 34, 0, 0, 7); g.fill();
-        g.strokeStyle = lt ? '#E3B48D' : '#C99872'; g.lineWidth = 11; g.beginPath(); g.moveTo(-b, 10); g.lineTo(-44 + 18 * swing, 5); g.stroke();
-        g.fillStyle = '#22262E'; g.beginPath(); g.ellipse(-36 + 18 * swing, 4, 13, 7, 0, 0, 7); g.fill();
-        g.fillStyle = col; g.beginPath(); g.ellipse(-b, 0, 17, 33, 0, 0, 7); g.fill();
-        g.fillStyle = '#5A3B24'; g.beginPath(); g.arc(-b, 0, 14, 0, 7); g.fill();
-        g.rotate(a * D);
-        if (n) { g.fillStyle = '#fff'; g.font = '700 17px ' + font; g.fillText(n, -b * Math.cos(a * D), b * Math.sin(a * D) + 1); }
+        oval(5, 7, 21, 42, 'rgba(0,0,0,.15)');
+        line([[2, -12], [17, -15]], skin, 9); oval(22, -15, 10, 5.5, dark);                 // the leg that stands
+        line([[2, 11], [foot - 8, 6]], skin, 10); oval(foot, 5, 12, 6, dark);                // the leg that kicks
+        oval(5, 0, 12, 19, '#F4F5F7');                                                       // shorts
+        line([[0, -25], [-9, -38]], col, 12); line([[-9, -38], [-22, -42]], skin, 7.5); oval(-24, -42, 5, 5, skin);      // one arm back
+        line([[0, 25], [10, 36]], col, 12); line([[10, 36], [25, 36]], skin, 7.5); oval(27, 36, 5, 5, skin);             // one arm forward
+        g.fillStyle = col; g.beginPath(); g.ellipse(-b - 1, 0, 13, 31, 0, 0, 7); g.fill(); g.strokeStyle = 'rgba(0,0,0,.28)'; g.lineWidth = 1.5; g.stroke();
+        oval(12, 0, 4, 3, skin); oval(3, 0, 11, 10, skin); oval(0, 0, 11, 10.5, '#3B2618');  // nose, face, hair
         g.restore();
+        if (n) {
+          var q = P(-(b + 34) / 100, a); g.font = '700 ' + Math.max(14, Math.round(20 * k)) + 'px ' + font;
+          g.lineWidth = 5; g.strokeStyle = halo; g.strokeText(n, q[0], q[1]); g.fillStyle = col; g.fillText(n, q[0], q[1]);
+        }
       }
       function arrow(f, col, n, w) {
         var a = -f[1] * D, L = U * f[0], h = 9 + w * 1.6, q = P(f[0] + 0.2, f[1]), pass;

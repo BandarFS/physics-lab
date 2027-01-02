@@ -2,12 +2,14 @@
    03.1.03 Physics 101, Lab 03: Vectors and the force table.
    Copied from the pattern of physics101/lab-02/ (rules: 02.3_Lab_Page_Rules.md).
      1. PL.Identity         start with the student ID (D15) → seed → A, B, C, the lamp and the small hidden errors
-     2. PL.ForceTablePanel  the apparatus (js/engines/forcetable.js). It serves question 1 (three equal
-                            weights, one knob) and then question 2 (A and B hang, the student balances them with E)
+     2. PL.ForceTablePanel  the apparatus (js/engines/forcetable.js), open from the first moment: A and B hang,
+                            the student balances them with E. A second one, without knobs, closes question 3:
+                            the calculated E is put on the table and the ring moves to the centre
      3. PL.VectorPaper      the scale drawing (paper.js), in the optional part
      4. PL.Check / PL.Done  answer boxes and circles; PL.Coach opens the steps after two wrong answers
      5. PL.Ask / PL.Report  written answers and the report (D60)
-     6. PL.RopeScene, PL.KickScene   the box and the rope, the two players and the ball in the theory (rope.js, kick.js)
+     6. PL.RopeScene, PL.KickScene, PL.ForceRig   the drawings of the theory (rope.js, kick.js, rig.js)
+   Order of the practical part: measure (table), calculate from the same F1 and F2, compare, apply, discuss.
    Uncertainty of E: the change of mass that moves the ring out of the middle, up or down, the larger of the two.
    The angle: ± 0.5°, the smallest step of the scale.
    ⚠️ VERIFY: the friction of the pulleys (0.02 N) and the size of the hidden errors (up to 0.1° and 0.15 %).
@@ -40,44 +42,25 @@
     S.C = [S.A[0] + 180, step(80, 120, 10)];                 // against A: the resultant gets smaller
     S.off = { A: small(), B: small() };
     S.lamp = { w: step(10, 20, 2), a: step(15, 25, 5) };
+    // The calculated force must hold the ring (question 3). The student's rounding uses up part of the friction,
+    // so a table on which it would slip gets smaller hidden errors (about 1 in 150).
+    p = [0, 1].map(function (i) { return ['A', 'B'].reduce(function (t, k) { var a = S[k][0] * D; return r2(t + r2(r2(newton(k)) * (i ? Math.sin(a) : Math.cos(a)))); }, 0); }); q = polar(p);
+    for (var t = 0; t < 8 && !FT.balanced({ A: S.A, B: S.B, E: [Math.round(q.t * 10) / 10 + 180, Math.round(r2(q.R) / G * 1000)] }, S.off); t++) ['A', 'B'].forEach(function (k) { S.off[k] = [S.off[k][0] / 2, 1 + (S.off[k][1] - 1) / 2]; });
   }
   PL.Redo($('redo'), { labId: LAB });
   var who = PL.Identity($('start'), { labId: LAB, onStart: function (seed, again) { forces(seed); if (ready && again) startOver(); } });
 
   /* ---------- 2. The apparatus ---------- */
-  var KEY = 'physicslab.table.' + V + '-bench', st = { E: [180, 150], twin: 60, seen: {} }, bench = 0;
+  var KEY = 'physicslab.table.' + V + '-bench', st = { E: [180, 150], seen: {}, put: false };
   try { var old = JSON.parse(localStorage.getItem(KEY)); if (old && old.E) st = old; } catch (e) {}
   function keep() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
   var panel = PL.ForceTablePanel($('table'), { onChange: function (s) {
-    pred.lock();
-    if (s.twin) st.twin = s.f.B[0] - s.f.A[0];
-    else {
-      st.E = s.f.E.slice();
-      if (s.on) { var a = String(st.E[0]), l = st.seen[a] = st.seen[a] || []; if (l.indexOf(st.E[1]) < 0) l.push(st.E[1]); }   // where the student really saw the ring at rest
-    }
+    st.E = s.f.E.slice();
+    if (s.on) { var a = String(st.E[0]), l = st.seen[a] = st.seen[a] || []; if (l.indexOf(st.E[1]) < 0) l.push(st.E[1]); }   // where the student really saw the ring at rest
     keep(); checkAll();
   } });
-  var row = PL.el('div', 'pl-tap-row ft-tabs'), tap = PL.el('div'), need = PL.el('p', 'ft-need');
-  [row, tap, need].forEach(function (x) { panel.side.appendChild(x); });
-  var pred = PL.Tap(tap, { id: V + '-pred', q: 'v03.pq', opts: ['v03.pa', 'v03.pb'], onPick: function () { gate(); } });
-  function gate() {
-    var open = bench === 2 || !pred || !!pred.items()[0].a;
-    if (!pred) return;
-    $('table').classList.toggle('is-gated', !open); need.hidden = !open; tap.hidden = bench === 2;
-  }
-  function use(n) {
-    bench = n;
-    if (n === 1) panel.set({ f: { A: [90 - st.twin / 2, 100], B: [90 + st.twin / 2, 100], E: [270, 100] }, twin: true });
-    else panel.set({ f: { A: S.A, B: S.B, E: st.E }, move: 'E', off: S.off });
-    tabs(); gate();
-  }
-  function tabs() {
-    need.innerHTML = PL.t(bench === 1 ? 'v03.need1' : 'v03.need2'); row.innerHTML = ''; row.hidden = !q1ok();
-    [1, 2].forEach(function (n) {
-      var b = PL.el('button', 'pl-chip', PL.t('v03.to' + n)); b.type = 'button'; b.setAttribute('aria-pressed', n === bench ? 'true' : 'false');
-      b.addEventListener('click', function () { use(n); }); row.appendChild(b);
-    });
-  }
+  var need = PL.el('p', 'ft-need'); panel.side.appendChild(need);
+  function use() { panel.set({ f: { A: S.A, B: S.B, E: st.E }, move: 'E', off: S.off }); }
 
   /* ---------- small tables with answer boxes ---------- */
   function box(id, name) { var i = PL.el('input', 'pl-box'); i.id = id; i.setAttribute('aria-label', name); return i; }
@@ -88,14 +71,21 @@
     th.appendChild(tr); T.appendChild(th); T.appendChild(tb);
     rows.forEach(function (r) { var t = PL.el('tr'); r.forEach(function (v) { var d = PL.el('td'); d.appendChild(typeof v === 'string' ? word(v) : v); t.appendChild(d); }); tb.appendChild(t); });
   }
-  var I = {}; ['mE', 'te', 'fA', 'fB', 'e1', 'fR', 'e3', 'xA', 'yA', 'xB', 'yB', 'xS', 'yS', 'c1', 'c2'].forEach(function (k) { I[k] = box(k, k); });
+  var I = {}; ['mE', 'te', 'fA', 'fB', 'e1', 'fR', 'e3', 'df', 'dt', 'xA', 'yA', 'xB', 'yB', 'xS', 'yS', 'c1', 'c2'].forEach(function (k) { I[k] = box(k, k); });
   function sy(t) { return t.replace(/([Fθm])_([A-Za-z0-9]+)/g, '$1<sub>$2</sub>'); }
   function tables() {
-    table('tM', [[PL.t('v03.colF')], [PL.t('v03.colM'), 'g'], [PL.t('v03.colA'), '°'], ['F', 'N']], [
-      [NM.A, String(S.A[1]), String(S.A[0]), I.fA], [NM.B, String(S.B[1]), String(S.B[0]), I.fB],
-      [sy('F_E'), I.mE, I.te, I.e1], [sy('F_R'), '', I.e3, I.fR]]);
+    table('tM', [[PL.t('v03.colF')], [PL.t('v03.colM'), 'g'], ['F = m g', 'N'], [PL.t('v03.colA'), '°']], [
+      [NM.A, String(S.A[1]), I.fA, String(S.A[0])], [NM.B, String(S.B[1]), I.fB, String(S.B[0])],
+      [sy('F_E'), I.mE, I.e1, I.te], [sy('F_R'), '', I.fR, I.e3]]);
     $('tM').querySelector('tbody tr:last-child').className = 'ft-row-r';
+    compared();
   }
+  // question 3: the two results side by side; the numbers come from the boxes above
+  function pair() {
+    var on = both();
+    return on ? [[f2(cE.value()) + ' ± ' + f2(cU.value()), f2(cR.value())], [cTr.value() + ' ± 0.5', cT.value().toFixed(1)]] : [['', ''], ['', '']];
+  }
+  function compared() { var c = ready ? pair() : [['', ''], ['', '']]; table('tC', [[''], [PL.t('v03.colExp')], [PL.t('v03.colCal')], [PL.t('v03.colDif')]], [[sy('F_R') + ' (N)', c[0][0], c[0][1], I.df], [sy('θ_R') + ' (°)', c[1][0], c[1][1], I.dt]]); }
   function chk(el, id, want, tol) { return PL.Check(el, { id: V + '-' + id, want: want, tol: function () { return tol; }, onChange: function () { checkAll(); } }); }
   function fb(id, key, good, v) {
     var p = $(id); p.innerHTML = key ? PL.t(key, v) : ''; p.className = 'pl-fb' + (key ? (good ? ' is-ok' : ' is-wrong') : '');
@@ -107,11 +97,7 @@
   }
   function all(list) { return list.every(function (c) { return c.ok(); }); }
 
-  /* ---------- Question 1 ---------- */
-  var cAb = chk($('ab'), 'ab', function () { return 120; }, 1.01);
-  function q1ok() { return cAb.ok(); }
-
-  /* ---------- Question 2: the range of E ---------- */
+  /* ---------- Question 1: the measurement and the range of E ---------- */
   function held(a, m) { return FT.balanced({ A: S.A, B: S.B, E: [a, m] }, S.off); }
   function moves() {                                         // how many grams, more or less, until the ring leaves the middle
     var a = cTe.value(), m = cM.value(), u = 1, d = 1;
@@ -127,7 +113,7 @@
   var cTr = chk(I.e3, 'e3', function () { return cTe.ok() ? cTe.value() - 180 : NaN; }, 0.01);
   var cFA = chk(I.fA, 'fA', function () { return newton('A'); }, 0.0061), cFB = chk(I.fB, 'fB', function () { return newton('B'); }, 0.0061);
   var cFR = chk(I.fR, 'fR', function () { return cE.ok() ? cE.value() : NaN; }, 0.0001);
-  function q2ok() { return all([cFA, cFB, cM, cTe, cE, cTr, cFR, cDm, cU]); }
+  function q1ok() { return all([cFA, cFB, cM, cTe, cE, cTr, cFR, cDm, cU]); }
 
   /* ---------- Optional: the drawing ---------- */
   var paper = PL.VectorPaper($('paper'), { id: V + '-paper', onChange: function () { checkAll(); },
@@ -137,7 +123,7 @@
   var cD2 = chk($('d2'), 'd2', function () { var r = drawn(); return r ? r.ang : NaN; }, 1.01);
   function drawOk() { return paper.done() && all([cD1, cD2]); }
 
-  /* ---------- Question 3: the components ---------- */
+  /* ---------- Question 2: the components ---------- */
   function cc(k, i) { return chk(I['xy'[i] + k], 'xy'[i] + k, function () { return comp(k)[i]; }, 0.0151); }
   var cx = { xA: cc('A', 0), yA: cc('A', 1), xB: cc('B', 0), yB: cc('B', 1) };
   function parts() { return all([cFA, cFB, cx.xA, cx.yA, cx.xB, cx.yB]); }
@@ -173,7 +159,7 @@
   function stepOk(i) { return all(STEPS[i][3].map(function (l) { return l[2]; })); }
   function calcUpdate() {
     var on = cFA.ok() && cFB.ok(), open = on;
-    $('calcBox').hidden = !on; $('q3Lock').hidden = on;
+    $('calcBox').hidden = !on; $('q2Lock').hidden = on; $('q2a').hidden = !on;
     if (!on) return;
     kat(lineOne[0], lineOne[1]());
     stepEl.forEach(function (d, i) { d.hidden = !open; open = open && stepOk(i); });
@@ -210,16 +196,33 @@
   }
   function compOk() { return parts() && all([cSx, cSy, cR, cT]); }
 
-  /* ---------- Question 4: the comparison ---------- */
-  function both() { return q2ok() && compOk(); }
+  /* ---------- Question 3: the comparison, then the calculated force on the table ---------- */
+  function both() { return q1ok() && compOk(); }
+  function t1(v) { return Math.round(v * 10) / 10; }
   function agree() { return Math.abs(cE.value() - cR.value()) <= cU.value() + 1e-6; }
-  function agreeT() { return Math.abs(cTr.value() - Math.round(cT.value() * 10) / 10) <= 0.5 + 1e-6; }
+  function agreeT() { return Math.abs(cTr.value() - t1(cT.value())) <= 0.5 + 1e-6; }
+  var cDf = PL.Check(I.df, { id: V + '-df', want: function () { return both() ? Math.abs(cR.value() - cE.value()) : NaN; }, tol: function () { return 0.0051; }, onChange: function () { checkAll(); } });
+  var cDt = PL.Check(I.dt, { id: V + '-dt', want: function () { return both() ? Math.abs(cT.value() - cTr.value()) : NaN; }, tol: function () { return 0.051; }, onChange: function () { checkAll(); } });
   var cPe = chk($('pe'), 'pe', function () { return both() ? Math.abs(cR.value() - cE.value()) / cR.value() * 100 : NaN; }, 0.11);
-  var cIn = PL.Check($('inn'), { id: V + '-inn', want: function () { return both() ? (agree() ? 'y' : 'n') : ''; }, onChange: function () { checkAll(); } });
-  var cIn2 = PL.Check($('inn2'), { id: V + '-inn2', want: function () { return both() ? (agreeT() ? 'y' : 'n') : ''; }, onChange: function () { checkAll(); } });
-  function cmpOk() { return both() && cPe.ok() && cIn.ok() && cIn2.ok(); }
+  var cIn = PL.Check($('inn'), { id: V + '-in', want: function () { return both() ? (agree() ? 'y' : 'n') + (agreeT() ? 'y' : 'n') : ''; }, onChange: function () { checkAll(); } });
+  var cMc = chk($('mc'), 'mc', function () { return both() ? cR.value() / G * 1000 : NaN; }, 0.55), cTc = chk($('tc'), 'tc', function () { return both() ? cT.value() + 180 : NaN; }, 0.11);
+  function cmpOk() { return both() && all([cDf, cDt, cPe, cIn]); }
+  function putOk() { return cMc.ok() && cTc.ok() && !!st.put; }
+  // the table of question 3: F1 and F2 pull the ring aside until the calculated force is hung
+  var panel3 = null, shown = '';
+  function proof(on) {
+    if (!on) { panel3 = null; shown = ''; return; }
+    if (!panel3) { panel3 = PL.ForceTablePanel($('table3'), { view: true }); panel3.side.appendChild($('proof')); }
+    var ready3 = cMc.ok() && cTc.ok(), f = { A: S.A, B: S.B }, now;
+    if (!ready3 && st.put) { st.put = false; keep(); }
+    $('put').disabled = !ready3; $('put').hidden = !!st.put;
+    if (st.put) f.E = [cTc.value(), Math.round(cMc.value())];
+    now = JSON.stringify(f); if (now === shown) return;
+    panel3.set({ f: f, off: S.off, glide: !!shown }); shown = now;
+  }
+  $('put').addEventListener('click', function () { st.put = true; keep(); checkAll(); });
 
-  /* ---------- Question 5: the lamp ---------- */
+  /* ---------- Question 4: the lamp ---------- */
   function lampT() { return S.lamp.w / (2 * Math.sin(S.lamp.a * D)); }
   var cL = PL.Check($('tt'), { id: V + '-tt', want: lampT, tol: function (w) { return w * 0.012; }, onChange: function () { checkAll(); } });
   function lampTex() { return 'T = \\dfrac{' + S.lamp.w + '}{2\\sin ' + S.lamp.a + '^\\circ}'; }
@@ -237,13 +240,14 @@
       '<g fill="var(--c-ink)" font-size="15" font-weight="600" text-anchor="middle">' + t(80, y + 19, S.lamp.a + '°') + t(220, y + 19, S.lamp.a + '°') + t(98, 24 + dy / 2 - 9 + 4, 'T') + t(202, 24 + dy / 2 - 9 + 4, 'T') + t(150, y + 88, S.lamp.w + ' N') + '</g></svg>';
   }
 
-  /* ---------- Question 6 ---------- */
+  /* ---------- Question 5 ---------- */
   var disc = PL.Ask($('disc'), { id: V + '-disc', items: [{ q: 'v03.w1' }] }), concl = PL.Ask($('concl'), { id: V + '-concl', items: [{ q: 'v03.w2' }] });
   ['disc', 'concl'].forEach(function (k) { $(k).addEventListener('input', function () { checkAll(); }); });
   function textOk() { return disc.items().concat(concl.items()).every(function (x) { return x.a.length >= 10; }); }
 
   /* ---------- After the report: one question for each aim ---------- */
   PL.Quiz($('quiz'), { questions: [
+    { q: 'v03.z0', opts: ['v03.z0a', 'v03.z0b', 'v03.z0c'], right: 1, exp: 'v03.z0e' },
     { q: 'v03.z1', opts: ['v03.z1a', 'v03.z1b', 'v03.z1c'], right: 2, exp: 'v03.z1e' },
     { q: 'v03.z2', opts: ['v03.z2a', 'v03.z2b', 'v03.z2c'], right: 2, exp: 'v03.z2e' },
     { q: 'v03.z3', opts: ['v03.z3a', 'v03.z3b', 'v03.z3c'], right: 0, exp: 'v03.z3e' }
@@ -267,63 +271,47 @@
   }
 
   /* ---------- Circles, words, report ---------- */
-  var ALL = [cAb, cM, cDm, cTe, cE, cU, cTr, cFA, cFB, cFR, cD1, cD2, cx.xA, cx.yA, cx.xB, cx.yB, cSx, cSy, cR, cT, cPe, cIn, cIn2, cL, cX1, cX2], was1 = false;
+  var ALL = [cM, cDm, cTe, cE, cU, cTr, cFA, cFB, cFR, cD1, cD2, cx.xA, cx.yA, cx.xB, cx.yB, cSx, cSy, cR, cT, cDf, cDt, cPe, cIn, cMc, cTc, cL, cX1, cX2];
   function checkAll() {
     if (!ready) return;
     ALL.forEach(function (c) { c.test(); });
     [coachT, coachX].forEach(function (c) { c.update(); }); calcUpdate();
-    var ok = [q1ok(), q2ok(), compOk(), cmpOk(), cL.ok(), textOk()];
+    var ok = [q1ok(), compOk(), cmpOk() && putOk(), cL.ok(), textOk()];
     ok.forEach(function (d, i) { PL.Done('q' + (i + 1), d); });
     $('qCount').textContent = PL.t('v03.qCount', { n: PL.iso(String(ok.filter(Boolean).length)) });
-    judge('fb1', [[cAb, 'v03.fbAb']], ok[0], 'v03.fbAbOk'); $('why1').hidden = !ok[0];
-    if (ok[0] !== was1) { was1 = ok[0]; if (was1 && bench === 1) use(2); else tabs(); }
     $('dmT').textContent = cDm.ok() ? String(cDm.value()) : '…';
-    judge('fb2', [[cFA, 'v03.fbF', { k: sy('F_1') }], [cFB, 'v03.fbF', { k: sy('F_2') }], [cM, 'v03.fbM'], [cTe, 'v03.fbTh'], [cE, 'v03.fbE'], [cTr, 'v03.fbR'], [cFR, 'v03.fbFR'], [cDm, 'v03.fbDm'], [cU, 'v03.fbU']], ok[1], 'v03.fbEOk', ok[1] && { r: PL.iso(f2(cE.value()) + ' ± ' + f2(cU.value()) + ' N'), t: PL.iso(cTr.value() + '° ± 0.5°') });
+    judge('fb1', [[cFA, 'v03.fbF', { k: sy('F_1') }], [cFB, 'v03.fbF', { k: sy('F_2') }], [cM, 'v03.fbM'], [cTe, 'v03.fbTh'], [cE, 'v03.fbE'], [cDm, 'v03.fbDm'], [cU, 'v03.fbU']], ok[0], 'v03.fbEOk', ok[0] && { r: PL.iso(f2(cE.value()) + ' ± ' + f2(cU.value()) + ' N'), t: PL.iso(cTr.value() + '° ± 0.5°') });
+    judge('fbRow', [[cFR, 'v03.fbFR'], [cTr, 'v03.fbR']], cFR.ok() && cTr.ok(), 'v03.fbRow');   // the student decides what F_R is; the page only asks
     function way(t) { return { t: '<span class="ltr">' + t + '</span>' }; }
     function neg(v) { return v < 0 ? '(' + f2(v) + ')' : f2(v); }
     function part(c, k, f) { return [c, 'v03.fbC', way(f2((k === 'A' ? cFA : cFB).value()) + ' × ' + f + ' ' + S[k][0] + '°')]; }
     var X = cSx.value(), Y = cSy.value();
-    judge('fb3', [part(cx.xA, 'A', 'cos'), part(cx.xB, 'B', 'cos'), [cSx, 'v03.fbS', way(f2(cx.xA.value()) + ' + ' + neg(cx.xB.value()))], part(cx.yA, 'A', 'sin'), part(cx.yB, 'B', 'sin'), [cSy, 'v03.fbS', way(f2(cx.yA.value()) + ' + ' + neg(cx.yB.value()))],
-      [cR, 'v03.fbC1', way('√(' + f2(X) + '² + ' + f2(Y) + '²)')], [cT, 'v03.fbC2', way('tan⁻¹(' + f2(Y) + ' ÷ ' + f2(X) + ')')]], ok[2], 'v03.fbCOk', ok[2] && { r: N(cR.value()), t: deg(cT.value().toFixed(1)) });
-    var on = ok[1] && ok[2]; $('q4b').hidden = !on; $('q4Lock').hidden = on;
+    judge('fb2', [part(cx.xA, 'A', 'cos'), part(cx.xB, 'B', 'cos'), [cSx, 'v03.fbS', way(f2(cx.xA.value()) + ' + ' + neg(cx.xB.value()))], part(cx.yA, 'A', 'sin'), part(cx.yB, 'B', 'sin'), [cSy, 'v03.fbS', way(f2(cx.yA.value()) + ' + ' + neg(cx.yB.value()))],
+      [cR, 'v03.fbC1', way('√(' + f2(X) + '² + ' + f2(Y) + '²)')], [cT, 'v03.fbC2', way('tan⁻¹(' + f2(Y) + ' ÷ ' + f2(X) + ')')]], ok[1], 'v03.fbCOk', ok[1] && { r: N(cR.value()), t: deg(cT.value().toFixed(1)) });
+    var on = ok[0] && ok[1], c = pair(), rows = $('tC').querySelectorAll('tbody tr'); $('q3b').hidden = !on; $('q3Lock').hidden = on;
+    c.forEach(function (r, i) { [0, 1].forEach(function (j) { rows[i].children[j + 1].firstChild.textContent = r[j]; }); });
     if (on) {
       $('peT').textContent = 'PE = | ' + f2(cR.value()) + ' − ' + f2(cE.value()) + ' | ÷ ' + f2(cR.value()) + ' × 100 =';
-      $('inQ').textContent = PL.t('v03.inQ', { c: PL.iso(f2(cR.value())), a: PL.iso(f2(cE.value() - cU.value())), b: N(cE.value() + cU.value()) });
-      $('inQ2').textContent = PL.t('v03.inQ2', { c: deg(cT.value().toFixed(1)), a: deg(cTr.value() - 0.5), b: deg(cTr.value() + 0.5) });
+      kat($('pfM'), 'm_E = \\dfrac{F_R}{g} \\times 1000 = \\dfrac{' + f2(cR.value()) + '}{9.81} \\times 1000 =');
+      kat($('pfT'), '\\theta_E = \\theta_R + 180^\\circ = ' + cT.value().toFixed(1) + '^\\circ + 180^\\circ =');
     }
-    judge('fb4', [[cPe, 'v03.fbPe'], [cIn, 'v03.fbIn'], [cIn2, 'v03.fbIn']], ok[3], on && agree() && agreeT() ? 'v03.fbInY' : 'v03.fbInN');
-    judge('fb5', [[cL, coachT.say('v03.fbT')]], ok[4], 'v03.fbTOk');
-    $('cBox').hidden = !ok[2]; $('cLock').hidden = ok[2];
+    judge('fb3', [[cDf, 'v03.fbDf'], [cDt, 'v03.fbDf'], [cPe, 'v03.fbPe'], [cIn, 'v03.fbIn']], on && cmpOk(), on && agree() && agreeT() ? 'v03.fbInY' : 'v03.fbInN');
+    proof(on);
+    panel.mark(cTr.ok() && cFR.ok() && panel.state().on ? ((panel.state().f.E[0] + 180) % 360) : null);
+    if (panel3) panel3.mark(putOk() ? cT.value() : null);
+    judge('fbP', [[cMc, 'v03.fbMc'], [cTc, 'v03.fbTc']], on && putOk(), panel3 && panel3.state().on ? 'v03.pfOk' : 'v03.pfNear', on && { a: PL.iso(cM.value() + ' g'), b: deg(cTe.value()) });
+    judge('fb4', [[cL, coachT.say('v03.fbT')]], ok[3], 'v03.fbTOk');
+    $('cBox').hidden = !ok[1]; $('cLock').hidden = ok[1];
     var r = drawn(); $('rLen').innerHTML = r ? PL.t('v03.rLen', { l: r.len.toFixed(1), p: paper.per() + ' N/cm' }) : PL.t('v03.rLen0');
-    judge('fbD', r ? [[cD1, 'v03.fbD1'], [cD2, 'v03.fbD2']] : [[cD1, 'v03.fbD0'], [cD2, 'v03.fbD0']], drawOk(), 'v03.fbDOk', drawOk() && ok[2] && { d: N(cD1.value()), c: N(cR.value()) });
+    judge('fbD', r ? [[cD1, 'v03.fbD1'], [cD2, 'v03.fbD2']] : [[cD1, 'v03.fbD0'], [cD2, 'v03.fbD0']], drawOk(), 'v03.fbDOk', drawOk() && ok[1] && { d: N(cD1.value()), c: N(cR.value()) });
     judge('fbC', [[cX1, coachX.say('v03.fbX')], [cX2, 'v03.fbX']], xok(), 'v03.fbXOk', xok() && { a: N(cR.value()), b: N(cX1.value()) });
     extra();
     var full = ok.every(Boolean); $('report').hidden = !full; $('repLock').hidden = full;
-    $('redo').hidden = TEACH || !pred.locked();
+    $('redo').hidden = TEACH || !(Object.keys(st.seen).length || ALL.some(function (c) { return c.filled(); }));
   }
 
   /* ---------- Drawings of the theory and the report ---------- */
   function sub(k) { return 'F<tspan font-size="72%" dy="3">' + { A: 1, B: 2, E: 'E', R: 'R' }[k] + '</tspan>'; }
-  function rig() {
-    function line(x1, y1, x2, y2) { return '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" stroke="var(--c-muted,#777)" stroke-width="1"/>'; }
-    function word(x, y, k) { return '<text x="' + x + '" y="' + y + '">' + PL.t('v03.' + k) + '</text>'; }
-    var cx = 118, cy = 118, R = 78, s = '', i, a, l;
-    s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="var(--c-ink,#222)" stroke-width="2"/>';
-    for (i = 0; i < 360; i += 10) { a = i * D; l = i % 30 ? 4 : 8; s += '<path d="M' + (cx + (R - 1) * Math.cos(a)).toFixed(1) + ' ' + (cy - (R - 1) * Math.sin(a)).toFixed(1) + 'L' + (cx + (R - l) * Math.cos(a)).toFixed(1) + ' ' + (cy - (R - l) * Math.sin(a)).toFixed(1) + '" stroke="var(--c-muted,#777)"/>'; }
-    [['A', 30], ['B', 110], ['E', 243]].forEach(function (f) {
-      var c = Math.cos(f[1] * D), q = Math.sin(f[1] * D), col = 'var(--f-' + f[0].toLowerCase() + ')';
-      s += '<path d="M' + (cx + 8 * c) + ' ' + (cy - 8 * q) + 'L' + (cx + (R + 12) * c) + ' ' + (cy - (R + 12) * q) + '" stroke="' + col + '" stroke-width="2.2"/><circle cx="' + (cx + (R + 14) * c) + '" cy="' + (cy - (R + 14) * q) + '" r="8" fill="#CFA552" stroke="#7a5a20"/>' +
-        '<g transform="rotate(' + -f[1] + ' ' + cx + ' ' + cy + ')"><rect x="' + (cx + R - 4) + '" y="' + (cy - 5) + '" width="12" height="10" rx="2" fill="#6F7680"/></g>' +
-        '<text x="' + (cx + (R + 32) * c) + '" y="' + (cy - (R + 32) * q + 4) + '" fill="' + col + '" font-weight="700">' + sub(f[0]) + '</text>';
-    });
-    s += '<circle cx="' + cx + '" cy="' + cy + '" r="8" fill="none" stroke="var(--c-ink,#222)" stroke-width="2.4"/><circle cx="' + cx + '" cy="' + cy + '" r="2.4" fill="var(--c-bad,#B42318)"/>';
-    s += line(cx - 9, cy + 1, 74, 126) + word(58, 130, 'figRing') + line(cx + 3, cy + 3, 146, 146) + word(154, 160, 'figPin') + line(cx + 50, cy + 57, 190, 204) + word(204, 219, 'figScale');
-    // the pulley from the side: string, wheel, hanger and slotted weights
-    s += '<path d="M232 96H290V104H232Z" fill="#AEB5C0" stroke="var(--c-ink,#222)"/><path d="M284 88V112M284 98L306 84" stroke="#6F7680" stroke-width="5"/><circle cx="308" cy="82" r="13" fill="#D9DDE3" stroke="var(--c-ink,#222)" stroke-width="1.6"/><circle cx="308" cy="82" r="2.4" fill="var(--c-ink,#222)"/>' +
-      '<path d="M232 69H308A13 13 0 0 1 321 82V140" fill="none" stroke="var(--f-a)" stroke-width="2.2"/><path d="M321 140V176" stroke="#6F7680" stroke-width="2.4"/><rect x="306" y="174" width="30" height="7" rx="1" fill="#94702C"/><rect x="306" y="165" width="30" height="8" rx="1" fill="#CFA552" stroke="#7a5a20"/><rect x="306" y="156" width="30" height="8" rx="1" fill="#CFA552" stroke="#7a5a20"/>' +
-      word(258, 60, 'figStr') + word(318, 60, 'figPul') + word(318, 200, 'figHan');
-    return '<svg viewBox="0 0 360 236" font-size="12" font-family="IBM Plex Sans Arabic, sans-serif" text-anchor="middle" fill="var(--c-ink,#222)">' + s + '</svg>';
-  }
   function headTail() {
     function arrow(x, y, X, Y, c, w) {
       var a = Math.atan2(Y - y, X - x), p = function (s) { return (X - 9 * Math.cos(a + s)).toFixed(1) + ' ' + (Y - 9 * Math.sin(a + s)).toFixed(1); };
@@ -344,13 +332,12 @@
     sections: [
       { title: 'lab.rIntro', items: [{ label: 'v03.wAim', text: 'v03.goal' }, { label: 'v03.wApp', text: 'v03.rApp' }, { head: 'lab.rTheoryH' }, { text: 'v03.rT1' }, { eqn: 'F_{xi} = F_i\\cos\\theta_i \\qquad F_{yi} = F_i\\sin\\theta_i', n: 1 },
         { text: 'v03.rT2' }, { eqn: 'F_{Rx} = \\sum_i F_{xi} = F_{x1} + F_{x2} \\qquad F_{Ry} = \\sum_i F_{yi} = F_{y1} + F_{y2}', n: 2 }, { eqn: 'F_R = \\sqrt{F_{Rx}^2 + F_{Ry}^2}', n: 3 }, { eqn: '\\theta_R = \\tan^{-1}\\!\\left(\\dfrac{F_{Ry}}{F_{Rx}}\\right)', n: 4 },
-        { text: 'v03.rT3' }, { eqn: 'F_R = F_E \\qquad \\theta_R = \\theta_E - 180^\\circ', n: 5 },
-        { label: 'v03.wPred', text: function () { return PL.t(pred.locked() ? 'lab.rPredLocked' : 'lab.rPredOpen'); } }, { ask: pred }] },
-      { title: 'lab.rMethod', items: [{ two: [[{ list: ['v03.rM1', 'v03.rM2', 'v03.rM3', 'v03.rM4'] }], [{ fig: rig, below: 'v03.figT' }]] }] },
+        { text: 'v03.rT3' }, { eqn: '\\vec{F}_R = -\\vec{F}_E \\;\\Rightarrow\\; F_R = F_E \\qquad \\theta_R = \\theta_E - 180^\\circ', n: 5 },
+        { text: 'v03.rT4' }, { eqn: '\\text{PE} = \\dfrac{|\\,\\text{accepted} - \\text{measured}\\,|}{\\text{accepted}} \\times 100\\%', n: 6 }] },
+      { title: 'lab.rMethod', items: [{ two: [[{ list: ['v03.rM1', 'v03.rM2', 'v03.rM3', 'v03.rM4'] }], [{ fig: PL.ForceRig, below: 'v03.figT' }]] }] },
       { title: 'lab.rFindings', items: [
-        { block: 'v03.b1', marks: 1, items: [{ sol: function () { return [{ say: function () { return PL.t('v03.r1', { a: deg(typed('ab')) }); } }, { tex: '100\\,g\\,\\sin 30^\\circ + 100\\,g\\,\\sin 30^\\circ = 100\\,g'.replace(/100\\,g/g, 'F') }]; } }] },
-        { block: 'v03.b2', marks: 2, items: [{ table: snap(function () { return [[L('colF')], [L('colM'), 'g'], [L('colA'), '°'], ['F = m g', 'N']]; }, function () {
-            return [[{ html: NM.A }, String(S.A[1]), String(S.A[0]), typed('fA')], [{ html: NM.B }, String(S.B[1]), String(S.B[0]), typed('fB')], [{ html: sy('F_E') }, typed('mE'), typed('te'), typed('e1')], [{ html: sy('F_R') }, '—', typed('e3'), typed('fR')]]; }), below: 'v03.tab1' },
+        { block: 'v03.b2', marks: 3, items: [{ table: snap(function () { return [[L('colF')], [L('colM'), 'g'], ['F = m g', 'N'], [L('colA'), '°']]; }, function () {
+            return [[{ html: NM.A }, String(S.A[1]), typed('fA'), String(S.A[0])], [{ html: NM.B }, String(S.B[1]), typed('fB'), String(S.B[0])], [{ html: sy('F_E') }, typed('mE'), typed('e1'), typed('te')], [{ html: sy('F_R') }, '—', typed('fR'), typed('e3')]]; }), below: 'v03.tab1' },
           { text: function () { return PL.t('v03.rRange', { d: PL.iso(typed('dm') + ' g') }); } },
           { sol: function () {
             return [{ tex: 'u(F_E) = ' + (cDm.value() / 1000).toFixed(3) + ' \\times 9.81 = ' + typed('e2') + '\\ \\mathrm{N}' },
@@ -361,8 +348,10 @@
           function pl(k) { var v = cx[k].value(); return (v < 0 ? ' - ' : ' + ') + f2(Math.abs(v)); }
           return [pr('A', 1), pr('B', 2), { tex: 'F_{Rx} = ' + tx(cx.xA.value()) + pl('xB') + ' = ' + tx(cSx.value()) + '\\ \\mathrm{N} \\qquad F_{Ry} = ' + tx(cx.yA.value()) + pl('yB') + ' = ' + tx(cSy.value()) + '\\ \\mathrm{N}' },
             { tex: sumTex(cSx.value(), cSy.value()) + ' = \\boxed{' + typed('c1') + '\\ \\mathrm{N}}' }, { tex: angTex(cSx.value(), cSy.value()) + ' = \\boxed{' + typed('c2') + '^\\circ}' }]; } }] },
-        { block: 'v03.b5', marks: 1, items: [{ sol: function () { return [{ tex: '\\text{PE} = \\dfrac{|\\,' + f2(cR.value()) + ' - ' + f2(cE.value()) + '\\,|}{' + f2(cR.value()) + '} \\times 100\\% =', fin: typed('pe') + '\\%' }]; } },
-          { question: function () { return $('inQ').textContent + ' ' + $('inQ2').textContent; } }, { sol: function () { return [{ say: agree() && agreeT() ? 'v03.rYes' : agree() ? 'v03.rNoT' : agreeT() ? 'v03.rNoR' : 'v03.rNo' }]; } }] }] },
+        { block: 'v03.b5', marks: 2, items: [{ table: snap(function () { return [[''], [L('colExp')], [L('colCal')], [L('colDif')]]; }, function () {
+            var c = pair(); return [[{ html: sy('F_R') + ' (N)' }, c[0][0], c[0][1], typed('df')], [{ html: sy('θ_R') + ' (°)' }, c[1][0], c[1][1], typed('dt')]]; }), below: 'v03.tab2' },
+          { sol: function () { return [{ tex: '\\text{PE} = \\dfrac{|\\,' + f2(cR.value()) + ' - ' + f2(cE.value()) + '\\,|}{' + f2(cR.value()) + '} \\times 100\\% =', fin: typed('pe') + '\\%' }, { say: agree() && agreeT() ? 'v03.rYes' : agree() ? 'v03.rNoT' : agreeT() ? 'v03.rNoR' : 'v03.rNo' }]; } },
+          { text: function () { return PL.t(panel3 && panel3.state().on ? 'v03.rProof' : 'v03.rProofN', { m: PL.iso(typed('mc') + ' g'), t: deg(typed('tc')) }); } }] }] },
       { title: 'lab.rDiscuss', marks: 1, items: [{ ask: disc }] },
       { title: 'v03.rApply', marks: 1, items: [{ question: function () { return $('lampQ').textContent; } }, { sol: function () { return [{ tex: '\\Sigma F_y = 0 \\;\\Rightarrow\\; 2T\\sin ' + S.lamp.a + '^\\circ - ' + S.lamp.w + ' = 0 \\;\\Rightarrow\\; ' + lampTex() + ' =', fin: typed('tt') + '\\ \\mathrm{N}' }]; } }] },
       { title: 'lab.rConclusion', marks: 1, items: [{ ask: concl }] }
@@ -370,16 +359,16 @@
   });
 
   /* ---------- A new ID: new forces, empty boxes ---------- */
-  function words() { tables(); calcBuild(); lamp(); $('cQ').innerHTML = PL.t('v03.cQ', { m: PL.iso(S.C[1] + ' g'), a: deg(S.C[0]) }); }
+  function words() { need.innerHTML = PL.t('v03.need'); tables(); calcBuild(); lamp(); $('cQ').innerHTML = PL.t('v03.cQ', { m: PL.iso(S.C[1] + ' g'), a: deg(S.C[0]) }); }
   function startOver() {
     ALL.forEach(function (c) { c.clear(); }); [coachT, coachX].forEach(function (c) { c.reset(); });
-    paper.clear(); disc.clear(); concl.clear(); pred.unlock(); st = { E: [180, 150], twin: 60, seen: {} }; keep(); was1 = false; panel2 = null;
-    words(); use(1); checkAll();
+    paper.clear(); disc.clear(); concl.clear(); st = { E: [180, 150], seen: {}, put: false }; keep(); panel2 = panel3 = null; shown = '';
+    words(); use(); checkAll();
   }
-  function draws() { $('rig').innerHTML = rig(); $('headTail').innerHTML = headTail(); }
-  ready = true; was1 = q1ok(); words(); draws(); use(was1 ? 2 : 1); paper.update(); checkAll();
+  function draws() { $('rig').innerHTML = PL.ForceRig(); $('headTail').innerHTML = headTail(); }
+  ready = true; words(); draws(); use(); paper.update(); checkAll();
   PL.RopeScene($('rope')); PL.KickScene($('kick'));
   $('toP').addEventListener('click', function (e) { e.preventDefault(); PL.goTo($('practical')); });
   if (TEACH) { $('teachBar').hidden = false; ['start', 'repSec'].forEach(function (id) { $(id).hidden = true; }); }
-  document.addEventListener('langchange', function () { words(); draws(); tabs(); setTimeout(checkAll, 0); });
+  document.addEventListener('langchange', function () { words(); draws(); setTimeout(checkAll, 0); });
 })();

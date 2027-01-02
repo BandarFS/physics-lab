@@ -20,6 +20,9 @@
      var panel = PL.ForceTablePanel(host, { onChange: function (state) { … } });
      panel.set({ f: { A: [70, 100], B: [110, 100], E: [270, 100] }, twin: true })   // one knob: the angle between A and B
      panel.set({ f: { … }, move: 'E', off: off })                                   // two knobs: angle and mass of E
+     panel.set({ …, glide: true })     // the ring moves to its new place instead of jumping there
+     PL.ForceTablePanel(host, { view: true })   // a table without knobs; only the ring can be pulled
+     panel.mark(62)    when the ring rests: two equal and opposite arrows, F_R at 62° and F_E against it; mark(null) removes them
      panel.side        the column beside the drawing, above the knobs: a lab may put its prediction there
      state = { f, on, twin }   on: the ring rests in the middle
    ============================================================ */
@@ -55,7 +58,7 @@
 
   PL.ForceTablePanel = function (host, o) {
     var f = {}, off = null, twin = false, move = 'E';
-    var ring = [0, 0], vel = [0, 0], goal = [0, 0], on = false, raf = 0, held = false, drag = null;
+    var res = null, ring = [0, 0], vel = [0, 0], goal = [0, 0], on = false, raf = 0, held = false, drag = null;
     var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     host.innerHTML = ''; host.classList.add('cnt', 'ff', 'ft');
@@ -87,8 +90,8 @@
     function setA(v) { f[move][0] = ((Math.round(v * 2) / 2) % 360 + 360) % 360; changed(); }
     function setM(v) { f[move][1] = clamp(Math.round(v), 50, 400); changed(); }
     function build() {
-      ctl.innerHTML = ''; knobs = [];
-      if (twin) knob('ft.between', '°', { get: function () { return f.B[0] - f.A[0]; }, put: setTwin, min: 20, max: 180, step: 1 });
+      ctl.innerHTML = ''; knobs = []; ctl.hidden = !!o.view;
+      if (o.view) ; else if (twin) knob('ft.between', '°', { get: function () { return f.B[0] - f.A[0]; }, put: setTwin, min: 20, max: 180, step: 1 });
       else {
         knob('ft.angle', '°', { get: function () { return f[move][0]; }, put: setA, min: 0, max: 359.5, step: 0.5 });
         knob('ft.mass', 'g', { get: function () { return f[move][1]; }, put: setM, min: 50, max: 400, step: 1, coarse: 1 });
@@ -176,6 +179,15 @@
         var lx = clamp(wx, tw / 2 + 4, W - tw / 2 - 4), ly = clamp(wy + (uy > 0.01 ? 1 : -1) * (wr + 14), 11, H - 11);
         c.fillStyle = color; c.textAlign = 'left'; c.fillText('m', lx - tw / 2, ly); c.fillText(s, lx - tw / 2 + w1 + w2, ly); c.font = sm; c.fillText(i, lx - tw / 2 + w1, ly + 5); c.textAlign = 'center';
       });
+      // the resultant against the equilibrant: the same length, the opposite direction
+      if (res !== null && on && !held) [['R', 0], ['E', 180]].forEach(function (q) {
+        var a = (res + q[1]) * D, ux = Math.cos(a), uy = -Math.sin(a), l = R * 0.56, hx = rx + ux * l, hy = ry + uy * l, col = css('--f-' + q[0].toLowerCase(), '#222');
+        c.strokeStyle = c.fillStyle = col; c.lineWidth = 5; c.setLineDash(q[1] ? [] : [9, 8]);
+        c.beginPath(); c.moveTo(rx + ux * (r + 3), ry + uy * (r + 3)); c.lineTo(hx - ux * 12, hy - uy * 12); c.stroke(); c.setLineDash([]);
+        c.beginPath(); c.moveTo(hx, hy); c.lineTo(hx - ux * 16 - uy * 8, hy - uy * 16 + ux * 8); c.lineTo(hx - ux * 16 + uy * 8, hy - uy * 16 - ux * 8); c.closePath(); c.fill();
+        var nx = q[1] ? rx + ux * l * 0.78 - uy * 22 : hx + ux * 17 - 5, ny = q[1] ? ry + uy * l * 0.78 + ux * 22 : hy + uy * 17;   // F_R past its head, F_E beside its string
+        c.font = '700 17px ' + font; c.fillText('F', nx, ny); c.font = '700 12px ' + font; c.fillText(q[0], nx + 10, ny + 6);
+      });
       c.strokeStyle = 'rgba(0,0,0,.25)'; c.lineWidth = 6; c.beginPath(); c.arc(rx + 1, ry + 2, r, 0, 7); c.stroke();
       c.strokeStyle = on && !held ? css('--c-good', '#1D6B3A') : dark ? '#E3E7EE' : '#59616E'; c.lineWidth = 5; c.beginPath(); c.arc(rx, ry, r, 0, 7); c.stroke();
       c.fillStyle = css('--c-bad', '#B42318'); c.beginPath(); c.arc(ox, oy, 4, 0, 7); c.fill();
@@ -188,6 +200,7 @@
       var p = at(e), best = null, bd = 34;
       if (gated()) return null;
       if (Math.hypot(p[0] - ring[0] * R, p[1] - ring[1] * R) < 28) return 'ring';
+      if (o.view) return null;
       (twin ? ['A', 'B'] : [move]).forEach(function (k) {
         var a = f[k][0] * D, d = Math.hypot(p[0] - (R + 18) * Math.cos(a), p[1] - (R + 18) * Math.sin(a)); if (d < bd) { bd = d; best = k; }
       });
@@ -211,9 +224,10 @@
     if (document.fonts) document.fonts.ready.then(draw);
     return {
       side: side,
+      mark: function (v) { if (v !== res) { res = v; draw(); } },
       set: function (s) {
         f = JSON.parse(JSON.stringify(s.f)); off = s.off || null; twin = !!s.twin; move = s.move || 'E';
-        build(); size(); changed(true); ring = goal.slice(); draw();
+        build(); size(); changed(true); if (!s.glide) ring = goal.slice(); draw();
       },
       state: function () { return { f: f, on: on, twin: twin }; }
     };
