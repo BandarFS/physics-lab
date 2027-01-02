@@ -35,21 +35,21 @@
       '<path d="M8 -70H' + (x + 60) + 'M54 -82H' + (x + 54) + 'M34 -70L44 -96L54 -70M44 -96L12 -70M44 -96L' + (x - 40) + ' -82"/>' +
       '<path class="w" d="M6 -70H24V-52H6ZM' + (x - 9) + ' -70H' + (x + 9) + 'V-64H' + (x - 9) + 'Z"/></g>' +
       '<clipPath id="cm-clip"><rect x="0" y="-64" width="720" height="340"/></clipPath><g clip-path="url(#cm-clip)">' +
-      '<g class="sway" style="transform-origin:' + x + 'px -64px"><g class="load" style="--d:' + lower + 'px">' +
+      '<g data-move="sway" data-x="' + x + '"><g data-move="load" data-by="' + lower + '">' +
       hot('in', 'part', hit, line('M' + x + ' -260V' + hook, 'l thin') + body) + '</g></g></g>';
   }
 
   var RIGS = {
     // a spring scale over a dry beaker; aluminium block: 5.00 N in air, 5.00 (1 - 1/2.70) = 3.15 N in water
     'fluids-heat': function () {
-      return '<rect class="water" x="311" y="172" width="108" height="89" style="transform-origin:365px 261px"/>' +
+      return '<rect class="water" data-move="fill" data-y="261" x="311" y="172" width="108" height="89"/>' +
         line('M405 78V258', 'stream') + line('M226 262H286M256 262V14H368') +
         line('M310 148V256Q310 262 316 262H414Q420 262 420 256V148') + line('M314 172H416', 'gap') +
         '<clipPath id="cm-below"><rect x="300" y="40" width="130" height="230"/></clipPath><g clip-path="url(#cm-below)">' +
-        hot('on', 'dev', [325, 82, 80, 62], '<g class="block"><path class="l" d="M365 -60V100"/><path class="l" d="M345 100H385V136H345Z"/></g>') + '</g>' +
+        hot('on', 'dev', [325, 82, 80, 62], '<g data-move="block" data-by="92"><path class="l" d="M365 -60V100"/><path class="l" d="M345 100H385V136H345Z"/></g>') + '</g>' +
         line('M348 14H382V72H348Z', 'l f') + line('M356 28H366M356 38H366M356 48H366M356 58H366') +
         '<text class="n off1" x="304" y="48">5.00 N</text><text class="n lit1" x="304" y="48">3.15 N</text>' +
-        crane(262, 485, -32, 0, [396, -40, 142, 116], line('M440 0L485 -32L530 0', 'l thin') + '<rect class="tank" x="440" y="12" width="90" height="54" style="transform-origin:485px 66px"/>' +
+        crane(262, 485, -32, 0, [396, -40, 142, 116], line('M440 0L485 -32L530 0', 'l thin') + '<rect class="tank" data-move="empty" data-y="66" x="440" y="12" width="90" height="54"/>' +
           line('M440 0H530V66H440ZM440 56H405V74') + text(566, 40, 'part', 'tag'));
     },
     // parallel light without its lens; with it, the focus falls on the screen
@@ -78,6 +78,40 @@
     }
   };
 
+  /* Movement. Written as SVG transform="" attributes, in the drawing's own units.
+     Not CSS px: when the page is zoomed, Safari multiplies CSS px inside an SVG by the zoom,
+     and the part lands in the wrong place (the lens missed the rays at 125 %). */
+  var at = { on: 0, 'in': 0 };   // where each movement is now, 0 to 1
+  var running = false, last = 0;
+  var calm = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  function place(now) {
+    var ease = function (p) { return 1 - Math.pow(1 - p, 3); }, i = ease(at['in']), o = ease(at.on);
+    var still = calm.matches || document.documentElement.getAttribute('data-glass') === 'basic';
+    main.querySelectorAll('[data-move]').forEach(function (el) {
+      var d = el.dataset, scale = function (k) { return 'translate(0 ' + d.y + ') scale(1 ' + k + ') translate(0 ' + -d.y + ')'; };
+      el.setAttribute('transform', {
+        sway: function () { return 'rotate(' + (still ? 0 : 1.6 * Math.sin(now / 1600) * (1 - i)) + ' ' + d.x + ' -64)'; },
+        load: function () { return 'translate(0 ' + d.by * i + ')'; },
+        block: function () { return 'translate(0 ' + d.by * o + ')'; },
+        fill: function () { return scale(i); },
+        empty: function () { return scale(1 - i); }
+      }[d.move]());
+    });
+    return !still && at['in'] < 1;   // is the load still swaying?
+  }
+  function frame(now) {
+    var step = calm.matches ? 1 : Math.max(now - last, 0) / 900, busy = false;
+    last = now;
+    ['in', 'on'].forEach(function (k) {
+      var goal = state[k] ? 1 : 0;
+      at[k] = goal > at[k] ? Math.min(goal, at[k] + step) : Math.max(goal, at[k] - step);
+      if (at[k] !== goal) busy = true;
+    });
+    running = place(now) || busy;
+    if (running) requestAnimationFrame(frame);
+  }
+  function move() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
+
   function say() {
     var key = state['in'] ? (state.on ? 'both' : 'in') : (state.on ? 'on' : 'idle');
     main.querySelector('.cm-say').textContent = t(key === 'idle' ? 'idle' : id + '.' + key);
@@ -87,6 +121,8 @@
     rig.classList.toggle('is-in', state['in']);
     rig.classList.toggle('is-on', state.on);
     rig.querySelectorAll('.hot').forEach(function (h) { h.setAttribute('aria-pressed', state[h.getAttribute('data-what')]); });
+    place(performance.now());
+    move();
   }
   function draw() {
     var n = 0;
